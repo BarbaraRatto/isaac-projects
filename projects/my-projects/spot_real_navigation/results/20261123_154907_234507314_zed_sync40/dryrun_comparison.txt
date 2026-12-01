@@ -1,0 +1,14 @@
+Dry run 1 cicli completati 78 coppie diagnostiche 230 scarto max ms 33.507
+  No new camera frame at the navigation tick; check camera rate
+  0 cmd_vel
+  frame durante attesa image 1795445437188597877 119.72 ms prima dello stop
+Dry run 2 cicli completati 48 coppie diagnostiche 157 scarto max ms 33.127
+  No new camera frame at the navigation tick; check camera rate
+  0 cmd_vel
+  frame durante attesa image 1795445452856154877 123.09 ms prima dello stop
+  frame durante attesa image 1795445452989491877 6.84 ms prima dello stop
+  frame durante attesa depth_registered 1795445452989491877 4.75 ms prima dello stop
+  prima coppia successiva 3.88 ms dopo lo stop
+Dry run 3 cicli completati 28 coppie diagnostiche 109 scarto max ms 33.35
+  Lookup would require extrapolation into the future.  Requested time 1795445464.423285 but the latest data is at time 1795445464.290149, when looking up transform from frame [zed_left_camera_frame_optical] to frame [odom]
+  0 cmd_vel

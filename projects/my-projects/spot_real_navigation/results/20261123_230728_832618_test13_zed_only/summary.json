@@ -1,0 +1,28 @@
+{
+  "outcome": "dryrun_finished",
+  "motion_enabled": false,
+  "energy_definition": "sum(abs(joint torque Nm * joint speed rad/s)), integrated by timestamps",
+  "profile": "test13",
+  "synthetic_robot_inputs": true,
+  "reused_frame_ticks": 2,
+  "goal_odom": [
+    1.0,
+    0.0
+  ],
+  "start_odom": [
+    0.0,
+    0.0,
+    0.55
+  ],
+  "deadline_s": 300.0,
+  "energy_j": 0.0,
+  "path_m": 0.0,
+  "elapsed_s": 300.18904965499996,
+  "final_distance_m": 1.0,
+  "final_position_odom": [
+    0.0,
+    0.0,
+    0.55
+  ],
+  "wall_s": 303.9429897599998
+}

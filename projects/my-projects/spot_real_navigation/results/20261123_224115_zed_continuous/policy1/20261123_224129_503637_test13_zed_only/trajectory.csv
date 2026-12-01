@@ -1,0 +1,4 @@
+elapsed_s,ros_time_s,x_m,y_m,z_m,yaw_rad,goal_x_m,goal_y_m,distance_m,linear_x_m_s,linear_y_m_s,angular_z_rad_s,requested_vx_m_s,requested_wz_rad_s,limited_vx_m_s,limited_wz_rad_s,published_vx_m_s,published_wz_rad_s,energy_j,power_ema_w,visual_valid,geometry_valid,inference_s,phase
+0.043501604999960364,1795470097.2077093,0.0,0.0,0.55,0.0,1.0,0.0,1.0,0.0,0.0,0.0,1.6,1.5,0.0,0.0,0.0,0.0,0.0,0.0,8.0,6.0,0.046350307000011526,alignment
+0.2474614230000043,1795470097.4116504,0.0,0.0,0.55,0.0,1.0,0.0,1.0,0.0,0.0,0.0,1.6,1.5,0.0,0.0,0.0,0.0,0.0,0.0,11.0,7.0,0.050381632000039644,alignment
+0.4411624759999313,1795470097.6053689,0.0,0.0,0.55,0.0,1.0,0.0,1.0,0.0,0.0,0.0,1.6,1.5,0.0,0.0,0.0,0.0,0.0,0.0,12.0,11.0,0.04412898399993992,alignment

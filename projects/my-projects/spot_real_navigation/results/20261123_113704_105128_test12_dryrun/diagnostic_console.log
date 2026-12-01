@@ -1,0 +1,11 @@
+RESULTS: /home/zoe/spot_real_navigation/results/20261123_113704_105128_test12_dryrun
+MODE: READ ONLY; no velocity publisher
+Loading weights:   0%|          | 0/223 [00:00<?, ?it/s]Loading weights: 100%|██████████| 223/223 [00:00<00:00, 9284.22it/s]
+WAITING: Stale/mismatched clock: age=0.988s (limit 0.35s)
+WAITING: Stale/mismatched clock: age=0.467s (limit 0.35s)
+WAITING: Stale/mismatched clock: age=0.641s (limit 0.35s)
+WAITING: Lookup would require extrapolation into the future.  Requested time 1795430233.800143 but the latest data is at time 1795430231.999914, when looking up transform from frame [zed_left_camera_frame_optical] to frame [odom]
+FIXED GOAL odom=[0.1920101222303074, 2.1757080224962935], initial distance=2.00 m, deadline=30 s
+STOP: Stale/mismatched clock: age=0.354s (limit 0.35s)
+Details: /home/zoe/spot_real_navigation/results/20261123_113704_105128_test12_dryrun/errors.log
+FINISHED: error; results: /home/zoe/spot_real_navigation/results/20261123_113704_105128_test12_dryrun

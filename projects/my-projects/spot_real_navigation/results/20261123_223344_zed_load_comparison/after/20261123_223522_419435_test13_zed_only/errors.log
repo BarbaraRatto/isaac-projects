@@ -1,0 +1,15 @@
+Traceback (most recent call last):
+  File "/home/zoe/spot_real_navigation/src/spot_real/runner.py", line 117, in main
+    snap = node.snapshot()
+  File "/home/zoe/spot_real_navigation/test_policy_zed.py", line 79, in snapshot
+    return super().snapshot()
+  File "/home/zoe/spot_real_navigation/src/spot_real/ros_io.py", line 174, in snapshot
+    raise ValueError('Waiting for odom, joints, synchronized RGB/depth and CameraInfo')
+ValueError: Waiting for odom, joints, synchronized RGB/depth and CameraInfo
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/zoe/spot_real_navigation/src/spot_real/runner.py", line 125, in main
+    raise RuntimeError(f'Inputs/TF not ready: {exc}') from exc
+RuntimeError: Inputs/TF not ready: Waiting for odom, joints, synchronized RGB/depth and CameraInfo

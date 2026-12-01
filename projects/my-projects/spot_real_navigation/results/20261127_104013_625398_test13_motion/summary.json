@@ -1,0 +1,19 @@
+{
+  "outcome": "error",
+  "motion_enabled": true,
+  "energy_definition": "sum(abs(joint torque Nm * joint speed rad/s)), integrated by timestamps",
+  "profile": "test13",
+  "reused_frame_ticks": 0,
+  "goal_odom": [
+    -5.177770314443841,
+    -4.328586819241476
+  ],
+  "start_odom": [
+    -5.561115554805372,
+    -1.3531798846034326,
+    0.6580102958035918
+  ],
+  "deadline_s": 30.0,
+  "error": "{'images': 'Too few valid depth pixels'}",
+  "wall_s": 14.015191752999726
+}

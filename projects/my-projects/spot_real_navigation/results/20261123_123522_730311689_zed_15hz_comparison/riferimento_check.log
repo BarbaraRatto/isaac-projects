@@ -1,0 +1,6 @@
+RESULTS: /home/zoe/spot_real_navigation/results/20261123_123537_526753_test12_inputs
+MODE: READ ONLY; no velocity publisher
+WAITING: Waiting for odom, joints, synchronized RGB/depth and CameraInfo
+STOP: Stale/mismatched clock: age=0.370s (limit 0.35s)
+Details: /home/zoe/spot_real_navigation/results/20261123_123537_526753_test12_inputs/errors.log
+FINISHED: error; results: /home/zoe/spot_real_navigation/results/20261123_123537_526753_test12_inputs

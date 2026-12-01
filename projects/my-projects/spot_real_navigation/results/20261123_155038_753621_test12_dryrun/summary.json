@@ -1,0 +1,18 @@
+{
+  "outcome": "error",
+  "motion_enabled": false,
+  "energy_definition": "sum(abs(joint torque Nm * joint speed rad/s)), integrated by timestamps",
+  "profile": "test12",
+  "goal_odom": [
+    0.11158722972830384,
+    2.15684262324531
+  ],
+  "start_odom": [
+    -0.03790755168184426,
+    0.16243762166435427,
+    1.3644229556049083
+  ],
+  "deadline_s": 30.0,
+  "error": "No new camera frame at the navigation tick; check camera rate",
+  "wall_s": 14.024655601999257
+}

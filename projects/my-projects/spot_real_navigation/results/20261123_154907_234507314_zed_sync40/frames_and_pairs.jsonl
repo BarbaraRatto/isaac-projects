@@ -1,0 +1,1206 @@
+{"window": 1, "kind": "depth", "stamp_ns": 1795445352884081877, "arrival_mono_ns": 19799531609298}
+{"window": 1, "kind": "pair", "stamp_ns": 1795445352884081877, "depth_stamp_ns": 1795445352884081877, "arrival_mono_ns": 19799531680802}
+{"window": 1, "kind": "rgb", "stamp_ns": 1795445352950696877, "arrival_mono_ns": 19799607980941}
+{"window": 1, "kind": "depth", "stamp_ns": 1795445352950696877, "arrival_mono_ns": 19799609697002}
+{"window": 1, "kind": "pair", "stamp_ns": 1795445352950696877, "depth_stamp_ns": 1795445352950696877, "arrival_mono_ns": 19799609772193}
+{"window": 1, "kind": "rgb", "stamp_ns": 1795445353050702877, "arrival_mono_ns": 19799687277042}
+{"window": 1, "kind": "depth", "stamp_ns": 1795445353050702877, "arrival_mono_ns": 19799689086388}
+{"window": 1, "kind": "pair", "stamp_ns": 1795445353050702877, "depth_stamp_ns": 1795445353050702877, "arrival_mono_ns": 19799689204700}
+{"window": 1, "kind": "rgb", "stamp_ns": 1795445353084065877, "arrival_mono_ns": 19799692005546}
+{"window": 1, "kind": "depth", "stamp_ns": 1795445353084065877, "arrival_mono_ns": 19799693555525}
+{"window": 1, "kind": "pair", "stamp_ns": 1795445353084065877, "depth_stamp_ns": 1795445353084065877, "arrival_mono_ns": 19799693617471}
+{"window": 1, "kind": "rgb", "stamp_ns": 1795445353117199877, "arrival_mono_ns": 19799768856568}
+{"window": 1, "kind": "depth", "stamp_ns": 1795445353117199877, "arrival_mono_ns": 19799770535088}
+{"window": 1, "kind": "pair", "stamp_ns": 1795445353117199877, "depth_stamp_ns": 1795445353117199877, "arrival_mono_ns": 19799770615549}
+{"window": 1, "kind": "rgb", "stamp_ns": 1795445353184071877, "arrival_mono_ns": 19799849373921}
+{"window": 1, "kind": "depth", "stamp_ns": 1795445353184071877, "arrival_mono_ns": 19799851025962}
+{"window": 1, "kind": "pair", "stamp_ns": 1795445353184071877, "depth_stamp_ns": 1795445353184071877, "arrival_mono_ns": 19799851097456}
+{"window": 1, "kind": "rgb", "stamp_ns": 1795445353284068877, "arrival_mono_ns": 19799930845275}
+{"window": 1, "kind": "depth", "stamp_ns": 1795445353284068877, "arrival_mono_ns": 19799932496884}
+{"window": 1, "kind": "pair", "stamp_ns": 1795445353284068877, "depth_stamp_ns": 1795445353284068877, "arrival_mono_ns": 19799932568479}
+{"window": 1, "kind": "rgb", "stamp_ns": 1795445353350694877, "arrival_mono_ns": 19800009965536}
+{"window": 1, "kind": "depth", "stamp_ns": 1795445353350694877, "arrival_mono_ns": 19800011573293}
+{"window": 1, "kind": "pair", "stamp_ns": 1795445353350694877, "depth_stamp_ns": 1795445353350694877, "arrival_mono_ns": 19800011662260}
+{"window": 1, "kind": "rgb", "stamp_ns": 1795445353450693877, "arrival_mono_ns": 19800088073106}
+{"window": 1, "kind": "depth", "stamp_ns": 1795445353450693877, "arrival_mono_ns": 19800089707183}
+{"window": 1, "kind": "pair", "stamp_ns": 1795445353450693877, "depth_stamp_ns": 1795445353450693877, "arrival_mono_ns": 19800089777635}
+{"window": 1, "kind": "rgb", "stamp_ns": 1795445353517334877, "arrival_mono_ns": 19800170306780}
+{"window": 1, "kind": "depth", "stamp_ns": 1795445353517334877, "arrival_mono_ns": 19800172295492}
+{"window": 1, "kind": "pair", "stamp_ns": 1795445353517334877, "depth_stamp_ns": 1795445353517334877, "arrival_mono_ns": 19800172372567}
+{"window": 1, "kind": "rgb", "stamp_ns": 1795445353584069877, "arrival_mono_ns": 19800179087940}
+{"window": 1, "kind": "depth", "stamp_ns": 1795445353584069877, "arrival_mono_ns": 19800180646715}
+{"window": 1, "kind": "pair", "stamp_ns": 1795445353584069877, "depth_stamp_ns": 1795445353584069877, "arrival_mono_ns": 19800180716426}
+{"window": 1, "kind": "rgb", "stamp_ns": 1795445353617489877, "arrival_mono_ns": 19800252248026}
+{"window": 1, "kind": "depth", "stamp_ns": 1795445353617489877, "arrival_mono_ns": 19800253959507}
+{"window": 1, "kind": "pair", "stamp_ns": 1795445353617489877, "depth_stamp_ns": 1795445353617489877, "arrival_mono_ns": 19800254042363}
+{"window": 1, "kind": "rgb", "stamp_ns": 1795445353684069877, "arrival_mono_ns": 19800332078550}
+{"window": 1, "kind": "depth", "stamp_ns": 1795445353684069877, "arrival_mono_ns": 19800333883447}
+{"window": 1, "kind": "pair", "stamp_ns": 1795445353684069877, "depth_stamp_ns": 1795445353684069877, "arrival_mono_ns": 19800333985228}
+{"window": 1, "kind": "rgb", "stamp_ns": 1795445353750572877, "arrival_mono_ns": 19800412652058}
+{"window": 1, "kind": "depth", "stamp_ns": 1795445353750572877, "arrival_mono_ns": 19800414250578}
+{"window": 1, "kind": "pair", "stamp_ns": 1795445353750572877, "depth_stamp_ns": 1795445353750572877, "arrival_mono_ns": 19800414321912}
+{"window": 1, "kind": "rgb", "stamp_ns": 1795445353850577877, "arrival_mono_ns": 19800492251989}
+{"window": 1, "kind": "depth", "stamp_ns": 1795445353850577877, "arrival_mono_ns": 19800493879043}
+{"window": 1, "kind": "pair", "stamp_ns": 1795445353850577877, "depth_stamp_ns": 1795445353850577877, "arrival_mono_ns": 19800493950156}
+{"window": 1, "kind": "rgb", "stamp_ns": 1795445353917452877, "arrival_mono_ns": 19800574752173}
+{"window": 1, "kind": "depth", "stamp_ns": 1795445353917452877, "arrival_mono_ns": 19800576473664}
+{"window": 1, "kind": "pair", "stamp_ns": 1795445353917452877, "depth_stamp_ns": 1795445353917452877, "arrival_mono_ns": 19800576557621}
+{"window": 1, "kind": "rgb", "stamp_ns": 1795445353984081877, "arrival_mono_ns": 19800579580124}
+{"window": 1, "kind": "depth", "stamp_ns": 1795445353984081877, "arrival_mono_ns": 19800581105356}
+{"window": 1, "kind": "pair", "stamp_ns": 1795445353984081877, "depth_stamp_ns": 1795445353984081877, "arrival_mono_ns": 19800581187821}
+{"window": 1, "kind": "rgb", "stamp_ns": 1795445354017459877, "arrival_mono_ns": 19800656170096}
+{"window": 1, "kind": "depth", "stamp_ns": 1795445354017459877, "arrival_mono_ns": 19800657797971}
+{"window": 1, "kind": "pair", "stamp_ns": 1795445354017459877, "depth_stamp_ns": 1795445354017459877, "arrival_mono_ns": 19800657867863}
+{"window": 1, "kind": "rgb", "stamp_ns": 1795445354084080877, "arrival_mono_ns": 19800738536249}
+{"window": 1, "kind": "depth", "stamp_ns": 1795445354084080877, "arrival_mono_ns": 19800740217835}
+{"window": 1, "kind": "pair", "stamp_ns": 1795445354084080877, "depth_stamp_ns": 1795445354084080877, "arrival_mono_ns": 19800740290000}
+{"window": 1, "kind": "rgb", "stamp_ns": 1795445354184079877, "arrival_mono_ns": 19800821101726}
+{"window": 1, "kind": "depth", "stamp_ns": 1795445354184079877, "arrival_mono_ns": 19800822731955}
+{"window": 1, "kind": "pair", "stamp_ns": 1795445354184079877, "depth_stamp_ns": 1795445354184079877, "arrival_mono_ns": 19800822810903}
+{"window": 1, "kind": "rgb", "stamp_ns": 1795445354250701877, "arrival_mono_ns": 19800910255386}
+{"window": 1, "kind": "depth", "stamp_ns": 1795445354250701877, "arrival_mono_ns": 19800912204674}
+{"window": 1, "kind": "pair", "stamp_ns": 1795445354250701877, "depth_stamp_ns": 1795445354250701877, "arrival_mono_ns": 19800912337514}
+{"window": 1, "kind": "rgb", "stamp_ns": 1795445354317447877, "arrival_mono_ns": 19800915538972}
+{"window": 1, "kind": "depth", "stamp_ns": 1795445354317447877, "arrival_mono_ns": 19800917449287}
+{"window": 1, "kind": "pair", "stamp_ns": 1795445354317447877, "depth_stamp_ns": 1795445354317447877, "arrival_mono_ns": 19800917562790}
+{"window": 1, "kind": "rgb", "stamp_ns": 1795445354350825877, "arrival_mono_ns": 19800990760727}
+{"window": 1, "kind": "depth", "stamp_ns": 1795445354350825877, "arrival_mono_ns": 19800992381729}
+{"window": 1, "kind": "pair", "stamp_ns": 1795445354350825877, "depth_stamp_ns": 1795445354350825877, "arrival_mono_ns": 19800992452261}
+{"window": 1, "kind": "rgb", "stamp_ns": 1795445354417453877, "arrival_mono_ns": 19801074532397}
+{"window": 1, "kind": "depth", "stamp_ns": 1795445354417453877, "arrival_mono_ns": 19801076077066}
+{"window": 1, "kind": "pair", "stamp_ns": 1795445354417453877, "depth_stamp_ns": 1795445354417453877, "arrival_mono_ns": 19801076142890}
+{"window": 1, "kind": "rgb", "stamp_ns": 1795445354517455877, "arrival_mono_ns": 19801156416315}
+{"window": 1, "kind": "depth", "stamp_ns": 1795445354517455877, "arrival_mono_ns": 19801158043378}
+{"window": 1, "kind": "pair", "stamp_ns": 1795445354517455877, "depth_stamp_ns": 1795445354517455877, "arrival_mono_ns": 19801158111206}
+{"window": 1, "kind": "depth", "stamp_ns": 1795445354583946877, "arrival_mono_ns": 19801239397822}
+{"window": 1, "kind": "rgb", "stamp_ns": 1795445354683955877, "arrival_mono_ns": 19801318139684}
+{"window": 1, "kind": "depth", "stamp_ns": 1795445354683955877, "arrival_mono_ns": 19801321951878}
+{"window": 1, "kind": "pair", "stamp_ns": 1795445354683955877, "depth_stamp_ns": 1795445354683955877, "arrival_mono_ns": 19801322062365}
+{"window": 1, "kind": "rgb", "stamp_ns": 1795445354717476877, "arrival_mono_ns": 19801325944621}
+{"window": 1, "kind": "depth", "stamp_ns": 1795445354717476877, "arrival_mono_ns": 19801329019050}
+{"window": 1, "kind": "pair", "stamp_ns": 1795445354717476877, "depth_stamp_ns": 1795445354717476877, "arrival_mono_ns": 19801329092628}
+{"window": 1, "kind": "rgb", "stamp_ns": 1795445354750824877, "arrival_mono_ns": 19801406143797}
+{"window": 1, "kind": "depth", "stamp_ns": 1795445354750824877, "arrival_mono_ns": 19801409273801}
+{"window": 1, "kind": "pair", "stamp_ns": 1795445354750824877, "depth_stamp_ns": 1795445354750824877, "arrival_mono_ns": 19801409342951}
+{"window": 1, "kind": "rgb", "stamp_ns": 1795445354850831877, "arrival_mono_ns": 19801487494263}
+{"window": 1, "kind": "depth", "stamp_ns": 1795445354850831877, "arrival_mono_ns": 19801490481499}
+{"window": 1, "kind": "pair", "stamp_ns": 1795445354850831877, "depth_stamp_ns": 1795445354850831877, "arrival_mono_ns": 19801490549477}
+{"window": 1, "kind": "rgb", "stamp_ns": 1795445354917483877, "arrival_mono_ns": 19801572655361}
+{"window": 1, "kind": "depth", "stamp_ns": 1795445354917483877, "arrival_mono_ns": 19801575661663}
+{"window": 1, "kind": "pair", "stamp_ns": 1795445354917483877, "depth_stamp_ns": 1795445354917483877, "arrival_mono_ns": 19801575729350}
+{"window": 1, "kind": "rgb", "stamp_ns": 1795445355017455877, "arrival_mono_ns": 19801655397860}
+{"window": 1, "kind": "depth", "stamp_ns": 1795445355017455877, "arrival_mono_ns": 19801658770269}
+{"window": 1, "kind": "pair", "stamp_ns": 1795445355017455877, "depth_stamp_ns": 1795445355017455877, "arrival_mono_ns": 19801658888651}
+{"window": 1, "kind": "rgb", "stamp_ns": 1795445355050816877, "arrival_mono_ns": 19801662260128}
+{"window": 1, "kind": "depth", "stamp_ns": 1795445355050816877, "arrival_mono_ns": 19801665041077}
+{"window": 1, "kind": "pair", "stamp_ns": 1795445355050816877, "depth_stamp_ns": 1795445355050816877, "arrival_mono_ns": 19801665107111}
+{"window": 1, "kind": "rgb", "stamp_ns": 1795445355084100877, "arrival_mono_ns": 19801742090202}
+{"window": 1, "kind": "depth", "stamp_ns": 1795445355084100877, "arrival_mono_ns": 19801745179439}
+{"window": 1, "kind": "pair", "stamp_ns": 1795445355084100877, "depth_stamp_ns": 1795445355084100877, "arrival_mono_ns": 19801745249090}
+{"window": 1, "kind": "rgb", "stamp_ns": 1795445355184210877, "arrival_mono_ns": 19801828095324}
+{"window": 1, "kind": "depth", "stamp_ns": 1795445355184210877, "arrival_mono_ns": 19801831078101}
+{"window": 1, "kind": "pair", "stamp_ns": 1795445355184210877, "depth_stamp_ns": 1795445355184210877, "arrival_mono_ns": 19801831147402}
+{"window": 1, "kind": "rgb", "stamp_ns": 1795445355250830877, "arrival_mono_ns": 19801915433728}
+{"window": 1, "kind": "depth", "stamp_ns": 1795445355250830877, "arrival_mono_ns": 19801918425112}
+{"window": 1, "kind": "pair", "stamp_ns": 1795445355250830877, "depth_stamp_ns": 1795445355250830877, "arrival_mono_ns": 19801918495494}
+{"window": 1, "kind": "rgb", "stamp_ns": 1795445355350851877, "arrival_mono_ns": 19801999036421}
+{"window": 1, "kind": "depth", "stamp_ns": 1795445355350851877, "arrival_mono_ns": 19802003210795}
+{"window": 1, "kind": "pair", "stamp_ns": 1795445355350851877, "depth_stamp_ns": 1795445355350851877, "arrival_mono_ns": 19802003331241}
+{"window": 1, "kind": "rgb", "stamp_ns": 1795445355384204877, "arrival_mono_ns": 19802006686528}
+{"window": 1, "kind": "depth", "stamp_ns": 1795445355384204877, "arrival_mono_ns": 19802009461556}
+{"window": 1, "kind": "pair", "stamp_ns": 1795445355384204877, "depth_stamp_ns": 1795445355384204877, "arrival_mono_ns": 19802009525576}
+{"window": 1, "kind": "rgb", "stamp_ns": 1795445355417325877, "arrival_mono_ns": 19802085130991}
+{"window": 1, "kind": "depth", "stamp_ns": 1795445355417325877, "arrival_mono_ns": 19802088066280}
+{"window": 1, "kind": "pair", "stamp_ns": 1795445355417325877, "depth_stamp_ns": 1795445355417325877, "arrival_mono_ns": 19802088134217}
+{"window": 1, "kind": "rgb", "stamp_ns": 1795445355517329877, "arrival_mono_ns": 19802166601132}
+{"window": 1, "kind": "depth", "stamp_ns": 1795445355517329877, "arrival_mono_ns": 19802169828790}
+{"window": 1, "kind": "pair", "stamp_ns": 1795445355517329877, "depth_stamp_ns": 1795445355517329877, "arrival_mono_ns": 19802169904081}
+{"window": 1, "kind": "rgb", "stamp_ns": 1795445355584198877, "arrival_mono_ns": 19802250675601}
+{"window": 1, "kind": "depth", "stamp_ns": 1795445355584198877, "arrival_mono_ns": 19802253608295}
+{"window": 1, "kind": "pair", "stamp_ns": 1795445355584198877, "depth_stamp_ns": 1795445355584198877, "arrival_mono_ns": 19802253674820}
+{"window": 1, "kind": "rgb", "stamp_ns": 1795445355684194877, "arrival_mono_ns": 19802334954233}
+{"window": 1, "kind": "depth", "stamp_ns": 1795445355684194877, "arrival_mono_ns": 19802338699642}
+{"window": 1, "kind": "pair", "stamp_ns": 1795445355684194877, "depth_stamp_ns": 1795445355684194877, "arrival_mono_ns": 19802338788388}
+{"window": 1, "kind": "rgb", "stamp_ns": 1795445355717328877, "arrival_mono_ns": 19802342185834}
+{"window": 1, "kind": "depth", "stamp_ns": 1795445355717328877, "arrival_mono_ns": 19802344964839}
+{"window": 1, "kind": "pair", "stamp_ns": 1795445355717328877, "depth_stamp_ns": 1795445355717328877, "arrival_mono_ns": 19802345041403}
+{"window": 1, "kind": "rgb", "stamp_ns": 1795445355750826877, "arrival_mono_ns": 19802421304162}
+{"window": 1, "kind": "depth", "stamp_ns": 1795445355750826877, "arrival_mono_ns": 19802424276881}
+{"window": 1, "kind": "pair", "stamp_ns": 1795445355750826877, "depth_stamp_ns": 1795445355750826877, "arrival_mono_ns": 19802424345540}
+{"window": 1, "kind": "rgb", "stamp_ns": 1795445355850831877, "arrival_mono_ns": 19802503082211}
+{"window": 1, "kind": "depth", "stamp_ns": 1795445355850831877, "arrival_mono_ns": 19802506038990}
+{"window": 1, "kind": "pair", "stamp_ns": 1795445355850831877, "depth_stamp_ns": 1795445355850831877, "arrival_mono_ns": 19802506107008}
+{"window": 1, "kind": "rgb", "stamp_ns": 1795445355917448877, "arrival_mono_ns": 19802587056813}
+{"window": 1, "kind": "depth", "stamp_ns": 1795445355917448877, "arrival_mono_ns": 19802590153314}
+{"window": 1, "kind": "pair", "stamp_ns": 1795445355917448877, "depth_stamp_ns": 1795445355917448877, "arrival_mono_ns": 19802590217765}
+{"window": 1, "kind": "rgb", "stamp_ns": 1795445356017574877, "arrival_mono_ns": 19802673025797}
+{"window": 1, "kind": "depth", "stamp_ns": 1795445356017574877, "arrival_mono_ns": 19802676451796}
+{"window": 1, "kind": "pair", "stamp_ns": 1795445356017574877, "depth_stamp_ns": 1795445356017574877, "arrival_mono_ns": 19802676550612}
+{"window": 1, "kind": "rgb", "stamp_ns": 1795445356084206877, "arrival_mono_ns": 19802679847809}
+{"window": 1, "kind": "depth", "stamp_ns": 1795445356084206877, "arrival_mono_ns": 19802682598040}
+{"window": 1, "kind": "pair", "stamp_ns": 1795445356084206877, "depth_stamp_ns": 1795445356084206877, "arrival_mono_ns": 19802682659836}
+{"window": 1, "kind": "rgb", "stamp_ns": 1795445356117611877, "arrival_mono_ns": 19802762380074}
+{"window": 1, "kind": "depth", "stamp_ns": 1795445356117611877, "arrival_mono_ns": 19802765915890}
+{"window": 1, "kind": "pair", "stamp_ns": 1795445356117611877, "depth_stamp_ns": 1795445356117611877, "arrival_mono_ns": 19802765998464}
+{"window": 1, "kind": "rgb", "stamp_ns": 1795445356184207877, "arrival_mono_ns": 19802845913007}
+{"window": 1, "kind": "depth", "stamp_ns": 1795445356184207877, "arrival_mono_ns": 19802848888791}
+{"window": 1, "kind": "pair", "stamp_ns": 1795445356184207877, "depth_stamp_ns": 1795445356184207877, "arrival_mono_ns": 19802848954805}
+{"window": 1, "kind": "rgb", "stamp_ns": 1795445356284203877, "arrival_mono_ns": 19802932321656}
+{"window": 1, "kind": "depth", "stamp_ns": 1795445356284203877, "arrival_mono_ns": 19802935434017}
+{"window": 1, "kind": "pair", "stamp_ns": 1795445356284203877, "depth_stamp_ns": 1795445356284203877, "arrival_mono_ns": 19802935511242}
+{"window": 1, "kind": "rgb", "stamp_ns": 1795445356350703877, "arrival_mono_ns": 19803019096422}
+{"window": 1, "kind": "depth", "stamp_ns": 1795445356350703877, "arrival_mono_ns": 19803022502905}
+{"window": 1, "kind": "pair", "stamp_ns": 1795445356350703877, "depth_stamp_ns": 1795445356350703877, "arrival_mono_ns": 19803022583947}
+{"window": 1, "kind": "rgb", "stamp_ns": 1795445356417608877, "arrival_mono_ns": 19803025920469}
+{"window": 1, "kind": "depth", "stamp_ns": 1795445356417608877, "arrival_mono_ns": 19803029026588}
+{"window": 1, "kind": "pair", "stamp_ns": 1795445356417608877, "depth_stamp_ns": 1795445356417608877, "arrival_mono_ns": 19803029102661}
+{"window": 1, "kind": "rgb", "stamp_ns": 1795445356450705877, "arrival_mono_ns": 19803104891400}
+{"window": 1, "kind": "depth", "stamp_ns": 1795445356450705877, "arrival_mono_ns": 19803108026534}
+{"window": 1, "kind": "pair", "stamp_ns": 1795445356450705877, "depth_stamp_ns": 1795445356450705877, "arrival_mono_ns": 19803108103709}
+{"window": 1, "kind": "rgb", "stamp_ns": 1795445356550716877, "arrival_mono_ns": 19803190126698}
+{"window": 1, "kind": "depth", "stamp_ns": 1795445356550716877, "arrival_mono_ns": 19803193088766}
+{"window": 1, "kind": "pair", "stamp_ns": 1795445356550716877, "depth_stamp_ns": 1795445356550716877, "arrival_mono_ns": 19803193155862}
+{"window": 1, "kind": "rgb", "stamp_ns": 1795445356617580877, "arrival_mono_ns": 19803273424940}
+{"window": 1, "kind": "depth", "stamp_ns": 1795445356617580877, "arrival_mono_ns": 19803276419810}
+{"window": 1, "kind": "pair", "stamp_ns": 1795445356617580877, "depth_stamp_ns": 1795445356617580877, "arrival_mono_ns": 19803276488028}
+{"window": 1, "kind": "rgb", "stamp_ns": 1795445356717585877, "arrival_mono_ns": 19803360973348}
+{"window": 1, "kind": "depth", "stamp_ns": 1795445356717585877, "arrival_mono_ns": 19803364216564}
+{"window": 1, "kind": "pair", "stamp_ns": 1795445356717585877, "depth_stamp_ns": 1795445356717585877, "arrival_mono_ns": 19803364306703}
+{"window": 1, "kind": "rgb", "stamp_ns": 1795445356750974877, "arrival_mono_ns": 19803367889187}
+{"window": 1, "kind": "depth", "stamp_ns": 1795445356750974877, "arrival_mono_ns": 19803370798627}
+{"window": 1, "kind": "pair", "stamp_ns": 1795445356750974877, "depth_stamp_ns": 1795445356750974877, "arrival_mono_ns": 19803370862336}
+{"window": 1, "kind": "rgb", "stamp_ns": 1795445356784078877, "arrival_mono_ns": 19803450954371}
+{"window": 1, "kind": "depth", "stamp_ns": 1795445356784078877, "arrival_mono_ns": 19803454022008}
+{"window": 1, "kind": "pair", "stamp_ns": 1795445356784078877, "depth_stamp_ns": 1795445356784078877, "arrival_mono_ns": 19803454089916}
+{"window": 1, "kind": "rgb", "stamp_ns": 1795445356884101877, "arrival_mono_ns": 19803536304244}
+{"window": 1, "kind": "rgb", "stamp_ns": 1795445356950953877, "arrival_mono_ns": 19803624059981}
+{"window": 1, "kind": "depth", "stamp_ns": 1795445356950953877, "arrival_mono_ns": 19803627843361}
+{"window": 1, "kind": "pair", "stamp_ns": 1795445356950953877, "depth_stamp_ns": 1795445356950953877, "arrival_mono_ns": 19803627913924}
+{"window": 1, "kind": "rgb", "stamp_ns": 1795445357050981877, "arrival_mono_ns": 19803714835546}
+{"window": 1, "kind": "depth", "stamp_ns": 1795445357050981877, "arrival_mono_ns": 19803718666245}
+{"window": 1, "kind": "pair", "stamp_ns": 1795445357050981877, "depth_stamp_ns": 1795445357050981877, "arrival_mono_ns": 19803718739953}
+{"window": 1, "kind": "rgb", "stamp_ns": 1795445357150981877, "arrival_mono_ns": 19803802234865}
+{"window": 1, "kind": "depth", "stamp_ns": 1795445357150981877, "arrival_mono_ns": 19803806220484}
+{"window": 1, "kind": "pair", "stamp_ns": 1795445357150981877, "depth_stamp_ns": 1795445357150981877, "arrival_mono_ns": 19803806300104}
+{"window": 1, "kind": "depth", "stamp_ns": 1795445357217575877, "arrival_mono_ns": 19803889701720}
+{"window": 1, "kind": "rgb", "stamp_ns": 1795445357284078877, "arrival_mono_ns": 19803893661261}
+{"window": 1, "kind": "depth", "stamp_ns": 1795445357284078877, "arrival_mono_ns": 19803896838113}
+{"window": 1, "kind": "pair", "stamp_ns": 1795445357284078877, "depth_stamp_ns": 1795445357284078877, "arrival_mono_ns": 19803896908294}
+{"window": 1, "kind": "rgb", "stamp_ns": 1795445357317579877, "arrival_mono_ns": 19803973779175}
+{"window": 1, "kind": "depth", "stamp_ns": 1795445357317579877, "arrival_mono_ns": 19803977093374}
+{"window": 1, "kind": "pair", "stamp_ns": 1795445357317579877, "depth_stamp_ns": 1795445357317579877, "arrival_mono_ns": 19803977176541}
+{"window": 1, "kind": "rgb", "stamp_ns": 1795445357417588877, "arrival_mono_ns": 19804060544414}
+{"window": 1, "kind": "depth", "stamp_ns": 1795445357417588877, "arrival_mono_ns": 19804063632659}
+{"window": 1, "kind": "pair", "stamp_ns": 1795445357417588877, "depth_stamp_ns": 1795445357417588877, "arrival_mono_ns": 19804063702250}
+{"window": 1, "kind": "rgb", "stamp_ns": 1795445357484201877, "arrival_mono_ns": 19804146707362}
+{"window": 1, "kind": "depth", "stamp_ns": 1795445357484201877, "arrival_mono_ns": 19804149762495}
+{"window": 1, "kind": "pair", "stamp_ns": 1795445357484201877, "depth_stamp_ns": 1795445357484201877, "arrival_mono_ns": 19804149833408}
+{"window": 1, "kind": "rgb", "stamp_ns": 1795445357584360877, "arrival_mono_ns": 19804234094147}
+{"window": 1, "kind": "depth", "stamp_ns": 1795445357584360877, "arrival_mono_ns": 19804237404920}
+{"window": 1, "kind": "pair", "stamp_ns": 1795445357584360877, "depth_stamp_ns": 1795445357584360877, "arrival_mono_ns": 19804237480442}
+{"window": 1, "kind": "rgb", "stamp_ns": 1795445357650960877, "arrival_mono_ns": 19804320689637}
+{"window": 1, "kind": "depth", "stamp_ns": 1795445357650960877, "arrival_mono_ns": 19804323823569}
+{"window": 1, "kind": "pair", "stamp_ns": 1795445357650960877, "depth_stamp_ns": 1795445357650960877, "arrival_mono_ns": 19804323903368}
+{"window": 1, "kind": "rgb", "stamp_ns": 1795445357750981877, "arrival_mono_ns": 19804406188189}
+{"window": 1, "kind": "depth", "stamp_ns": 1795445357750981877, "arrival_mono_ns": 19804409657630}
+{"window": 1, "kind": "pair", "stamp_ns": 1795445357750981877, "depth_stamp_ns": 1795445357750981877, "arrival_mono_ns": 19804409742990}
+{"window": 1, "kind": "rgb", "stamp_ns": 1795445357817462877, "arrival_mono_ns": 19804413893529}
+{"window": 1, "kind": "depth", "stamp_ns": 1795445357817462877, "arrival_mono_ns": 19804416748527}
+{"window": 1, "kind": "pair", "stamp_ns": 1795445357817462877, "depth_stamp_ns": 1795445357817462877, "arrival_mono_ns": 19804416817677}
+{"window": 1, "kind": "rgb", "stamp_ns": 1795445357850962877, "arrival_mono_ns": 19804494446610}
+{"window": 1, "kind": "depth", "stamp_ns": 1795445357850962877, "arrival_mono_ns": 19804497522802}
+{"window": 1, "kind": "pair", "stamp_ns": 1795445357850962877, "depth_stamp_ns": 1795445357850962877, "arrival_mono_ns": 19804497593696}
+{"window": 1, "kind": "rgb", "stamp_ns": 1795445357917457877, "arrival_mono_ns": 19804580420423}
+{"window": 1, "kind": "depth", "stamp_ns": 1795445357917457877, "arrival_mono_ns": 19804583462512}
+{"window": 1, "kind": "pair", "stamp_ns": 1795445357917457877, "depth_stamp_ns": 1795445357917457877, "arrival_mono_ns": 19804583530730}
+{"window": 1, "kind": "rgb", "stamp_ns": 1795445358017456877, "arrival_mono_ns": 19804669817231}
+{"window": 1, "kind": "depth", "stamp_ns": 1795445358017456877, "arrival_mono_ns": 19804672918410}
+{"window": 1, "kind": "pair", "stamp_ns": 1795445358017456877, "depth_stamp_ns": 1795445358017456877, "arrival_mono_ns": 19804673062801}
+{"window": 1, "kind": "rgb", "stamp_ns": 1795445358084335877, "arrival_mono_ns": 19804757546308}
+{"window": 1, "kind": "depth", "stamp_ns": 1795445358084335877, "arrival_mono_ns": 19804761303419}
+{"window": 1, "kind": "pair", "stamp_ns": 1795445358084335877, "depth_stamp_ns": 1795445358084335877, "arrival_mono_ns": 19804761384070}
+{"window": 1, "kind": "rgb", "stamp_ns": 1795445358150958877, "arrival_mono_ns": 19804765544719}
+{"window": 1, "kind": "depth", "stamp_ns": 1795445358150958877, "arrival_mono_ns": 19804768611614}
+{"window": 1, "kind": "pair", "stamp_ns": 1795445358150958877, "depth_stamp_ns": 1795445358150958877, "arrival_mono_ns": 19804768685853}
+{"window": 1, "kind": "rgb", "stamp_ns": 1795445358184343877, "arrival_mono_ns": 19804847791037}
+{"window": 1, "kind": "depth", "stamp_ns": 1795445358184343877, "arrival_mono_ns": 19804850897236}
+{"window": 1, "kind": "pair", "stamp_ns": 1795445358184343877, "depth_stamp_ns": 1795445358184343877, "arrival_mono_ns": 19804850967819}
+{"window": 1, "kind": "rgb", "stamp_ns": 1795445358284337877, "arrival_mono_ns": 19804936368477}
+{"window": 1, "kind": "depth", "stamp_ns": 1795445358284337877, "arrival_mono_ns": 19804939451332}
+{"window": 1, "kind": "pair", "stamp_ns": 1795445358284337877, "depth_stamp_ns": 1795445358284337877, "arrival_mono_ns": 19804939524610}
+{"window": 1, "kind": "rgb", "stamp_ns": 1795445358350845877, "arrival_mono_ns": 19805025886481}
+{"window": 1, "kind": "depth", "stamp_ns": 1795445358350845877, "arrival_mono_ns": 19805029426144}
+{"window": 1, "kind": "pair", "stamp_ns": 1795445358350845877, "depth_stamp_ns": 1795445358350845877, "arrival_mono_ns": 19805029505353}
+{"window": 1, "kind": "rgb", "stamp_ns": 1795445358417710877, "arrival_mono_ns": 19805033870895}
+{"window": 1, "kind": "depth", "stamp_ns": 1795445358417710877, "arrival_mono_ns": 19805036975933}
+{"window": 1, "kind": "pair", "stamp_ns": 1795445358417710877, "depth_stamp_ns": 1795445358417710877, "arrival_mono_ns": 19805037055582}
+{"window": 1, "kind": "rgb", "stamp_ns": 1795445358450834877, "arrival_mono_ns": 19805114693793}
+{"window": 1, "kind": "depth", "stamp_ns": 1795445358450834877, "arrival_mono_ns": 19805117744558}
+{"window": 1, "kind": "pair", "stamp_ns": 1795445358450834877, "depth_stamp_ns": 1795445358450834877, "arrival_mono_ns": 19805117818236}
+{"window": 1, "kind": "rgb", "stamp_ns": 1795445358550824877, "arrival_mono_ns": 19805202508331}
+{"window": 1, "kind": "depth", "stamp_ns": 1795445358550824877, "arrival_mono_ns": 19805205509483}
+{"window": 1, "kind": "pair", "stamp_ns": 1795445358550824877, "depth_stamp_ns": 1795445358550824877, "arrival_mono_ns": 19805205582350}
+{"window": 1, "kind": "rgb", "stamp_ns": 1795445358617712877, "arrival_mono_ns": 19805289869237}
+{"window": 1, "kind": "depth", "stamp_ns": 1795445358617712877, "arrival_mono_ns": 19805293074703}
+{"window": 1, "kind": "pair", "stamp_ns": 1795445358617712877, "depth_stamp_ns": 1795445358617712877, "arrival_mono_ns": 19805293149453}
+{"window": 1, "kind": "rgb", "stamp_ns": 1795445358717709877, "arrival_mono_ns": 19805378946726}
+{"window": 1, "kind": "depth", "stamp_ns": 1795445358717709877, "arrival_mono_ns": 19805382740315}
+{"window": 1, "kind": "pair", "stamp_ns": 1795445358717709877, "depth_stamp_ns": 1795445358717709877, "arrival_mono_ns": 19805382843098}
+{"window": 1, "kind": "rgb", "stamp_ns": 1795445358784328877, "arrival_mono_ns": 19805387436308}
+{"window": 1, "kind": "depth", "stamp_ns": 1795445358784328877, "arrival_mono_ns": 19805390370284}
+{"window": 1, "kind": "pair", "stamp_ns": 1795445358784328877, "depth_stamp_ns": 1795445358784328877, "arrival_mono_ns": 19805390443090}
+{"window": 1, "kind": "rgb", "stamp_ns": 1795445358817711877, "arrival_mono_ns": 19805467910540}
+{"window": 1, "kind": "depth", "stamp_ns": 1795445358817711877, "arrival_mono_ns": 19805471248244}
+{"window": 1, "kind": "pair", "stamp_ns": 1795445358817711877, "depth_stamp_ns": 1795445358817711877, "arrival_mono_ns": 19805471319398}
+{"window": 1, "kind": "rgb", "stamp_ns": 1795445358884329877, "arrival_mono_ns": 19805557120668}
+{"window": 1, "kind": "depth", "stamp_ns": 1795445358884329877, "arrival_mono_ns": 19805560176302}
+{"window": 1, "kind": "pair", "stamp_ns": 1795445358884329877, "depth_stamp_ns": 1795445358884329877, "arrival_mono_ns": 19805560265048}
+{"window": 1, "kind": "rgb", "stamp_ns": 1795445358984359877, "arrival_mono_ns": 19805647939173}
+{"window": 1, "kind": "depth", "stamp_ns": 1795445358984359877, "arrival_mono_ns": 19805651460421}
+{"window": 1, "kind": "pair", "stamp_ns": 1795445358984359877, "depth_stamp_ns": 1795445358984359877, "arrival_mono_ns": 19805651540923}
+{"window": 1, "kind": "rgb", "stamp_ns": 1795445359050962877, "arrival_mono_ns": 19805655721939}
+{"window": 1, "kind": "depth", "stamp_ns": 1795445359050962877, "arrival_mono_ns": 19805658643071}
+{"window": 1, "kind": "pair", "stamp_ns": 1795445359050962877, "depth_stamp_ns": 1795445359050962877, "arrival_mono_ns": 19805658711129}
+{"window": 1, "kind": "rgb", "stamp_ns": 1795445359084203877, "arrival_mono_ns": 19805737992062}
+{"window": 1, "kind": "depth", "stamp_ns": 1795445359084203877, "arrival_mono_ns": 19805741135952}
+{"window": 1, "kind": "pair", "stamp_ns": 1795445359084203877, "depth_stamp_ns": 1795445359084203877, "arrival_mono_ns": 19805741209791}
+{"window": 1, "kind": "rgb", "stamp_ns": 1795445359151110877, "arrival_mono_ns": 19805828880669}
+{"window": 1, "kind": "depth", "stamp_ns": 1795445359151110877, "arrival_mono_ns": 19805832116893}
+{"window": 1, "kind": "pair", "stamp_ns": 1795445359151110877, "depth_stamp_ns": 1795445359151110877, "arrival_mono_ns": 19805832199918}
+{"window": 1, "kind": "rgb", "stamp_ns": 1795445359251093877, "arrival_mono_ns": 19805915720418}
+{"window": 1, "kind": "depth", "stamp_ns": 1795445359251093877, "arrival_mono_ns": 19805919352925}
+{"window": 1, "kind": "pair", "stamp_ns": 1795445359251093877, "depth_stamp_ns": 1795445359251093877, "arrival_mono_ns": 19805919439057}
+{"window": 1, "kind": "rgb", "stamp_ns": 1795445359317705877, "arrival_mono_ns": 19805924045662}
+{"window": 1, "kind": "depth", "stamp_ns": 1795445359317705877, "arrival_mono_ns": 19805926940414}
+{"window": 1, "kind": "pair", "stamp_ns": 1795445359317705877, "depth_stamp_ns": 1795445359317705877, "arrival_mono_ns": 19805927021667}
+{"window": 1, "kind": "rgb", "stamp_ns": 1795445359351086877, "arrival_mono_ns": 19806010286677}
+{"window": 1, "kind": "depth", "stamp_ns": 1795445359351086877, "arrival_mono_ns": 19806013774011}
+{"window": 1, "kind": "pair", "stamp_ns": 1795445359351086877, "depth_stamp_ns": 1795445359351086877, "arrival_mono_ns": 19806013860333}
+{"window": 1, "kind": "rgb", "stamp_ns": 1795445359451100877, "arrival_mono_ns": 19806100746470}
+{"window": 1, "kind": "depth", "stamp_ns": 1795445359451100877, "arrival_mono_ns": 19806103852999}
+{"window": 1, "kind": "pair", "stamp_ns": 1795445359451100877, "depth_stamp_ns": 1795445359451100877, "arrival_mono_ns": 19806103925135}
+{"window": 1, "kind": "rgb", "stamp_ns": 1795445359517705877, "arrival_mono_ns": 19806189581913}
+{"window": 1, "kind": "depth", "stamp_ns": 1795445359517705877, "arrival_mono_ns": 19806193028331}
+{"window": 1, "kind": "pair", "stamp_ns": 1795445359517705877, "depth_stamp_ns": 1795445359517705877, "arrival_mono_ns": 19806193107109}
+{"window": 1, "kind": "rgb", "stamp_ns": 1795445359584206877, "arrival_mono_ns": 19806197288346}
+{"window": 1, "kind": "depth", "stamp_ns": 1795445359584206877, "arrival_mono_ns": 19806200118016}
+{"window": 1, "kind": "pair", "stamp_ns": 1795445359584206877, "depth_stamp_ns": 1795445359584206877, "arrival_mono_ns": 19806200184160}
+{"window": 1, "kind": "rgb", "stamp_ns": 1795445359617713877, "arrival_mono_ns": 19806280267580}
+{"window": 1, "kind": "depth", "stamp_ns": 1795445359617713877, "arrival_mono_ns": 19806283365854}
+{"window": 1, "kind": "pair", "stamp_ns": 1795445359617713877, "depth_stamp_ns": 1795445359617713877, "arrival_mono_ns": 19806283439162}
+{"window": 1, "kind": "rgb", "stamp_ns": 1795445359717735877, "arrival_mono_ns": 19806373670836}
+{"window": 1, "kind": "depth", "stamp_ns": 1795445359717735877, "arrival_mono_ns": 19806376814906}
+{"window": 1, "kind": "pair", "stamp_ns": 1795445359717735877, "depth_stamp_ns": 1795445359717735877, "arrival_mono_ns": 19806376888234}
+{"window": 1, "kind": "rgb", "stamp_ns": 1795445359817709877, "arrival_mono_ns": 19806464719043}
+{"window": 1, "kind": "depth", "stamp_ns": 1795445359817709877, "arrival_mono_ns": 19806467942993}
+{"window": 1, "kind": "pair", "stamp_ns": 1795445359817709877, "depth_stamp_ns": 1795445359817709877, "arrival_mono_ns": 19806468034124}
+{"window": 1, "kind": "rgb", "stamp_ns": 1795445359884356877, "arrival_mono_ns": 19806554017857}
+{"window": 1, "kind": "depth", "stamp_ns": 1795445359884356877, "arrival_mono_ns": 19806557368956}
+{"window": 1, "kind": "pair", "stamp_ns": 1795445359884356877, "depth_stamp_ns": 1795445359884356877, "arrival_mono_ns": 19806557457712}
+{"window": 1, "kind": "rgb", "stamp_ns": 1795445359951083877, "arrival_mono_ns": 19806561948790}
+{"window": 1, "kind": "depth", "stamp_ns": 1795445359951083877, "arrival_mono_ns": 19806564904397}
+{"window": 1, "kind": "pair", "stamp_ns": 1795445359951083877, "depth_stamp_ns": 1795445359951083877, "arrival_mono_ns": 19806564975100}
+{"window": 1, "kind": "rgb", "stamp_ns": 1795445360017711877, "arrival_mono_ns": 19806649023470}
+{"window": 1, "kind": "depth", "stamp_ns": 1795445360017711877, "arrival_mono_ns": 19806652096147}
+{"window": 1, "kind": "pair", "stamp_ns": 1795445360017711877, "depth_stamp_ns": 1795445360017711877, "arrival_mono_ns": 19806652168602}
+{"window": 1, "kind": "rgb", "stamp_ns": 1795445360084462877, "arrival_mono_ns": 19806740854647}
+{"window": 1, "kind": "depth", "stamp_ns": 1795445360084462877, "arrival_mono_ns": 19806744040034}
+{"window": 1, "kind": "pair", "stamp_ns": 1795445360084462877, "depth_stamp_ns": 1795445360084462877, "arrival_mono_ns": 19806744116137}
+{"window": 1, "kind": "rgb", "stamp_ns": 1795445360184453877, "arrival_mono_ns": 19806831513252}
+{"window": 1, "kind": "depth", "stamp_ns": 1795445360184453877, "arrival_mono_ns": 19806834801864}
+{"window": 1, "kind": "pair", "stamp_ns": 1795445360184453877, "depth_stamp_ns": 1795445360184453877, "arrival_mono_ns": 19806834887745}
+{"window": 1, "kind": "rgb", "stamp_ns": 1795445360251113877, "arrival_mono_ns": 19806923341843}
+{"window": 1, "kind": "depth", "stamp_ns": 1795445360251113877, "arrival_mono_ns": 19806926499930}
+{"window": 1, "kind": "pair", "stamp_ns": 1795445360251113877, "depth_stamp_ns": 1795445360251113877, "arrival_mono_ns": 19806926574079}
+{"window": 1, "kind": "rgb", "stamp_ns": 1795445360351086877, "arrival_mono_ns": 19807013211488}
+{"window": 1, "kind": "depth", "stamp_ns": 1795445360351086877, "arrival_mono_ns": 19807016726525}
+{"window": 1, "kind": "pair", "stamp_ns": 1795445360351086877, "depth_stamp_ns": 1795445360351086877, "arrival_mono_ns": 19807016803189}
+{"window": 1, "kind": "rgb", "stamp_ns": 1795445360417585877, "arrival_mono_ns": 19807020971141}
+{"window": 1, "kind": "depth", "stamp_ns": 1795445360417585877, "arrival_mono_ns": 19807023853400}
+{"window": 1, "kind": "pair", "stamp_ns": 1795445360417585877, "depth_stamp_ns": 1795445360417585877, "arrival_mono_ns": 19807023921297}
+{"window": 1, "kind": "rgb", "stamp_ns": 1795445360451088877, "arrival_mono_ns": 19807102919330}
+{"window": 1, "kind": "depth", "stamp_ns": 1795445360451088877, "arrival_mono_ns": 19807105921594}
+{"window": 1, "kind": "pair", "stamp_ns": 1795445360451088877, "depth_stamp_ns": 1795445360451088877, "arrival_mono_ns": 19807105990444}
+{"window": 1, "kind": "rgb", "stamp_ns": 1795445360517585877, "arrival_mono_ns": 19807193646825}
+{"window": 1, "kind": "depth", "stamp_ns": 1795445360517585877, "arrival_mono_ns": 19807197039742}
+{"window": 1, "kind": "pair", "stamp_ns": 1795445360517585877, "depth_stamp_ns": 1795445360517585877, "arrival_mono_ns": 19807197147565}
+{"window": 1, "kind": "rgb", "stamp_ns": 1795445360617712877, "arrival_mono_ns": 19807285311569}
+{"window": 1, "kind": "rgb", "stamp_ns": 1795445360684464877, "arrival_mono_ns": 19807288980705}
+{"window": 1, "kind": "depth", "stamp_ns": 1795445360617712877, "arrival_mono_ns": 19807292521449}
+{"window": 1, "kind": "pair", "stamp_ns": 1795445360617712877, "depth_stamp_ns": 1795445360617712877, "arrival_mono_ns": 19807292615466}
+{"window": 1, "kind": "depth", "stamp_ns": 1795445360684464877, "arrival_mono_ns": 19807293729477}
+{"window": 1, "kind": "pair", "stamp_ns": 1795445360684464877, "depth_stamp_ns": 1795445360684464877, "arrival_mono_ns": 19807293799237}
+{"window": 1, "kind": "rgb", "stamp_ns": 1795445360717840877, "arrival_mono_ns": 19807378196733}
+{"window": 1, "kind": "depth", "stamp_ns": 1795445360717840877, "arrival_mono_ns": 19807381237419}
+{"window": 1, "kind": "pair", "stamp_ns": 1795445360717840877, "depth_stamp_ns": 1795445360717840877, "arrival_mono_ns": 19807381306930}
+{"window": 1, "kind": "rgb", "stamp_ns": 1795445360817869877, "arrival_mono_ns": 19807471837014}
+{"window": 1, "kind": "depth", "stamp_ns": 1795445360817869877, "arrival_mono_ns": 19807474885365}
+{"window": 1, "kind": "pair", "stamp_ns": 1795445360817869877, "depth_stamp_ns": 1795445360817869877, "arrival_mono_ns": 19807474954124}
+{"window": 1, "kind": "rgb", "stamp_ns": 1795445360884460877, "arrival_mono_ns": 19807564507526}
+{"window": 1, "kind": "depth", "stamp_ns": 1795445360884460877, "arrival_mono_ns": 19807568328316}
+{"window": 1, "kind": "pair", "stamp_ns": 1795445360884460877, "depth_stamp_ns": 1795445360884460877, "arrival_mono_ns": 19807568441108}
+{"window": 1, "kind": "rgb", "stamp_ns": 1795445360950961877, "arrival_mono_ns": 19807572775081}
+{"window": 1, "kind": "depth", "stamp_ns": 1795445360950961877, "arrival_mono_ns": 19807575836587}
+{"window": 1, "kind": "pair", "stamp_ns": 1795445360950961877, "depth_stamp_ns": 1795445360950961877, "arrival_mono_ns": 19807575940281}
+{"window": 1, "kind": "rgb", "stamp_ns": 1795445360984468877, "arrival_mono_ns": 19807654827797}
+{"window": 1, "kind": "depth", "stamp_ns": 1795445360984468877, "arrival_mono_ns": 19807657865718}
+{"window": 1, "kind": "pair", "stamp_ns": 1795445360984468877, "depth_stamp_ns": 1795445360984468877, "arrival_mono_ns": 19807657937783}
+{"window": 1, "kind": "rgb", "stamp_ns": 1795445361084461877, "arrival_mono_ns": 19807746808624}
+{"window": 1, "kind": "depth", "stamp_ns": 1795445361084461877, "arrival_mono_ns": 19807750349289}
+{"window": 1, "kind": "pair", "stamp_ns": 1795445361084461877, "depth_stamp_ns": 1795445361084461877, "arrival_mono_ns": 19807750451270}
+{"window": 1, "kind": "rgb", "stamp_ns": 1795445361184463877, "arrival_mono_ns": 19807838425138}
+{"window": 1, "kind": "depth", "stamp_ns": 1795445361184463877, "arrival_mono_ns": 19807842354552}
+{"window": 1, "kind": "pair", "stamp_ns": 1795445361184463877, "depth_stamp_ns": 1795445361184463877, "arrival_mono_ns": 19807842438720}
+{"window": 1, "kind": "rgb", "stamp_ns": 1795445361217836877, "arrival_mono_ns": 19807846629705}
+{"window": 1, "kind": "depth", "stamp_ns": 1795445361217836877, "arrival_mono_ns": 19807849467891}
+{"window": 1, "kind": "pair", "stamp_ns": 1795445361217836877, "depth_stamp_ns": 1795445361217836877, "arrival_mono_ns": 19807849533805}
+{"window": 1, "kind": "rgb", "stamp_ns": 1795445361250967877, "arrival_mono_ns": 19807935266977}
+{"window": 1, "kind": "depth", "stamp_ns": 1795445361250967877, "arrival_mono_ns": 19807938663762}
+{"window": 1, "kind": "pair", "stamp_ns": 1795445361250967877, "depth_stamp_ns": 1795445361250967877, "arrival_mono_ns": 19807938751246}
+{"window": 1, "kind": "rgb", "stamp_ns": 1795445361350958877, "arrival_mono_ns": 19808027073668}
+{"window": 1, "kind": "depth", "stamp_ns": 1795445361350958877, "arrival_mono_ns": 19808030083496}
+{"window": 1, "kind": "pair", "stamp_ns": 1795445361350958877, "depth_stamp_ns": 1795445361350958877, "arrival_mono_ns": 19808030153297}
+{"window": 1, "kind": "rgb", "stamp_ns": 1795445361451089877, "arrival_mono_ns": 19808120125235}
+{"window": 1, "kind": "depth", "stamp_ns": 1795445361451089877, "arrival_mono_ns": 19808123194244}
+{"window": 1, "kind": "pair", "stamp_ns": 1795445361451089877, "depth_stamp_ns": 1795445361451089877, "arrival_mono_ns": 19808123263334}
+{"window": 1, "kind": "rgb", "stamp_ns": 1795445361551216877, "arrival_mono_ns": 19808206338318}
+{"window": 1, "kind": "depth", "stamp_ns": 1795445361551216877, "arrival_mono_ns": 19808209892458}
+{"window": 1, "kind": "pair", "stamp_ns": 1795445361551216877, "depth_stamp_ns": 1795445361551216877, "arrival_mono_ns": 19808209979231}
+{"window": 1, "kind": "rgb", "stamp_ns": 1795445361617833877, "arrival_mono_ns": 19808214281504}
+{"window": 1, "kind": "depth", "stamp_ns": 1795445361617833877, "arrival_mono_ns": 19808217447306}
+{"window": 1, "kind": "pair", "stamp_ns": 1795445361617833877, "depth_stamp_ns": 1795445361617833877, "arrival_mono_ns": 19808217534690}
+{"window": 1, "kind": "rgb", "stamp_ns": 1795445361651225877, "arrival_mono_ns": 19808302512294}
+{"window": 1, "kind": "depth", "stamp_ns": 1795445361651225877, "arrival_mono_ns": 19808305537692}
+{"window": 1, "kind": "pair", "stamp_ns": 1795445361651225877, "depth_stamp_ns": 1795445361651225877, "arrival_mono_ns": 19808305605469}
+{"window": 1, "kind": "rgb", "stamp_ns": 1795445361717839877, "arrival_mono_ns": 19808397238864}
+{"window": 1, "kind": "depth", "stamp_ns": 1795445361717839877, "arrival_mono_ns": 19808400287155}
+{"window": 1, "kind": "pair", "stamp_ns": 1795445361717839877, "depth_stamp_ns": 1795445361717839877, "arrival_mono_ns": 19808400373847}
+{"window": 1, "kind": "rgb", "stamp_ns": 1795445361817829877, "arrival_mono_ns": 19808493742850}
+{"window": 1, "kind": "depth", "stamp_ns": 1795445361817829877, "arrival_mono_ns": 19808497067810}
+{"window": 1, "kind": "pair", "stamp_ns": 1795445361817829877, "depth_stamp_ns": 1795445361817829877, "arrival_mono_ns": 19808497144283}
+{"window": 1, "kind": "rgb", "stamp_ns": 1795445361884336877, "arrival_mono_ns": 19808501402144}
+{"window": 1, "kind": "depth", "stamp_ns": 1795445361884336877, "arrival_mono_ns": 19808504266179}
+{"window": 1, "kind": "pair", "stamp_ns": 1795445361884336877, "depth_stamp_ns": 1795445361884336877, "arrival_mono_ns": 19808504337933}
+{"window": 1, "kind": "rgb", "stamp_ns": 1795445361917842877, "arrival_mono_ns": 19808590618674}
+{"window": 1, "kind": "depth", "stamp_ns": 1795445361917842877, "arrival_mono_ns": 19808593646075}
+{"window": 1, "kind": "pair", "stamp_ns": 1795445361917842877, "depth_stamp_ns": 1795445361917842877, "arrival_mono_ns": 19808593716567}
+{"window": 1, "kind": "rgb", "stamp_ns": 1795445362017831877, "arrival_mono_ns": 19808686582425}
+{"window": 1, "kind": "depth", "stamp_ns": 1795445362017831877, "arrival_mono_ns": 19808689849006}
+{"window": 1, "kind": "pair", "stamp_ns": 1795445362017831877, "depth_stamp_ns": 1795445362017831877, "arrival_mono_ns": 19808689938394}
+{"window": 1, "kind": "rgb", "stamp_ns": 1795445362117846877, "arrival_mono_ns": 19808779765920}
+{"window": 1, "kind": "depth", "stamp_ns": 1795445362117846877, "arrival_mono_ns": 19808783212949}
+{"window": 1, "kind": "pair", "stamp_ns": 1795445362117846877, "depth_stamp_ns": 1795445362117846877, "arrival_mono_ns": 19808783292789}
+{"window": 1, "kind": "rgb", "stamp_ns": 1795445362184462877, "arrival_mono_ns": 19808787543997}
+{"window": 1, "kind": "depth", "stamp_ns": 1795445362184462877, "arrival_mono_ns": 19808790443729}
+{"window": 1, "kind": "pair", "stamp_ns": 1795445362184462877, "depth_stamp_ns": 1795445362184462877, "arrival_mono_ns": 19808790511376}
+{"window": 1, "kind": "rgb", "stamp_ns": 1795445362217714877, "arrival_mono_ns": 19808875872580}
+{"window": 1, "kind": "depth", "stamp_ns": 1795445362217714877, "arrival_mono_ns": 19808879031408}
+{"window": 1, "kind": "pair", "stamp_ns": 1795445362217714877, "depth_stamp_ns": 1795445362217714877, "arrival_mono_ns": 19808879100327}
+{"window": 1, "kind": "rgb", "stamp_ns": 1795445362317735877, "arrival_mono_ns": 19808973745204}
+{"window": 1, "kind": "depth", "stamp_ns": 1795445362317735877, "arrival_mono_ns": 19808977672234}
+{"window": 1, "kind": "pair", "stamp_ns": 1795445362317735877, "depth_stamp_ns": 1795445362317735877, "arrival_mono_ns": 19808977769948}
+{"window": 1, "kind": "rgb", "stamp_ns": 1795445362417731877, "arrival_mono_ns": 19809071616617}
+{"window": 1, "kind": "depth", "stamp_ns": 1795445362417731877, "arrival_mono_ns": 19809075116805}
+{"window": 1, "kind": "pair", "stamp_ns": 1795445362417731877, "depth_stamp_ns": 1795445362417731877, "arrival_mono_ns": 19809075191656}
+{"window": 1, "kind": "rgb", "stamp_ns": 1795445362484594877, "arrival_mono_ns": 19809166486646}
+{"window": 1, "kind": "depth", "stamp_ns": 1795445362484594877, "arrival_mono_ns": 19809170793629}
+{"window": 1, "kind": "pair", "stamp_ns": 1795445362484594877, "depth_stamp_ns": 1795445362484594877, "arrival_mono_ns": 19809170877787}
+{"window": 1, "kind": "rgb", "stamp_ns": 1795445362551218877, "arrival_mono_ns": 19809175302350}
+{"window": 1, "kind": "depth", "stamp_ns": 1795445362551218877, "arrival_mono_ns": 19809178274398}
+{"window": 1, "kind": "pair", "stamp_ns": 1795445362551218877, "depth_stamp_ns": 1795445362551218877, "arrival_mono_ns": 19809178346593}
+{"window": 1, "kind": "rgb", "stamp_ns": 1795445362584609877, "arrival_mono_ns": 19809262884613}
+{"window": 1, "kind": "depth", "stamp_ns": 1795445362584609877, "arrival_mono_ns": 19809265929487}
+{"window": 1, "kind": "pair", "stamp_ns": 1795445362584609877, "depth_stamp_ns": 1795445362584609877, "arrival_mono_ns": 19809265997876}
+{"window": 1, "kind": "rgb", "stamp_ns": 1795445362684587877, "arrival_mono_ns": 19809359337343}
+{"window": 1, "kind": "depth", "stamp_ns": 1795445362684587877, "arrival_mono_ns": 19809362463359}
+{"window": 1, "kind": "pair", "stamp_ns": 1795445362684587877, "depth_stamp_ns": 1795445362684587877, "arrival_mono_ns": 19809362532048}
+{"window": 1, "kind": "rgb", "stamp_ns": 1795445362784588877, "arrival_mono_ns": 19809456223265}
+{"window": 1, "kind": "depth", "stamp_ns": 1795445362784588877, "arrival_mono_ns": 19809459790179}
+{"window": 1, "kind": "pair", "stamp_ns": 1795445362784588877, "depth_stamp_ns": 1795445362784588877, "arrival_mono_ns": 19809459867985}
+{"window": 1, "kind": "rgb", "stamp_ns": 1795445362851242877, "arrival_mono_ns": 19809464036458}
+{"window": 1, "kind": "depth", "stamp_ns": 1795445362851242877, "arrival_mono_ns": 19809466869034}
+{"window": 1, "kind": "pair", "stamp_ns": 1795445362851242877, "depth_stamp_ns": 1795445362851242877, "arrival_mono_ns": 19809466935208}
+{"window": 1, "kind": "rgb", "stamp_ns": 1795445362884591877, "arrival_mono_ns": 19809553750582}
+{"window": 2, "kind": "depth", "stamp_ns": 1795445362884591877, "arrival_mono_ns": 19809557278342}
+{"window": 2, "kind": "pair", "stamp_ns": 1795445362884591877, "depth_stamp_ns": 1795445362884591877, "arrival_mono_ns": 19809557361358}
+{"window": 2, "kind": "rgb", "stamp_ns": 1795445363051093877, "arrival_mono_ns": 19809660888925}
+{"window": 2, "kind": "depth", "stamp_ns": 1795445363051093877, "arrival_mono_ns": 19809664308883}
+{"window": 2, "kind": "pair", "stamp_ns": 1795445363051093877, "depth_stamp_ns": 1795445363051093877, "arrival_mono_ns": 19809664409762}
+{"window": 2, "kind": "rgb", "stamp_ns": 1795445363084587877, "arrival_mono_ns": 19809754290128}
+{"window": 2, "kind": "depth", "stamp_ns": 1795445363084587877, "arrival_mono_ns": 19809757711629}
+{"window": 2, "kind": "pair", "stamp_ns": 1795445363084587877, "depth_stamp_ns": 1795445363084587877, "arrival_mono_ns": 19809757825573}
+{"window": 2, "kind": "rgb", "stamp_ns": 1795445363184587877, "arrival_mono_ns": 19809850206962}
+{"window": 2, "kind": "depth", "stamp_ns": 1795445363184587877, "arrival_mono_ns": 19809853461219}
+{"window": 2, "kind": "pair", "stamp_ns": 1795445363184587877, "depth_stamp_ns": 1795445363184587877, "arrival_mono_ns": 19809853532944}
+{"window": 2, "kind": "rgb", "stamp_ns": 1795445363284585877, "arrival_mono_ns": 19809946307621}
+{"window": 2, "kind": "depth", "stamp_ns": 1795445363284585877, "arrival_mono_ns": 19809950547989}
+{"window": 2, "kind": "pair", "stamp_ns": 1795445363284585877, "depth_stamp_ns": 1795445363284585877, "arrival_mono_ns": 19809950670379}
+{"window": 2, "kind": "rgb", "stamp_ns": 1795445363351090877, "arrival_mono_ns": 19809956021471}
+{"window": 2, "kind": "depth", "stamp_ns": 1795445363351090877, "arrival_mono_ns": 19809959566103}
+{"window": 2, "kind": "pair", "stamp_ns": 1795445363351090877, "depth_stamp_ns": 1795445363351090877, "arrival_mono_ns": 19809959659899}
+{"window": 2, "kind": "rgb", "stamp_ns": 1795445363384597877, "arrival_mono_ns": 19810046389432}
+{"window": 2, "kind": "depth", "stamp_ns": 1795445363384597877, "arrival_mono_ns": 19810049620455}
+{"window": 2, "kind": "pair", "stamp_ns": 1795445363384597877, "depth_stamp_ns": 1795445363384597877, "arrival_mono_ns": 19810049693543}
+{"window": 2, "kind": "rgb", "stamp_ns": 1795445363484590877, "arrival_mono_ns": 19810141732289}
+{"window": 2, "kind": "depth", "stamp_ns": 1795445363484590877, "arrival_mono_ns": 19810144746586}
+{"window": 2, "kind": "pair", "stamp_ns": 1795445363484590877, "depth_stamp_ns": 1795445363484590877, "arrival_mono_ns": 19810144817048}
+{"window": 2, "kind": "rgb", "stamp_ns": 1795445363584611877, "arrival_mono_ns": 19810240541641}
+{"window": 2, "kind": "depth", "stamp_ns": 1795445363584611877, "arrival_mono_ns": 19810243968923}
+{"window": 2, "kind": "pair", "stamp_ns": 1795445363584611877, "depth_stamp_ns": 1795445363584611877, "arrival_mono_ns": 19810244057950}
+{"window": 2, "kind": "rgb", "stamp_ns": 1795445363651084877, "arrival_mono_ns": 19810248224109}
+{"window": 2, "kind": "depth", "stamp_ns": 1795445363651084877, "arrival_mono_ns": 19810251115495}
+{"window": 2, "kind": "pair", "stamp_ns": 1795445363651084877, "depth_stamp_ns": 1795445363651084877, "arrival_mono_ns": 19810251182370}
+{"window": 2, "kind": "rgb", "stamp_ns": 1795445363684594877, "arrival_mono_ns": 19810331507915}
+{"window": 2, "kind": "depth", "stamp_ns": 1795445363684594877, "arrival_mono_ns": 19810334757113}
+{"window": 2, "kind": "pair", "stamp_ns": 1795445363684594877, "depth_stamp_ns": 1795445363684594877, "arrival_mono_ns": 19810334844567}
+{"window": 2, "kind": "depth", "stamp_ns": 1795445363751098877, "arrival_mono_ns": 19810430541458}
+{"window": 2, "kind": "rgb", "stamp_ns": 1795445363851221877, "arrival_mono_ns": 19810525165486}
+{"window": 2, "kind": "depth", "stamp_ns": 1795445363851221877, "arrival_mono_ns": 19810529022985}
+{"window": 2, "kind": "pair", "stamp_ns": 1795445363851221877, "depth_stamp_ns": 1795445363851221877, "arrival_mono_ns": 19810529122001}
+{"window": 2, "kind": "rgb", "stamp_ns": 1795445363917965877, "arrival_mono_ns": 19810533067135}
+{"window": 2, "kind": "depth", "stamp_ns": 1795445363917965877, "arrival_mono_ns": 19810536354945}
+{"window": 2, "kind": "pair", "stamp_ns": 1795445363917965877, "depth_stamp_ns": 1795445363917965877, "arrival_mono_ns": 19810536442760}
+{"window": 2, "kind": "rgb", "stamp_ns": 1795445363951337877, "arrival_mono_ns": 19810625202082}
+{"window": 2, "kind": "depth", "stamp_ns": 1795445363951337877, "arrival_mono_ns": 19810628367963}
+{"window": 2, "kind": "pair", "stamp_ns": 1795445363951337877, "depth_stamp_ns": 1795445363951337877, "arrival_mono_ns": 19810628438646}
+{"window": 2, "kind": "rgb", "stamp_ns": 1795445364051339877, "arrival_mono_ns": 19810721600961}
+{"window": 2, "kind": "depth", "stamp_ns": 1795445364051339877, "arrival_mono_ns": 19810724646626}
+{"window": 2, "kind": "pair", "stamp_ns": 1795445364051339877, "depth_stamp_ns": 1795445364051339877, "arrival_mono_ns": 19810724717690}
+{"window": 2, "kind": "rgb", "stamp_ns": 1795445364151341877, "arrival_mono_ns": 19810819093502}
+{"window": 2, "kind": "rgb", "stamp_ns": 1795445364251367877, "arrival_mono_ns": 19810915316772}
+{"window": 2, "kind": "depth", "stamp_ns": 1795445364251367877, "arrival_mono_ns": 19810918786974}
+{"window": 2, "kind": "pair", "stamp_ns": 1795445364251367877, "depth_stamp_ns": 1795445364251367877, "arrival_mono_ns": 19810918905156}
+{"window": 2, "kind": "rgb", "stamp_ns": 1795445364317967877, "arrival_mono_ns": 19810922363466}
+{"window": 2, "kind": "depth", "stamp_ns": 1795445364317967877, "arrival_mono_ns": 19810925590883}
+{"window": 2, "kind": "pair", "stamp_ns": 1795445364317967877, "depth_stamp_ns": 1795445364317967877, "arrival_mono_ns": 19810925664661}
+{"window": 2, "kind": "rgb", "stamp_ns": 1795445364351343877, "arrival_mono_ns": 19811017666057}
+{"window": 2, "kind": "depth", "stamp_ns": 1795445364351343877, "arrival_mono_ns": 19811021048986}
+{"window": 2, "kind": "pair", "stamp_ns": 1795445364351343877, "depth_stamp_ns": 1795445364351343877, "arrival_mono_ns": 19811021145928}
+{"window": 2, "kind": "rgb", "stamp_ns": 1795445364451337877, "arrival_mono_ns": 19811105487610}
+{"window": 2, "kind": "depth", "stamp_ns": 1795445364451337877, "arrival_mono_ns": 19811109088037}
+{"window": 2, "kind": "pair", "stamp_ns": 1795445364451337877, "depth_stamp_ns": 1795445364451337877, "arrival_mono_ns": 19811109187944}
+{"window": 2, "kind": "rgb", "stamp_ns": 1795445364551340877, "arrival_mono_ns": 19811205290377}
+{"window": 2, "kind": "depth", "stamp_ns": 1795445364551340877, "arrival_mono_ns": 19811209338944}
+{"window": 2, "kind": "pair", "stamp_ns": 1795445364551340877, "depth_stamp_ns": 1795445364551340877, "arrival_mono_ns": 19811209458509}
+{"window": 2, "kind": "rgb", "stamp_ns": 1795445364617845877, "arrival_mono_ns": 19811213078352}
+{"window": 2, "kind": "depth", "stamp_ns": 1795445364617845877, "arrival_mono_ns": 19811216176456}
+{"window": 2, "kind": "pair", "stamp_ns": 1795445364617845877, "depth_stamp_ns": 1795445364617845877, "arrival_mono_ns": 19811216257438}
+{"window": 2, "kind": "rgb", "stamp_ns": 1795445364651365877, "arrival_mono_ns": 19811293590146}
+{"window": 2, "kind": "depth", "stamp_ns": 1795445364651365877, "arrival_mono_ns": 19811296757120}
+{"window": 2, "kind": "pair", "stamp_ns": 1795445364651365877, "depth_stamp_ns": 1795445364651365877, "arrival_mono_ns": 19811296829816}
+{"window": 2, "kind": "rgb", "stamp_ns": 1795445364717844877, "arrival_mono_ns": 19811393798925}
+{"window": 2, "kind": "depth", "stamp_ns": 1795445364717844877, "arrival_mono_ns": 19811396955599}
+{"window": 2, "kind": "pair", "stamp_ns": 1795445364717844877, "depth_stamp_ns": 1795445364717844877, "arrival_mono_ns": 19811397053443}
+{"window": 2, "kind": "rgb", "stamp_ns": 1795445364817845877, "arrival_mono_ns": 19811491135574}
+{"window": 2, "kind": "depth", "stamp_ns": 1795445364817845877, "arrival_mono_ns": 19811494690876}
+{"window": 2, "kind": "pair", "stamp_ns": 1795445364817845877, "depth_stamp_ns": 1795445364817845877, "arrival_mono_ns": 19811494775495}
+{"window": 2, "kind": "rgb", "stamp_ns": 1795445364884716877, "arrival_mono_ns": 19811498092430}
+{"window": 2, "kind": "depth", "stamp_ns": 1795445364884716877, "arrival_mono_ns": 19811501096678}
+{"window": 2, "kind": "pair", "stamp_ns": 1795445364884716877, "depth_stamp_ns": 1795445364884716877, "arrival_mono_ns": 19811501210541}
+{"window": 2, "kind": "rgb", "stamp_ns": 1795445364917859877, "arrival_mono_ns": 19811594286054}
+{"window": 2, "kind": "depth", "stamp_ns": 1795445364917859877, "arrival_mono_ns": 19811597270464}
+{"window": 2, "kind": "pair", "stamp_ns": 1795445364917859877, "depth_stamp_ns": 1795445364917859877, "arrival_mono_ns": 19811597341999}
+{"window": 2, "kind": "rgb", "stamp_ns": 1795445365017856877, "arrival_mono_ns": 19811692883389}
+{"window": 2, "kind": "depth", "stamp_ns": 1795445365017856877, "arrival_mono_ns": 19811696362518}
+{"window": 2, "kind": "pair", "stamp_ns": 1795445365017856877, "depth_stamp_ns": 1795445365017856877, "arrival_mono_ns": 19811696464609}
+{"window": 2, "kind": "rgb", "stamp_ns": 1795445365084719877, "arrival_mono_ns": 19811699872635}
+{"window": 2, "kind": "depth", "stamp_ns": 1795445365084719877, "arrival_mono_ns": 19811702922709}
+{"window": 2, "kind": "pair", "stamp_ns": 1795445365084719877, "depth_stamp_ns": 1795445365084719877, "arrival_mono_ns": 19811703013339}
+{"window": 2, "kind": "rgb", "stamp_ns": 1795445365117870877, "arrival_mono_ns": 19811792664134}
+{"window": 2, "kind": "depth", "stamp_ns": 1795445365117870877, "arrival_mono_ns": 19811795654607}
+{"window": 2, "kind": "pair", "stamp_ns": 1795445365117870877, "depth_stamp_ns": 1795445365117870877, "arrival_mono_ns": 19811795728716}
+{"window": 2, "kind": "rgb", "stamp_ns": 1795445365217868877, "arrival_mono_ns": 19811892462333}
+{"window": 2, "kind": "depth", "stamp_ns": 1795445365217868877, "arrival_mono_ns": 19811896022184}
+{"window": 2, "kind": "pair", "stamp_ns": 1795445365217868877, "depth_stamp_ns": 1795445365217868877, "arrival_mono_ns": 19811896140436}
+{"window": 2, "kind": "rgb", "stamp_ns": 1795445365284718877, "arrival_mono_ns": 19811899648619}
+{"window": 2, "kind": "depth", "stamp_ns": 1795445365284718877, "arrival_mono_ns": 19811903172222}
+{"window": 2, "kind": "pair", "stamp_ns": 1795445365284718877, "depth_stamp_ns": 1795445365284718877, "arrival_mono_ns": 19811903278020}
+{"window": 2, "kind": "rgb", "stamp_ns": 1795445365317844877, "arrival_mono_ns": 19811993872958}
+{"window": 2, "kind": "depth", "stamp_ns": 1795445365317844877, "arrival_mono_ns": 19811996928011}
+{"window": 2, "kind": "pair", "stamp_ns": 1795445365317844877, "depth_stamp_ns": 1795445365317844877, "arrival_mono_ns": 19811996999224}
+{"window": 2, "kind": "rgb", "stamp_ns": 1795445365417971877, "arrival_mono_ns": 19812096477212}
+{"window": 2, "kind": "depth", "stamp_ns": 1795445365417971877, "arrival_mono_ns": 19812100660994}
+{"window": 2, "kind": "pair", "stamp_ns": 1795445365417971877, "depth_stamp_ns": 1795445365417971877, "arrival_mono_ns": 19812100823569}
+{"window": 2, "kind": "rgb", "stamp_ns": 1795445365484714877, "arrival_mono_ns": 19812105032207}
+{"window": 2, "kind": "depth", "stamp_ns": 1795445365484714877, "arrival_mono_ns": 19812107880683}
+{"window": 2, "kind": "pair", "stamp_ns": 1795445365484714877, "depth_stamp_ns": 1795445365484714877, "arrival_mono_ns": 19812107948219}
+{"window": 2, "kind": "rgb", "stamp_ns": 1795445365518122877, "arrival_mono_ns": 19812201011108}
+{"window": 2, "kind": "depth", "stamp_ns": 1795445365518122877, "arrival_mono_ns": 19812204257671}
+{"window": 2, "kind": "pair", "stamp_ns": 1795445365518122877, "depth_stamp_ns": 1795445365518122877, "arrival_mono_ns": 19812204355534}
+{"window": 2, "kind": "rgb", "stamp_ns": 1795445365618112877, "arrival_mono_ns": 19812286275471}
+{"window": 2, "kind": "depth", "stamp_ns": 1795445365618112877, "arrival_mono_ns": 19812289366632}
+{"window": 2, "kind": "pair", "stamp_ns": 1795445365618112877, "depth_stamp_ns": 1795445365618112877, "arrival_mono_ns": 19812289438728}
+{"window": 2, "kind": "rgb", "stamp_ns": 1795445365718089877, "arrival_mono_ns": 19812389266101}
+{"window": 2, "kind": "depth", "stamp_ns": 1795445365718089877, "arrival_mono_ns": 19812392742335}
+{"window": 2, "kind": "pair", "stamp_ns": 1795445365718089877, "depth_stamp_ns": 1795445365718089877, "arrival_mono_ns": 19812392830771}
+{"window": 2, "kind": "rgb", "stamp_ns": 1795445365784727877, "arrival_mono_ns": 19812396139550}
+{"window": 2, "kind": "depth", "stamp_ns": 1795445365784727877, "arrival_mono_ns": 19812398891415}
+{"window": 2, "kind": "pair", "stamp_ns": 1795445365784727877, "depth_stamp_ns": 1795445365784727877, "arrival_mono_ns": 19812398955906}
+{"window": 2, "kind": "rgb", "stamp_ns": 1795445365818097877, "arrival_mono_ns": 19812490880959}
+{"window": 2, "kind": "depth", "stamp_ns": 1795445365818097877, "arrival_mono_ns": 19812493860761}
+{"window": 2, "kind": "pair", "stamp_ns": 1795445365818097877, "depth_stamp_ns": 1795445365818097877, "arrival_mono_ns": 19812493931013}
+{"window": 2, "kind": "rgb", "stamp_ns": 1795445365918098877, "arrival_mono_ns": 19812592269472}
+{"window": 2, "kind": "depth", "stamp_ns": 1795445365918098877, "arrival_mono_ns": 19812595712373}
+{"window": 2, "kind": "pair", "stamp_ns": 1795445365918098877, "depth_stamp_ns": 1795445365918098877, "arrival_mono_ns": 19812595800398}
+{"window": 2, "kind": "rgb", "stamp_ns": 1795445365984745877, "arrival_mono_ns": 19812599119537}
+{"window": 2, "kind": "depth", "stamp_ns": 1795445365984745877, "arrival_mono_ns": 19812602018267}
+{"window": 2, "kind": "pair", "stamp_ns": 1795445365984745877, "depth_stamp_ns": 1795445365984745877, "arrival_mono_ns": 19812602087647}
+{"window": 2, "kind": "rgb", "stamp_ns": 1795445366018124877, "arrival_mono_ns": 19812697164015}
+{"window": 2, "kind": "depth", "stamp_ns": 1795445366018124877, "arrival_mono_ns": 19812700342690}
+{"window": 2, "kind": "pair", "stamp_ns": 1795445366018124877, "depth_stamp_ns": 1795445366018124877, "arrival_mono_ns": 19812700416148}
+{"window": 2, "kind": "rgb", "stamp_ns": 1795445366118102877, "arrival_mono_ns": 19812798413137}
+{"window": 2, "kind": "depth", "stamp_ns": 1795445366118102877, "arrival_mono_ns": 19812802333834}
+{"window": 2, "kind": "pair", "stamp_ns": 1795445366118102877, "depth_stamp_ns": 1795445366118102877, "arrival_mono_ns": 19812802448039}
+{"window": 2, "kind": "rgb", "stamp_ns": 1795445366184590877, "arrival_mono_ns": 19812805931165}
+{"window": 2, "kind": "depth", "stamp_ns": 1795445366184590877, "arrival_mono_ns": 19812808710411}
+{"window": 2, "kind": "pair", "stamp_ns": 1795445366184590877, "depth_stamp_ns": 1795445366184590877, "arrival_mono_ns": 19812808780944}
+{"window": 2, "kind": "rgb", "stamp_ns": 1795445366218095877, "arrival_mono_ns": 19812902173531}
+{"window": 2, "kind": "depth", "stamp_ns": 1795445366218095877, "arrival_mono_ns": 19812905117526}
+{"window": 2, "kind": "pair", "stamp_ns": 1795445366218095877, "depth_stamp_ns": 1795445366218095877, "arrival_mono_ns": 19812905191014}
+{"window": 2, "kind": "rgb", "stamp_ns": 1795445366318090877, "arrival_mono_ns": 19813000936337}
+{"window": 2, "kind": "depth", "stamp_ns": 1795445366318090877, "arrival_mono_ns": 19813005074042}
+{"window": 2, "kind": "pair", "stamp_ns": 1795445366318090877, "depth_stamp_ns": 1795445366318090877, "arrival_mono_ns": 19813005165123}
+{"window": 2, "kind": "rgb", "stamp_ns": 1795445366384595877, "arrival_mono_ns": 19813008844267}
+{"window": 2, "kind": "depth", "stamp_ns": 1795445366384595877, "arrival_mono_ns": 19813011662336}
+{"window": 2, "kind": "pair", "stamp_ns": 1795445366384595877, "depth_stamp_ns": 1795445366384595877, "arrival_mono_ns": 19813011731656}
+{"window": 2, "kind": "rgb", "stamp_ns": 1795445366418124877, "arrival_mono_ns": 19813103630029}
+{"window": 2, "kind": "depth", "stamp_ns": 1795445366418124877, "arrival_mono_ns": 19813106576148}
+{"window": 2, "kind": "pair", "stamp_ns": 1795445366418124877, "depth_stamp_ns": 1795445366418124877, "arrival_mono_ns": 19813106647612}
+{"window": 2, "kind": "rgb", "stamp_ns": 1795445366518094877, "arrival_mono_ns": 19813204548210}
+{"window": 2, "kind": "depth", "stamp_ns": 1795445366518094877, "arrival_mono_ns": 19813208266418}
+{"window": 2, "kind": "pair", "stamp_ns": 1795445366518094877, "depth_stamp_ns": 1795445366518094877, "arrival_mono_ns": 19813208381945}
+{"window": 2, "kind": "rgb", "stamp_ns": 1795445366584622877, "arrival_mono_ns": 19813211759122}
+{"window": 2, "kind": "depth", "stamp_ns": 1795445366584622877, "arrival_mono_ns": 19813214629299}
+{"window": 2, "kind": "pair", "stamp_ns": 1795445366584622877, "depth_stamp_ns": 1795445366584622877, "arrival_mono_ns": 19813214697757}
+{"window": 2, "kind": "rgb", "stamp_ns": 1795445366618102877, "arrival_mono_ns": 19813308142873}
+{"window": 2, "kind": "depth", "stamp_ns": 1795445366618102877, "arrival_mono_ns": 19813311257559}
+{"window": 2, "kind": "pair", "stamp_ns": 1795445366618102877, "depth_stamp_ns": 1795445366618102877, "arrival_mono_ns": 19813311335896}
+{"window": 2, "kind": "rgb", "stamp_ns": 1795445366751478877, "arrival_mono_ns": 19813410553645}
+{"window": 2, "kind": "depth", "stamp_ns": 1795445366751478877, "arrival_mono_ns": 19813413975216}
+{"window": 2, "kind": "pair", "stamp_ns": 1795445366751478877, "depth_stamp_ns": 1795445366751478877, "arrival_mono_ns": 19813414071647}
+{"window": 2, "kind": "rgb", "stamp_ns": 1795445366818125877, "arrival_mono_ns": 19813417344479}
+{"window": 2, "kind": "depth", "stamp_ns": 1795445366818125877, "arrival_mono_ns": 19813420148682}
+{"window": 2, "kind": "pair", "stamp_ns": 1795445366818125877, "depth_stamp_ns": 1795445366818125877, "arrival_mono_ns": 19813420223683}
+{"window": 2, "kind": "rgb", "stamp_ns": 1795445366851481877, "arrival_mono_ns": 19813513884724}
+{"window": 2, "kind": "depth", "stamp_ns": 1795445366851481877, "arrival_mono_ns": 19813516877280}
+{"window": 2, "kind": "pair", "stamp_ns": 1795445366851481877, "depth_stamp_ns": 1795445366851481877, "arrival_mono_ns": 19813516947832}
+{"window": 2, "kind": "rgb", "stamp_ns": 1795445366951505877, "arrival_mono_ns": 19813614972954}
+{"window": 2, "kind": "depth", "stamp_ns": 1795445366951505877, "arrival_mono_ns": 19813618429941}
+{"window": 2, "kind": "pair", "stamp_ns": 1795445366951505877, "depth_stamp_ns": 1795445366951505877, "arrival_mono_ns": 19813618516914}
+{"window": 2, "kind": "rgb", "stamp_ns": 1795445367017997877, "arrival_mono_ns": 19813622407095}
+{"window": 2, "kind": "depth", "stamp_ns": 1795445367017997877, "arrival_mono_ns": 19813625321064}
+{"window": 2, "kind": "pair", "stamp_ns": 1795445367017997877, "depth_stamp_ns": 1795445367017997877, "arrival_mono_ns": 19813625391175}
+{"window": 2, "kind": "rgb", "stamp_ns": 1795445367051501877, "arrival_mono_ns": 19813720171908}
+{"window": 2, "kind": "depth", "stamp_ns": 1795445367051501877, "arrival_mono_ns": 19813723175916}
+{"window": 2, "kind": "pair", "stamp_ns": 1795445367051501877, "depth_stamp_ns": 1795445367051501877, "arrival_mono_ns": 19813723247380}
+{"window": 2, "kind": "rgb", "stamp_ns": 1795445367151473877, "arrival_mono_ns": 19813826392570}
+{"window": 2, "kind": "depth", "stamp_ns": 1795445367151473877, "arrival_mono_ns": 19813829871739}
+{"window": 2, "kind": "pair", "stamp_ns": 1795445367151473877, "depth_stamp_ns": 1795445367151473877, "arrival_mono_ns": 19813829957861}
+{"window": 2, "kind": "rgb", "stamp_ns": 1795445367218001877, "arrival_mono_ns": 19813833563287}
+{"window": 2, "kind": "depth", "stamp_ns": 1795445367218001877, "arrival_mono_ns": 19813836755528}
+{"window": 2, "kind": "pair", "stamp_ns": 1795445367218001877, "depth_stamp_ns": 1795445367218001877, "arrival_mono_ns": 19813836838213}
+{"window": 2, "kind": "rgb", "stamp_ns": 1795445367251476877, "arrival_mono_ns": 19813932078598}
+{"window": 2, "kind": "depth", "stamp_ns": 1795445367251476877, "arrival_mono_ns": 19813935497154}
+{"window": 2, "kind": "pair", "stamp_ns": 1795445367251476877, "depth_stamp_ns": 1795445367251476877, "arrival_mono_ns": 19813935609184}
+{"window": 2, "kind": "rgb", "stamp_ns": 1795445367351501877, "arrival_mono_ns": 19814035932729}
+{"window": 2, "kind": "depth", "stamp_ns": 1795445367351501877, "arrival_mono_ns": 19814039124439}
+{"window": 2, "kind": "pair", "stamp_ns": 1795445367351501877, "depth_stamp_ns": 1795445367351501877, "arrival_mono_ns": 19814039232421}
+{"window": 2, "kind": "rgb", "stamp_ns": 1795445367451479877, "arrival_mono_ns": 19814137640882}
+{"window": 2, "kind": "depth", "stamp_ns": 1795445367451479877, "arrival_mono_ns": 19814140554751}
+{"window": 2, "kind": "pair", "stamp_ns": 1795445367451479877, "depth_stamp_ns": 1795445367451479877, "arrival_mono_ns": 19814140628689}
+{"window": 2, "kind": "rgb", "stamp_ns": 1795445367551466877, "arrival_mono_ns": 19814242816032}
+{"window": 2, "kind": "depth", "stamp_ns": 1795445367551466877, "arrival_mono_ns": 19814245799841}
+{"window": 2, "kind": "pair", "stamp_ns": 1795445367551466877, "depth_stamp_ns": 1795445367551466877, "arrival_mono_ns": 19814245872297}
+{"window": 2, "kind": "rgb", "stamp_ns": 1795445367684861877, "arrival_mono_ns": 19814347730172}
+{"window": 2, "kind": "depth", "stamp_ns": 1795445367684861877, "arrival_mono_ns": 19814350707469}
+{"window": 2, "kind": "pair", "stamp_ns": 1795445367684861877, "depth_stamp_ns": 1795445367684861877, "arrival_mono_ns": 19814350783993}
+{"window": 2, "kind": "rgb", "stamp_ns": 1795445367784848877, "arrival_mono_ns": 19814450129432}
+{"window": 2, "kind": "depth", "stamp_ns": 1795445367784848877, "arrival_mono_ns": 19814453615695}
+{"window": 2, "kind": "pair", "stamp_ns": 1795445367784848877, "depth_stamp_ns": 1795445367784848877, "arrival_mono_ns": 19814453702257}
+{"window": 2, "kind": "rgb", "stamp_ns": 1795445367851350877, "arrival_mono_ns": 19814457221421}
+{"window": 2, "kind": "depth", "stamp_ns": 1795445367851350877, "arrival_mono_ns": 19814460003012}
+{"window": 2, "kind": "pair", "stamp_ns": 1795445367851350877, "depth_stamp_ns": 1795445367851350877, "arrival_mono_ns": 19814460076259}
+{"window": 2, "kind": "rgb", "stamp_ns": 1795445367884870877, "arrival_mono_ns": 19814555149421}
+{"window": 2, "kind": "depth", "stamp_ns": 1795445367884870877, "arrival_mono_ns": 19814558093776}
+{"window": 2, "kind": "pair", "stamp_ns": 1795445367884870877, "depth_stamp_ns": 1795445367884870877, "arrival_mono_ns": 19814558165711}
+{"window": 2, "kind": "rgb", "stamp_ns": 1795445367984851877, "arrival_mono_ns": 19814656649283}
+{"window": 2, "kind": "depth", "stamp_ns": 1795445367984851877, "arrival_mono_ns": 19814660736313}
+{"window": 2, "kind": "pair", "stamp_ns": 1795445367984851877, "depth_stamp_ns": 1795445367984851877, "arrival_mono_ns": 19814660824148}
+{"window": 2, "kind": "rgb", "stamp_ns": 1795445368051349877, "arrival_mono_ns": 19814664431899}
+{"window": 2, "kind": "depth", "stamp_ns": 1795445368051349877, "arrival_mono_ns": 19814667417271}
+{"window": 2, "kind": "pair", "stamp_ns": 1795445368051349877, "depth_stamp_ns": 1795445368051349877, "arrival_mono_ns": 19814667519603}
+{"window": 2, "kind": "rgb", "stamp_ns": 1795445368084878877, "arrival_mono_ns": 19814765175612}
+{"window": 2, "kind": "depth", "stamp_ns": 1795445368084878877, "arrival_mono_ns": 19814768329331}
+{"window": 2, "kind": "pair", "stamp_ns": 1795445368084878877, "depth_stamp_ns": 1795445368084878877, "arrival_mono_ns": 19814768424379}
+{"window": 2, "kind": "rgb", "stamp_ns": 1795445368184850877, "arrival_mono_ns": 19814854601245}
+{"window": 2, "kind": "depth", "stamp_ns": 1795445368184850877, "arrival_mono_ns": 19814857541994}
+{"window": 2, "kind": "pair", "stamp_ns": 1795445368184850877, "depth_stamp_ns": 1795445368184850877, "arrival_mono_ns": 19814857615502}
+{"window": 2, "kind": "rgb", "stamp_ns": 1795445368284853877, "arrival_mono_ns": 19814960315076}
+{"window": 2, "kind": "depth", "stamp_ns": 1795445368284853877, "arrival_mono_ns": 19814963795628}
+{"window": 2, "kind": "pair", "stamp_ns": 1795445368284853877, "depth_stamp_ns": 1795445368284853877, "arrival_mono_ns": 19814963883072}
+{"window": 2, "kind": "rgb", "stamp_ns": 1795445368351375877, "arrival_mono_ns": 19814967403258}
+{"window": 2, "kind": "depth", "stamp_ns": 1795445368351375877, "arrival_mono_ns": 19814970655332}
+{"window": 2, "kind": "pair", "stamp_ns": 1795445368351375877, "depth_stamp_ns": 1795445368351375877, "arrival_mono_ns": 19814970734700}
+{"window": 2, "kind": "rgb", "stamp_ns": 1795445368384880877, "arrival_mono_ns": 19815065829503}
+{"window": 2, "kind": "depth", "stamp_ns": 1795445368384880877, "arrival_mono_ns": 19815069018437}
+{"window": 2, "kind": "pair", "stamp_ns": 1795445368384880877, "depth_stamp_ns": 1795445368384880877, "arrival_mono_ns": 19815069101593}
+{"window": 2, "kind": "rgb", "stamp_ns": 1795445368484882877, "arrival_mono_ns": 19815169191029}
+{"window": 2, "kind": "depth", "stamp_ns": 1795445368484882877, "arrival_mono_ns": 19815173413112}
+{"window": 2, "kind": "pair", "stamp_ns": 1795445368484882877, "depth_stamp_ns": 1795445368484882877, "arrival_mono_ns": 19815173504143}
+{"window": 2, "kind": "rgb", "stamp_ns": 1795445368551496877, "arrival_mono_ns": 19815176812442}
+{"window": 2, "kind": "depth", "stamp_ns": 1795445368551496877, "arrival_mono_ns": 19815179641231}
+{"window": 2, "kind": "pair", "stamp_ns": 1795445368551496877, "depth_stamp_ns": 1795445368551496877, "arrival_mono_ns": 19815179712935}
+{"window": 2, "kind": "rgb", "stamp_ns": 1795445368584732877, "arrival_mono_ns": 19815271748787}
+{"window": 2, "kind": "depth", "stamp_ns": 1795445368584732877, "arrival_mono_ns": 19815274892427}
+{"window": 2, "kind": "pair", "stamp_ns": 1795445368584732877, "depth_stamp_ns": 1795445368584732877, "arrival_mono_ns": 19815274973709}
+{"window": 2, "kind": "rgb", "stamp_ns": 1795445368684770877, "arrival_mono_ns": 19815374695966}
+{"window": 2, "kind": "depth", "stamp_ns": 1795445368684770877, "arrival_mono_ns": 19815378123308}
+{"window": 2, "kind": "pair", "stamp_ns": 1795445368684770877, "depth_stamp_ns": 1795445368684770877, "arrival_mono_ns": 19815378207305}
+{"window": 2, "kind": "rgb", "stamp_ns": 1795445368784722877, "arrival_mono_ns": 19815381505756}
+{"window": 2, "kind": "depth", "stamp_ns": 1795445368784722877, "arrival_mono_ns": 19815384251097}
+{"window": 2, "kind": "pair", "stamp_ns": 1795445368784722877, "depth_stamp_ns": 1795445368784722877, "arrival_mono_ns": 19815384320618}
+{"window": 2, "kind": "rgb", "stamp_ns": 1795445368818227877, "arrival_mono_ns": 19815476967927}
+{"window": 2, "kind": "depth", "stamp_ns": 1795445368818227877, "arrival_mono_ns": 19815479933593}
+{"window": 2, "kind": "pair", "stamp_ns": 1795445368818227877, "depth_stamp_ns": 1795445368818227877, "arrival_mono_ns": 19815480006510}
+{"window": 2, "kind": "rgb", "stamp_ns": 1795445368918230877, "arrival_mono_ns": 19815583738882}
+{"window": 2, "kind": "depth", "stamp_ns": 1795445368918230877, "arrival_mono_ns": 19815587187975}
+{"window": 2, "kind": "pair", "stamp_ns": 1795445368918230877, "depth_stamp_ns": 1795445368918230877, "arrival_mono_ns": 19815587270199}
+{"window": 2, "kind": "rgb", "stamp_ns": 1795445368984723877, "arrival_mono_ns": 19815590597994}
+{"window": 2, "kind": "depth", "stamp_ns": 1795445368984723877, "arrival_mono_ns": 19815593378021}
+{"window": 2, "kind": "pair", "stamp_ns": 1795445368984723877, "depth_stamp_ns": 1795445368984723877, "arrival_mono_ns": 19815593446169}
+{"window": 2, "kind": "rgb", "stamp_ns": 1795445369018221877, "arrival_mono_ns": 19815690783741}
+{"window": 2, "kind": "depth", "stamp_ns": 1795445369018221877, "arrival_mono_ns": 19815694302605}
+{"window": 2, "kind": "pair", "stamp_ns": 1795445369018221877, "depth_stamp_ns": 1795445369018221877, "arrival_mono_ns": 19815694376082}
+{"window": 2, "kind": "rgb", "stamp_ns": 1795445369118222877, "arrival_mono_ns": 19815795531519}
+{"window": 2, "kind": "depth", "stamp_ns": 1795445369118222877, "arrival_mono_ns": 19815799002313}
+{"window": 2, "kind": "pair", "stamp_ns": 1795445369118222877, "depth_stamp_ns": 1795445369118222877, "arrival_mono_ns": 19815799092562}
+{"window": 2, "kind": "rgb", "stamp_ns": 1795445369184717877, "arrival_mono_ns": 19815802590206}
+{"window": 2, "kind": "depth", "stamp_ns": 1795445369184717877, "arrival_mono_ns": 19815805543137}
+{"window": 2, "kind": "pair", "stamp_ns": 1795445369184717877, "depth_stamp_ns": 1795445369184717877, "arrival_mono_ns": 19815805633106}
+{"window": 2, "kind": "rgb", "stamp_ns": 1795445369218222877, "arrival_mono_ns": 19815903846461}
+{"window": 2, "kind": "depth", "stamp_ns": 1795445369218222877, "arrival_mono_ns": 19815907367259}
+{"window": 2, "kind": "pair", "stamp_ns": 1795445369218222877, "depth_stamp_ns": 1795445369218222877, "arrival_mono_ns": 19815907458159}
+{"window": 2, "kind": "rgb", "stamp_ns": 1795445369318254877, "arrival_mono_ns": 19816008236458}
+{"window": 2, "kind": "depth", "stamp_ns": 1795445369318254877, "arrival_mono_ns": 19816012089609}
+{"window": 2, "kind": "pair", "stamp_ns": 1795445369318254877, "depth_stamp_ns": 1795445369318254877, "arrival_mono_ns": 19816012178937}
+{"window": 2, "kind": "rgb", "stamp_ns": 1795445369418102877, "arrival_mono_ns": 19816015898898}
+{"window": 2, "kind": "depth", "stamp_ns": 1795445369418102877, "arrival_mono_ns": 19816019101819}
+{"window": 2, "kind": "pair", "stamp_ns": 1795445369418102877, "depth_stamp_ns": 1795445369418102877, "arrival_mono_ns": 19816019188872}
+{"window": 2, "kind": "rgb", "stamp_ns": 1795445369451607877, "arrival_mono_ns": 19816114532401}
+{"window": 2, "kind": "depth", "stamp_ns": 1795445369451607877, "arrival_mono_ns": 19816117962579}
+{"window": 2, "kind": "pair", "stamp_ns": 1795445369451607877, "depth_stamp_ns": 1795445369451607877, "arrival_mono_ns": 19816118071483}
+{"window": 2, "kind": "rgb", "stamp_ns": 1795445369551602877, "arrival_mono_ns": 19816218567632}
+{"window": 2, "kind": "depth", "stamp_ns": 1795445369551602877, "arrival_mono_ns": 19816222268417}
+{"window": 2, "kind": "pair", "stamp_ns": 1795445369551602877, "depth_stamp_ns": 1795445369551602877, "arrival_mono_ns": 19816222374787}
+{"window": 2, "kind": "rgb", "stamp_ns": 1795445369618102877, "arrival_mono_ns": 19816226146856}
+{"window": 2, "kind": "depth", "stamp_ns": 1795445369618102877, "arrival_mono_ns": 19816229228780}
+{"window": 2, "kind": "pair", "stamp_ns": 1795445369618102877, "depth_stamp_ns": 1795445369618102877, "arrival_mono_ns": 19816229309982}
+{"window": 2, "kind": "rgb", "stamp_ns": 1795445369651600877, "arrival_mono_ns": 19816325671682}
+{"window": 2, "kind": "depth", "stamp_ns": 1795445369651600877, "arrival_mono_ns": 19816328847923}
+{"window": 2, "kind": "pair", "stamp_ns": 1795445369651600877, "depth_stamp_ns": 1795445369651600877, "arrival_mono_ns": 19816328924828}
+{"window": 2, "kind": "rgb", "stamp_ns": 1795445369751625877, "arrival_mono_ns": 19816431700795}
+{"window": 2, "kind": "depth", "stamp_ns": 1795445369751625877, "arrival_mono_ns": 19816435698948}
+{"window": 2, "kind": "pair", "stamp_ns": 1795445369751625877, "depth_stamp_ns": 1795445369751625877, "arrival_mono_ns": 19816435816820}
+{"window": 2, "kind": "rgb", "stamp_ns": 1795445369818129877, "arrival_mono_ns": 19816439300277}
+{"window": 2, "kind": "depth", "stamp_ns": 1795445369818129877, "arrival_mono_ns": 19816442251225}
+{"window": 2, "kind": "pair", "stamp_ns": 1795445369818129877, "depth_stamp_ns": 1795445369818129877, "arrival_mono_ns": 19816442319393}
+{"window": 2, "kind": "rgb", "stamp_ns": 1795445369851624877, "arrival_mono_ns": 19816538283066}
+{"window": 2, "kind": "depth", "stamp_ns": 1795445369851624877, "arrival_mono_ns": 19816541396749}
+{"window": 2, "kind": "pair", "stamp_ns": 1795445369851624877, "depth_stamp_ns": 1795445369851624877, "arrival_mono_ns": 19816541479975}
+{"window": 2, "kind": "depth", "stamp_ns": 1795445369951628877, "arrival_mono_ns": 19816646975948}
+{"window": 2, "kind": "rgb", "stamp_ns": 1795445370051602877, "arrival_mono_ns": 19816651136456}
+{"window": 2, "kind": "depth", "stamp_ns": 1795445370051602877, "arrival_mono_ns": 19816655079626}
+{"window": 2, "kind": "pair", "stamp_ns": 1795445370051602877, "depth_stamp_ns": 1795445370051602877, "arrival_mono_ns": 19816655154056}
+{"window": 2, "kind": "rgb", "stamp_ns": 1795445370084977877, "arrival_mono_ns": 19816736561912}
+{"window": 2, "kind": "depth", "stamp_ns": 1795445370084977877, "arrival_mono_ns": 19816740478482}
+{"window": 2, "kind": "pair", "stamp_ns": 1795445370084977877, "depth_stamp_ns": 1795445370084977877, "arrival_mono_ns": 19816740559104}
+{"window": 2, "kind": "rgb", "stamp_ns": 1795445370151505877, "arrival_mono_ns": 19816841942798}
+{"window": 2, "kind": "depth", "stamp_ns": 1795445370151505877, "arrival_mono_ns": 19816846240233}
+{"window": 2, "kind": "pair", "stamp_ns": 1795445370151505877, "depth_stamp_ns": 1795445370151505877, "arrival_mono_ns": 19816846338047}
+{"window": 2, "kind": "rgb", "stamp_ns": 1795445370284987877, "arrival_mono_ns": 19816949014939}
+{"window": 2, "kind": "depth", "stamp_ns": 1795445370284987877, "arrival_mono_ns": 19816953714559}
+{"window": 2, "kind": "pair", "stamp_ns": 1795445370284987877, "depth_stamp_ns": 1795445370284987877, "arrival_mono_ns": 19816953797013}
+{"window": 2, "kind": "rgb", "stamp_ns": 1795445370351485877, "arrival_mono_ns": 19816957196513}
+{"window": 2, "kind": "depth", "stamp_ns": 1795445370351485877, "arrival_mono_ns": 19816961219964}
+{"window": 2, "kind": "pair", "stamp_ns": 1795445370351485877, "depth_stamp_ns": 1795445370351485877, "arrival_mono_ns": 19816961295686}
+{"window": 2, "kind": "rgb", "stamp_ns": 1795445370384974877, "arrival_mono_ns": 19817057855508}
+{"window": 2, "kind": "depth", "stamp_ns": 1795445370384974877, "arrival_mono_ns": 19817061714961}
+{"window": 2, "kind": "pair", "stamp_ns": 1795445370384974877, "depth_stamp_ns": 1795445370384974877, "arrival_mono_ns": 19817061799790}
+{"window": 2, "kind": "rgb", "stamp_ns": 1795445370484984877, "arrival_mono_ns": 19817165796138}
+{"window": 2, "kind": "depth", "stamp_ns": 1795445370484984877, "arrival_mono_ns": 19817170759142}
+{"window": 2, "kind": "pair", "stamp_ns": 1795445370484984877, "depth_stamp_ns": 1795445370484984877, "arrival_mono_ns": 19817170848530}
+{"window": 2, "kind": "rgb", "stamp_ns": 1795445370551505877, "arrival_mono_ns": 19817174171105}
+{"window": 2, "kind": "depth", "stamp_ns": 1795445370551505877, "arrival_mono_ns": 19817177751064}
+{"window": 2, "kind": "pair", "stamp_ns": 1795445370551505877, "depth_stamp_ns": 1795445370551505877, "arrival_mono_ns": 19817177818290}
+{"window": 2, "kind": "rgb", "stamp_ns": 1795445370585007877, "arrival_mono_ns": 19817274894010}
+{"window": 2, "kind": "depth", "stamp_ns": 1795445370585007877, "arrival_mono_ns": 19817278720672}
+{"window": 2, "kind": "pair", "stamp_ns": 1795445370585007877, "depth_stamp_ns": 1795445370585007877, "arrival_mono_ns": 19817278794550}
+{"window": 2, "kind": "rgb", "stamp_ns": 1795445370718354877, "arrival_mono_ns": 19817382145347}
+{"window": 2, "kind": "depth", "stamp_ns": 1795445370718354877, "arrival_mono_ns": 19817386647145}
+{"window": 2, "kind": "pair", "stamp_ns": 1795445370718354877, "depth_stamp_ns": 1795445370718354877, "arrival_mono_ns": 19817386735491}
+{"window": 2, "kind": "rgb", "stamp_ns": 1795445370784972877, "arrival_mono_ns": 19817390060531}
+{"window": 2, "kind": "depth", "stamp_ns": 1795445370784972877, "arrival_mono_ns": 19817393703257}
+{"window": 2, "kind": "pair", "stamp_ns": 1795445370784972877, "depth_stamp_ns": 1795445370784972877, "arrival_mono_ns": 19817393778118}
+{"window": 2, "kind": "rgb", "stamp_ns": 1795445370818350877, "arrival_mono_ns": 19817492583404}
+{"window": 2, "kind": "depth", "stamp_ns": 1795445370818350877, "arrival_mono_ns": 19817496784267}
+{"window": 2, "kind": "pair", "stamp_ns": 1795445370818350877, "depth_stamp_ns": 1795445370818350877, "arrival_mono_ns": 19817496881310}
+{"window": 2, "kind": "rgb", "stamp_ns": 1795445370918349877, "arrival_mono_ns": 19817602823850}
+{"window": 2, "kind": "depth", "stamp_ns": 1795445370918349877, "arrival_mono_ns": 19817607680434}
+{"window": 2, "kind": "pair", "stamp_ns": 1795445370918349877, "depth_stamp_ns": 1795445370918349877, "arrival_mono_ns": 19817607777917}
+{"window": 2, "kind": "rgb", "stamp_ns": 1795445370984849877, "arrival_mono_ns": 19817611465558}
+{"window": 2, "kind": "depth", "stamp_ns": 1795445370984849877, "arrival_mono_ns": 19817615386997}
+{"window": 2, "kind": "pair", "stamp_ns": 1795445370984849877, "depth_stamp_ns": 1795445370984849877, "arrival_mono_ns": 19817615461226}
+{"window": 2, "kind": "rgb", "stamp_ns": 1795445371018381877, "arrival_mono_ns": 19817713367255}
+{"window": 2, "kind": "depth", "stamp_ns": 1795445371018381877, "arrival_mono_ns": 19817717279627}
+{"window": 2, "kind": "pair", "stamp_ns": 1795445371018381877, "depth_stamp_ns": 1795445371018381877, "arrival_mono_ns": 19817717366030}
+{"window": 2, "kind": "rgb", "stamp_ns": 1795445371151724877, "arrival_mono_ns": 19817818688229}
+{"window": 2, "kind": "depth", "stamp_ns": 1795445371151724877, "arrival_mono_ns": 19817823228410}
+{"window": 2, "kind": "pair", "stamp_ns": 1795445371151724877, "depth_stamp_ns": 1795445371151724877, "arrival_mono_ns": 19817823317547}
+{"window": 2, "kind": "rgb", "stamp_ns": 1795445371218348877, "arrival_mono_ns": 19817826998665}
+{"window": 2, "kind": "depth", "stamp_ns": 1795445371218348877, "arrival_mono_ns": 19817831022487}
+{"window": 2, "kind": "pair", "stamp_ns": 1795445371218348877, "depth_stamp_ns": 1795445371218348877, "arrival_mono_ns": 19817831101605}
+{"window": 2, "kind": "rgb", "stamp_ns": 1795445371251729877, "arrival_mono_ns": 19817920347151}
+{"window": 2, "kind": "depth", "stamp_ns": 1795445371251729877, "arrival_mono_ns": 19817924574895}
+{"window": 2, "kind": "pair", "stamp_ns": 1795445371251729877, "depth_stamp_ns": 1795445371251729877, "arrival_mono_ns": 19817924655566}
+{"window": 2, "kind": "rgb", "stamp_ns": 1795445371351732877, "arrival_mono_ns": 19818028458972}
+{"window": 2, "kind": "depth", "stamp_ns": 1795445371351732877, "arrival_mono_ns": 19818032962825}
+{"window": 2, "kind": "pair", "stamp_ns": 1795445371351732877, "depth_stamp_ns": 1795445371351732877, "arrival_mono_ns": 19818033060478}
+{"window": 2, "kind": "rgb", "stamp_ns": 1795445371418352877, "arrival_mono_ns": 19818037177985}
+{"window": 2, "kind": "depth", "stamp_ns": 1795445371418352877, "arrival_mono_ns": 19818041142956}
+{"window": 2, "kind": "pair", "stamp_ns": 1795445371418352877, "depth_stamp_ns": 1795445371418352877, "arrival_mono_ns": 19818041223337}
+{"window": 2, "kind": "rgb", "stamp_ns": 1795445371451722877, "arrival_mono_ns": 19818139684958}
+{"window": 2, "kind": "depth", "stamp_ns": 1795445371451722877, "arrival_mono_ns": 19818143919616}
+{"window": 2, "kind": "pair", "stamp_ns": 1795445371451722877, "depth_stamp_ns": 1795445371451722877, "arrival_mono_ns": 19818144024953}
+{"window": 2, "kind": "rgb", "stamp_ns": 1795445371584852877, "arrival_mono_ns": 19818250738681}
+{"window": 2, "kind": "depth", "stamp_ns": 1795445371584852877, "arrival_mono_ns": 19818254906413}
+{"window": 2, "kind": "pair", "stamp_ns": 1795445371584852877, "depth_stamp_ns": 1795445371584852877, "arrival_mono_ns": 19818254991643}
+{"window": 2, "kind": "rgb", "stamp_ns": 1795445371651729877, "arrival_mono_ns": 19818258548367}
+{"window": 2, "kind": "depth", "stamp_ns": 1795445371651729877, "arrival_mono_ns": 19818262288997}
+{"window": 2, "kind": "pair", "stamp_ns": 1795445371651729877, "depth_stamp_ns": 1795445371651729877, "arrival_mono_ns": 19818262362064}
+{"window": 2, "kind": "rgb", "stamp_ns": 1795445371684979877, "arrival_mono_ns": 19818361659394}
+{"window": 2, "kind": "depth", "stamp_ns": 1795445371684979877, "arrival_mono_ns": 19818365531641}
+{"window": 2, "kind": "pair", "stamp_ns": 1795445371684979877, "depth_stamp_ns": 1795445371684979877, "arrival_mono_ns": 19818365613054}
+{"window": 2, "kind": "rgb", "stamp_ns": 1795445371785107877, "arrival_mono_ns": 19818470955999}
+{"window": 2, "kind": "depth", "stamp_ns": 1795445371785107877, "arrival_mono_ns": 19818476106034}
+{"window": 2, "kind": "pair", "stamp_ns": 1795445371785107877, "depth_stamp_ns": 1795445371785107877, "arrival_mono_ns": 19818476195081}
+{"window": 2, "kind": "rgb", "stamp_ns": 1795445371851730877, "arrival_mono_ns": 19818479862254}
+{"window": 2, "kind": "depth", "stamp_ns": 1795445371851730877, "arrival_mono_ns": 19818483546267}
+{"window": 2, "kind": "pair", "stamp_ns": 1795445371851730877, "depth_stamp_ns": 1795445371851730877, "arrival_mono_ns": 19818483617381}
+{"window": 2, "kind": "rgb", "stamp_ns": 1795445371885099877, "arrival_mono_ns": 19818581965078}
+{"window": 2, "kind": "depth", "stamp_ns": 1795445371885099877, "arrival_mono_ns": 19818585823990}
+{"window": 2, "kind": "pair", "stamp_ns": 1795445371885099877, "depth_stamp_ns": 1795445371885099877, "arrival_mono_ns": 19818585897007}
+{"window": 2, "kind": "rgb", "stamp_ns": 1795445372018226877, "arrival_mono_ns": 19818691213734}
+{"window": 2, "kind": "depth", "stamp_ns": 1795445372018226877, "arrival_mono_ns": 19818695645210}
+{"window": 2, "kind": "pair", "stamp_ns": 1795445372018226877, "depth_stamp_ns": 1795445372018226877, "arrival_mono_ns": 19818695732023}
+{"window": 2, "kind": "rgb", "stamp_ns": 1795445372085098877, "arrival_mono_ns": 19818699025013}
+{"window": 2, "kind": "depth", "stamp_ns": 1795445372085098877, "arrival_mono_ns": 19818702784618}
+{"window": 2, "kind": "pair", "stamp_ns": 1795445372085098877, "depth_stamp_ns": 1795445372085098877, "arrival_mono_ns": 19818702863426}
+{"window": 2, "kind": "rgb", "stamp_ns": 1795445372118232877, "arrival_mono_ns": 19818802562680}
+{"window": 2, "kind": "depth", "stamp_ns": 1795445372118232877, "arrival_mono_ns": 19818806469482}
+{"window": 2, "kind": "pair", "stamp_ns": 1795445372118232877, "depth_stamp_ns": 1795445372118232877, "arrival_mono_ns": 19818806548190}
+{"window": 2, "kind": "rgb", "stamp_ns": 1795445372218226877, "arrival_mono_ns": 19818914076246}
+{"window": 2, "kind": "depth", "stamp_ns": 1795445372218226877, "arrival_mono_ns": 19818919003894}
+{"window": 2, "kind": "pair", "stamp_ns": 1795445372218226877, "depth_stamp_ns": 1795445372218226877, "arrival_mono_ns": 19818919096989}
+{"window": 2, "kind": "rgb", "stamp_ns": 1795445372318230877, "arrival_mono_ns": 19818922422760}
+{"window": 2, "kind": "depth", "stamp_ns": 1795445372318230877, "arrival_mono_ns": 19818926037965}
+{"window": 2, "kind": "pair", "stamp_ns": 1795445372318230877, "depth_stamp_ns": 1795445372318230877, "arrival_mono_ns": 19818926116853}
+{"window": 2, "kind": "rgb", "stamp_ns": 1795445372351729877, "arrival_mono_ns": 19819029785727}
+{"window": 2, "kind": "depth", "stamp_ns": 1795445372351729877, "arrival_mono_ns": 19819033701696}
+{"window": 2, "kind": "pair", "stamp_ns": 1795445372351729877, "depth_stamp_ns": 1795445372351729877, "arrival_mono_ns": 19819033781646}
+{"window": 2, "kind": "rgb", "stamp_ns": 1795445372451730877, "arrival_mono_ns": 19819138314010}
+{"window": 2, "kind": "depth", "stamp_ns": 1795445372451730877, "arrival_mono_ns": 19819142810579}
+{"window": 2, "kind": "pair", "stamp_ns": 1795445372451730877, "depth_stamp_ns": 1795445372451730877, "arrival_mono_ns": 19819142901950}
+{"window": 2, "kind": "rgb", "stamp_ns": 1795445372518382877, "arrival_mono_ns": 19819146637551}
+{"window": 2, "kind": "depth", "stamp_ns": 1795445372518382877, "arrival_mono_ns": 19819150610206}
+{"window": 2, "kind": "pair", "stamp_ns": 1795445372518382877, "depth_stamp_ns": 1795445372518382877, "arrival_mono_ns": 19819150716836}
+{"window": 2, "kind": "rgb", "stamp_ns": 1795445372551635877, "arrival_mono_ns": 19819251381843}
+{"window": 2, "kind": "depth", "stamp_ns": 1795445372551635877, "arrival_mono_ns": 19819255100602}
+{"window": 2, "kind": "pair", "stamp_ns": 1795445372551635877, "depth_stamp_ns": 1795445372551635877, "arrival_mono_ns": 19819255187144}
+{"window": 2, "kind": "rgb", "stamp_ns": 1795445372685104877, "arrival_mono_ns": 19819363337749}
+{"window": 2, "kind": "depth", "stamp_ns": 1795445372685104877, "arrival_mono_ns": 19819367781248}
+{"window": 2, "kind": "pair", "stamp_ns": 1795445372685104877, "depth_stamp_ns": 1795445372685104877, "arrival_mono_ns": 19819367914618}
+{"window": 2, "kind": "rgb", "stamp_ns": 1795445372751607877, "arrival_mono_ns": 19819371389249}
+{"window": 2, "kind": "depth", "stamp_ns": 1795445372751607877, "arrival_mono_ns": 19819375481319}
+{"window": 2, "kind": "pair", "stamp_ns": 1795445372751607877, "depth_stamp_ns": 1795445372751607877, "arrival_mono_ns": 19819375579693}
+{"window": 2, "kind": "rgb", "stamp_ns": 1795445372785108877, "arrival_mono_ns": 19819476176231}
+{"window": 2, "kind": "depth", "stamp_ns": 1795445372785108877, "arrival_mono_ns": 19819480391702}
+{"window": 2, "kind": "pair", "stamp_ns": 1795445372785108877, "depth_stamp_ns": 1795445372785108877, "arrival_mono_ns": 19819480485047}
+{"window": 3, "kind": "rgb", "stamp_ns": 1795445372918492877, "arrival_mono_ns": 19819587015772}
+{"window": 3, "kind": "depth", "stamp_ns": 1795445372918492877, "arrival_mono_ns": 19819591627517}
+{"window": 3, "kind": "pair", "stamp_ns": 1795445372918492877, "depth_stamp_ns": 1795445372918492877, "arrival_mono_ns": 19819591717686}
+{"window": 3, "kind": "rgb", "stamp_ns": 1795445372985136877, "arrival_mono_ns": 19819595136011}
+{"window": 3, "kind": "depth", "stamp_ns": 1795445372985136877, "arrival_mono_ns": 19819598800529}
+{"window": 3, "kind": "pair", "stamp_ns": 1795445372985136877, "depth_stamp_ns": 1795445372985136877, "arrival_mono_ns": 19819598870430}
+{"window": 3, "kind": "rgb", "stamp_ns": 1795445373018504877, "arrival_mono_ns": 19819700762629}
+{"window": 3, "kind": "depth", "stamp_ns": 1795445373018504877, "arrival_mono_ns": 19819704948034}
+{"window": 3, "kind": "pair", "stamp_ns": 1795445373018504877, "depth_stamp_ns": 1795445373018504877, "arrival_mono_ns": 19819705039526}
+{"window": 3, "kind": "rgb", "stamp_ns": 1795445373118481877, "arrival_mono_ns": 19819810930420}
+{"window": 3, "kind": "depth", "stamp_ns": 1795445373118481877, "arrival_mono_ns": 19819816132422}
+{"window": 3, "kind": "pair", "stamp_ns": 1795445373118481877, "depth_stamp_ns": 1795445373118481877, "arrival_mono_ns": 19819816245595}
+{"window": 3, "kind": "rgb", "stamp_ns": 1795445373218498877, "arrival_mono_ns": 19819820831451}
+{"window": 3, "kind": "depth", "stamp_ns": 1795445373218498877, "arrival_mono_ns": 19819825177196}
+{"window": 3, "kind": "pair", "stamp_ns": 1795445373218498877, "depth_stamp_ns": 1795445373218498877, "arrival_mono_ns": 19819825263378}
+{"window": 3, "kind": "rgb", "stamp_ns": 1795445373251613877, "arrival_mono_ns": 19819925723360}
+{"window": 3, "kind": "depth", "stamp_ns": 1795445373251613877, "arrival_mono_ns": 19819929667101}
+{"window": 3, "kind": "pair", "stamp_ns": 1795445373251613877, "depth_stamp_ns": 1795445373251613877, "arrival_mono_ns": 19819929742804}
+{"window": 3, "kind": "rgb", "stamp_ns": 1795445373351753877, "arrival_mono_ns": 19820035786254}
+{"window": 3, "kind": "depth", "stamp_ns": 1795445373351753877, "arrival_mono_ns": 19820040416243}
+{"window": 3, "kind": "pair", "stamp_ns": 1795445373351753877, "depth_stamp_ns": 1795445373351753877, "arrival_mono_ns": 19820040504228}
+{"window": 3, "kind": "rgb", "stamp_ns": 1795445373418509877, "arrival_mono_ns": 19820044079868}
+{"window": 3, "kind": "depth", "stamp_ns": 1795445373418509877, "arrival_mono_ns": 19820047923522}
+{"window": 3, "kind": "pair", "stamp_ns": 1795445373418509877, "depth_stamp_ns": 1795445373418509877, "arrival_mono_ns": 19820048023499}
+{"window": 3, "kind": "rgb", "stamp_ns": 1795445373451889877, "arrival_mono_ns": 19820150265035}
+{"window": 3, "kind": "depth", "stamp_ns": 1795445373451889877, "arrival_mono_ns": 19820154051090}
+{"window": 3, "kind": "pair", "stamp_ns": 1795445373451889877, "depth_stamp_ns": 1795445373451889877, "arrival_mono_ns": 19820154125940}
+{"window": 3, "kind": "rgb", "stamp_ns": 1795445373584990877, "arrival_mono_ns": 19820263542391}
+{"window": 3, "kind": "depth", "stamp_ns": 1795445373584990877, "arrival_mono_ns": 19820267890801}
+{"window": 3, "kind": "pair", "stamp_ns": 1795445373584990877, "depth_stamp_ns": 1795445373584990877, "arrival_mono_ns": 19820268025885}
+{"window": 3, "kind": "rgb", "stamp_ns": 1795445373651859877, "arrival_mono_ns": 19820271622505}
+{"window": 3, "kind": "depth", "stamp_ns": 1795445373651859877, "arrival_mono_ns": 19820275404082}
+{"window": 3, "kind": "pair", "stamp_ns": 1795445373651859877, "depth_stamp_ns": 1795445373651859877, "arrival_mono_ns": 19820275479353}
+{"window": 3, "kind": "rgb", "stamp_ns": 1795445373684971877, "arrival_mono_ns": 19820378562057}
+{"window": 3, "kind": "depth", "stamp_ns": 1795445373684971877, "arrival_mono_ns": 19820382587952}
+{"window": 3, "kind": "pair", "stamp_ns": 1795445373684971877, "depth_stamp_ns": 1795445373684971877, "arrival_mono_ns": 19820382679584}
+{"window": 3, "kind": "rgb", "stamp_ns": 1795445373818483877, "arrival_mono_ns": 19820465959655}
+{"window": 3, "kind": "depth", "stamp_ns": 1795445373818483877, "arrival_mono_ns": 19820470614290}
+{"window": 3, "kind": "pair", "stamp_ns": 1795445373818483877, "depth_stamp_ns": 1795445373818483877, "arrival_mono_ns": 19820470701073}
+{"window": 3, "kind": "rgb", "stamp_ns": 1795445373851853877, "arrival_mono_ns": 19820474208806}
+{"window": 3, "kind": "depth", "stamp_ns": 1795445373851853877, "arrival_mono_ns": 19820478394591}
+{"window": 3, "kind": "pair", "stamp_ns": 1795445373851853877, "depth_stamp_ns": 1795445373851853877, "arrival_mono_ns": 19820478501742}
+{"window": 3, "kind": "rgb", "stamp_ns": 1795445373884974877, "arrival_mono_ns": 19820579344613}
+{"window": 3, "kind": "depth", "stamp_ns": 1795445373884974877, "arrival_mono_ns": 19820583179750}
+{"window": 3, "kind": "pair", "stamp_ns": 1795445373884974877, "depth_stamp_ns": 1795445373884974877, "arrival_mono_ns": 19820583257826}
+{"window": 3, "kind": "rgb", "stamp_ns": 1795445374018508877, "arrival_mono_ns": 19820693471734}
+{"window": 3, "kind": "depth", "stamp_ns": 1795445374018508877, "arrival_mono_ns": 19820698004110}
+{"window": 3, "kind": "pair", "stamp_ns": 1795445374018508877, "depth_stamp_ns": 1795445374018508877, "arrival_mono_ns": 19820698099719}
+{"window": 3, "kind": "rgb", "stamp_ns": 1795445374085134877, "arrival_mono_ns": 19820701839447}
+{"window": 3, "kind": "depth", "stamp_ns": 1795445374085134877, "arrival_mono_ns": 19820705692629}
+{"window": 3, "kind": "pair", "stamp_ns": 1795445374085134877, "depth_stamp_ns": 1795445374085134877, "arrival_mono_ns": 19820705766968}
+{"window": 3, "kind": "rgb", "stamp_ns": 1795445374118382877, "arrival_mono_ns": 19820808338443}
+{"window": 3, "kind": "depth", "stamp_ns": 1795445374118382877, "arrival_mono_ns": 19820812617413}
+{"window": 3, "kind": "pair", "stamp_ns": 1795445374118382877, "depth_stamp_ns": 1795445374118382877, "arrival_mono_ns": 19820812718934}
+{"window": 3, "kind": "rgb", "stamp_ns": 1795445374251904877, "arrival_mono_ns": 19820922725401}
+{"window": 3, "kind": "depth", "stamp_ns": 1795445374251904877, "arrival_mono_ns": 19820927092647}
+{"window": 3, "kind": "pair", "stamp_ns": 1795445374251904877, "depth_stamp_ns": 1795445374251904877, "arrival_mono_ns": 19820927174651}
+{"window": 3, "kind": "rgb", "stamp_ns": 1795445374318386877, "arrival_mono_ns": 19820930462181}
+{"window": 3, "kind": "depth", "stamp_ns": 1795445374318386877, "arrival_mono_ns": 19820934484500}
+{"window": 3, "kind": "pair", "stamp_ns": 1795445374318386877, "depth_stamp_ns": 1795445374318386877, "arrival_mono_ns": 19820934594737}
+{"window": 3, "kind": "rgb", "stamp_ns": 1795445374351885877, "arrival_mono_ns": 19821035953536}
+{"window": 3, "kind": "depth", "stamp_ns": 1795445374351885877, "arrival_mono_ns": 19821040040616}
+{"window": 3, "kind": "pair", "stamp_ns": 1795445374351885877, "depth_stamp_ns": 1795445374351885877, "arrival_mono_ns": 19821040119855}
+{"window": 3, "kind": "rgb", "stamp_ns": 1795445374451869877, "arrival_mono_ns": 19821153048466}
+{"window": 3, "kind": "depth", "stamp_ns": 1795445374451869877, "arrival_mono_ns": 19821157352313}
+{"window": 3, "kind": "pair", "stamp_ns": 1795445374451869877, "depth_stamp_ns": 1795445374451869877, "arrival_mono_ns": 19821157467740}
+{"window": 3, "kind": "rgb", "stamp_ns": 1795445374551858877, "arrival_mono_ns": 19821160854536}
+{"window": 3, "kind": "depth", "stamp_ns": 1795445374551858877, "arrival_mono_ns": 19821164725410}
+{"window": 3, "kind": "pair", "stamp_ns": 1795445374551858877, "depth_stamp_ns": 1795445374551858877, "arrival_mono_ns": 19821164814848}
+{"window": 3, "kind": "rgb", "stamp_ns": 1795445374585244877, "arrival_mono_ns": 19821269129715}
+{"window": 3, "kind": "depth", "stamp_ns": 1795445374585244877, "arrival_mono_ns": 19821273052947}
+{"window": 3, "kind": "pair", "stamp_ns": 1795445374585244877, "depth_stamp_ns": 1795445374585244877, "arrival_mono_ns": 19821273134611}
+{"window": 3, "kind": "rgb", "stamp_ns": 1795445374685241877, "arrival_mono_ns": 19821384106901}
+{"window": 3, "kind": "depth", "stamp_ns": 1795445374685241877, "arrival_mono_ns": 19821388340296}
+{"window": 3, "kind": "pair", "stamp_ns": 1795445374685241877, "depth_stamp_ns": 1795445374685241877, "arrival_mono_ns": 19821388424925}
+{"window": 3, "kind": "rgb", "stamp_ns": 1795445374785243877, "arrival_mono_ns": 19821391701504}
+{"window": 3, "kind": "depth", "stamp_ns": 1795445374785243877, "arrival_mono_ns": 19821395405185}
+{"window": 3, "kind": "pair", "stamp_ns": 1795445374785243877, "depth_stamp_ns": 1795445374785243877, "arrival_mono_ns": 19821395484914}
+{"window": 3, "kind": "rgb", "stamp_ns": 1795445374818382877, "arrival_mono_ns": 19821498879934}
+{"window": 3, "kind": "depth", "stamp_ns": 1795445374818382877, "arrival_mono_ns": 19821502835608}
+{"window": 3, "kind": "pair", "stamp_ns": 1795445374818382877, "depth_stamp_ns": 1795445374818382877, "arrival_mono_ns": 19821502919756}
+{"window": 3, "kind": "rgb", "stamp_ns": 1795445374918484877, "arrival_mono_ns": 19821608383989}
+{"window": 3, "kind": "depth", "stamp_ns": 1795445374918484877, "arrival_mono_ns": 19821612668761}
+{"window": 3, "kind": "pair", "stamp_ns": 1795445374918484877, "depth_stamp_ns": 1795445374918484877, "arrival_mono_ns": 19821612763939}
+{"window": 3, "kind": "rgb", "stamp_ns": 1795445375018611877, "arrival_mono_ns": 19821616411835}
+{"window": 3, "kind": "depth", "stamp_ns": 1795445375018611877, "arrival_mono_ns": 19821620205896}
+{"window": 3, "kind": "pair", "stamp_ns": 1795445375018611877, "depth_stamp_ns": 1795445375018611877, "arrival_mono_ns": 19821620282299}
+{"window": 3, "kind": "rgb", "stamp_ns": 1795445375051770877, "arrival_mono_ns": 19821726505266}
+{"window": 3, "kind": "depth", "stamp_ns": 1795445375051770877, "arrival_mono_ns": 19821730231059}
+{"window": 3, "kind": "pair", "stamp_ns": 1795445375051770877, "depth_stamp_ns": 1795445375051770877, "arrival_mono_ns": 19821730301521}
+{"window": 3, "kind": "rgb", "stamp_ns": 1795445375151736877, "arrival_mono_ns": 19821840203403}
+{"window": 3, "kind": "depth", "stamp_ns": 1795445375151736877, "arrival_mono_ns": 19821844439142}
+{"window": 3, "kind": "pair", "stamp_ns": 1795445375151736877, "depth_stamp_ns": 1795445375151736877, "arrival_mono_ns": 19821844528700}
+{"window": 3, "kind": "rgb", "stamp_ns": 1795445375251733877, "arrival_mono_ns": 19821848035261}
+{"window": 3, "kind": "depth", "stamp_ns": 1795445375251733877, "arrival_mono_ns": 19821851795968}
+{"window": 3, "kind": "pair", "stamp_ns": 1795445375251733877, "depth_stamp_ns": 1795445375251733877, "arrival_mono_ns": 19821851865188}
+{"window": 3, "kind": "rgb", "stamp_ns": 1795445375285241877, "arrival_mono_ns": 19821956935983}
+{"window": 3, "kind": "depth", "stamp_ns": 1795445375285241877, "arrival_mono_ns": 19821960671534}
+{"window": 3, "kind": "pair", "stamp_ns": 1795445375285241877, "depth_stamp_ns": 1795445375285241877, "arrival_mono_ns": 19821960743289}
+{"window": 3, "kind": "rgb", "stamp_ns": 1795445375385267877, "arrival_mono_ns": 19822047368828}
+{"window": 3, "kind": "depth", "stamp_ns": 1795445375385267877, "arrival_mono_ns": 19822051881066}
+{"window": 3, "kind": "pair", "stamp_ns": 1795445375385267877, "depth_stamp_ns": 1795445375385267877, "arrival_mono_ns": 19822051968200}
+{"window": 3, "kind": "rgb", "stamp_ns": 1795445375451768877, "arrival_mono_ns": 19822055329999}
+{"window": 3, "kind": "depth", "stamp_ns": 1795445375451768877, "arrival_mono_ns": 19822059194481}
+{"window": 3, "kind": "pair", "stamp_ns": 1795445375451768877, "depth_stamp_ns": 1795445375451768877, "arrival_mono_ns": 19822059264042}
+{"window": 3, "kind": "rgb", "stamp_ns": 1795445375485236877, "arrival_mono_ns": 19822166277473}
+{"window": 3, "kind": "depth", "stamp_ns": 1795445375485236877, "arrival_mono_ns": 19822170562244}
+{"window": 3, "kind": "pair", "stamp_ns": 1795445375485236877, "depth_stamp_ns": 1795445375485236877, "arrival_mono_ns": 19822170652804}
+{"window": 3, "kind": "rgb", "stamp_ns": 1795445375585237877, "arrival_mono_ns": 19822280505083}
+{"window": 3, "kind": "depth", "stamp_ns": 1795445375585237877, "arrival_mono_ns": 19822285043009}
+{"window": 3, "kind": "pair", "stamp_ns": 1795445375585237877, "depth_stamp_ns": 1795445375585237877, "arrival_mono_ns": 19822285149729}
+{"window": 3, "kind": "rgb", "stamp_ns": 1795445375685139877, "arrival_mono_ns": 19822288836678}
+{"window": 3, "kind": "depth", "stamp_ns": 1795445375685139877, "arrival_mono_ns": 19822292830163}
+{"window": 3, "kind": "pair", "stamp_ns": 1795445375685139877, "depth_stamp_ns": 1795445375685139877, "arrival_mono_ns": 19822292906376}
+{"window": 3, "kind": "rgb", "stamp_ns": 1795445375718646877, "arrival_mono_ns": 19822399294083}
+{"window": 3, "kind": "depth", "stamp_ns": 1795445375718646877, "arrival_mono_ns": 19822403192920}
+{"window": 3, "kind": "pair", "stamp_ns": 1795445375718646877, "depth_stamp_ns": 1795445375718646877, "arrival_mono_ns": 19822403277438}
+{"window": 3, "kind": "rgb", "stamp_ns": 1795445375818637877, "arrival_mono_ns": 19822514196118}
+{"window": 3, "kind": "depth", "stamp_ns": 1795445375818637877, "arrival_mono_ns": 19822518491309}
+{"window": 3, "kind": "pair", "stamp_ns": 1795445375818637877, "depth_stamp_ns": 1795445375818637877, "arrival_mono_ns": 19822518575187}
+{"window": 3, "kind": "rgb", "stamp_ns": 1795445375918608877, "arrival_mono_ns": 19822521899505}
+{"window": 3, "kind": "depth", "stamp_ns": 1795445375918608877, "arrival_mono_ns": 19822525537252}
+{"window": 3, "kind": "pair", "stamp_ns": 1795445375918608877, "depth_stamp_ns": 1795445375918608877, "arrival_mono_ns": 19822525611201}
+{"window": 3, "kind": "rgb", "stamp_ns": 1795445375951988877, "arrival_mono_ns": 19822635819999}
+{"window": 3, "kind": "depth", "stamp_ns": 1795445375951988877, "arrival_mono_ns": 19822639684822}
+{"window": 3, "kind": "pair", "stamp_ns": 1795445375951988877, "depth_stamp_ns": 1795445375951988877, "arrival_mono_ns": 19822639766616}
+{"window": 3, "kind": "rgb", "stamp_ns": 1795445376051986877, "arrival_mono_ns": 19822752513637}
+{"window": 3, "kind": "depth", "stamp_ns": 1795445376051986877, "arrival_mono_ns": 19822756768682}
+{"window": 3, "kind": "pair", "stamp_ns": 1795445376051986877, "depth_stamp_ns": 1795445376051986877, "arrival_mono_ns": 19822756855355}
+{"window": 3, "kind": "rgb", "stamp_ns": 1795445376151991877, "arrival_mono_ns": 19822760419554}
+{"window": 3, "kind": "depth", "stamp_ns": 1795445376151991877, "arrival_mono_ns": 19822764473522}
+{"window": 3, "kind": "pair", "stamp_ns": 1795445376151991877, "depth_stamp_ns": 1795445376151991877, "arrival_mono_ns": 19822764547531}
+{"window": 3, "kind": "rgb", "stamp_ns": 1795445376185116877, "arrival_mono_ns": 19822871727645}
+{"window": 3, "kind": "depth", "stamp_ns": 1795445376185116877, "arrival_mono_ns": 19822875717092}
+{"window": 3, "kind": "pair", "stamp_ns": 1795445376185116877, "depth_stamp_ns": 1795445376185116877, "arrival_mono_ns": 19822875793075}
+{"window": 3, "kind": "rgb", "stamp_ns": 1795445376285118877, "arrival_mono_ns": 19822990025193}
+{"window": 3, "kind": "depth", "stamp_ns": 1795445376285118877, "arrival_mono_ns": 19822994342074}
+{"window": 3, "kind": "pair", "stamp_ns": 1795445376285118877, "depth_stamp_ns": 1795445376285118877, "arrival_mono_ns": 19822994453985}
+{"window": 3, "kind": "rgb", "stamp_ns": 1795445376385111877, "arrival_mono_ns": 19822997905352}
+{"window": 3, "kind": "depth", "stamp_ns": 1795445376385111877, "arrival_mono_ns": 19823001947488}
+{"window": 3, "kind": "pair", "stamp_ns": 1795445376385111877, "depth_stamp_ns": 1795445376385111877, "arrival_mono_ns": 19823002058276}
+{"window": 3, "kind": "rgb", "stamp_ns": 1795445376418636877, "arrival_mono_ns": 19823107824897}
+{"window": 3, "kind": "depth", "stamp_ns": 1795445376418636877, "arrival_mono_ns": 19823111944538}
+{"window": 3, "kind": "pair", "stamp_ns": 1795445376418636877, "depth_stamp_ns": 1795445376418636877, "arrival_mono_ns": 19823112047581}
+{"window": 3, "kind": "rgb", "stamp_ns": 1795445376551993877, "arrival_mono_ns": 19823227773012}
+{"window": 3, "kind": "depth", "stamp_ns": 1795445376551993877, "arrival_mono_ns": 19823232159454}
+{"window": 3, "kind": "pair", "stamp_ns": 1795445376551993877, "depth_stamp_ns": 1795445376551993877, "arrival_mono_ns": 19823232243693}
+{"window": 3, "kind": "rgb", "stamp_ns": 1795445376618513877, "arrival_mono_ns": 19823235884455}
+{"window": 3, "kind": "depth", "stamp_ns": 1795445376618513877, "arrival_mono_ns": 19823239913837}
+{"window": 3, "kind": "pair", "stamp_ns": 1795445376618513877, "depth_stamp_ns": 1795445376618513877, "arrival_mono_ns": 19823239989529}
+{"window": 3, "kind": "rgb", "stamp_ns": 1795445376652116877, "arrival_mono_ns": 19823345660541}
+{"window": 3, "kind": "depth", "stamp_ns": 1795445376652116877, "arrival_mono_ns": 19823349821370}
+{"window": 3, "kind": "pair", "stamp_ns": 1795445376652116877, "depth_stamp_ns": 1795445376652116877, "arrival_mono_ns": 19823349913202}
+{"window": 3, "kind": "rgb", "stamp_ns": 1795445376785387877, "arrival_mono_ns": 19823465991045}
+{"window": 3, "kind": "depth", "stamp_ns": 1795445376785387877, "arrival_mono_ns": 19823471068082}
+{"window": 3, "kind": "pair", "stamp_ns": 1795445376785387877, "depth_stamp_ns": 1795445376785387877, "arrival_mono_ns": 19823471203637}
+{"window": 3, "kind": "rgb", "stamp_ns": 1795445376851997877, "arrival_mono_ns": 19823474924370}
+{"window": 3, "kind": "depth", "stamp_ns": 1795445376851997877, "arrival_mono_ns": 19823478995590}
+{"window": 3, "kind": "pair", "stamp_ns": 1795445376851997877, "depth_stamp_ns": 1795445376851997877, "arrival_mono_ns": 19823479076792}
+{"window": 3, "kind": "rgb", "stamp_ns": 1795445376885355877, "arrival_mono_ns": 19823585604222}
+{"window": 3, "kind": "depth", "stamp_ns": 1795445376885355877, "arrival_mono_ns": 19823589468313}
+{"window": 3, "kind": "pair", "stamp_ns": 1795445376885355877, "depth_stamp_ns": 1795445376885355877, "arrival_mono_ns": 19823589540759}
+{"window": 3, "kind": "rgb", "stamp_ns": 1795445377085371877, "arrival_mono_ns": 19823710648361}
+{"window": 3, "kind": "depth", "stamp_ns": 1795445377085371877, "arrival_mono_ns": 19823714464313}
+{"window": 3, "kind": "pair", "stamp_ns": 1795445377085371877, "depth_stamp_ns": 1795445377085371877, "arrival_mono_ns": 19823714538161}
+{"window": 3, "kind": "rgb", "stamp_ns": 1795445377118522877, "arrival_mono_ns": 19823824177340}
+{"window": 3, "kind": "depth", "stamp_ns": 1795445377118522877, "arrival_mono_ns": 19823827928530}
+{"window": 3, "kind": "pair", "stamp_ns": 1795445377118522877, "depth_stamp_ns": 1795445377118522877, "arrival_mono_ns": 19823827998422}
+{"window": 3, "kind": "rgb", "stamp_ns": 1795445377251893877, "arrival_mono_ns": 19823944140915}
+{"window": 3, "kind": "depth", "stamp_ns": 1795445377251893877, "arrival_mono_ns": 19823948656960}
+{"window": 3, "kind": "pair", "stamp_ns": 1795445377251893877, "depth_stamp_ns": 1795445377251893877, "arrival_mono_ns": 19823948767889}
+{"window": 3, "kind": "rgb", "stamp_ns": 1795445377351894877, "arrival_mono_ns": 19823952353057}
+{"window": 3, "kind": "depth", "stamp_ns": 1795445377351894877, "arrival_mono_ns": 19823956362622}
+{"window": 3, "kind": "pair", "stamp_ns": 1795445377351894877, "depth_stamp_ns": 1795445377351894877, "arrival_mono_ns": 19823956439556}
+{"window": 3, "kind": "rgb", "stamp_ns": 1795445377385399877, "arrival_mono_ns": 19824065062478}
+{"window": 3, "kind": "depth", "stamp_ns": 1795445377385399877, "arrival_mono_ns": 19824069107129}
+{"window": 3, "kind": "pair", "stamp_ns": 1795445377385399877, "depth_stamp_ns": 1795445377385399877, "arrival_mono_ns": 19824069214881}
+{"window": 3, "kind": "rgb", "stamp_ns": 1795445377485368877, "arrival_mono_ns": 19824183368813}
+{"window": 3, "kind": "depth", "stamp_ns": 1795445377485368877, "arrival_mono_ns": 19824187710290}
+{"window": 3, "kind": "pair", "stamp_ns": 1795445377485368877, "depth_stamp_ns": 1795445377485368877, "arrival_mono_ns": 19824187793637}
+{"window": 3, "kind": "rgb", "stamp_ns": 1795445377585393877, "arrival_mono_ns": 19824191279609}
+{"window": 3, "kind": "depth", "stamp_ns": 1795445377585393877, "arrival_mono_ns": 19824194979483}
+{"window": 3, "kind": "pair", "stamp_ns": 1795445377585393877, "depth_stamp_ns": 1795445377585393877, "arrival_mono_ns": 19824195055595}
+{"window": 3, "kind": "rgb", "stamp_ns": 1795445377618732877, "arrival_mono_ns": 19824301509046}
+{"window": 3, "kind": "depth", "stamp_ns": 1795445377618732877, "arrival_mono_ns": 19824305390881}
+{"window": 3, "kind": "pair", "stamp_ns": 1795445377618732877, "depth_stamp_ns": 1795445377618732877, "arrival_mono_ns": 19824305465852}
+{"window": 3, "kind": "rgb", "stamp_ns": 1795445377718753877, "arrival_mono_ns": 19824420847508}
+{"window": 3, "kind": "depth", "stamp_ns": 1795445377718753877, "arrival_mono_ns": 19824425567987}
+{"window": 3, "kind": "pair", "stamp_ns": 1795445377718753877, "depth_stamp_ns": 1795445377718753877, "arrival_mono_ns": 19824425658867}
+{"window": 3, "kind": "rgb", "stamp_ns": 1795445377818765877, "arrival_mono_ns": 19824429233365}
+{"window": 3, "kind": "depth", "stamp_ns": 1795445377818765877, "arrival_mono_ns": 19824433142281}
+{"window": 3, "kind": "pair", "stamp_ns": 1795445377818765877, "depth_stamp_ns": 1795445377818765877, "arrival_mono_ns": 19824433214807}
+{"window": 3, "kind": "rgb", "stamp_ns": 1795445377885253877, "arrival_mono_ns": 19824541298718}
+{"window": 3, "kind": "depth", "stamp_ns": 1795445377885253877, "arrival_mono_ns": 19824545090243}
+{"window": 3, "kind": "pair", "stamp_ns": 1795445377885253877, "depth_stamp_ns": 1795445377885253877, "arrival_mono_ns": 19824545162880}
+{"window": 3, "kind": "rgb", "stamp_ns": 1795445377985360877, "arrival_mono_ns": 19824661944012}
+{"window": 3, "kind": "depth", "stamp_ns": 1795445377985360877, "arrival_mono_ns": 19824666307651}
+{"window": 3, "kind": "pair", "stamp_ns": 1795445377985360877, "depth_stamp_ns": 1795445377985360877, "arrival_mono_ns": 19824666400265}
+{"window": 3, "kind": "rgb", "stamp_ns": 1795445378051989877, "arrival_mono_ns": 19824670047370}
+{"window": 3, "kind": "depth", "stamp_ns": 1795445378051989877, "arrival_mono_ns": 19824673893107}
+{"window": 3, "kind": "pair", "stamp_ns": 1795445378051989877, "depth_stamp_ns": 1795445378051989877, "arrival_mono_ns": 19824673973728}
+{"window": 3, "kind": "rgb", "stamp_ns": 1795445378085242877, "arrival_mono_ns": 19824778951129}
+{"window": 3, "kind": "depth", "stamp_ns": 1795445378085242877, "arrival_mono_ns": 19824782730932}
+{"window": 3, "kind": "pair", "stamp_ns": 1795445378085242877, "depth_stamp_ns": 1795445378085242877, "arrival_mono_ns": 19824782802417}
+{"window": 3, "kind": "rgb", "stamp_ns": 1795445378218755877, "arrival_mono_ns": 19824900538702}
+{"window": 3, "kind": "depth", "stamp_ns": 1795445378218755877, "arrival_mono_ns": 19824905401087}
+{"window": 3, "kind": "pair", "stamp_ns": 1795445378218755877, "depth_stamp_ns": 1795445378218755877, "arrival_mono_ns": 19824905508418}
+{"window": 3, "kind": "rgb", "stamp_ns": 1795445378285231877, "arrival_mono_ns": 19824909012545}
+{"window": 3, "kind": "depth", "stamp_ns": 1795445378285231877, "arrival_mono_ns": 19824912720012}
+{"window": 3, "kind": "pair", "stamp_ns": 1795445378285231877, "depth_stamp_ns": 1795445378285231877, "arrival_mono_ns": 19824912796416}
+{"window": 3, "kind": "rgb", "stamp_ns": 1795445378318743877, "arrival_mono_ns": 19825021192292}
+{"window": 3, "kind": "depth", "stamp_ns": 1795445378318743877, "arrival_mono_ns": 19825025021047}
+{"window": 3, "kind": "pair", "stamp_ns": 1795445378318743877, "depth_stamp_ns": 1795445378318743877, "arrival_mono_ns": 19825025088704}
+{"window": 3, "kind": "rgb", "stamp_ns": 1795445378452117877, "arrival_mono_ns": 19825116426658}
+{"window": 3, "kind": "depth", "stamp_ns": 1795445378452117877, "arrival_mono_ns": 19825121347082}
+{"window": 3, "kind": "pair", "stamp_ns": 1795445378452117877, "depth_stamp_ns": 1795445378452117877, "arrival_mono_ns": 19825121430619}
+{"window": 3, "kind": "rgb", "stamp_ns": 1795445378518736877, "arrival_mono_ns": 19825124870013}
+{"window": 3, "kind": "depth", "stamp_ns": 1795445378518736877, "arrival_mono_ns": 19825128607618}
+{"window": 3, "kind": "pair", "stamp_ns": 1795445378518736877, "depth_stamp_ns": 1795445378518736877, "arrival_mono_ns": 19825128684111}
+{"window": 3, "kind": "rgb", "stamp_ns": 1795445378552119877, "arrival_mono_ns": 19825237898504}
+{"window": 3, "kind": "depth", "stamp_ns": 1795445378552119877, "arrival_mono_ns": 19825241945679}
+{"window": 3, "kind": "pair", "stamp_ns": 1795445378552119877, "depth_stamp_ns": 1795445378552119877, "arrival_mono_ns": 19825242043272}
+{"window": 3, "kind": "rgb", "stamp_ns": 1795445378652108877, "arrival_mono_ns": 19825358779050}
+{"window": 3, "kind": "depth", "stamp_ns": 1795445378652108877, "arrival_mono_ns": 19825363510209}
+{"window": 3, "kind": "pair", "stamp_ns": 1795445378652108877, "depth_stamp_ns": 1795445378652108877, "arrival_mono_ns": 19825363598424}
+{"window": 3, "kind": "rgb", "stamp_ns": 1795445378752116877, "arrival_mono_ns": 19825366908676}
+{"window": 3, "kind": "depth", "stamp_ns": 1795445378752116877, "arrival_mono_ns": 19825370482824}
+{"window": 3, "kind": "pair", "stamp_ns": 1795445378752116877, "depth_stamp_ns": 1795445378752116877, "arrival_mono_ns": 19825370550711}
+{"window": 3, "kind": "rgb", "stamp_ns": 1795445378818620877, "arrival_mono_ns": 19825479362849}
+{"window": 3, "kind": "depth", "stamp_ns": 1795445378818620877, "arrival_mono_ns": 19825483247058}
+{"window": 3, "kind": "pair", "stamp_ns": 1795445378818620877, "depth_stamp_ns": 1795445378818620877, "arrival_mono_ns": 19825483320055}
+{"window": 3, "kind": "rgb", "stamp_ns": 1795445378918620877, "arrival_mono_ns": 19825599156435}
+{"window": 3, "kind": "depth", "stamp_ns": 1795445378918620877, "arrival_mono_ns": 19825603308116}
+{"window": 3, "kind": "pair", "stamp_ns": 1795445378918620877, "depth_stamp_ns": 1795445378918620877, "arrival_mono_ns": 19825603390942}
+{"window": 3, "kind": "rgb", "stamp_ns": 1795445378985484877, "arrival_mono_ns": 19825607201253}
+{"window": 3, "kind": "depth", "stamp_ns": 1795445378985484877, "arrival_mono_ns": 19825610897059}
+{"window": 3, "kind": "pair", "stamp_ns": 1795445378985484877, "depth_stamp_ns": 1795445378985484877, "arrival_mono_ns": 19825610970536}
+{"window": 3, "kind": "rgb", "stamp_ns": 1795445379051991877, "arrival_mono_ns": 19825721087753}
+{"window": 3, "kind": "depth", "stamp_ns": 1795445379051991877, "arrival_mono_ns": 19825725314756}
+{"window": 3, "kind": "pair", "stamp_ns": 1795445379051991877, "depth_stamp_ns": 1795445379051991877, "arrival_mono_ns": 19825725397291}
+{"window": 3, "kind": "rgb", "stamp_ns": 1795445379152125877, "arrival_mono_ns": 19825841357663}
+{"window": 3, "kind": "depth", "stamp_ns": 1795445379152125877, "arrival_mono_ns": 19825845566883}
+{"window": 3, "kind": "pair", "stamp_ns": 1795445379152125877, "depth_stamp_ns": 1795445379152125877, "arrival_mono_ns": 19825845655579}
+{"window": 3, "kind": "rgb", "stamp_ns": 1795445379252114877, "arrival_mono_ns": 19825848989235}
+{"window": 3, "kind": "depth", "stamp_ns": 1795445379252114877, "arrival_mono_ns": 19825852640869}
+{"window": 3, "kind": "pair", "stamp_ns": 1795445379252114877, "depth_stamp_ns": 1795445379252114877, "arrival_mono_ns": 19825852714567}
+{"window": 3, "kind": "rgb", "stamp_ns": 1795445379285495877, "arrival_mono_ns": 19825962533384}
+{"window": 3, "kind": "depth", "stamp_ns": 1795445379285495877, "arrival_mono_ns": 19825966305262}
+{"window": 3, "kind": "pair", "stamp_ns": 1795445379285495877, "depth_stamp_ns": 1795445379285495877, "arrival_mono_ns": 19825966380283}
+{"window": 3, "kind": "rgb", "stamp_ns": 1795445379385489877, "arrival_mono_ns": 19826065174319}
+{"window": 3, "kind": "depth", "stamp_ns": 1795445379385489877, "arrival_mono_ns": 19826069656391}
+{"window": 3, "kind": "pair", "stamp_ns": 1795445379385489877, "depth_stamp_ns": 1795445379385489877, "arrival_mono_ns": 19826069750518}
+{"window": 3, "kind": "rgb", "stamp_ns": 1795445379452111877, "arrival_mono_ns": 19826073102919}
+{"window": 3, "kind": "depth", "stamp_ns": 1795445379452111877, "arrival_mono_ns": 19826076744593}
+{"window": 3, "kind": "pair", "stamp_ns": 1795445379452111877, "depth_stamp_ns": 1795445379452111877, "arrival_mono_ns": 19826076817350}
+{"window": 3, "kind": "rgb", "stamp_ns": 1795445379485487877, "arrival_mono_ns": 19826186718141}
+{"window": 3, "kind": "depth", "stamp_ns": 1795445379485487877, "arrival_mono_ns": 19826190499798}
+{"window": 3, "kind": "pair", "stamp_ns": 1795445379485487877, "depth_stamp_ns": 1795445379485487877, "arrival_mono_ns": 19826190572604}
+{"window": 3, "kind": "rgb", "stamp_ns": 1795445379618746877, "arrival_mono_ns": 19826306803164}
+{"window": 3, "kind": "depth", "stamp_ns": 1795445379618746877, "arrival_mono_ns": 19826310985172}
+{"window": 3, "kind": "pair", "stamp_ns": 1795445379618746877, "depth_stamp_ns": 1795445379618746877, "arrival_mono_ns": 19826311081232}
+{"window": 3, "kind": "rgb", "stamp_ns": 1795445379718873877, "arrival_mono_ns": 19826314385824}
+{"window": 3, "kind": "depth", "stamp_ns": 1795445379718873877, "arrival_mono_ns": 19826318033850}
+{"window": 3, "kind": "pair", "stamp_ns": 1795445379718873877, "depth_stamp_ns": 1795445379718873877, "arrival_mono_ns": 19826318106487}
+{"window": 3, "kind": "rgb", "stamp_ns": 1795445379752011877, "arrival_mono_ns": 19826427239246}
+{"window": 3, "kind": "depth", "stamp_ns": 1795445379752011877, "arrival_mono_ns": 19826431048164}
+{"window": 3, "kind": "pair", "stamp_ns": 1795445379752011877, "depth_stamp_ns": 1795445379752011877, "arrival_mono_ns": 19826431120760}
+{"window": 3, "kind": "rgb", "stamp_ns": 1795445379851990877, "arrival_mono_ns": 19826546970255}
+{"window": 3, "kind": "depth", "stamp_ns": 1795445379851990877, "arrival_mono_ns": 19826550769875}
+{"window": 3, "kind": "pair", "stamp_ns": 1795445379851990877, "depth_stamp_ns": 1795445379851990877, "arrival_mono_ns": 19826550844135}
+{"window": 3, "kind": "rgb", "stamp_ns": 1795445379985494877, "arrival_mono_ns": 19826651337220}
+{"window": 3, "kind": "depth", "stamp_ns": 1795445379985494877, "arrival_mono_ns": 19826655985574}
+{"window": 3, "kind": "pair", "stamp_ns": 1795445379985494877, "depth_stamp_ns": 1795445379985494877, "arrival_mono_ns": 19826656087355}
+{"window": 3, "kind": "rgb", "stamp_ns": 1795445380052019877, "arrival_mono_ns": 19826659740210}
+{"window": 3, "kind": "depth", "stamp_ns": 1795445380052019877, "arrival_mono_ns": 19826663788968}
+{"window": 3, "kind": "pair", "stamp_ns": 1795445380052019877, "depth_stamp_ns": 1795445380052019877, "arrival_mono_ns": 19826663863518}
+{"window": 3, "kind": "rgb", "stamp_ns": 1795445380085518877, "arrival_mono_ns": 19826776086136}
+{"window": 3, "kind": "depth", "stamp_ns": 1795445380085518877, "arrival_mono_ns": 19826780178857}
+{"window": 3, "kind": "pair", "stamp_ns": 1795445380085518877, "depth_stamp_ns": 1795445380085518877, "arrival_mono_ns": 19826780269988}
+{"window": 3, "kind": "rgb", "stamp_ns": 1795445380218905877, "arrival_mono_ns": 19826898811585}
+{"window": 3, "kind": "depth", "stamp_ns": 1795445380218905877, "arrival_mono_ns": 19826903532124}
+{"window": 3, "kind": "pair", "stamp_ns": 1795445380218905877, "depth_stamp_ns": 1795445380218905877, "arrival_mono_ns": 19826903626902}
+{"window": 3, "kind": "rgb", "stamp_ns": 1795445380285485877, "arrival_mono_ns": 19826906947343}
+{"window": 3, "kind": "depth", "stamp_ns": 1795445380285485877, "arrival_mono_ns": 19826910579730}
+{"window": 3, "kind": "pair", "stamp_ns": 1795445380285485877, "depth_stamp_ns": 1795445380285485877, "arrival_mono_ns": 19826910651715}
+{"window": 3, "kind": "rgb", "stamp_ns": 1795445380352124877, "arrival_mono_ns": 19827019602914}
+{"window": 3, "kind": "depth", "stamp_ns": 1795445380352124877, "arrival_mono_ns": 19827023875262}
+{"window": 3, "kind": "pair", "stamp_ns": 1795445380352124877, "depth_stamp_ns": 1795445380352124877, "arrival_mono_ns": 19827023953208}
+{"window": 3, "kind": "rgb", "stamp_ns": 1795445380452118877, "arrival_mono_ns": 19827140572317}
+{"window": 3, "kind": "depth", "stamp_ns": 1795445380452118877, "arrival_mono_ns": 19827144753183}
+{"window": 3, "kind": "pair", "stamp_ns": 1795445380452118877, "depth_stamp_ns": 1795445380452118877, "arrival_mono_ns": 19827144840848}
+{"window": 3, "kind": "rgb", "stamp_ns": 1795445380552236877, "arrival_mono_ns": 19827148343441}
+{"window": 3, "kind": "depth", "stamp_ns": 1795445380552236877, "arrival_mono_ns": 19827152259761}
+{"window": 3, "kind": "pair", "stamp_ns": 1795445380552236877, "depth_stamp_ns": 1795445380552236877, "arrival_mono_ns": 19827152333349}
+{"window": 3, "kind": "rgb", "stamp_ns": 1795445380585370877, "arrival_mono_ns": 19827262984849}
+{"window": 3, "kind": "depth", "stamp_ns": 1795445380585370877, "arrival_mono_ns": 19827266729777}
+{"window": 3, "kind": "pair", "stamp_ns": 1795445380585370877, "depth_stamp_ns": 1795445380585370877, "arrival_mono_ns": 19827266800730}
+{"window": 3, "kind": "rgb", "stamp_ns": 1795445380685382877, "arrival_mono_ns": 19827382659532}
+{"window": 3, "kind": "depth", "stamp_ns": 1795445380685382877, "arrival_mono_ns": 19827387211675}
+{"window": 3, "kind": "pair", "stamp_ns": 1795445380685382877, "depth_stamp_ns": 1795445380685382877, "arrival_mono_ns": 19827387298238}
+{"window": 3, "kind": "rgb", "stamp_ns": 1795445380785367877, "arrival_mono_ns": 19827391006848}
+{"window": 3, "kind": "depth", "stamp_ns": 1795445380785367877, "arrival_mono_ns": 19827394785819}
+{"window": 3, "kind": "pair", "stamp_ns": 1795445380785367877, "depth_stamp_ns": 1795445380785367877, "arrival_mono_ns": 19827394861642}
+{"window": 3, "kind": "rgb", "stamp_ns": 1795445380818867877, "arrival_mono_ns": 19827504641816}
+{"window": 3, "kind": "depth", "stamp_ns": 1795445380818867877, "arrival_mono_ns": 19827508651451}
+{"window": 3, "kind": "pair", "stamp_ns": 1795445380818867877, "depth_stamp_ns": 1795445380818867877, "arrival_mono_ns": 19827508733305}
+{"window": 3, "kind": "rgb", "stamp_ns": 1795445380918865877, "arrival_mono_ns": 19827625603345}
+{"window": 3, "kind": "depth", "stamp_ns": 1795445380918865877, "arrival_mono_ns": 19827630092299}
+{"window": 3, "kind": "pair", "stamp_ns": 1795445380918865877, "depth_stamp_ns": 1795445380918865877, "arrival_mono_ns": 19827630183170}
+{"window": 3, "kind": "rgb", "stamp_ns": 1795445381018870877, "arrival_mono_ns": 19827633672738}
+{"window": 3, "kind": "depth", "stamp_ns": 1795445381018870877, "arrival_mono_ns": 19827637651756}
+{"window": 3, "kind": "pair", "stamp_ns": 1795445381018870877, "depth_stamp_ns": 1795445381018870877, "arrival_mono_ns": 19827637732207}
+{"window": 3, "kind": "rgb", "stamp_ns": 1795445381052249877, "arrival_mono_ns": 19827748363489}
+{"window": 3, "kind": "rgb", "stamp_ns": 1795445381185498877, "arrival_mono_ns": 19827870711870}
+{"window": 3, "kind": "depth", "stamp_ns": 1795445381185498877, "arrival_mono_ns": 19827874389652}
+{"window": 3, "kind": "pair", "stamp_ns": 1795445381185498877, "depth_stamp_ns": 1795445381185498877, "arrival_mono_ns": 19827874474902}
+{"window": 3, "kind": "rgb", "stamp_ns": 1795445381252235877, "arrival_mono_ns": 19827879005044}
+{"window": 3, "kind": "depth", "stamp_ns": 1795445381252235877, "arrival_mono_ns": 19827881945903}
+{"window": 3, "kind": "pair", "stamp_ns": 1795445381252235877, "depth_stamp_ns": 1795445381252235877, "arrival_mono_ns": 19827882023418}
+{"window": 3, "kind": "rgb", "stamp_ns": 1795445381285623877, "arrival_mono_ns": 19827991510623}
+{"window": 3, "kind": "depth", "stamp_ns": 1795445381285623877, "arrival_mono_ns": 19827994788916}
+{"window": 3, "kind": "pair", "stamp_ns": 1795445381285623877, "depth_stamp_ns": 1795445381285623877, "arrival_mono_ns": 19827994869427}
+{"window": 3, "kind": "rgb", "stamp_ns": 1795445381418769877, "arrival_mono_ns": 19828114313147}
+{"window": 3, "kind": "rgb", "stamp_ns": 1795445381518746877, "arrival_mono_ns": 19828117955593}
+{"window": 3, "kind": "depth", "stamp_ns": 1795445381418769877, "arrival_mono_ns": 19828120832632}
+{"window": 3, "kind": "pair", "stamp_ns": 1795445381418769877, "depth_stamp_ns": 1795445381418769877, "arrival_mono_ns": 19828120914275}
+{"window": 3, "kind": "depth", "stamp_ns": 1795445381518746877, "arrival_mono_ns": 19828122068772}
+{"window": 3, "kind": "pair", "stamp_ns": 1795445381518746877, "depth_stamp_ns": 1795445381518746877, "arrival_mono_ns": 19828122125709}
+{"window": 3, "kind": "rgb", "stamp_ns": 1795445381552258877, "arrival_mono_ns": 19828234216349}
+{"window": 3, "kind": "depth", "stamp_ns": 1795445381552258877, "arrival_mono_ns": 19828237432285}
+{"window": 3, "kind": "pair", "stamp_ns": 1795445381552258877, "depth_stamp_ns": 1795445381552258877, "arrival_mono_ns": 19828237514579}
+{"window": 3, "kind": "rgb", "stamp_ns": 1795445381652252877, "arrival_mono_ns": 19828359134553}
+{"window": 3, "kind": "depth", "stamp_ns": 1795445381652252877, "arrival_mono_ns": 19828362941187}
+{"window": 3, "kind": "pair", "stamp_ns": 1795445381652252877, "depth_stamp_ns": 1795445381652252877, "arrival_mono_ns": 19828363032899}
+{"window": 3, "kind": "rgb", "stamp_ns": 1795445381752247877, "arrival_mono_ns": 19828366916848}
+{"window": 3, "kind": "depth", "stamp_ns": 1795445381752247877, "arrival_mono_ns": 19828369912100}
+{"window": 3, "kind": "pair", "stamp_ns": 1795445381752247877, "depth_stamp_ns": 1795445381752247877, "arrival_mono_ns": 19828369992601}
+{"window": 3, "kind": "rgb", "stamp_ns": 1795445381785623877, "arrival_mono_ns": 19828482513028}
+{"window": 3, "kind": "depth", "stamp_ns": 1795445381785623877, "arrival_mono_ns": 19828485728673}
+{"window": 3, "kind": "pair", "stamp_ns": 1795445381785623877, "depth_stamp_ns": 1795445381785623877, "arrival_mono_ns": 19828485819724}
+{"window": 3, "kind": "rgb", "stamp_ns": 1795445381918774877, "arrival_mono_ns": 19828605673774}
+{"window": 3, "kind": "depth", "stamp_ns": 1795445381918774877, "arrival_mono_ns": 19828609193610}
+{"window": 3, "kind": "pair", "stamp_ns": 1795445381918774877, "depth_stamp_ns": 1795445381918774877, "arrival_mono_ns": 19828609276255}
+{"window": 3, "kind": "rgb", "stamp_ns": 1795445381985623877, "arrival_mono_ns": 19828612743421}
+{"window": 3, "kind": "depth", "stamp_ns": 1795445381985623877, "arrival_mono_ns": 19828615907209}
+{"window": 3, "kind": "pair", "stamp_ns": 1795445381985623877, "depth_stamp_ns": 1795445381985623877, "arrival_mono_ns": 19828615984233}
+{"window": 3, "kind": "rgb", "stamp_ns": 1795445382018870877, "arrival_mono_ns": 19828729791466}
+{"window": 3, "kind": "depth", "stamp_ns": 1795445382018870877, "arrival_mono_ns": 19828732732335}
+{"window": 3, "kind": "pair", "stamp_ns": 1795445382018870877, "depth_stamp_ns": 1795445382018870877, "arrival_mono_ns": 19828732803980}
+{"window": 3, "kind": "rgb", "stamp_ns": 1795445382152149877, "arrival_mono_ns": 19828853000262}
+{"window": 3, "kind": "depth", "stamp_ns": 1795445382152149877, "arrival_mono_ns": 19828856476566}
+{"window": 3, "kind": "pair", "stamp_ns": 1795445382152149877, "depth_stamp_ns": 1795445382152149877, "arrival_mono_ns": 19828856562197}
+{"window": 3, "kind": "rgb", "stamp_ns": 1795445382252150877, "arrival_mono_ns": 19828860089897}
+{"window": 3, "kind": "depth", "stamp_ns": 1795445382252150877, "arrival_mono_ns": 19828862881757}
+{"window": 3, "kind": "pair", "stamp_ns": 1795445382252150877, "depth_stamp_ns": 1795445382252150877, "arrival_mono_ns": 19828862952009}
+{"window": 3, "kind": "rgb", "stamp_ns": 1795445382285649877, "arrival_mono_ns": 19828975482355}
+{"window": 3, "kind": "depth", "stamp_ns": 1795445382285649877, "arrival_mono_ns": 19828978795102}
+{"window": 3, "kind": "pair", "stamp_ns": 1795445382285649877, "depth_stamp_ns": 1795445382285649877, "arrival_mono_ns": 19828978878418}
+{"window": 3, "kind": "rgb", "stamp_ns": 1795445382419006877, "arrival_mono_ns": 19829098764749}
+{"window": 3, "kind": "depth", "stamp_ns": 1795445382419006877, "arrival_mono_ns": 19829102758414}
+{"window": 3, "kind": "pair", "stamp_ns": 1795445382419006877, "depth_stamp_ns": 1795445382419006877, "arrival_mono_ns": 19829102850727}
+{"window": 3, "kind": "rgb", "stamp_ns": 1795445382485623877, "arrival_mono_ns": 19829106784169}
+{"window": 3, "kind": "depth", "stamp_ns": 1795445382485623877, "arrival_mono_ns": 19829110089122}
+{"window": 3, "kind": "pair", "stamp_ns": 1795445382485623877, "depth_stamp_ns": 1795445382485623877, "arrival_mono_ns": 19829110166146}
+{"window": 3, "kind": "rgb", "stamp_ns": 1795445382518996877, "arrival_mono_ns": 19829223914067}
+{"window": 3, "kind": "depth", "stamp_ns": 1795445382518996877, "arrival_mono_ns": 19829226795184}
+{"window": 3, "kind": "pair", "stamp_ns": 1795445382518996877, "depth_stamp_ns": 1795445382518996877, "arrival_mono_ns": 19829226865055}
+{"window": 3, "kind": "rgb", "stamp_ns": 1795445382652120877, "arrival_mono_ns": 19829347637750}
+{"window": 3, "kind": "depth", "stamp_ns": 1795445382652120877, "arrival_mono_ns": 19829351117740}
+{"window": 3, "kind": "pair", "stamp_ns": 1795445382652120877, "depth_stamp_ns": 1795445382652120877, "arrival_mono_ns": 19829351197139}
+{"window": 3, "kind": "rgb", "stamp_ns": 1795445382752252877, "arrival_mono_ns": 19829354620003}
+{"window": 3, "kind": "depth", "stamp_ns": 1795445382752252877, "arrival_mono_ns": 19829357390312}
+{"window": 3, "kind": "pair", "stamp_ns": 1795445382752252877, "depth_stamp_ns": 1795445382752252877, "arrival_mono_ns": 19829357454413}
+{"window": 3, "kind": "rgb", "stamp_ns": 1795445382785497877, "arrival_mono_ns": 19829451405040}
+{"window": 3, "kind": "depth", "stamp_ns": 1795445382785497877, "arrival_mono_ns": 19829454376066}
+{"window": 3, "kind": "pair", "stamp_ns": 1795445382785497877, "depth_stamp_ns": 1795445382785497877, "arrival_mono_ns": 19829454460304}
+{"window": 3, "kind": "rgb", "stamp_ns": 1795445382885493877, "arrival_mono_ns": 19829572892245}
+{"window": 3, "kind": "depth", "stamp_ns": 1795445382885493877, "arrival_mono_ns": 19829576029864}
+{"window": 3, "kind": "pair", "stamp_ns": 1795445382885493877, "depth_stamp_ns": 1795445382885493877, "arrival_mono_ns": 19829576106898}

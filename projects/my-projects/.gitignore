@@ -24,3 +24,7 @@ __pycache__/
 .cloud_assets/
 spot_rl_energy_navigation/cloud/env.sh
 spot_rl_energy_navigation/cloud/dist/
+
+# Generated portable real-robot runtime archive
+/spot_real_navigation.tar.gz
+/spot_real_navigation.tar.gz.sha256

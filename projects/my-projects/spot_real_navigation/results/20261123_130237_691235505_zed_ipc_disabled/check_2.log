@@ -1,0 +1,10 @@
+RESULTS: /home/zoe/spot_real_navigation/results/20261123_130603_636885_test12_inputs
+MODE: READ ONLY; no velocity publisher
+WAITING: Waiting for odom, joints, synchronized RGB/depth and CameraInfo
+INPUTS OK: x,y=[-0.02854037  0.16382842], joint energy=0.1 J, RGB=(720, 1280, 3), valid depth=25.9%
+INPUTS OK: x,y=[-0.02847444  0.16385406], joint energy=0.1 J, RGB=(720, 1280, 3), valid depth=30.2%
+INPUTS OK: x,y=[-0.02843947  0.16390594], joint energy=0.1 J, RGB=(720, 1280, 3), valid depth=27.4%
+INPUTS OK: x,y=[-0.02842604  0.16398794], joint energy=0.2 J, RGB=(720, 1280, 3), valid depth=29.8%
+STOP: {'odom': 'Non-increasing odometry timestamps', 'joints': 'Joint timestamps reversed/duplicated or missing samples'}
+Details: /home/zoe/spot_real_navigation/results/20261123_130603_636885_test12_inputs/errors.log
+FINISHED: error; results: /home/zoe/spot_real_navigation/results/20261123_130603_636885_test12_inputs

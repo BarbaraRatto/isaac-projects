@@ -1,0 +1,8 @@
+A message was lost!!!
+	total count change:1
+	total count: 1---
+stamp:
+  sec: 1795445416
+  nanosec: 422147273
+frame_id: ''
+---

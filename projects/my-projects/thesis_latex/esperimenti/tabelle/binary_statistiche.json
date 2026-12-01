@@ -1,0 +1,24 @@
+{
+  "source": "tabels_exp1_1.tex",
+  "note": "Mean of per-episode path/time, using the current confirmed displayed measurements.",
+  "statistics": [
+    {
+      "map": "A",
+      "missions": 5,
+      "successes": 5,
+      "mean_path_m": 6.25,
+      "mean_energy_j": 1048.34,
+      "mean_time_s": 7.06,
+      "mean_speed_m_s": 0.885401165446787
+    },
+    {
+      "map": "B",
+      "missions": 5,
+      "successes": 5,
+      "mean_path_m": 6.006,
+      "mean_energy_j": 947.1,
+      "mean_time_s": 6.08,
+      "mean_speed_m_s": 0.9879032258064516
+    }
+  ]
+}

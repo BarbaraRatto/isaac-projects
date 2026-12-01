@@ -1,0 +1,6 @@
+RESULTS: /home/zoe/spot_real_navigation/results/20261123_125214_733829_test12_inputs
+MODE: READ ONLY; no velocity publisher
+WAITING: Waiting for odom, joints, synchronized RGB/depth and CameraInfo
+STOP: Lookup would require extrapolation into the future.  Requested time 1795434735.190309 but the latest data is at time 1795434735.156922, when looking up transform from frame [zed_left_camera_frame_optical] to frame [odom]
+Details: /home/zoe/spot_real_navigation/results/20261123_125214_733829_test12_inputs/errors.log
+FINISHED: error; results: /home/zoe/spot_real_navigation/results/20261123_125214_733829_test12_inputs

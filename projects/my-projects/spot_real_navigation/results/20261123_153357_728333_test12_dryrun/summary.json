@@ -1,0 +1,26 @@
+{
+  "outcome": "dryrun_finished",
+  "motion_enabled": false,
+  "energy_definition": "sum(abs(joint torque Nm * joint speed rad/s)), integrated by timestamps",
+  "profile": "test12",
+  "goal_odom": [
+    0.11028636939879367,
+    2.1571981512920106
+  ],
+  "start_odom": [
+    -0.03591203430371419,
+    0.16254880196896798,
+    1.050709486778818
+  ],
+  "deadline_s": 30.0,
+  "energy_j": 1.5537115103205712,
+  "path_m": 0.0029409209237788664,
+  "elapsed_s": 30.038965671999904,
+  "final_distance_m": 1.9992735573605132,
+  "final_position_odom": [
+    -0.03755461440076906,
+    0.16339831162150387,
+    1.0604123903116993
+  ],
+  "wall_s": 35.03753740499815
+}

@@ -1,0 +1,42 @@
+{
+  "expected_zed_hz": 15,
+  "policy_period_ms": 200.0,
+  "streams": {
+    "rgb": {
+      "count": 47,
+      "hz": 7.77,
+      "max_gap_ms": 2566.46,
+      "max_age_ms": 2556.373855,
+      "gaps_over_policy_period": 3
+    },
+    "depth": {
+      "count": 40,
+      "hz": 6.58,
+      "max_gap_ms": 2559.7,
+      "max_age_ms": 2559.27551,
+      "gaps_over_policy_period": 3
+    },
+    "camera_info": {
+      "count": 50,
+      "hz": 8.25,
+      "max_gap_ms": 2552.55,
+      "max_age_ms": 2534.332356,
+      "gaps_over_policy_period": 2
+    },
+    "accepted_pair": {
+      "count": 40,
+      "hz": 6.53,
+      "max_gap_ms": 2564.08,
+      "max_age_ms": 2573.738616,
+      "gaps_over_policy_period": 3,
+      "max_rgb_depth_skew_ms": 0.0
+    },
+    "policy_tick": {
+      "count": 7,
+      "hz": 3.48,
+      "max_gap_ms": 327.47,
+      "max_age_ms": 240.975292,
+      "gaps_over_policy_period": 6
+    }
+  }
+}

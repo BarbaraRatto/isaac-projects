@@ -1,0 +1,35 @@
+{"kind": "image_callback", "wall": 1795430377.8754807, "topic": "/zed/zed_node/rgb/color/rect/image", "frame": 1795430377.8075004, "ros_now": 1795430377.8754544}
+{"kind": "image_callback", "wall": 1795430378.1248887, "topic": "/zed/zed_node/rgb/color/rect/image", "frame": 1795430377.8408725, "ros_now": 1795430378.1248732}
+{"kind": "image_callback", "wall": 1795430378.3991013, "topic": "/zed/zed_node/rgb/color/rect/image", "frame": 1795430378.1073754, "ros_now": 1795430378.3990836}
+{"kind": "image_callback", "wall": 1795430378.6462922, "topic": "/zed/zed_node/rgb/color/rect/image", "frame": 1795430378.3742545, "ros_now": 1795430378.6462734}
+{"kind": "image_callback", "wall": 1795430378.8973284, "topic": "/zed/zed_node/rgb/color/rect/image", "frame": 1795430378.6408913, "ros_now": 1795430378.8973064}
+{"kind": "image_callback", "wall": 1795430379.1446824, "topic": "/zed/zed_node/depth/depth_registered", "frame": 1795430378.8742523, "ros_now": 1795430379.1446626}
+{"kind": "image_callback", "wall": 1795430379.3878896, "topic": "/zed/zed_node/rgb/color/rect/image", "frame": 1795430379.1076245, "ros_now": 1795430379.387869}
+{"kind": "image_callback", "wall": 1795430379.6550813, "topic": "/zed/zed_node/rgb/color/rect/image", "frame": 1795430379.3742435, "ros_now": 1795430379.6550636}
+{"kind": "image_callback", "wall": 1795430379.903275, "topic": "/zed/zed_node/rgb/color/rect/image", "frame": 1795430379.6408894, "ros_now": 1795430379.9032469}
+{"kind": "image_callback", "wall": 1795430379.9050715, "topic": "/zed/zed_node/depth/depth_registered", "frame": 1795430379.6408894, "ros_now": 1795430379.9050584}
+{"kind": "pair_start", "wall": 1795430379.905153, "frame": 1795430379.6408894, "depth": 1795430379.6408894, "ros_now": 1795430379.9051487}
+{"kind": "pair_end", "wall": 1795430379.9168391, "frame": 1795430379.6408894, "ros_now": 1795430379.9168184}
+{"kind": "freshness_failure", "wall": 1795430380.026238, "frame": 1795430379.6408894, "age_ms": 385.32161712646484, "limit_ms": 350.0, "function": "snapshot", "line": 171}
+{"kind": "freshness_failure", "wall": 1795430380.076448, "frame": 1795430379.6408894, "age_ms": 435.528039932251, "limit_ms": 350.0, "function": "snapshot", "line": 171}
+{"kind": "freshness_failure", "wall": 1795430380.12665, "frame": 1795430379.6408894, "age_ms": 485.73827743530273, "limit_ms": 350.0, "function": "snapshot", "line": 171}
+{"kind": "image_callback", "wall": 1795430380.1586957, "topic": "/zed/zed_node/rgb/color/rect/image", "frame": 1795430379.8741255, "ros_now": 1795430380.1586773}
+{"kind": "image_callback", "wall": 1795430380.1627223, "topic": "/zed/zed_node/depth/depth_registered", "frame": 1795430379.8741255, "ros_now": 1795430380.162705}
+{"kind": "pair_start", "wall": 1795430380.162817, "frame": 1795430379.8741255, "depth": 1795430379.8741255, "ros_now": 1795430380.1628127}
+{"kind": "pair_end", "wall": 1795430380.170853, "frame": 1795430379.8741255, "ros_now": 1795430380.1708305}
+{"kind": "freshness_failure", "wall": 1795430380.2269952, "frame": 1795430379.8741255, "age_ms": 352.85353660583496, "limit_ms": 350.0, "function": "snapshot", "line": 171}
+{"kind": "freshness_failure", "wall": 1795430380.2771533, "frame": 1795430379.8741255, "age_ms": 403.00989151000977, "limit_ms": 350.0, "function": "snapshot", "line": 171}
+{"kind": "freshness_failure", "wall": 1795430380.3273911, "frame": 1795430379.8741255, "age_ms": 453.2322883605957, "limit_ms": 350.0, "function": "snapshot", "line": 171}
+{"kind": "actor", "wall": 1795430380.360721, "elapsed_ms": 62.004743999750644}
+{"kind": "freshness_failure", "wall": 1795430380.360828, "frame": 1795430379.8741255, "age_ms": 486.67359352111816, "limit_ms": 350.0, "function": "snapshot", "line": 171}
+{"kind": "freshness_failure", "wall": 1795430380.3777547, "frame": 1795430379.8741255, "age_ms": 503.60774993896484, "limit_ms": 350.0, "function": "snapshot", "line": 171}
+{"kind": "image_callback", "wall": 1795430380.4053347, "topic": "/zed/zed_node/rgb/color/rect/image", "frame": 1795430380.1410074, "ros_now": 1795430380.405309}
+{"kind": "image_callback", "wall": 1795430380.4079251, "topic": "/zed/zed_node/depth/depth_registered", "frame": 1795430380.1410074, "ros_now": 1795430380.4079072}
+{"kind": "pair_start", "wall": 1795430380.4080243, "frame": 1795430380.1410074, "depth": 1795430380.1410074, "ros_now": 1795430380.408019}
+{"kind": "pair_end", "wall": 1795430380.415986, "frame": 1795430380.1410074, "ros_now": 1795430380.4159644}
+{"kind": "tf_start", "wall": 1795430380.4614055, "frame": 1795430380.1410074, "newest_body_tf": 1795430380.452092, "ros_now": 1795430380.4613922}
+{"kind": "tf_end", "wall": 1795430380.4617147, "frame": 1795430380.1410074, "newest_body_tf": 1795430380.452092, "elapsed_ms": 0.41303499983769143, "error": null, "ros_now": 1795430380.4617033}
+{"kind": "tf_start", "wall": 1795430380.4621918, "frame": 1795430380.1410074, "newest_body_tf": 1795430380.452092, "ros_now": 1795430380.4621873}
+{"kind": "tf_end", "wall": 1795430380.462313, "frame": 1795430380.1410074, "newest_body_tf": 1795430380.452092, "elapsed_ms": 0.15412899938382907, "error": null, "ros_now": 1795430380.462308}
+{"kind": "vision", "wall": 1795430380.513525, "frame": 1795430380.1410074, "elapsed_ms": 51.204626000071585}
+{"kind": "freshness_failure", "wall": 1795430380.5135844, "frame": 1795430380.1410074, "age_ms": 372.5619316101074, "limit_ms": 350.0, "function": "snapshot", "line": 171}

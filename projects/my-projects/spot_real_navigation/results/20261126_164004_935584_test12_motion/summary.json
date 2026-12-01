@@ -1,0 +1,19 @@
+{
+  "outcome": "error",
+  "motion_enabled": true,
+  "energy_definition": "sum(abs(joint torque Nm * joint speed rad/s)), integrated by timestamps",
+  "profile": "test12",
+  "reused_frame_ticks": 0,
+  "goal_odom": [
+    -3.428258660961701,
+    2.771984329400782
+  ],
+  "start_odom": [
+    -0.05841348847047212,
+    0.19436071191168913,
+    0.38017657969501883
+  ],
+  "deadline_s": 31.97056274847714,
+  "error": "Control pipeline took 0.375s; command rejected. See slow-pipeline troubleshooting in the guide.",
+  "wall_s": 14.145419773998583
+}

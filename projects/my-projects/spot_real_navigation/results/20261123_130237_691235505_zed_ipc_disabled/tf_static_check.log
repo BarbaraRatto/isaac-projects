@@ -1,0 +1,2 @@
+zed_camera_center → zed_left_camera_frame: /tf=0, /tf_static=3
+zed_camera_center → zed_right_camera_frame: /tf=0, /tf_static=2

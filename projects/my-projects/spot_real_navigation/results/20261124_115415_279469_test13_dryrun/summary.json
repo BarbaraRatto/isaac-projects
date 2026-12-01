@@ -1,0 +1,19 @@
+{
+  "outcome": "error",
+  "motion_enabled": false,
+  "energy_definition": "sum(abs(joint torque Nm * joint speed rad/s)), integrated by timestamps",
+  "profile": "test13",
+  "reused_frame_ticks": 3,
+  "goal_odom": [
+    -0.17961519325160308,
+    1.3334124823332545
+  ],
+  "start_odom": [
+    -0.10743346270735557,
+    0.33602098559005605,
+    2.2159021261076655
+  ],
+  "deadline_s": 300.0,
+  "error": "{'odom': 'Non-increasing odometry timestamps', 'joints': 'Joint timestamps reversed/duplicated or missing samples'}",
+  "wall_s": 178.72944363499937
+}

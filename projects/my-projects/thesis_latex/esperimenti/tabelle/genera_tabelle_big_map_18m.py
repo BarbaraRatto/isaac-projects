@@ -24,7 +24,7 @@ def table(caption,label,rows):
         '% Generated from the archived eighteen-metre selection; one row per episode.',
         r'\begin{table}[H]',r'\centering',r'\caption{'+caption+'}',r'\label{'+label+'}',
         r'\begingroup',r'\fontsize{9}{11}\selectfont',r'\setlength{\tabcolsep}{2.5pt}',
-        r'\renewcommand{\arraystretch}{1.2}',r'\begin{tabular}{@{}c cc cccc l@{}}',r'\toprule',
+        r'\renewcommand{\arraystretch}{1.2}',r'\begin{tabular}{@{}c cc cccc c@{}}',r'\toprule',
         r'Ep. & \shortstack{Start $(x;y)$\\{}[m]} & \shortstack{Goal $(x;y)$\\{}[m]} & \shortstack{Distanza\\percorsa [m]} & \shortstack{Energia\\{}[J]} & \shortstack{Tempo\\{}[s]} & \shortstack{Velocità\\media [m/s]} & Esito \\',
         r'\midrule',*rows,r'\bottomrule',r'\end{tabular}',r'\endgroup',r'\end{table}',''])
 
@@ -65,12 +65,13 @@ def main():
         successful=[s['result'] for s in subset if s['result']['reason']=='goal']
         stats.append(dict(category=index,category_name=category,missions=len(subset),successes=len(successful),
                           success_percent=100*len(successful)/len(subset),
+                          mean_speed_m_s=math.fsum(float(r['path_m'])/float(r['time_s']) for r in successful)/len(successful),
                           **{key:math.fsum(float(r[field]) for r in successful)/len(successful)
                              for key,field in [('mean_path_m','path_m'),('mean_energy_j','energy_j'),('mean_time_s','time_s')]}))
     (HERE/'big_map_18m_risultati.tex').write_text('\n'.join(result_tables))
-    head=[r'\begin{table}[H]',r'\centering',r'\caption{Riepilogo delle 40 missioni selezionate a 18~m. Le medie comprendono solo le esecuzioni concluse con successo.}',r'\label{tab:big-map-18m-statistiche}',r'\small',r'\setlength{\tabcolsep}{5pt}',r'\begin{tabular}{@{}cccccc@{}}',r'\toprule',r'Categoria & Successi & \shortstack{Successo\\{}[\%]} & \shortstack{Distanza media\\{}[m]} & \shortstack{Energia media\\{}[J]} & \shortstack{Tempo medio\\{}[s]} \\',r'\midrule']
+    head=[r'\begin{table}[H]',r'\centering',r'\caption{Riepilogo delle 40 missioni selezionate a 18~m. Le medie comprendono solo le esecuzioni concluse con successo.}',r'\label{tab:big-map-18m-statistiche}',r'\small',r'\setlength{\tabcolsep}{5pt}',r'\begin{tabular}{@{}ccccccc@{}}',r'\toprule',r'Categoria & Successi & \shortstack{Successo\\{}[\%]} & \shortstack{Distanza media\\{}[m]} & \shortstack{Energia media\\{}[J]} & \shortstack{Tempo medio\\{}[s]} & \shortstack{Velocità media\\{}[m/s]} \\',r'\midrule']
     for s in stats:
-        head.append(' & '.join([str(s['category']),f"{s['successes']}/10",number(s['success_percent'],0),number(s['mean_path_m']),number(s['mean_energy_j'],1),number(s['mean_time_s'],2)])+r' \\')
+        head.append(' & '.join([str(s['category']),f"{s['successes']}/10",number(s['success_percent'],0),number(s['mean_path_m']),number(s['mean_energy_j'],1),number(s['mean_time_s'],2),number(s['mean_speed_m_s'])])+r' \\')
     head += [r'\bottomrule',r'\end{tabular}',r'\end{table}','']
     (HERE/'big_map_18m_statistiche.tex').write_text('\n'.join(head))
     from genera_tabelle_rettilineo import generate

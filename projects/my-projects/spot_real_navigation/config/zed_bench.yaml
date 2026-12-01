@@ -1,0 +1,4 @@
+/zed/zed_node:
+  ros__parameters:
+    general:
+      pub_frame_rate: 15.0

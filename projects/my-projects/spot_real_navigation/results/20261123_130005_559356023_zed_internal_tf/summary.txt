@@ -1,0 +1,18 @@
+Fotogrammi RGB: 106
+/tf odom → body: 517 campioni, 517 pose distinte
+/tf zed_camera_center → zed_left_camera_frame: 112 campioni, 1 pose distinte
+  TF meno RGB, publish_ns: 108 coppie, mediana -0.6 ms, max 1.2 ms, TF dopo RGB 2
+  TF meno RGB, arrival_ns: 108 coppie, mediana 0.9 ms, max 2167.5 ms, TF dopo RGB 64
+/tf zed_camera_center → zed_right_camera_frame: 112 campioni, 1 pose distinte
+  TF meno RGB, publish_ns: 108 coppie, mediana -0.5 ms, max 1.2 ms, TF dopo RGB 2
+  TF meno RGB, arrival_ns: 108 coppie, mediana 1.1 ms, max 2167.7 ms, TF dopo RGB 65
+/tf_static body → zed_camera_link: 1 campioni, 1 pose distinte
+/tf_static zed_camera_center → zed_baro_link: 1 campioni, 1 pose distinte
+/tf_static zed_camera_center → zed_left_camera_frame: 1 campioni, 1 pose distinte
+/tf_static zed_camera_center → zed_mag_link: 1 campioni, 1 pose distinte
+/tf_static zed_camera_center → zed_right_camera_frame: 1 campioni, 1 pose distinte
+/tf_static zed_camera_link → zed_camera_center: 1 campioni, 1 pose distinte
+/tf_static zed_left_camera_frame → zed_left_camera_frame_optical: 1 campioni, 1 pose distinte
+/tf_static zed_left_camera_frame → zed_temp_left_link: 1 campioni, 1 pose distinte
+/tf_static zed_right_camera_frame → zed_right_camera_frame_optical: 1 campioni, 1 pose distinte
+/tf_static zed_right_camera_frame → zed_temp_right_link: 1 campioni, 1 pose distinte

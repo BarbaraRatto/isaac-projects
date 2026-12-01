@@ -1,0 +1,27 @@
+Velocity proposals: /zed_test/cmd_vel
+RESULTS: results/20261123_223344_zed_load_comparison/policy/20261123_223446_441256_test13_zed_only
+MODE: READ ONLY; no velocity publisher
+Loading weights:   0%|          | 0/223 [00:00<?, ?it/s]Loading weights: 100%|██████████| 223/223 [00:00<00:00, 15003.93it/s]
+WAITING: Waiting for odom, joints, synchronized RGB/depth and CameraInfo
+WAITING: Waiting for odom, joints, synchronized RGB/depth and CameraInfo
+WAITING: Waiting for odom, joints, synchronized RGB/depth and CameraInfo
+WAITING: Waiting for odom, joints, synchronized RGB/depth and CameraInfo
+WAITING: Waiting for odom, joints, synchronized RGB/depth and CameraInfo
+WAITING: Waiting for odom, joints, synchronized RGB/depth and CameraInfo
+WAITING: Waiting for odom, joints, synchronized RGB/depth and CameraInfo
+WAITING: Waiting for odom, joints, synchronized RGB/depth and CameraInfo
+WAITING: Waiting for odom, joints, synchronized RGB/depth and CameraInfo
+WAITING: Waiting for odom, joints, synchronized RGB/depth and CameraInfo
+WAITING: Waiting for odom, joints, synchronized RGB/depth and CameraInfo
+WAITING: Waiting for odom, joints, synchronized RGB/depth and CameraInfo
+WAITING: Waiting for odom, joints, synchronized RGB/depth and CameraInfo
+WAITING: Waiting for odom, joints, synchronized RGB/depth and CameraInfo
+WAITING: Waiting for odom, joints, synchronized RGB/depth and CameraInfo
+STOP: Inputs/TF not ready: Waiting for odom, joints, synchronized RGB/depth and CameraInfo
+Details: results/20261123_223344_zed_load_comparison/policy/20261123_223446_441256_test13_zed_only/errors.log
+CAMERA rgb: {'count': 0, 'hz': None, 'max_gap_ms': None, 'max_age_ms': None, 'gaps_over_policy_period': 0}
+CAMERA depth: {'count': 0, 'hz': None, 'max_gap_ms': None, 'max_age_ms': None, 'gaps_over_policy_period': 0}
+CAMERA camera_info: {'count': 0, 'hz': None, 'max_gap_ms': None, 'max_age_ms': None, 'gaps_over_policy_period': 0}
+CAMERA accepted_pair: {'count': 0, 'hz': None, 'max_gap_ms': None, 'max_age_ms': None, 'gaps_over_policy_period': 0, 'max_rgb_depth_skew_ms': None}
+CAMERA policy_tick: {'count': 0, 'hz': None, 'max_gap_ms': None, 'max_age_ms': None, 'gaps_over_policy_period': 0}
+FINISHED: error; results: results/20261123_223344_zed_load_comparison/policy/20261123_223446_441256_test13_zed_only

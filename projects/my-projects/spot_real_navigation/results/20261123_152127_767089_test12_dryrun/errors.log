@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "/home/zoe/spot_real_navigation/src/spot_real/runner.py", line 250, in main
+    used_age = max(node.fresh(frame['stamp'], cfg['timing']['max_sensor_age_s']),
+  File "/home/zoe/spot_real_navigation/src/spot_real/ros_io.py", line 161, in fresh
+    raise ValueError(f'Stale/mismatched clock: age={age:.3f}s (limit {limit}s)')
+ValueError: Stale/mismatched clock: age=0.354s (limit 0.35s)

@@ -1,0 +1,14 @@
+Velocity proposals: /zed_test/cmd_vel
+RESULTS: results/20261123_224031_zed_load_live/before/20261123_224031_920776_test13_zed_only
+MODE: READ ONLY; no velocity publisher
+WAITING: Waiting for odom, joints, synchronized RGB/depth and CameraInfo
+INPUTS OK: x,y=[0. 0.], joint energy=0.0 J, RGB=(720, 1280, 3), valid depth=12.8%
+INPUTS OK: x,y=[0. 0.], joint energy=0.0 J, RGB=(720, 1280, 3), valid depth=33.7%
+STOP: Stale/mismatched clock: age=1.002s (limit 1.0s)
+Details: results/20261123_224031_zed_load_live/before/20261123_224031_920776_test13_zed_only/errors.log
+CAMERA rgb: {'count': 28, 'hz': 15.05, 'max_gap_ms': 69.84, 'max_age_ms': 43.838239, 'gaps_over_policy_period': 0}
+CAMERA depth: {'count': 28, 'hz': 15.09, 'max_gap_ms': 71.42, 'max_age_ms': 49.949912, 'gaps_over_policy_period': 0}
+CAMERA camera_info: {'count': 32, 'hz': 15.49, 'max_gap_ms': 67.32, 'max_age_ms': 51.069918, 'gaps_over_policy_period': 0}
+CAMERA accepted_pair: {'count': 19, 'hz': 15.12, 'max_gap_ms': 72.79, 'max_age_ms': 54.900328, 'gaps_over_policy_period': 0, 'max_rgb_depth_skew_ms': 0.0}
+CAMERA policy_tick: {'count': 0, 'hz': None, 'max_gap_ms': None, 'max_age_ms': None, 'gaps_over_policy_period': 0}
+FINISHED: error; results: results/20261123_224031_zed_load_live/before/20261123_224031_920776_test13_zed_only

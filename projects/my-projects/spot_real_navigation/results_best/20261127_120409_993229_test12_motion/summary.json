@@ -1,0 +1,27 @@
+{
+  "outcome": "goal",
+  "motion_enabled": true,
+  "energy_definition": "sum(abs(joint torque Nm * joint speed rad/s)), integrated by timestamps",
+  "profile": "test12",
+  "reused_frame_ticks": 0,
+  "goal_odom": [
+    -5.201023436333612,
+    -4.311738674478423
+  ],
+  "start_odom": [
+    -5.721549882856327,
+    -1.3572417260165643,
+    2.6621332279263408
+  ],
+  "deadline_s": 30.0,
+  "energy_j": 1015.2318017820471,
+  "path_m": 4.074435441842698,
+  "elapsed_s": 30.0521818039997,
+  "final_distance_m": 0.5479734919053595,
+  "final_position_odom": [
+    -5.350254989488764,
+    -3.784476982930617,
+    3.0854044249943984
+  ],
+  "wall_s": 33.80546010099988
+}

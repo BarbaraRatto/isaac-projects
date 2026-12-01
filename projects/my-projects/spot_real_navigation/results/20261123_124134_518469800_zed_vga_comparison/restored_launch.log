@@ -1,0 +1,30 @@
+[INFO] [launch]: All log files can be found below /tmp/spot-check-ros/2026-11-23-12-44-02-834889-zoe-OMEN-by-HP-Gaming-Laptop-16-n0xxx-53474
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [launch.user]: Using common configuration file: /home/zoe/ros_ws/install/zed_wrapper/share/zed_wrapper/config/common_stereo.yaml
+[INFO] [launch.user]: Using camera configuration file: /home/zoe/ros_ws/install/zed_wrapper/share/zed_wrapper/config/zed2.yaml
+[INFO] [launch.user]: Using Object Detection configuration file: /home/zoe/ros_ws/install/zed_wrapper/share/zed_wrapper/config/object_detection.yaml
+[INFO] [launch.user]: Using Custom Object Detection configuration file: /home/zoe/ros_ws/install/zed_wrapper/share/zed_wrapper/config/custom_object_detection.yaml
+[INFO] [launch.user]: NITROS not installed, skipping IPC/NITROS conflict check.
+[INFO] [launch.user]: Loading ZED node `zed_node` in container `/zed/zed_container`
+[INFO] [robot_state_publisher-1]: process started with pid [54437]
+[INFO] [component_container_isolated-2]: process started with pid [54439]
+[component_container_isolated-2] [37;1m2026-11-23 12:44:03.764 [31;1m[[37;1mRTPS_TRANSPORT_SHM[31;1m Error] [37mFailed init_port fastrtps_port7431: open_and_lock_file failed[34;1m -> Function [36mopen_port_internal[m
+[robot_state_publisher-1] [37;1m2026-11-23 12:44:03.765 [31;1m[[37;1mRTPS_TRANSPORT_SHM[31;1m Error] [37mFailed init_port fastrtps_port7431: open_and_lock_file failed[34;1m -> Function [36mopen_port_internal[m
+[robot_state_publisher-1] [0m[INFO] [1795434243.784647760] [zed.zed_state_publisher]: got segment zed_baro_link[0m
+[robot_state_publisher-1] [0m[INFO] [1795434243.784742039] [zed.zed_state_publisher]: got segment zed_camera_center[0m
+[robot_state_publisher-1] [0m[INFO] [1795434243.784751446] [zed.zed_state_publisher]: got segment zed_camera_link[0m
+[robot_state_publisher-1] [0m[INFO] [1795434243.784758259] [zed.zed_state_publisher]: got segment zed_left_camera_frame[0m
+[robot_state_publisher-1] [0m[INFO] [1795434243.784764782] [zed.zed_state_publisher]: got segment zed_left_camera_frame_optical[0m
+[robot_state_publisher-1] [0m[INFO] [1795434243.784771414] [zed.zed_state_publisher]: got segment zed_mag_link[0m
+[robot_state_publisher-1] [0m[INFO] [1795434243.784777506] [zed.zed_state_publisher]: got segment zed_right_camera_frame[0m
+[robot_state_publisher-1] [0m[INFO] [1795434243.784784218] [zed.zed_state_publisher]: got segment zed_right_camera_frame_optical[0m
+[robot_state_publisher-1] [0m[INFO] [1795434243.784790380] [zed.zed_state_publisher]: got segment zed_temp_left_link[0m
+[robot_state_publisher-1] [0m[INFO] [1795434243.784796502] [zed.zed_state_publisher]: got segment zed_temp_right_link[0m
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[INFO] [component_container_isolated-2]: sending signal 'SIGINT' to process[component_container_isolated-2]
+[INFO] [robot_state_publisher-1]: sending signal 'SIGINT' to process[robot_state_publisher-1]
+[component_container_isolated-2] [0m[INFO] [1795434384.490090316] [rclcpp]: signal_handler(SIGINT/SIGTERM)[0m
+[robot_state_publisher-1] [0m[INFO] [1795434384.490640538] [rclcpp]: signal_handler(SIGINT/SIGTERM)[0m
+[INFO] [component_container_isolated-2]: process has finished cleanly [pid 54439]
+[INFO] [robot_state_publisher-1]: process has finished cleanly [pid 54437]
+[WARNING] [launch_ros.actions.load_composable_nodes]: Abandoning wait for the '/zed/zed_container/_container/load_node' service response, due to shutdown.

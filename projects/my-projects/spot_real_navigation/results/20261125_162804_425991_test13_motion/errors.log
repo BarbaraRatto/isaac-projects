@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/home/zoe/spot_real_navigation/src/spot_real/runner.py", line 229, in main
+    centers = [node.transform(f, frame['stamp_ns'])[0] for f in cfg['camera']['self_filter_frames']]
+  File "/home/zoe/spot_real_navigation/src/spot_real/runner.py", line 229, in <listcomp>
+    centers = [node.transform(f, frame['stamp_ns'])[0] for f in cfg['camera']['self_filter_frames']]
+  File "/home/zoe/spot_real_navigation/src/spot_real/ros_io.py", line 215, in transform
+    transform = self.tf.lookup_transform(target, source,
+  File "/opt/ros/humble/lib/python3.10/site-packages/tf2_ros/buffer.py", line 136, in lookup_transform
+    return self.lookup_transform_core(target_frame, source_frame, time)
+tf2.ExtrapolationException: Lookup would require extrapolation into the future.  Requested time 1795620491.010110 but the latest data is at time 1795620490.951915, when looking up transform from frame [front_left_hip] to frame [odom]

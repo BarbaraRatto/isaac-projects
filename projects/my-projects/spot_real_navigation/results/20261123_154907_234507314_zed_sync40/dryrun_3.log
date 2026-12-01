@@ -1,0 +1,12 @@
+RESULTS: /home/zoe/spot_real_navigation/results/20261123_155054_461388_test12_dryrun
+MODE: READ ONLY; no velocity publisher
+Loading weights:   0%|          | 0/223 [00:00<?, ?it/s]Loading weights: 100%|██████████| 223/223 [00:00<00:00, 8100.83it/s]
+FIXED GOAL odom=[0.11161182841898568, 2.1570731088852715], initial distance=2.00 m, deadline=30 s
+alignment: distance=2.00m, proposal vx,wz=[ 0. -0.], energy=0.0J, pipeline=59ms
+navigation: distance=2.00m, proposal vx,wz=[0.  0.5], energy=0.1J, pipeline=68ms
+navigation: distance=2.00m, proposal vx,wz=[ 0.4   -0.328], energy=0.1J, pipeline=67ms
+navigation: distance=2.00m, proposal vx,wz=[0.4 0.5], energy=0.2J, pipeline=74ms
+navigation: distance=2.00m, proposal vx,wz=[ 0.4   -0.088], energy=0.2J, pipeline=54ms
+STOP: Lookup would require extrapolation into the future.  Requested time 1795445464.423285 but the latest data is at time 1795445464.290149, when looking up transform from frame [zed_left_camera_frame_optical] to frame [odom]
+Details: /home/zoe/spot_real_navigation/results/20261123_155054_461388_test12_dryrun/errors.log
+FINISHED: error; results: /home/zoe/spot_real_navigation/results/20261123_155054_461388_test12_dryrun

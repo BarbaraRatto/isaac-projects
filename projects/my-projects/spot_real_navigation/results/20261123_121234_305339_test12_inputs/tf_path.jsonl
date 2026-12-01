@@ -1,0 +1,58 @@
+{"phase": "tf_taken", "wall_ns": 1795432354451381123, "monotonic_ns": 213806701, "stamp_ns": 1795432354330150522, "dds_receive_ns": 1795432354449306491, "dds_publish_ns": 1795432354449209296}
+{"phase": "tf_inserted", "wall_ns": 1795432354451421460, "monotonic_ns": 213846577, "stamp_ns": 1795432354330150522}
+{"phase": "tf_taken", "wall_ns": 1795432354486631742, "monotonic_ns": 249057821, "stamp_ns": 1795432354450150266, "dds_receive_ns": 1795432354478685107, "dds_publish_ns": 1795432354478617989}
+{"phase": "tf_inserted", "wall_ns": 1795432354486679743, "monotonic_ns": 249104851, "stamp_ns": 1795432354450150266}
+{"phase": "pair_decoded", "wall_ns": 1795432354496729063, "monotonic_ns": 259155423, "stamp_ns": 1795432354416916518}
+{"phase": "tf_taken", "wall_ns": 1795432354514263490, "monotonic_ns": 276689158, "stamp_ns": 1795432354486150266, "dds_receive_ns": 1795432354511702793, "dds_publish_ns": 1795432354511641055}
+{"phase": "tf_inserted", "wall_ns": 1795432354514294128, "monotonic_ns": 276719256, "stamp_ns": 1795432354486150266}
+{"phase": "tf_taken", "wall_ns": 1795432354529548302, "monotonic_ns": 291973990, "stamp_ns": 1795432354507150458, "dds_receive_ns": 1795432354528143426, "dds_publish_ns": 1795432354528081768}
+{"phase": "tf_inserted", "wall_ns": 1795432354529586224, "monotonic_ns": 292011331, "stamp_ns": 1795432354507150458}
+{"phase": "tf_taken", "wall_ns": 1795432354544878470, "monotonic_ns": 307304118, "stamp_ns": 1795432354525150330, "dds_receive_ns": 1795432354543308880, "dds_publish_ns": 1795432354543257452}
+{"phase": "tf_inserted", "wall_ns": 1795432354544917274, "monotonic_ns": 307342371, "stamp_ns": 1795432354525150330}
+{"phase": "lookup_start", "wall_ns": 1795432354551318957, "monotonic_ns": 313744535, "target_ns": 1795432354416916736, "body_latest_ns": 1795432354525150330}
+{"phase": "tf_taken", "wall_ns": 1795432354566500602, "monotonic_ns": 328926190, "stamp_ns": 1795432354555150458, "dds_receive_ns": 1795432354564942574, "dds_publish_ns": 1795432354564871509}
+{"phase": "tf_inserted", "wall_ns": 1795432354566545267, "monotonic_ns": 328970354, "stamp_ns": 1795432354555150458}
+{"phase": "tf_taken", "wall_ns": 1795432354575974847, "monotonic_ns": 338400866, "stamp_ns": 1795432354567150458, "dds_receive_ns": 1795432354574379228, "dds_publish_ns": 1795432354574336476}
+{"phase": "tf_inserted", "wall_ns": 1795432354576023089, "monotonic_ns": 338448216, "stamp_ns": 1795432354567150458}
+{"phase": "tf_taken", "wall_ns": 1795432354616494551, "monotonic_ns": 378920220, "stamp_ns": 1795432354597150330, "dds_receive_ns": 1795432354615031465, "dds_publish_ns": 1795432354614985026}
+{"phase": "tf_inserted", "wall_ns": 1795432354616542493, "monotonic_ns": 378967580, "stamp_ns": 1795432354597150330}
+{"phase": "tf_taken", "wall_ns": 1795432354646907567, "monotonic_ns": 409333195, "stamp_ns": 1795432354615150458, "dds_receive_ns": 1795432354645164226, "dds_publish_ns": 1795432354645101868}
+{"phase": "tf_inserted", "wall_ns": 1795432354646955328, "monotonic_ns": 409380445, "stamp_ns": 1795432354615150458}
+{"phase": "lookup_failed", "wall_ns": 1795432354652716611, "monotonic_ns": 415142179, "target_ns": 1795432354416916736, "body_latest_ns": 1795432354615150458, "camera_chain_latest_ns": 1795432354416916518, "body_camera_latest_ns": 1795432354416916518, "error": "Lookup would require extrapolation into the future.  Requested time 1795432354.416917 but the latest data is at time 1795432354.416917, when looking up transform from frame [zed_left_camera_frame_optical] to frame [odom]"}
+{"phase": "tf_taken", "wall_ns": 1795432354677971752, "monotonic_ns": 440397791, "stamp_ns": 1795432354651150714, "dds_receive_ns": 1795432354676308805, "dds_publish_ns": 1795432354676254331}
+{"phase": "tf_inserted", "wall_ns": 1795432354678024042, "monotonic_ns": 440449159, "stamp_ns": 1795432354651150714}
+{"phase": "tf_taken", "wall_ns": 1795432354694275274, "monotonic_ns": 456700832, "stamp_ns": 1795432354675150458, "dds_receive_ns": 1795432354692963446, "dds_publish_ns": 1795432354692919893}
+{"phase": "tf_inserted", "wall_ns": 1795432354694318637, "monotonic_ns": 456743764, "stamp_ns": 1795432354675150458}
+{"phase": "tf_taken", "wall_ns": 1795432354711929810, "monotonic_ns": 474355738, "stamp_ns": 1795432354693150330, "dds_receive_ns": 1795432354710392321, "dds_publish_ns": 1795432354710335743}
+{"phase": "tf_inserted", "wall_ns": 1795432354711963955, "monotonic_ns": 474389052, "stamp_ns": 1795432354693150330}
+{"phase": "tf_taken", "wall_ns": 1795432354748061407, "monotonic_ns": 510487355, "stamp_ns": 1795432354708150394, "dds_receive_ns": 1795432354732358799, "dds_publish_ns": 1795432354730853171}
+{"phase": "tf_inserted", "wall_ns": 1795432354748158291, "monotonic_ns": 510583529, "stamp_ns": 1795432354708150394}
+{"phase": "lookup_start", "wall_ns": 1795432354753820325, "monotonic_ns": 516246003, "target_ns": 1795432354416916736, "body_latest_ns": 1795432354708150394}
+{"phase": "lookup_ok", "wall_ns": 1795432354754015467, "monotonic_ns": 516440915, "target_ns": 1795432354416916736}
+{"phase": "lookup_start", "wall_ns": 1795432354754221148, "monotonic_ns": 516646546, "target_ns": 1795432354416916736, "body_latest_ns": 1795432354708150394}
+{"phase": "lookup_ok", "wall_ns": 1795432354754387495, "monotonic_ns": 516812963, "target_ns": 1795432354416916736}
+{"phase": "tf_taken", "wall_ns": 1795432354755261179, "monotonic_ns": 517686397, "stamp_ns": 1795432354726150522, "dds_receive_ns": 1795432354735795164, "dds_publish_ns": 1795432354735667661}
+{"phase": "tf_inserted", "wall_ns": 1795432354755284524, "monotonic_ns": 517709651, "stamp_ns": 1795432354726150522}
+{"phase": "pair_decoded", "wall_ns": 1795432354762045240, "monotonic_ns": 524471169, "stamp_ns": 1795432354683428518}
+{"phase": "tf_taken", "wall_ns": 1795432354768360739, "monotonic_ns": 530786387, "stamp_ns": 1795432354747150458, "dds_receive_ns": 1795432354766960572, "dds_publish_ns": 1795432354766897532}
+{"phase": "tf_inserted", "wall_ns": 1795432354768392570, "monotonic_ns": 530817657, "stamp_ns": 1795432354747150458}
+{"phase": "tf_taken", "wall_ns": 1795432354784061233, "monotonic_ns": 546486761, "stamp_ns": 1795432354765150330, "dds_receive_ns": 1795432354782559142, "dds_publish_ns": 1795432354782517442}
+{"phase": "tf_inserted", "wall_ns": 1795432354784106599, "monotonic_ns": 546531736, "stamp_ns": 1795432354765150330}
+{"phase": "tf_taken", "wall_ns": 1795432354804264121, "monotonic_ns": 566689499, "stamp_ns": 1795432354786150522, "dds_receive_ns": 1795432354802423496, "dds_publish_ns": 1795432354802381966}
+{"phase": "tf_inserted", "wall_ns": 1795432354804297956, "monotonic_ns": 566723043, "stamp_ns": 1795432354786150522}
+{"phase": "tf_taken", "wall_ns": 1795432354830607105, "monotonic_ns": 593032963, "stamp_ns": 1795432354804150394, "dds_receive_ns": 1795432354829358897, "dds_publish_ns": 1795432354829320244}
+{"phase": "tf_inserted", "wall_ns": 1795432354830641029, "monotonic_ns": 593066127, "stamp_ns": 1795432354804150394}
+{"phase": "tf_taken", "wall_ns": 1795432354853214654, "monotonic_ns": 615640562, "stamp_ns": 1795432354825150330, "dds_receive_ns": 1795432354851499427, "dds_publish_ns": 1795432354851436547}
+{"phase": "tf_inserted", "wall_ns": 1795432354853269758, "monotonic_ns": 615694896, "stamp_ns": 1795432354825150330}
+{"phase": "lookup_start", "wall_ns": 1795432354855777305, "monotonic_ns": 618202532, "target_ns": 1795432354683428608, "body_latest_ns": 1795432354825150330}
+{"phase": "tf_taken", "wall_ns": 1795432354873892186, "monotonic_ns": 636317725, "stamp_ns": 1795432354852150650, "dds_receive_ns": 1795432354872645261, "dds_publish_ns": 1795432354872606818}
+{"phase": "tf_inserted", "wall_ns": 1795432354873935399, "monotonic_ns": 636360506, "stamp_ns": 1795432354852150650}
+{"phase": "tf_taken", "wall_ns": 1795432354880158431, "monotonic_ns": 642584019, "stamp_ns": 1795432354870150522, "dds_receive_ns": 1795432354878941604, "dds_publish_ns": 1795432354878868384}
+{"phase": "tf_inserted", "wall_ns": 1795432354880203627, "monotonic_ns": 642628735, "stamp_ns": 1795432354870150522}
+{"phase": "tf_taken", "wall_ns": 1795432354895327102, "monotonic_ns": 657753051, "stamp_ns": 1795432354885150586, "dds_receive_ns": 1795432354893530169, "dds_publish_ns": 1795432354893488119}
+{"phase": "tf_inserted", "wall_ns": 1795432354895408647, "monotonic_ns": 657833844, "stamp_ns": 1795432354885150586}
+{"phase": "tf_taken", "wall_ns": 1795432354923681947, "monotonic_ns": 686107625, "stamp_ns": 1795432354906150522, "dds_receive_ns": 1795432354922030562, "dds_publish_ns": 1795432354921927175}
+{"phase": "tf_inserted", "wall_ns": 1795432354923754666, "monotonic_ns": 686179833, "stamp_ns": 1795432354906150522}
+{"phase": "tf_taken", "wall_ns": 1795432354946919366, "monotonic_ns": 709344864, "stamp_ns": 1795432354924150650, "dds_receive_ns": 1795432354945531242, "dds_publish_ns": 1795432354945482399}
+{"phase": "tf_inserted", "wall_ns": 1795432354946948942, "monotonic_ns": 709374049, "stamp_ns": 1795432354924150650}
+{"phase": "lookup_failed", "wall_ns": 1795432354957133369, "monotonic_ns": 719558927, "target_ns": 1795432354683428608, "body_latest_ns": 1795432354924150650, "camera_chain_latest_ns": 1795432354683428518, "body_camera_latest_ns": 1795432354683428518, "error": "Lookup would require extrapolation into the future.  Requested time 1795432354.683429 but the latest data is at time 1795432354.683429, when looking up transform from frame [zed_left_camera_frame_optical] to frame [odom]"}

@@ -4,12 +4,43 @@
 \addvspace {10\p@ }
 \contentsline {table}{\numberline {2.1}{\ignorespaces Criteri di confronto fra i metodi di navigazione}}{23}{table.2.1}%
 \addvspace {10\p@ }
-\contentsline {table}{\numberline {3.1}{\ignorespaces Proprietà geometriche e fisiche dei terreni}}{30}{table.3.1}%
+\contentsline {table}{\numberline {3.1}{\ignorespaces Geometria, attrito statico e dinamico e aspetto dei sette terreni simulati. Le dimensioni descrivono i parametri impiegati per generare la superficie.}}{30}{table.3.1}%
 \contentsline {table}{\numberline {3.2}{\ignorespaces Contenuto della cella percettiva}}{39}{table.3.2}%
-\contentsline {table}{\numberline {3.3}{\ignorespaces Componenti dell'osservazione dell'actor}}{42}{table.3.3}%
+\contentsline {table}{\numberline {3.3}{\ignorespaces Componenti dell'osservazione dell'actor}}{43}{table.3.3}%
 \contentsline {table}{\numberline {3.4}{\ignorespaces Termini e coefficienti della ricompensa}}{44}{table.3.4}%
-\contentsline {table}{\numberline {3.5}{\ignorespaces Dimensioni delle reti di navigazione}}{50}{table.3.5}%
-\contentsline {table}{\numberline {3.6}{\ignorespaces Iperparametri di addestramento}}{55}{table.3.6}%
-\contentsline {table}{\numberline {3.7}{\ignorespaces Componenti dell'integrazione sul robot reale}}{58}{table.3.7}%
+\contentsline {table}{\numberline {3.5}{\ignorespaces Dimensioni delle reti di navigazione}}{51}{table.3.5}%
+\contentsline {table}{\numberline {3.6}{\ignorespaces Addestramenti delle policy di navigazione. Per la mappa estesa si riporta l'ultima valutazione registrata prima dell'interruzione. Per gli altri casi si riporta il conteggio finale di training.}}{57}{table.3.6}%
+\contentsline {table}{\numberline {3.7}{\ignorespaces Dati e comandi utilizzati nelle prove di navigazione indoor.}}{60}{table.3.7}%
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {4.1}{\ignorespaces Risultati dei cinque episodi sulla mappa A, con le rocce a destra.}}{63}{table.4.1}%
+\contentsline {table}{\numberline {4.2}{\ignorespaces Risultati dei cinque episodi sulla mappa B, con le rocce a sinistra.}}{64}{table.4.2}%
+\contentsline {table}{\numberline {4.3}{\ignorespaces Riepilogo delle missioni sulle due mappe binarie con la policy. Le medie comprendono solo i successi.}}{64}{table.4.3}%
+\contentsline {table}{\numberline {4.4}{\ignorespaces Risultati dei percorsi A1--A5 riprodotti sulla mappa B, lungo il ramo con le rocce.}}{65}{table.4.4}%
+\contentsline {table}{\numberline {4.5}{\ignorespaces Risultati dei percorsi B1--B5 riprodotti sulla mappa A, lungo il ramo con le rocce.}}{65}{table.4.5}%
+\contentsline {table}{\numberline {4.6}{\ignorespaces Confronto tra asfalto e rocce per le stesse missioni. Le variazioni sono riferite alla condizione sulle rocce; energia e tempo sono confrontati soltanto sui successi comuni.}}{66}{table.4.6}%
+\contentsline {table}{\numberline {4.7}{\ignorespaces Riepilogo delle 40 missioni selezionate a 12~m. Le medie comprendono solo le esecuzioni concluse con successo.}}{69}{table.4.7}%
+\contentsline {table}{\numberline {4.8}{\ignorespaces Riepilogo delle missioni senza la policy di navigazione, per categoria. Le medie comprendono soltanto le esecuzioni concluse con successo.}}{69}{table.4.8}%
+\contentsline {table}{\numberline {4.9}{\ignorespaces Variazioni con la policy rispetto al riferimento rettilineo. Energia, distanza e tempo sono confrontati solo sulle missioni riuscite con entrambi i metodi (successi comuni). Un risparmio negativo indica un maggior consumo con la policy. Il trattino indica che non ci sono successi comuni.}}{70}{table.4.9}%
+\contentsline {table}{\numberline {4.10}{\ignorespaces Riepilogo delle 40 missioni selezionate a 18~m. Le medie comprendono solo le esecuzioni concluse con successo.}}{72}{table.4.10}%
+\contentsline {table}{\numberline {4.11}{\ignorespaces Riepilogo delle missioni senza la policy di navigazione, per categoria. Le medie comprendono soltanto le esecuzioni concluse con successo.}}{73}{table.4.11}%
+\contentsline {table}{\numberline {4.12}{\ignorespaces Variazioni con la policy rispetto al riferimento rettilineo. Energia, distanza e tempo sono confrontati solo sulle missioni riuscite con entrambi i metodi (successi comuni). Un risparmio negativo indica un maggior consumo con la policy. Il trattino indica che non ci sono successi comuni.}}{73}{table.4.12}%
+\contentsline {table}{\numberline {4.13}{\ignorespaces Risparmio di lavoro meccanico con la policy sui successi comuni. Intervalli al 95\% e valori di $p$ bilaterali per ciascuna distanza.}}{76}{table.4.13}%
+\contentsline {table}{\numberline {4.14}{\ignorespaces Risultati medi delle prove sul robot reale, con cinque esecuzioni selezionate per categoria.}}{80}{table.4.14}%
 \addvspace {10\p@ }
 \addvspace {10\p@ }
+\contentsline {table}{\numberline {A.1}{\ignorespaces Missioni a 12~m, categoria 1: risultati con la policy.}}{83}{table.Alph1.1}%
+\contentsline {table}{\numberline {A.2}{\ignorespaces Missioni a 12~m, categoria 2: risultati con la policy.}}{84}{table.Alph1.2}%
+\contentsline {table}{\numberline {A.3}{\ignorespaces Missioni a 12~m, categoria 3: risultati con la policy.}}{84}{table.Alph1.3}%
+\contentsline {table}{\numberline {A.4}{\ignorespaces Missioni a 12~m, categoria 4: risultati con la policy.}}{85}{table.Alph1.4}%
+\contentsline {table}{\numberline {A.5}{\ignorespaces Missioni a 12~m, categoria 1: riferimento rettilineo con velocità comandate medie per rotazione iniziale e avanzamento.}}{85}{table.Alph1.5}%
+\contentsline {table}{\numberline {A.6}{\ignorespaces Missioni a 12~m, categoria 2: riferimento rettilineo con velocità comandate medie per rotazione iniziale e avanzamento.}}{86}{table.Alph1.6}%
+\contentsline {table}{\numberline {A.7}{\ignorespaces Missioni a 12~m, categoria 3: riferimento rettilineo con velocità comandate medie per rotazione iniziale e avanzamento.}}{86}{table.Alph1.7}%
+\contentsline {table}{\numberline {A.8}{\ignorespaces Missioni a 12~m, categoria 4: riferimento rettilineo con velocità comandate medie per rotazione iniziale e avanzamento.}}{87}{table.Alph1.8}%
+\contentsline {table}{\numberline {A.9}{\ignorespaces Missioni a 18~m, categoria 1: risultati con la policy.}}{87}{table.Alph1.9}%
+\contentsline {table}{\numberline {A.10}{\ignorespaces Missioni a 18~m, categoria 2: risultati con la policy.}}{88}{table.Alph1.10}%
+\contentsline {table}{\numberline {A.11}{\ignorespaces Missioni a 18~m, categoria 3: risultati con la policy.}}{88}{table.Alph1.11}%
+\contentsline {table}{\numberline {A.12}{\ignorespaces Missioni a 18~m, categoria 4: risultati con la policy.}}{89}{table.Alph1.12}%
+\contentsline {table}{\numberline {A.13}{\ignorespaces Missioni a 18~m, categoria 1: riferimento rettilineo con velocità comandate medie per rotazione iniziale e avanzamento.}}{89}{table.Alph1.13}%
+\contentsline {table}{\numberline {A.14}{\ignorespaces Missioni a 18~m, categoria 2: riferimento rettilineo con velocità comandate medie per rotazione iniziale e avanzamento.}}{90}{table.Alph1.14}%
+\contentsline {table}{\numberline {A.15}{\ignorespaces Missioni a 18~m, categoria 3: riferimento rettilineo con velocità comandate medie per rotazione iniziale e avanzamento.}}{90}{table.Alph1.15}%
+\contentsline {table}{\numberline {A.16}{\ignorespaces Missioni a 18~m, categoria 4: riferimento rettilineo con velocità comandate medie per rotazione iniziale e avanzamento.}}{91}{table.Alph1.16}%

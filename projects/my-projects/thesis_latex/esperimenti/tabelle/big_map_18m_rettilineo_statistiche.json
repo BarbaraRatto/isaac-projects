@@ -1,6 +1,6 @@
 {
   "confirmed_snapshot": "thesis_latex/esperimenti/tabelle/big_map_18m_rettilineo_confermato.json",
-  "confirmed_snapshot_sha256": "1c51f770b7e1427abeb87fe44817272aafb206188ce6239cd2c88b51f525b63e",
+  "confirmed_snapshot_sha256": "32ab7eca17102528ed8af27713538669c440fbf4fdc3df9975a65da97c689424",
   "precision": "Baseline metrics use displayed precision: path 0.01 m, energy 0.1 J, time 0.1 s. Policy metrics use validated full-precision archived values.",
   "overall": {
     "policy_successes": 37,
@@ -46,6 +46,7 @@
       "Policy": {
         "successes": 9,
         "success_percent": 90.0,
+        "mean_speed_m_s": 1.2142051055340046,
         "path_m": 19.004420386420357,
         "energy_j": 3776.5570475260415,
         "time_s": 15.711111111111112
@@ -53,6 +54,7 @@
       "Rettilineo": {
         "successes": 8,
         "success_percent": 80.0,
+        "mean_speed_m_s": 1.2417139862456013,
         "path_m": 18.39125,
         "energy_j": 3828.1375,
         "time_s": 14.875
@@ -80,7 +82,8 @@
       ],
       "success_change_pp": 10.0,
       "energy_saving_percent": 1.7403059659700126,
-      "path_extension_percent": 3.127341265642558
+      "path_extension_percent": 3.127341265642558,
+      "time_change_percent": 5.363984674329503
     },
     {
       "category": 2,
@@ -88,6 +91,7 @@
       "Policy": {
         "successes": 8,
         "success_percent": 80.0,
+        "mean_speed_m_s": 1.241237027902791,
         "path_m": 19.57068705558777,
         "energy_j": 3971.1044921875,
         "time_s": 15.850000000000001
@@ -95,6 +99,7 @@
       "Rettilineo": {
         "successes": 0,
         "success_percent": 0.0,
+        "mean_speed_m_s": null,
         "path_m": null,
         "energy_j": null,
         "time_s": null
@@ -102,7 +107,8 @@
       "paired_episodes": [],
       "success_change_pp": 80.0,
       "energy_saving_percent": null,
-      "path_extension_percent": null
+      "path_extension_percent": null,
+      "time_change_percent": null
     },
     {
       "category": 3,
@@ -110,6 +116,7 @@
       "Policy": {
         "successes": 10,
         "success_percent": 100.0,
+        "mean_speed_m_s": 1.20462812847928,
         "path_m": 19.30421600341797,
         "energy_j": 3876.57587890625,
         "time_s": 16.1
@@ -117,6 +124,7 @@
       "Rettilineo": {
         "successes": 2,
         "success_percent": 20.0,
+        "mean_speed_m_s": 1.1566461412151068,
         "path_m": 17.98,
         "energy_j": 3813.2,
         "time_s": 15.7
@@ -139,7 +147,8 @@
       ],
       "success_change_pp": 80.0,
       "energy_saving_percent": 2.6743853741198254,
-      "path_extension_percent": 5.4278523293432634
+      "path_extension_percent": 5.4278523293432634,
+      "time_change_percent": 1.9108280254777066
     },
     {
       "category": 4,
@@ -147,6 +156,7 @@
       "Policy": {
         "successes": 10,
         "success_percent": 100.0,
+        "mean_speed_m_s": 1.2386362391355477,
         "path_m": 18.813642501831055,
         "energy_j": 3773.8552978515627,
         "time_s": 15.26
@@ -154,6 +164,7 @@
       "Rettilineo": {
         "successes": 2,
         "success_percent": 20.0,
+        "mean_speed_m_s": 1.3577569169960475,
         "path_m": 18.32,
         "energy_j": 3830.45,
         "time_s": 13.5
@@ -176,7 +187,8 @@
       ],
       "success_change_pp": 80.0,
       "energy_saving_percent": 2.421690545701216,
-      "path_extension_percent": 2.0273423090772402
+      "path_extension_percent": 2.0273423090772402,
+      "time_change_percent": 5.185185185185204
     }
   ]
 }

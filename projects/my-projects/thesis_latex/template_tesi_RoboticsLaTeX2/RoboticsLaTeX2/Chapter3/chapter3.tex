@@ -5,11 +5,10 @@
 % scenario esteso: train_general_big_map_test7_SAC, indicato dall'autrice;
 % scenario speculare: multi_terrain_test13, confermato dall'autrice;
 % modelli per prove reali: train_general_big_map_test12_SAC_Re e
-% train_general_big_map_test13_SAC_Re, training online in corso all'11/11/2026.
-% I dettagli delle run saranno verificati quando saranno disponibili.
+% train_general_big_map_test13_SAC_Re. Risultati su Spot: profilo grigio/verde.
 % Nel manoscritto descrivere il metodo, senza nomi o cronologia delle versioni.
 
-Il capitolo descrive il sistema sviluppato per apprendere la navigazione di Spot considerando il costo del movimento. Dopo aver definito il problema, presenta la piattaforma, il calcolo energetico e la costruzione delle osservazioni. Descrive quindi il compito di apprendimento, le reti e la procedura di addestramento, fino all'esecuzione della policy.
+Il capitolo descrive il sistema sviluppato per apprendere la navigazione di Spot considerando il costo del movimento. Dopo aver definito il problema, presenta la piattaforma, il calcolo energetico e la costruzione delle osservazioni. Descrive quindi il compito di apprendimento, le reti e la procedura di addestramento, fino all'esecuzione della policy. Salvo dove diversamente indicato, osservazioni, memoria e azioni si riferiscono ai modelli usati nello scenario speculare, nella navigazione su mappa estesa e nelle scene di laboratorio. La prova preliminare con destinazione fissa impiega una configurazione percettiva e di controllo più semplice, descritta nella sezione~\ref{sec:metodo-scenari}.
 
 \section{Formulazione del problema}
 \label{sec:metodo-problema}
@@ -59,7 +58,7 @@ Queste informazioni descrivono solo una parte dello stato dell'ambiente. La memo
 
 Il sistema usa una struttura gerarchica. La policy di navigazione sceglie una velocità longitudinale e una velocità angolare; un controllore locomotorio preaddestrato le trasforma in movimenti articolari. La velocità laterale comandata è nulla e l'avanzamento è limitato a velocità non negative. La rete di navigazione non sceglie direttamente coppie, appoggi o andature. Il costo ottenuto dipende quindi anche dal controllore sottostante, mantenuto fisso durante l'addestramento della navigazione.
 
-Si considera un ambiente statico e la posa fornita dal simulatore viene utilizzata per registrare le osservazioni nella memoria. Non viene introdotta una stima odometrica con deriva. Il modello assume inoltre la disponibilità dei segnali necessari a calcolare il lavoro articolare. Il passaggio alla piattaforma reale richiede di definire le sorgenti effettive di queste informazioni.
+Si considera un ambiente statico e la posa fornita dal simulatore viene utilizzata per registrare le osservazioni nella memoria. Non viene introdotta una stima odometrica con deriva. Il modello assume inoltre la disponibilità dei segnali necessari a calcolare il lavoro articolare. Le sorgenti utilizzate sulla piattaforma reale sono descritte nella sezione~\ref{sec:metodo-esecuzione}.
 
 Infine, la missione ha una durata massima e termina anche in presenza delle condizioni operative di fallimento. Un costo basso deve dunque essere interpretato insieme all'esito: un episodio interrotto prima del goal non equivale a una missione completata con un risparmio energetico.
 
@@ -116,21 +115,28 @@ Per raccogliere esperienze in parallelo vengono create copie separate del robot 
 
 Le superfici comprendono asfalto, terreno scivoloso, rampa, ghiaia fine, rocce, ostacoli e scale. Le differenze sono introdotte attraverso forma della mesh, attrito statico, attrito dinamico e aspetto visivo. Nel modello adottato le superfici sono rigide e statiche: ghiaia e rocce sono descritte da geometrie irregolari, senza simulare granuli mobili o deformazione del suolo. L'aspetto suggerisce il tipo di superficie, mentre il contatto dipende dalla geometria e dai materiali fisici assegnati.
 
-La Tabella~\ref{tab:metodo-terreni} raccoglierà le proprietà dei sette terreni. I coefficienti assegnati alle superfici devono essere distinti da quelli effettivi al contatto, che dipendono anche dal materiale dei piedi e dalla regola di combinazione. La disposizione delle superfici nelle mappe sarà presentata con gli scenari sperimentali.
+La tabella~\ref{tab:metodo-terreni} riporta i parametri nominali del generatore per le sette superfici. I coefficienti di attrito statico e dinamico si riferiscono al materiale del terreno. L'attrito effettivo al contatto dipende anche dal piede e dalla regola con cui il simulatore combina i due materiali. Per tutti i terreni il coefficiente di restituzione è nullo.
 
-\begin{table}[tbp]
-    \centering
-    \fbox{\begin{minipage}[c][0.15\textheight][c]{0.88\linewidth}
-        \centering
-        \textbf{Segnaposto: proprietà dei terreni simulati}\par\medskip
-        Una riga per ciascuno dei sette terreni.\par\smallskip
-        Colonne: nome, geometria, attrito statico, attrito\newline
-        dinamico e restituzione. Riportare i valori delle\newline
-        mesh e dei materiali presenti negli asset utilizzati.
-    \end{minipage}}
-    \caption[Proprietà geometriche e fisiche dei terreni]{Caratteristiche delle superfici simulate. I parametri descrivono i materiali assegnati al terreno; l'attrito effettivo dipende anche dal materiale del piede.}
-    \label{tab:metodo-terreni}
+\begin{table}[htbp]
+\centering
+\caption{Geometria, attrito statico e dinamico e aspetto dei sette terreni simulati. Le dimensioni descrivono i parametri impiegati per generare la superficie.}
+\label{tab:metodo-terreni}
+\small
+\begin{tabular}{@{}lp{4.7cm}ccl@{}}\toprule
+Terreno & Geometria & $\mu_s$ & $\mu_d$ & Texture visiva \\\midrule
+Asfalto & Piano & 1,00 & 0,80 & Asfalto da pista \\
+Ghiaccio & Piano & 0,10 & 0,08 & Ghiaccio \\
+Rampa & Pendio di $7^\circ$ con ripiano & 1,00 & 0,80 & Asfalto da pista \\
+Ghiaia fine & Rilievi da 0,5 a 1,5~cm & 0,40 & 0,30 & Ghiaia \\
+Rocce & Rilievi da 2 a 5~cm & 0,50 & 0,40 & Rocce grigie \\
+Ostacoli & 25 blocchi per cella, larghi 15--40~cm, altezza configurata 2--8~cm & 1,00 & 0,80 & Asfalto da pista \\
+Scale & Gradini con alzata di 7~cm e pedata di 30~cm & 0,90 & 0,70 & Marmo \\
+\bottomrule\end{tabular}
 \end{table}
+
+La texture determina ciò che vede la telecamera. La mesh di collisione determina invece la quota alla quale il piede trova appoggio. Questa distinzione è particolarmente evidente per asfalto, rampa e ostacoli. Tutti e tre condividono la texture dell'asfalto e i coefficienti di attrito, mentre la forma della superficie cambia. In questi casi la profondità può fornire informazioni che il solo colore non distingue. Per la ghiaia e le rocce il generatore distribuisce rilievi sulla mesh, mentre le scale hanno discontinuità regolari. Questi parametri sono scelte di modellazione delle superfici.
+
+Per il laboratorio sono state costruite tre superfici piane con colori uniformi. Il grigio riproduce il pavimento e ha coefficienti di attrito 1,00 e 0,80. Il verde ha gli stessi coefficienti. Quando il centro della base si trova sul verde viene applicata una forza orizzontale opposta alla velocità effettiva, con coefficiente viscoso di $90\,\mathrm{N\,s/m}$. Il lavoro si calcola comunque dalle coppie e dalle velocità dei giunti. Il nero, usato in un addestramento separato, conserva la geometria piana con attrito statico 0,10 e dinamico 0,08 e senza resistenza viscosa aggiuntiva. Verde e nero riproducono così due difficoltà diverse, rispettivamente il costo di avanzamento e la perdita di aderenza.
 
 \subsection{Flusso delle informazioni e moduli principali}
 
@@ -542,7 +548,7 @@ In questi ultimi ambienti, prima di cedere il controllo alla policy viene esegui
 
 Il successo richiede una distanza planare dal goal non superiore a $0{,}55\,\mathrm{m}$, in assenza di caduta o uscita dai confini ammessi. Non è richiesto un orientamento finale specifico. Se una condizione di sicurezza fallisce nello stesso intervallo in cui viene raggiunta la regione del goal, l'esito viene classificato come fallimento.
 
-La durata massima nello scenario speculare è 40 s, equivalenti a 200 intervalli di navigazione. Negli altri ambienti il tempo nominale dipende dalla distanza euclidea iniziale $d_0$:
+La durata massima nello scenario speculare è 40 s, equivalenti a 200 intervalli di navigazione. Negli ambienti SAC il tempo nominale dipende dalla distanza euclidea iniziale $d_0$:
 \begin{equation}
     T_{\mathrm{nom}}=\operatorname{clip}
        \left(15\,\mathrm{s}+(4\,\mathrm{s/m})d_0,
@@ -686,6 +692,17 @@ La Tabella~\ref{tab:metodo-reti} riepilogherà ingressi, strati e uscite. Le inf
 
 L'addestramento alterna l'esecuzione di missioni simulate e l'aggiornamento delle reti. Più copie di Spot raccolgono esperienze in parallelo, condividendo la policy ma mantenendo separati stato, goal e memoria percettiva. Prima di questa fase si preparano gli ambienti e la rappresentazione visiva. Durante l'apprendimento si svolgono inoltre valutazioni periodiche, utilizzate per seguire i progressi, far avanzare il curriculum e conservare i modelli.
 
+\subsection{Scene e configurazioni di addestramento}
+\label{sec:metodo-scenari}
+
+Nello \textbf{scenario speculare} Spot viene addestrato con PPO su due mappe $3\times3$ con celle quadrate di lato 2~m. I due rami laterali scambiano asfalto e rocce, mentre il ghiaccio rimane al centro. All'inizio di ogni episodio il robot è rivolto a $45^\circ$ verso il goal fisso $(4,4)$~m. Alla posizione di partenza nominale $(0,0)$~m si aggiungono fino a 5~cm per coordinata. La rete impara da entrambe le disposizioni, così che andare sempre dallo stesso lato porterebbe alternativamente su asfalto e su rocce. Nelle prove finali si perturbano anche le coordinate del goal.
+
+La \textbf{prova preliminare punto--punto} usa PPO su una mappa di 49 celle con tutti e sette i terreni. Lo start nominale sulla rampa è $(24,3)$~m e il goal sulle rocce è $(0,15)$~m. Il goal resta fisso durante tutto l'addestramento, con la sola partenza perturbata di $\pm5$~cm per coordinata. La rete riceve le feature della vista corrente, ridotte a 32 componenti per cella visiva, e undici valori relativi allo stato e al compito. In questa configurazione può comandare anche la velocità laterale. Le decisioni avvengono ogni 0,2~s e l'episodio dura al massimo 120~s. PPO aggiorna una policy condivisa su 32 ambienti, con raccolte di 64 passi per ambiente e cinque epoche per raccolta. L'esperimento verifica l'apprendimento di una singola missione su più superfici.
+
+Nello \textbf{scenario esteso} SAC utilizza una mappa fissa di $42\times21$~m. I sette materiali occupano sette celle ciascuno, ma start e goal cambiano tra gli episodi. La progressione delle distanze è descritta nella sezione seguente sul curriculum. La policy è valutata periodicamente su punti riservati. Il modello utilizzato nelle prove del capitolo~\ref{chap:experiments} è stato salvato a 650\,065 transizioni, nella fase con distanze di 6--12~m. L'ultima valutazione registrata prima dell'interruzione è a 720\,008 transizioni, ancora nella stessa fase. Le missioni finali a 18~m estendono quindi anche la distanza rispetto alla fascia raggiunta nel curriculum.
+
+Per il \textbf{trasferimento in laboratorio} sono state addestrate due policy SAC indipendenti. Entrambe usano una griglia piana di $5\times5$ celle da $3\times3$~m, con 17 celle grigie e otto celle del secondo materiale. Nel primo ambiente il secondo materiale è il verde resistente, nel secondo è il nero scivoloso. Ciascun training usa una PCA calibrata sulle proprie superfici, missioni a difficoltà crescente e 1\,500\,000 transizioni. Per il modello grigio--verde è stato esportato il checkpoint a 912\,178 transizioni, utilizzato nelle prove indoor. Per il modello grigio--nero è stato esportato il checkpoint a 1\,142\,939 transizioni. I risultati sul robot riportati in questa tesi riguardano la scena grigio--verde.
+
 \subsection[Calibrazione dei componenti e preparazione dell'addestramento]{Calibrazione dei componenti\\e preparazione dell'addestramento}
 
 Il controllore locomotorio e DINOv2 sono caricati da modelli preaddestrati e restano congelati. Anche la PCA viene preparata prima dell'apprendimento della navigazione, così che le feature mantengano lo stesso significato durante la raccolta e il riutilizzo delle esperienze. Le statistiche di normalizzazione degli ingressi seguono invece gli aggiornamenti descritti nella Sezione~\ref{sec:metodo-reti}. La calibrazione della PCA e la stima di tali statistiche sono quindi due operazioni distinte.
@@ -741,7 +758,7 @@ L'avanzamento avviene soltanto dopo due valutazioni consecutive con almeno l'80\
 
 Negli ambienti preparati per le prove reali si adotta una progressione a quattro fasi, con distanze di 1,5--3, 3--6, 6--10 e 10--14 m. Nell'ambiente con resistenza al moto, la prima fase usa punti sulla superficie grigia; dalle successive si ammettono anche quelli sulla superficie verde. Nell'ambiente con superficie scivolosa, gli estremi restano sulla superficie grigia in tutte le fasi e la regione scivolosa può essere incontrata durante il tragitto. In questi ambienti la prima fase non impone che i due punti siano nella stessa cella. Restano il criterio dell'80\% in due valutazioni e la riproposizione delle fasi precedenti al 25\%.
 
-La Figura~\ref{fig:metodo-curriculum} illustrerà la progressione. Le fasi descritte sono quelle previste dalla procedura; le fasi effettivamente raggiunte e il loro andamento saranno documentati con i risultati nel Capitolo~\ref{chap:experiments}. La durata del training, da sola, non indica il completamento del curriculum.
+La figura~\ref{fig:metodo-curriculum} si riferisce alla progressione prevista. Per la mappa estesa il modello sperimentale si ferma alla quarta delle cinque fasi. La durata del training, da sola, non indica il completamento del curriculum.
 
 \begin{figure}[tbp]
     \centering
@@ -762,40 +779,36 @@ La Figura~\ref{fig:metodo-curriculum} illustrerà la progressione. Le fasi descr
 
 \subsection{Iperparametri e selezione del checkpoint}
 
-Le configurazioni di riferimento usano Adam con tasso di apprendimento $3\times10^{-4}$, fattore di sconto $\gamma=0{,}999$ e gruppi di 256 transizioni per ciascun aggiornamento su un campione di dati. Per lo scenario speculare e quello esteso sono previsti 32 ambienti paralleli. I budget di riferimento sono rispettivamente 100000 e 200000 transizioni individuali. Il conteggio riguarda le esperienze usate per il training e non comprende gli episodi di valutazione.
+Le configurazioni di riferimento usano Adam con tasso di apprendimento $3\times10^{-4}$, fattore di sconto $\gamma=0{,}999$ e gruppi di 256 transizioni per ciascun aggiornamento su un campione di dati. Il modello speculare usa 32 ambienti paralleli, mentre il modello SAC valutato sulla mappa estesa ne usa 128. Il conteggio riguarda le esperienze usate per il training e non comprende gli episodi di valutazione.
 
-Per PPO si usano al massimo dieci epoche sui dati raccolti, parametro GAE $\lambda=0{,}95$, clipping pari a $0{,}2$ e soglia KL $0{,}02$. Il contributo dell'entropia ha peso $0{,}005$; ciascuna delle due perdite del critic ha peso $0{,}5$. La norma del gradiente è limitata a $0{,}5$. L'ultima raccolta può essere più corta delle 4096 transizioni ordinarie per rispettare il budget totale.
+Per PPO nello scenario speculare si usano al massimo dieci epoche sui dati raccolti, parametro GAE $\lambda=0{,}95$, clipping pari a $0{,}2$ e soglia KL $0{,}02$. Il contributo dell'entropia ha peso $0{,}005$; ciascuna delle due perdite del critic ha peso $0{,}5$. La norma del gradiente è limitata a $0{,}5$. L'ultima raccolta può essere più corta delle 4096 transizioni ordinarie per rispettare il budget totale.
 
-Per SAC il replay contiene al massimo 100000 transizioni e l'aggiornamento delle reti obiettivo usa $\tau=0{,}005$. Il coefficiente di entropia parte da uno e viene appreso con valore obiettivo dell'entropia pari a $-2$. Nello scenario esteso si esegue un aggiornamento per ogni passo parallelo che produce campioni validi, dopo la raccolta iniziale. Negli ambienti predisposti per le prove reali la configurazione prevede invece 128 ambienti, sedici aggiornamenti per passo parallelo utile e un budget di 1500000 transizioni. Questi ultimi valori descrivono l'addestramento previsto; i dati delle esecuzioni effettive verranno riportati insieme ai risultati.
+Per SAC il replay contiene al massimo 100000 transizioni e l'aggiornamento delle reti obiettivo usa $\tau=0{,}005$. Il coefficiente di entropia parte da uno e viene appreso con valore obiettivo dell'entropia pari a $-2$. Nella configurazione effettivamente utilizzata per la mappa estesa e nei due ambienti di laboratorio si eseguono sedici aggiornamenti per passo parallelo con transizioni valide, dopo la raccolta iniziale. La tabella~\ref{tab:metodo-training} riunisce le configurazioni per facilitare il confronto.
 
-La Tabella~\ref{tab:metodo-training} raccoglierà gli iperparametri per scenario. A ogni esecuzione vengono conservati configurazione, argomenti di avvio, semi casuali, componenti percettivi e copia dei sorgenti. Ciò permette di associare il modello ai parametri effettivamente utilizzati, anche quando il budget o il parallelismo sono specificati all'avvio.
-
-\begin{table}[tbp]
-    \centering
-    \fbox{\begin{minipage}[c][0.21\textheight][c]{0.88\linewidth}
-        \centering
-        \textbf{Segnaposto: parametri di addestramento}\par\medskip
-        Colonne: scenario speculare, scenario esteso\newline
-        e ambienti destinati alle prove reali.\par\smallskip
-        Righe: algoritmo, ambienti, budget, tasso di apprendimento,\newline
-        sconto, campioni per aggiornamento, rollout o replay,\newline
-        aggiornamenti per passo e parametri specifici PPO/SAC.\par\smallskip
-        Separare i budget dalle transizioni effettivamente raccolte.
-    \end{minipage}}
-    \caption[Iperparametri di addestramento]{Configurazioni di riferimento delle procedure PPO e SAC. I budget sono espressi in transizioni individuali; il numero di aggiornamenti per passo parallelo è distinto dal numero di robot che raccolgono dati.}
-    \label{tab:metodo-training}
+\begin{table}[htbp]
+\centering\small
+\caption{Addestramenti delle policy di navigazione. Per la mappa estesa si riporta l'ultima valutazione registrata prima dell'interruzione. Per gli altri casi si riporta il conteggio finale di training.}
+\label{tab:metodo-training}
+\begin{tabular}{@{}llrr@{}}\toprule
+Scenario & Algoritmo & Ambienti & Transizioni \\\midrule
+Rami speculari & PPO & 32 & 100\,000 \\
+Destinazione fissa su sette terreni & PPO & 32 & 450\,560 \\
+Mappa estesa, goal variabili & SAC & 128 & 720\,008 \\
+Laboratorio, grigio e verde & SAC & 128 & 1\,500\,000 \\
+Laboratorio, grigio e nero & SAC & 128 & 1\,500\,000 \\
+\bottomrule\end{tabular}
 \end{table}
 
 La valutazione periodica usa azioni deterministiche e statistiche di normalizzazione fisse. I suoi dati non entrano nei gruppi di PPO o nel replay di SAC. Nello scenario speculare viene svolta ogni 100000 transizioni, sulle due disposizioni di training. Nello scenario esteso viene svolta ogni 10000 transizioni, su missioni della fase corrente estratte dai punti riservati alla valutazione. Negli ambienti destinati alle prove reali l'intervallo previsto è di 10000 transizioni nelle prime due fasi e 30000 nelle ultime due. Si registra un episodio per ambiente, con semi fissati per rendere ripetibili le missioni.
 
-Il criterio di selezione privilegia prima il tasso di successo e, a parità di questo, il lavoro medio delle sole missioni completate. In presenza di curriculum si conservano modelli migliori per ciascuna fase; per il modello migliore complessivo ha precedenza la fase di valutazione più avanzata, seguita da successo e lavoro. Il confronto tiene così conto del cambiamento di difficoltà. Le valutazioni usate per scegliere il modello appartengono alla procedura di sviluppo; il protocollo sperimentale finale sarà definito nel capitolo dei risultati.
+Il criterio di selezione privilegia prima il tasso di successo e, a parità di questo, il lavoro medio delle sole missioni completate. In presenza di curriculum si conservano modelli migliori per ciascuna fase; per il modello migliore complessivo ha precedenza la fase di valutazione più avanzata, seguita da successo e lavoro. Il confronto tiene così conto del cambiamento di difficoltà. Le valutazioni usate per scegliere il modello appartengono alla procedura di sviluppo; le missioni sperimentali sono descritte nel capitolo~\ref{chap:experiments}.
 
 Un checkpoint conserva reti, statistiche di normalizzazione, PCA e stato necessario a riprendere l'ottimizzazione. Nel caso SAC la ripresa richiede anche il replay corrispondente; lo stato del curriculum e i contatori sono salvati insieme al modello. Alla ripresa gli ambienti vengono reinizializzati con nuove missioni, mantenendo lo stato di apprendimento salvato. L'actor esportato per l'esecuzione è un artefatto distinto. Il modello finale, l'ultimo salvato e quello selezionato dalle valutazioni possono quindi corrispondere a momenti diversi del training: la scelta impiegata in ciascun esperimento verrà indicata nel Capitolo~\ref{chap:experiments}.
 
 \section[Esecuzione della policy e integrazione sul robot]{Esecuzione della policy\\e integrazione sul robot}
 \label{sec:metodo-esecuzione}
 
-Terminato l'addestramento, la policy viene usata per scegliere i comandi senza aggiornare i propri pesi. Restano attivi l'acquisizione delle osservazioni, la memoria percettiva e il feedback del movimento. Questa sezione descrive l'esecuzione implementata in simulazione e l'interfaccia prevista per la piattaforma reale, la cui integrazione è ancora da definire.
+Terminato l'addestramento, la policy viene usata per scegliere i comandi senza aggiornare i propri pesi. Restano attivi l'acquisizione delle osservazioni, la memoria percettiva e il feedback del movimento. La stessa sequenza di operazioni viene eseguita in simulazione e in laboratorio, dove la posa e le misure articolari provengono dai sensori di Spot.
 
 \subsection{Pipeline di inferenza e gestione dei comandi}
 
@@ -819,26 +832,21 @@ Il ciclo di navigazione mantiene l'intervallo di $0{,}2\,\mathrm{s}$ simulati, c
 
 \subsection{Integrazione con la piattaforma reale}
 
-L'integrazione sul robot reale è ancora da definire. Gli ambienti con resistenza al moto e con superficie scivolosa preparano i modelli in simulazione; sensori, computer e interfaccia di controllo della piattaforma reale saranno specificati nella Tabella~\ref{tab:metodo-integrazione-reale}.
+Le prove indoor usano Spot con una camera ZED~2 montata sul robot. Il programma riceve tramite ROS~2 le immagini a colori rettificate, la profondità registrata e i parametri della camera. La posa odometrica e la trasformazione della camera all'istante dell'immagine consentono di riportare i punti nella memoria spaziale. A ogni nuova missione il goal, assegnato rispetto al corpo, viene convertito in un punto fisso del riferimento odometrico.
 
-L'interfaccia dovrà fornire immagini RGB-D calibrate, posa e segnali di stato per costruire l'osservazione della Sezione~\ref{sec:metodo-compito-rl}, mantenendo coerenti riferimenti e istanti di acquisizione. Per l'ingresso energetico si dovranno documentare le sorgenti delle coppie e delle velocità articolari e il calcolo della potenza filtrata, distinguendo il lavoro meccanico dal consumo della batteria. Andranno inoltre specificati il controllore che riceve le velocità e la gestione della missione.
-
-Il segnaposto verrà completato una volta definita la pipeline, verificando anche la frequenza effettiva e la corrispondenza degli ingressi con quelli del training. Gli esperimenti e i risultati sul robot reale saranno trattati nel Capitolo~\ref{chap:experiments}.
+La tabella~\ref{tab:metodo-integrazione-reale} riporta i segnali utilizzati. Per i dodici giunti si acquisiscono coppia e velocità. La somma dei valori assoluti dei loro prodotti fornisce la potenza meccanica, che viene integrata usando gli istanti effettivi dei campioni. L'actor riceve il segnale filtrato e usa i parametri di normalizzazione e di riduzione visiva salvati con il modello. Le decisioni producono un comando longitudinale e uno di rotazione, eseguiti tramite il controllore di Spot. Le frequenze configurate sono 5~Hz per la decisione e 20~Hz per la pubblicazione dei comandi.
 
 \begin{table}[htbp]
-    \centering
-    \fbox{\begin{minipage}[c][0.27\textheight][c]{0.88\linewidth}
-        \centering
-        \textbf{Segnaposto: integrazione sulla piattaforma reale}\par\medskip
-        Da completare quando la pipeline sarà definita.\par\smallskip
-        Righe: camera RGB-D e calibrazione; computer;\newline
-        sorgenti di posa, velocità e orientamento;\newline
-        coppie e velocità articolari; controllore e interfaccia\newline
-        dei comandi; gestione della missione.\par\smallskip
-        Colonne: componente adottato, dati o comandi,\newline
-        riferimenti, unità, frequenza e sincronizzazione.\par\smallskip
-        Indicare anche la frequenza di inferenza misurata.
-    \end{minipage}}
-    \caption[Componenti dell'integrazione sul robot reale]{Specifiche della pipeline di esecuzione sulla piattaforma reale, da definire e verificare. I componenti dovranno fornire le osservazioni richieste dalla policy e trasferirne i comandi al livello di controllo del robot.}
-    \label{tab:metodo-integrazione-reale}
+\centering\small
+\caption{Dati e comandi utilizzati nelle prove di navigazione indoor.}
+\label{tab:metodo-integrazione-reale}
+\begin{tabular}{@{}lp{8.4cm}@{}}\toprule
+Componente & Impiego nella missione \\\midrule
+Camera ZED~2 & RGB rettificato e profondità per la rappresentazione del terreno. \\
+Odometria di Spot & Posa e velocità della base per aggiornare la mappa, calcolare la distanza residua e registrare il percorso. \\
+Stato articolare & Coppie e velocità dei dodici giunti per la misura del lavoro meccanico. \\
+Interfaccia di velocità & Comandi ROS~2 di tipo \texttt{Twist} su \texttt{/cmd\_vel} per l'avanzamento e la rotazione. \\
+\bottomrule\end{tabular}
 \end{table}
+
+Durante l'esecuzione vengono registrati traiettoria, comandi ed esito. Quando la base entra entro 55~cm dal goal viene richiesto l'arresto. Per le prove descritte nel capitolo~\ref{chap:experiments} la traiettoria è ricostruita dall'odometria e riferita alla direzione iniziale del goal.

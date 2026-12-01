@@ -1,0 +1,16 @@
+RESULTS: /home/zoe/spot_real_navigation/results/20261123_155038_753621_test12_dryrun
+MODE: READ ONLY; no velocity publisher
+Loading weights:   0%|          | 0/223 [00:00<?, ?it/s]Loading weights: 100%|██████████| 223/223 [00:00<00:00, 9497.28it/s]
+FIXED GOAL odom=[0.11158722972830384, 2.15684262324531], initial distance=2.00 m, deadline=30 s
+alignment: distance=2.00m, proposal vx,wz=[0. 0.], energy=0.0J, pipeline=65ms
+navigation: distance=2.00m, proposal vx,wz=[ 0.028 -0.5  ], energy=0.0J, pipeline=75ms
+navigation: distance=2.00m, proposal vx,wz=[ 0.4  -0.12], energy=0.1J, pipeline=60ms
+navigation: distance=2.00m, proposal vx,wz=[0.    0.167], energy=0.1J, pipeline=67ms
+navigation: distance=2.00m, proposal vx,wz=[ 0.4   -0.479], energy=0.2J, pipeline=59ms
+navigation: distance=2.00m, proposal vx,wz=[ 0.4   -0.089], energy=0.2J, pipeline=63ms
+navigation: distance=2.00m, proposal vx,wz=[ 0.4   -0.092], energy=0.3J, pipeline=64ms
+navigation: distance=2.00m, proposal vx,wz=[ 0.4   -0.092], energy=0.3J, pipeline=58ms
+navigation: distance=2.00m, proposal vx,wz=[ 0.4   -0.096], energy=0.4J, pipeline=64ms
+STOP: No new camera frame at the navigation tick; check camera rate
+Details: /home/zoe/spot_real_navigation/results/20261123_155038_753621_test12_dryrun/errors.log
+FINISHED: error; results: /home/zoe/spot_real_navigation/results/20261123_155038_753621_test12_dryrun

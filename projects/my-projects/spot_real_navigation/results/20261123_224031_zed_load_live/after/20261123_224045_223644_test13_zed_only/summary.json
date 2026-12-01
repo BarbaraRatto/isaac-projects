@@ -1,0 +1,9 @@
+{
+  "outcome": "error",
+  "motion_enabled": false,
+  "energy_definition": "sum(abs(joint torque Nm * joint speed rad/s)), integrated by timestamps",
+  "profile": "test13",
+  "synthetic_robot_inputs": true,
+  "error": "Stale/mismatched clock: age=1.037s (limit 1.0s)",
+  "wall_s": 2.2245501189999004
+}

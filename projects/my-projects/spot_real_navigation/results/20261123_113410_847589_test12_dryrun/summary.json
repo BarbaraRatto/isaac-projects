@@ -1,0 +1,18 @@
+{
+  "outcome": "error",
+  "motion_enabled": false,
+  "energy_definition": "sum(abs(joint torque Nm * joint speed rad/s)), integrated by timestamps",
+  "profile": "test12",
+  "goal_odom": [
+    0.19153014204384045,
+    2.1761488254509715
+  ],
+  "start_odom": [
+    -0.014757581234739678,
+    0.18681592841625433,
+    2.260333537806365
+  ],
+  "deadline_s": 30.0,
+  "error": "Lookup would require extrapolation into the future.  Requested time 1795430059.424460 but the latest data is at time 1795430059.332458, when looking up transform from frame [zed_left_camera_frame_optical] to frame [odom]",
+  "wall_s": 8.71721354499914
+}

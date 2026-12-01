@@ -1,0 +1,151 @@
+{
+  "maps": [
+    {
+      "title": "Training map",
+      "usd": "spot_rl_energy_navigation/train_general_big_map_test7_SAC/maps/real_terrains_v2.usd",
+      "usd_sha256": "3656ff462e51ef6935e3d572834965a39bdf9345f9ecdfc1af509a665903925c",
+      "metadata": "spot_rl_energy_navigation/train_general_big_map_test7_SAC/artifacts/map_metadata.json",
+      "output": "big_map_training_layout.pdf",
+      "grid": [
+        [
+          "t1_asphalt",
+          "t3_ramp",
+          "t6_obstacles",
+          "t1_asphalt",
+          "t1_asphalt",
+          "t5_large_rocks",
+          "t7_stairs"
+        ],
+        [
+          "t3_ramp",
+          "t7_stairs",
+          "t2_slippery",
+          "t2_slippery",
+          "t2_slippery",
+          "t5_large_rocks",
+          "t6_obstacles"
+        ],
+        [
+          "t4_fine_gravel",
+          "t5_large_rocks",
+          "t3_ramp",
+          "t5_large_rocks",
+          "t7_stairs",
+          "t3_ramp",
+          "t7_stairs"
+        ],
+        [
+          "t6_obstacles",
+          "t7_stairs",
+          "t4_fine_gravel",
+          "t3_ramp",
+          "t6_obstacles",
+          "t4_fine_gravel",
+          "t7_stairs"
+        ],
+        [
+          "t5_large_rocks",
+          "t2_slippery",
+          "t4_fine_gravel",
+          "t1_asphalt",
+          "t5_large_rocks",
+          "t1_asphalt",
+          "t1_asphalt"
+        ],
+        [
+          "t6_obstacles",
+          "t2_slippery",
+          "t3_ramp",
+          "t7_stairs",
+          "t5_large_rocks",
+          "t3_ramp",
+          "t4_fine_gravel"
+        ],
+        [
+          "t4_fine_gravel",
+          "t6_obstacles",
+          "t1_asphalt",
+          "t2_slippery",
+          "t4_fine_gravel",
+          "t2_slippery",
+          "t6_obstacles"
+        ]
+      ]
+    },
+    {
+      "title": "Test map",
+      "usd": "spot_rl_energy_navigation/analysis_thesis_experiments/case_1_3_general_terrain/maps/real_terrains_v2_eval_01.usd",
+      "usd_sha256": "c00ecd296f70f91af8665fa9dc927cd120ad988c8ae7b7e253ec49856c2e2836",
+      "metadata": "spot_rl_energy_navigation/analysis_thesis_experiments/case_1_3_general_terrain/maps/real_terrains_v2_eval_01_metadata.json",
+      "output": "big_map_test_layout.pdf",
+      "grid": [
+        [
+          "t2_slippery",
+          "t1_asphalt",
+          "t5_large_rocks",
+          "t1_asphalt",
+          "t6_obstacles",
+          "t1_asphalt",
+          "t7_stairs"
+        ],
+        [
+          "t7_stairs",
+          "t4_fine_gravel",
+          "t7_stairs",
+          "t4_fine_gravel",
+          "t5_large_rocks",
+          "t2_slippery",
+          "t3_ramp"
+        ],
+        [
+          "t6_obstacles",
+          "t6_obstacles",
+          "t4_fine_gravel",
+          "t2_slippery",
+          "t5_large_rocks",
+          "t6_obstacles",
+          "t4_fine_gravel"
+        ],
+        [
+          "t7_stairs",
+          "t1_asphalt",
+          "t3_ramp",
+          "t5_large_rocks",
+          "t7_stairs",
+          "t6_obstacles",
+          "t2_slippery"
+        ],
+        [
+          "t4_fine_gravel",
+          "t3_ramp",
+          "t4_fine_gravel",
+          "t2_slippery",
+          "t7_stairs",
+          "t3_ramp",
+          "t5_large_rocks"
+        ],
+        [
+          "t3_ramp",
+          "t2_slippery",
+          "t5_large_rocks",
+          "t2_slippery",
+          "t6_obstacles",
+          "t6_obstacles",
+          "t1_asphalt"
+        ],
+        [
+          "t1_asphalt",
+          "t4_fine_gravel",
+          "t1_asphalt",
+          "t5_large_rocks",
+          "t3_ramp",
+          "t7_stairs",
+          "t3_ramp"
+        ]
+      ]
+    }
+  ],
+  "palette": "spot_rl_energy_navigation/analysis_thesis_experiments/case_1_1_binary_terrain/experiments/terrain_palette.json",
+  "cell_width_m": 6,
+  "cell_height_m": 3
+}

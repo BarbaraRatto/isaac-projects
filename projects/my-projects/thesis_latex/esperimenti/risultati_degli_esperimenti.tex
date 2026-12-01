@@ -21,174 +21,74 @@
 \makeatother
 \begin{document}
 \begin{center}
-{\Large\bfseries Piano degli esperimenti: simulazione e prove sul robot reale}
+{\Large\bfseries Esperimenti e risultati: simulazione e prove sul robot reale}
 \end{center}
 
-\textbf{Missione vs esecuzione}
+Una \emph{missione} è definita dalla scena, dalla posizione iniziale del robot e dal goal. Un'\emph{esecuzione} è una singola prova della missione. Il goal si considera raggiunto quando la distanza sul piano fra la base di Spot e il punto assegnato è al massimo di 55~cm. Il percorso può quindi terminare prima del centro del goal.
 
-Una missione è una scena con un punto di partenza e un goal assegnato. Un'esecuzione è una singola prova della missione. La stessa missione può quindi essere eseguita più volte.
-
-\textbf{Scopo generale}
-
-L'obiettivo è verificare se Spot, usando una policy che combina immagini e stato del robot, riesce a raggiungere il goal minimizzando il consumo energetico. Considero insieme raggiungimento del goal, consumo energetico, tempo, distanza e cadute. In tutti gli esperimenti, sia simulati sia reali, con \textbf{costo energetico} intendo il \textbf{lavoro meccanico assoluto ai giunti}.
-
-Uso Spot con una camera RGB-D: una ZED X in simulazione e una ZED 2 nelle prove reali. Gli esperimenti sono divisi in simulazione e realtà; per il reale considero le prove indoor in laboratorio. Le eventuali prove outdoor restano da definire.
+La valutazione considera due domande. La prima è se Spot raggiunga il goal entro il tempo disponibile, anche quando incontra una superficie che può provocare una caduta. La seconda è quanto lavoro meccanico assoluto ai giunti richieda la traiettoria scelta. Per rispondere alla seconda domanda occorre confrontare due modi di portare a termine la stessa missione. Il lavoro accumulato prima di una caduta, infatti, può essere piccolo semplicemente perché il robot ha percorso soltanto una parte del tragitto. Distanza e tempo aiutano a interpretare il confronto energetico.
 
 \section{Esperimenti in simulazione}
 
-\subsection{Primo esempio: scelta fra due percorsi}
+\subsection{Scelta fra due percorsi speculari}\label{sec:protocollo-binario}
 
-Il primo caso è un esempio breve per mostrare in modo semplice il funzionamento del'algoritmo.
-Le altre prove più complesse sono fatte in seguito.
+Le due mappe speculari permettono di osservare una singola scelta. Spot parte da un angolo della mappa e deve raggiungere quello opposto. Il segmento diretto passa sul ghiaccio, mentre i due percorsi laterali attraversano rispettivamente asfalto e rocce. Scambiando i lati si può verificare se la preferenza segue la superficie anche quando cambia il verso della deviazione. La policy finale addestrata con PPO per 100\,000 transizioni viene valutata in cinque missioni per disposizione. Per ciascuna si esegue poi una prova guidata lungo il ramo roccioso, descritta nella sezione~\ref{sec:confronto-binario-asfalto-rocce}.
 
-Ho allenato una policy con PPO su due disposizioni speculari della stessa scena: un ramo asfaltato, uno roccioso e una zona centrale scivolosa (che simula una lastra di ghiaccio).
-L'obiettivo è mostrare la scelta fra due alternative, raggiungendo il goal senza cadere.
+\subsection{Missione punto--punto su sette terreni}\label{sec:protocollo-punto-punto}
 
-\begin{itemize}
-\item \textbf{Prove:} 10 esecuzioni con la policy, cinque per ciascuna disposizione, e 10 prove aggiuntive sul ramo roccioso per il confronto.
-\item \textbf{Start e goal:} partenza nominale a (0, 0) m e arrivo a (4, 4) m, con piccole variazioni iniziali della posizione.
-\item \textbf{Cosa mostro:} andamento del training, traiettorie sulle due mappe, raggiungimenti del goal, costo di ogni esecuzione e confronto tra asfalto e rocce in termini di successo, energia e tempo.
+Nella seconda scena lo start nominale è al centro di una rampa, in $(24,3)$~m, e il goal sulle rocce, in $(0,15)$~m. La separazione è di 26,83~m e il segmento diretto passa in prossimità di ghiaccio e scale. Ripetere la missione con piccole variazioni della partenza permette di osservare quanto sia ripetibile il percorso che la policy PPO ha appreso per questa specifica destinazione.
 
-\end{itemize}
+\subsection{Navigazione sulla mappa estesa}\label{sec:protocollo-big-map}
 
-Ho inoltre effettuato un confronto con il ramo roccioso, per verificare se la scelta dell'asfalto sia più conveniente. Ho guidato Spot usando le traiettorie registrate come riferimento e riproducendo i comandi di avanzamento a ogni passo, scambiando le due mappe: i primi cinque episodi sono stati ripetuti sulla mappa B e i secondi cinque sulla mappa A. In questo modo, lungo il percorso di riferimento si trovano le rocce al posto dell'asfalto. Il confronto considera il successo su tutte le missioni e i risparmi energetici e temporali soltanto sugli episodi completati in entrambe le condizioni. La procedura e i risultati sono riportati nella sezione~\ref{sec:confronto-binario-asfalto-rocce}.
+La scena estesa comprende 49 celle di $6\times3$~m, disposte in sette righe e sette colonne. I sette terreni occupano sette celle ciascuno. Per la valutazione della policy SAC salvata a 650\,065 transizioni è stata cambiata la disposizione dei terreni rispetto all'addestramento, mantenendo le dimensioni e le proporzioni delle superfici (figura~\ref{fig:big-map-training-test}). La stessa mappa di test è stata poi utilizzata per tutte le prove. Una deviazione efficace richiede perciò di interpretare i terreni osservati in una disposizione nuova.
 
-\subsection{Primo esempio con SAC e sette terreni}
+\begin{figure}[H]
+\centering
+\begin{minipage}[t]{0.495\textwidth}
+\centering
+\includegraphics[width=\linewidth]{figure/big_map_training_layout.pdf}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.495\textwidth}
+\centering
+\includegraphics[width=\linewidth]{figure/big_map_test_layout.pdf}
+\end{minipage}
+\caption{Mappa utilizzata per l'addestramento (a sinistra) e mappa utilizzata per i test (a destra). Le celle misurano 6~m per 3~m e i sette terreni sono presenti nelle stesse proporzioni, ma in posizioni diverse. I nomi nelle celle identificano i terreni; gli indici indicano riga e colonna. Gli assi sono espressi in metri.}
+\label{fig:big-map-training-test}
+\end{figure}
 
-Da questo esperimento in poi, e per tutti quelli successivi, come algoritmo ho usato SAC, che include un incentivo all'esplorazione (FARE un riferimento a una sezione in cui si spiega perchè).
-Considero sette terreni con geometrie, attriti e texture scelti per rappresentare superfici reali.
+Sono state confrontate 40 missioni con start e goal distanti 12~m e altre 40 a 18~m. Per ciascuna distanza si considerano dieci missioni per ognuna delle seguenti categorie, definite rispetto al segmento diretto fra partenza e goal.
+\begin{enumerate}
+\item Terreno regolare, senza ghiaccio né scale sul segmento.
+\item Presenza di ghiaccio lungo la direzione del goal.
+\item Presenza di scale lungo la direzione del goal.
+\item Più superfici e possibilità successive di scelta del percorso.
+\end{enumerate}
+Il protocollo prevede l'estrazione casuale delle coppie start--goal all'interno di ciascuna categoria, con vincoli sulla distanza e sul terreno. La documentazione disponibile sulla composizione dei due gruppi è discussa nella sezione~\ref{sec:confronto-appaiato}. Ghiaccio e scale possono trovarsi lungo il percorso. Il confronto numerico comprende tutte le 40 coppie riportate per distanza. Da ciascun gruppo sono state scelte a posteriori otto traiettorie illustrative, due per categoria, per discutere sia le deviazioni riuscite sia i fallimenti. Per ogni coppia start--goal si confrontano un'esecuzione con la policy e una con il riferimento rettilineo, per un totale di 160 esecuzioni.
 
-Prima della valutazione più ampia mostro un breve esempio con partenza e goal assegnati, riportando i tragitti di 19 esecuzioni.
-Serve a osservare come si comporta la policy in alcuni casi specifici.
-Qui mostro il confronto energetico di vari percorsi possibili.
+\section{Esperimenti sul robot reale}\label{sec:protocollo-reale}
 
-(mi riferisco a quell'esempio che ti avevo mostrato allenato con start e goal fissi, da cui avevo ricavato i due grafici che erano molto interessanti.)
+La prova in laboratorio verifica se una policy appresa in simulazione possa guidare Spot verso un goal fisico e come cambi il percorso quando un segnale visivo familiare compare sul pavimento. Si impiega il modello addestrato con SAC su superfici grigie e verdi. Nella scena simulata il verde identifica una zona in cui una forza si oppone all'avanzamento. Nel laboratorio il pavimento grigio e il cartoncino verde riproducono il contrasto visivo. Il cartoncino è piano e la resistenza simulata non viene applicata al robot reale. Il confronto riguarda quindi la risposta osservabile alla scena.
 
+All'inizio di ogni esecuzione si assegna un goal posto 3~m davanti a Spot. La posizione del goal viene fissata nel riferimento odometrico alla partenza. Nei grafici l'origine coincide con lo start, l'asse verticale punta verso il goal e l'asse orizzontale è positivo verso la destra iniziale del robot. Si confrontano quattro configurazioni della stessa missione. Nella prima il pavimento è libero. Nelle altre tre il cartoncino si trova a destra, al centro o a sinistra della linea start--goal, alla stessa distanza longitudinale. Negli schemi il cartoncino misura $0{,}70\times1{,}00$~m e il suo bordo più vicino è posto a circa 1,55~m dallo start. Nella configurazione centrale la linea diretta lo attraversa, mentre nelle due laterali passa accanto al bordo interno.
 
-\subsection{Esperimenti sulla big map 7 x 7}
+In laboratorio la ZED~2 fornisce immagini e profondità, come la ZED~X modellata in simulazione. Dall'odometria si ricostruisce il percorso della base fino al raggiungimento della soglia di 55~cm. Per ciascuna configurazione si presentano cinque esecuzioni, identificate negli stessi registri da cui provengono le traiettorie e le misure della tabella. La figura~\ref{fig:indoor-scene} riporta le quattro disposizioni. La scena libera fornisce un riferimento per osservare quanto Spot si discosti dalla direzione iniziale già in assenza del cartoncino.
 
-La scena principale è una mappa di 49 celle, ciascuna di 6~m per 3~m, con sette tipi di terreno distribuiti casualmente e presenti in sette celle ciascuno.
-
-La policy è stata allenata con SAC usando punti di partenza e arrivo casuali.
-
-La mappa è rimasta fissa durante l'addestramento, per limitarne il carico computazionale. Per gli esperimenti utilizzo invece una mappa diversa, ottenuta cambiando la disposizione dei terreni ma mantenendo le stesse dimensioni e lo stesso numero di celle per ciascun terreno. Questa scelta permette di verificare se la policy riesce ad adattarsi a una disposizione mai incontrata durante l'addestramento, scegliendo il percorso in base a ciò che osserva, anziché limitarsi a ripetere percorsi memorizzati sulla mappa di training. La nuova mappa rimane fissa durante le prove, mentre cambiano i punti di partenza e i goal.
-
-L'obiettivo è osservare il comportamento di Spot quando gli vengono assegnati goal su terreni diversi e a distanze diverse dalla partenza. Verifico se li raggiunge entro il tempo previsto, registrando eventuali timeout o cadute. Osservo inoltre se le scelte di percorso tengono conto del costo del movimento.
-
-
-\textbf{Prevedo 80 missioni diverse, con un'esecuzione per missione:}
-\begin{itemize}
-\item 40 missioni \textit{brevi}, con start e goal distanti 12 m;
-\item 40 missioni \textit{lunghe}, con start e goal distanti 18 m.
-\end{itemize}
-
-Le 40 missioni di entrambi i gruppi sono suddivise in 4 categorie nel seguente modo:
-\begin{itemize}
-\item 10 missioni su \textbf{terreno regolare}: il segmento che unisce start e goal è tutto calpestabile (no ghiaccio né scale lungo il percorso);
-\item 10 missioni su un tragitto con \textbf{ghiaccio} sul percorso diretto goal-start;
-\item 10 missioni su un tragitto con \textbf{scale}  sul percorso diretto goal-start;
-\item 10 missioni su un tragitto che può comprendere \textbf{qualsiasi terreno}, con più scelte successive da compiere.
-\end{itemize}
-
-All'interno delle 4 categorie, le 10 missioni sono state scelte \textbf{randomicamente}.
-
-Ciascuna di queste missioni verrà poi rieseguita senza l'utilizzo della policy creata, ovvero facendo andare spot dritto da start a goal, per un totale di 160 esecuzioni.
-
-Per queste prove scelgo start e goal fuori da ghiaccio e scale, lasciando però che tali terreni possano trovarsi lungo il tragitto.
-Le casistiche possono sovrapporsi: una missione può includere una deviazione e più cambi di superficie.
-
-Mostro una panoramica delle 80 traiettorie, confrontandole con il percorso rettilineo e confrontandone i costi.
-Faccio quindi un riepilogo di energia consumata (magari mostrando il guadagno rispetto al non utilizzo della policy), tempo impiegato, fallimenti e eventuali cadute.
-
-\section{Esperimenti sul robot reale}
-
-\subsection{Indoor: pavimento grigio vs telo verde}
-
-Per le prove in laboratorio semplifico la scena a due superfici: un terreno grigio (che simula il pavimento del laboratorio) e un terreno verde (che simula un telo/cartoncino verde disposto sul pavimento in alcune aree).
-In simulazione il grigio consente il movimento ordinario; sul verde è applicata una maggiore resistenza al moto, per rendere l'attraversamento più faticoso e costoso anche dal punto di vista temporale.
-Nella realtà il terreno verde non ha le stesse caratteristiche fisiche della simulazione, ma serve a rappresentare visivamente la superficie e a distinguerla dal pavimento grigio.
-
-Lo scopo è verificare se il comportamento appreso in simulazione si trasferisce alla stanza reale: Spot dovrebbe valutare quando è conveniente attraversare la zona verde e quando invece conviene deviare, e di quanto.
-
-\textbf{Prima della prova reale prevedo 10 missioni simulate} in cui start e goal sono scelti \textbf{randomicamente} (a una distnaza che va dai 2 m ai 10 m), considerando le seguenti fasce:
-
-\begin{itemize}
-\item tragitti sul solo grigio;
-\item una zona verde davanti al robot e una deviazione disponibile;
-\item più zone verdi lungo il tragitto;
-\item zona verde a destra o a sinistra, per variare il lato della deviazione;
-\item goal sul verde, per verificare che la superficie venga attraversata quando serve.
-\end{itemize}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.46\linewidth,height=.365\textheight,keepaspectratio]{figure/exp_schema_nocart.pdf}\hspace{0.025\linewidth}%
+\includegraphics[width=.46\linewidth,height=.365\textheight,keepaspectratio]{figure/exp_schema_dx.pdf}\par\smallskip
+\includegraphics[width=.46\linewidth,height=.365\textheight,keepaspectratio]{figure/exp_schema_centro.pdf}\hspace{0.025\linewidth}%
+\includegraphics[width=.46\linewidth,height=.365\textheight,keepaspectratio]{figure/exp_schema_sx.pdf}
+\caption{Le quattro configurazioni del laboratorio, in ordine di lettura. Pavimento libero, cartoncino a destra, al centro e a sinistra. Il rettangolo verde indica la posizione del cartoncino rispetto allo start e al goal.}
+\label{fig:indoor-scene}
+\end{figure}
 
 
-\textbf{Nel laboratorio propongo cinque missioni, ciascuna ripetuta due volte: 10 esecuzioni.}
-\begin{itemize}
-\item un tragitto sul grigio;
-\item due tragitti con una zona verde sul percorso diretto;
-\item un tragitto con più zone verdi da evitare (deviando leggermente);
-\item un tragitto con goal sulla zona verde.
-\end{itemize}
+\section{Risultati degli esperimenti in simulazione}\label{sec:risultati-esperimenti}
 
-Le coordinate saranno scelte in base allo spazio della stanza e poi mantenute uguali nelle due ripetizioni.
+\subsection{Scelta fra due percorsi}\label{sec:risultati-caso-1-1}
 
-Mostro la scena reale, i percorsi seguiti e il confronto fra raggiungimento del goal, energia e tempo utilizando la policy e senza utilizzarla. 
-
-(poi qui in base ai tempi e alla fattibilità valutiamo se estendere gli esperimenti con altre ripetizioni o altre nuove missioni)
-
-\subsection{Indoor: pavimento grigio vs zona nera}
-
-La seconda scena ha la stessa impostazione, ma il verde viene sostituito dal nero.
-In simulazione il nero rappresenta una superficie scivolosa con le stesse proprietà fisiche del ghiaccio, sulla quale Spot perde l'equilibrio e cade molto facilmente.
-Lo scopo è verificare se la policy impara a evitarla e mantiene questo comportamento nel laboratorio.
-
-\textbf{Prevedo 10 missioni simulate}, sempre ad una distanza che varia dai 2 m ai 10 m, con start e goal scelti randomicamente all'interno di varie fasce: tragitti senza nero, una zona nera sul percorso diretto, più zone nere e passaggi alternativi su lati diversi.
-In questo caso escludo casistiche in cui il goal si trova sul terreno nero, in quanto sarebbe non raggiungibile dal robot.
-
-\textbf{Sul reale propongo cinque missioni ripetute due volte: 10 esecuzioni.}
-\begin{itemize}
-\item un tragitto sul grigio;
-\item due tragitti con una zona nera davanti al robot, variando il lato del passaggio libero;
-\item un tragitto con più zone nere;
-\item un tragitto più lungo con scelte successive.
-\end{itemize}
-
-(anche qui in base alle tempistiche valuto ulteriori esperimenti)
-
-Nel laboratorio delimito le zone con cartelloni neri.
-Questi rappresentano visivamente la superficie da evitare, ma non riproducono necessariamente l'attrito del ghiaccio. La prova reale verifica quindi soprattutto se Spot evita la regione associata al terreno scivoloso in simulazione. Mostro traiettorie, goal raggiunti, eventuali attraversamenti del nero e altri esiti.
-
-\subsection{Outdoor}
-
-Le prove all'aperto sono un'estensione possibile. Per ora non ne definisco il protocollo; la scena e l'eventuale training su asfalto, erba e una terza superficie verranno valutati in seguito.
-
-\section{Dati da salvare e risultati da mostrare}
-
-Per ogni esecuzione salvo:
-\begin{itemize}
-\item scena, modello utilizzato, posizione dello start e del goal;
-\item distanza in linea retta fra start e goal;
-\item traiettoria e distanza effettivamente percorsa;
-\item velocità media lungo il percorso, espressa in m/s;
-\item lavoro meccanico assoluto ai giunti dell'intera missione;
-\item tempo fino al raggiungimento del goal o all'interruzione;
-\item esito: successo, caduta, timeout, uscita dall'area o arresto dell'operatore;
-\end{itemize}
-
-Il tempo e il costo energetico includono l'eventuale allineamento iniziale, che fanno parte dell'esecuzione. La velocità media è calcolata dividendo la distanza effettivamente percorsa per il tempo totale dell'episodio: comprende quindi anche l'allineamento e le eventuali soste, e non coincide con la sola velocità comandata al robot.
-
-
-\clearpage
-\section{Risultati degli esperimenti}
-\label{sec:risultati-esperimenti}
-
-In questa parte raccolgo, nello stesso ordine del protocollo, i risultati degli esperimenti effettivamente eseguiti. Per ogni caso riporto le missioni assegnate, le traiettorie e i dati registrati. Le prove ancora da valutare o da svolgere sono indicate separatamente.
-
-\subsection{Risultati del caso 1.1: scelta fra due percorsi}
-\label{sec:risultati-caso-1-1}
-
-Questi risultati si riferiscono all'esempio descritto nella sezione 1.1. Ho usato la policy di navigazione allenata con PPO nel caso \texttt{multi\_terrain\_test13}, prendendo il modello finale dopo 100.000 transizioni complessive distribuite su 32 ambienti paralleli. DINOv2 e il controllore locomotorio erano già preaddestrati.
-
-Ho assegnato dieci missioni, ciascuna eseguita una volta: cinque sulla mappa A, con le rocce a destra e l'asfalto a sinistra, e cinque sulla mappa B, con la disposizione speculare. Ogni mappa contiene nove celle di $2\times2$~m; la cella centrale rappresenta il ghiaccio.
+La valutazione comprende cinque missioni nella disposizione A (rocce a destra) e cinque nella disposizione B (rocce a sinistra). In entrambi i casi il robot può raggiungere il goal aggirando la cella di ghiaccio centrale da uno dei due lati.
 
 \subsubsection{Scelta delle coordinate}
 
@@ -211,7 +111,7 @@ La figura~\ref{fig:traiettorie-caso-1-1} mostra le cinque traiettorie registrate
 \centering
 \includegraphics[width=\linewidth]{figure/map_b_routes.pdf}
 \end{minipage}
-\caption{Traiettorie del caso 1.1: mappa A a sinistra e mappa B a destra. Ogni colore identifica un episodio; gli indici nelle celle indicano riga e colonna, a partire da zero. Gli assi sono espressi in metri.}
+\caption{Traiettorie del caso~\ref{sec:protocollo-binario}: mappa A a sinistra e mappa B a destra. Ogni colore identifica un episodio; gli indici nelle celle indicano riga e colonna, a partire da zero. Gli assi sono espressi in metri.}
 \label{fig:traiettorie-caso-1-1}
 \end{figure}
 
@@ -219,12 +119,16 @@ Le tabelle~\ref{tab:exp1-1-map-a} e~\ref{tab:exp1-1-map-b} riportano distanza ef
 
 \input{tabelle/tabels_exp1_1.tex}
 
-In tutte e dieci le esecuzioni Spot ha raggiunto il goal senza cadute o timeout, scegliendo il ramo asfaltato. Nella mappa A la distanza media percorsa è stata di $6{,}25$~m e il tempo medio di $7{,}06$~s; nella mappa B i valori sono stati rispettivamente $6{,}00$~m e $6{,}08$~s. I percorsi non sono quindi perfettamente speculari.
+In tutte le dieci esecuzioni Spot ha raggiunto il goal senza cadute o timeout, scegliendo il ramo asfaltato. Nella mappa A la distanza media percorsa è stata di $6{,}25$~m e il tempo medio di $7{,}06$~s; nella mappa B i valori sono stati rispettivamente $6{,}01$~m e $6{,}08$~s. I percorsi non sono quindi perfettamente speculari.
+
+La tabella~\ref{tab:binary-statistiche} riassume i risultati dei due esperimenti, uno per ciascuna mappa. Le medie sono calcolate sulle esecuzioni concluse con successo; la velocità riportata è la media delle velocità effettive dei singoli episodi, ciascuna ottenuta dividendo la distanza percorsa per il tempo totale.
+
+\input{tabelle/binary_statistiche.tex}
 
 \subsubsection{Confronto energetico tra asfalto e rocce}
 \label{sec:confronto-binario-asfalto-rocce}
 
-Inizialmente avevo previsto un confronto con una navigazione senza la policy appresa, facendo procedere Spot direttamente verso il goal. In questo caso, però, il segmento fra start e goal attraversa il ghiaccio centrale e ci si aspetta che il robot cada. Il consumo di una missione interrotta non sarebbe confrontabile con quello di una missione completata. Ho quindi scelto di confrontare il passaggio sull'asfalto con quello sulle rocce, per verificare se la scelta del ramo asfaltato sia effettivamente conveniente.
+Nella scena speculare il segmento diretto attraversa il ghiaccio centrale. Una caduta impedirebbe di misurare il lavoro necessario ad arrivare al goal. Per valutare il costo della scelta fra i due rami si confrontano quindi il passaggio sull'asfalto e quello sulle rocce.
 
 Ho eseguito dieci prove guidando Spot lungo le traiettorie registrate, usate come riferimento per il movimento, e riproducendo a ogni passo di 0,2~s i comandi di velocità di avanzamento delle esecuzioni originali. Per cambiare il terreno sotto le zampe senza ribaltare il percorso, ho scambiato le mappe: le missioni A1--A5 sono state ripetute sulla mappa B e le missioni B1--B5 sulla mappa A. In questo modo il ramo asfaltato delle prove di riferimento diventa il ramo roccioso, mentre start e goal rimangono nelle stesse posizioni.
 
@@ -242,74 +146,29 @@ Sull'asfalto Spot completa tutte le dieci missioni; sulle rocce ne completa otto
 
 Questi risultati mostrano che, nei casi esaminati, il ramo asfaltato è più conveniente: richiede meno lavoro meccanico, permette di raggiungere il goal in meno tempo e presenta meno cadute. Per il gruppo A, le misure sull'asfalto sono state aggiornate con una nuova esecuzione, mentre il test sulle rocce usa le traiettorie e i comandi della registrazione precedente. Il confronto descrive quindi le due condizioni osservate, senza garantire che traiettoria e velocità effettiva siano perfettamente identiche o attribuire tutta la differenza di consumo al solo terreno.
 
-\clearpage
-\subsection{Caso 1.2: esempio punto a punto sulla mappa grande --- DA FARE}
-\label{sec:risultati-caso-1-2}
 
-In questo esempio, richiamato nella sezione 1.2 del protocollo, il training è stato svolto su una mappa grande, mantenendo fissi start e goal e senza aggiungere rumore alle loro coordinate. Lo scopo era osservare se, con l'allenamento, Spot imparasse a scegliere un percorso conveniente fra i diversi terreni. Le traiettorie ottenute sono interessanti e saranno descritte più avanti.
+\subsection{Missione punto--punto}
 
-\textbf{Questa parte è provvisoria e da rifare.} Per ora riporto i due grafici già disponibili, senza aggiungere un'analisi dei risultati. I grafici provengono da una \textbf{policy allenata in precedenza, più vecchia rispetto a quelle attualmente considerate}; la policy di riferimento e la presentazione finale saranno da aggiornare.
-
-Ho preso i file originali dalla cartella:
-\par{\small\path{spot_rl_energy_navigation/medium_distance_choice/results/}\par}
-\begin{itemize}
-\item \path{medium_eval_20261007_114130_routes_outcomes.svg};
-\item \path{medium_eval_20261007_114130_routes_successes.svg}.
-\end{itemize}
-Le figure seguenti sono conversioni in PDF di questi SVG, mantenuti per ora con il loro aspetto originale. In seguito saranno rifatte con lo stile usato per il caso 1.1.
-
-\begin{figure}[H]
+Nelle 20 esecuzioni registrate della missione punto--punto, 16 terminano entro la zona di arrivo e quattro si interrompono per perdita di stabilità. Fra i successi, Spot percorre in media 30,78~m a fronte dei 26,83~m di separazione iniziale e compie un lavoro meccanico medio di 6,30~kJ. La figura~\ref{fig:punto-punto} permette di seguire la deviazione rispetto al collegamento diretto. Le ripetizioni riguardano una sola destinazione, perciò la prova successiva varia sia gli estremi sia la disposizione delle superfici.
+\begin{figure}[htbp]
 \centering
 \includegraphics[width=\linewidth]{figure/medium_eval_20261007_114130_routes_outcomes.pdf}
-\caption{Grafico provvisorio degli esiti delle esecuzioni: versione precedente della policy. DA RIFARE.}
-\label{fig:medium-routes-outcomes-provvisorio}
+\caption{Missione dalla rampa alle rocce. Le linee verdi indicano le esecuzioni concluse al goal e le rosse quelle interrotte.}
+\label{fig:punto-punto}
 \end{figure}
 
-\begin{figure}[H]
-\centering
-\includegraphics[width=\linewidth]{figure/medium_eval_20261007_114130_routes_successes.pdf}
-\caption{Grafico provvisorio delle traiettorie con arrivo al goal: versione precedente della policy. DA RIFARE.}
-\label{fig:medium-routes-successes-provvisorio}
-\end{figure}
 
-\subsection{Caso 1.3: missioni sulla big map}
-\label{sec:risultati-caso-1-3}
-
-Per questi esperimenti ho utilizzato la policy allenata con SAC nel caso \path{train_general_big_map_test7_SAC}. Come descritto nella sezione 1.3, le prove sono state svolte su una mappa diversa da quella di addestramento, mantenendo le stesse dimensioni e gli stessi sette terreni, presenti ciascuno nello stesso numero di celle, ma disposti diversamente. La policy viene quindi valutata su una nuova disposizione dei terreni, senza eseguire un ulteriore addestramento sulla mappa di test.
-
-Ho diviso le missioni in due gruppi: quelle su \textbf{brevi distanze}, con start e goal distanti 12~m in linea retta, e quelle su \textbf{lunghe distanze}, con una separazione di 18~m. Questa scelta permette di osservare il comportamento della policy su percorsi di diversa estensione. Nelle missioni brevi è più semplice esaminare una singola deviazione o una scelta fra due superfici; nelle missioni lunghe possono invece presentarsi più cambi di terreno e più decisioni successive. Il numero effettivo di scelte dipende comunque dalla posizione degli estremi e dai terreni incontrati, non soltanto dalla distanza.
-
-Un altro aspetto riguarda le informazioni disponibili durante il movimento. Su un tragitto più lungo, una parte del percorso può non essere visibile dalla posizione iniziale: Spot deve quindi aggiornare le proprie scelte mentre avanza e osserva nuove zone della mappa. Il confronto fra le due distanze permette di esaminare sia le decisioni prese davanti a una singola alternativa, sia il loro susseguirsi durante una missione più lunga, mantenendo l'obiettivo di raggiungere il goal e contenere il consumo energetico.
-
-Per ciascuna distanza ho considerato le quattro categorie descritte nel protocollo: terreno regolare, presenza di ghiaccio, presenza di scale e scelta fra percorsi su superfici diverse. La sola estrazione casuale di missioni su tutta la mappa avrebbe potuto lasciare poco rappresentate alcune situazioni interessanti. La generazione dei punti è stata quindi guidata da vincoli sulla distanza e sui terreni lungo il segmento fra start e goal, così da ottenere anche casi che richiedono deviazioni o offrono alternative al percorso diretto.
-
-I punti di partenza e i goal sono stati generati casualmente all'interno di questi vincoli. Fra le esecuzioni ottenute ho poi selezionato, per la presentazione dei risultati, \textbf{40 missioni per ciascuna distanza}, raggruppandole in dieci casi per categoria. La selezione comprende sia missioni concluse con il raggiungimento del goal sia casi di fallimento, che permettono di discutere i limiti del comportamento osservato. Nelle due parti seguenti presento separatamente le missioni a 12~m e quelle a 18~m.
+\subsection{Missioni sulla mappa estesa}\label{sec:risultati-caso-1-3}
 
 \subsubsection{Esperimenti eseguiti su brevi distanze (12 m)}
 \label{sec:risultati-big-map-12m}
 
-\subsubsubsection{Tabelle dei risultati}
+Le coordinate, gli esiti e le misure delle singole esecuzioni sono riportati nell'appendice~\ref{app:missioni}, tabelle~\ref{tab:big-map-12m-cat1}--\ref{tab:big-map-12m-cat4}. Nel testo si riportano le statistiche per categoria e il confronto sulle coppie. L'energia e il tempo comprendono la rotazione iniziale. La scadenza per le missioni a 12~m è di 63~s.
 
-Le tabelle seguenti riportano le 40 missioni eseguite a 12~m, suddivise in quattro categorie:
-\begin{itemize}
-\item categoria 1, terreno regolare;
-\item categoria 2, ghiaccio;
-\item categoria 3, scale;
-\item categoria 4, scelta fra percorsi su superfici diverse.
-\end{itemize}
-
-Ogni missione è stata eseguita una volta con la policy. Gli episodi sono numerati da 1 a 40, con dieci episodi consecutivi per categoria; questa numerazione è usata anche nei grafici.
-
-Per ciascuna esecuzione riporto le coordinate di start e goal, la distanza effettivamente percorsa, il lavoro meccanico assoluto ai giunti, il tempo, la velocità media e l'esito. Le coppie di coordinate sono espresse nella forma $(x;y)$, nel sistema di riferimento della mappa. Il tempo e l'energia comprendono l'allineamento iniziale del robot. Il goal è considerato raggiunto quando la distanza residua è al massimo di 0,55~m; il limite di tempo per le missioni a 12~m è di 63~s.
-
-L'esito è indicato come \textit{Successo} oppure \textit{Fallimento}, specificandone tra parentesi la causa: caduta, uscita dalla mappa (\textit{out of bounds}) o timeout. \textbf{In caso di fallimento, distanza percorsa, energia, tempo e velocità media sono sostituiti da un trattino}, perché non descrivono il completamento della missione e non sarebbero direttamente confrontabili con quelli di un successo. Queste misure restano comunque conservate nei dati originali. Nella selezione qui presentata i quattro fallimenti sono tutti dovuti a cadute.
-
-\input{tabelle/big_map_12m_risultati.tex}
-
-\subsubsubsection{Analisi statistica dei risultati}
+\subsubsubsection{Risultati per categoria}
 
 La tabella~\ref{tab:big-map-12m-statistiche} riassume i risultati per categoria.
-La percentuale di successo è calcolata sulle dieci missioni della categoria, mentre le medie di distanza, energia e tempo comprendono soltanto le esecuzioni concluse con successo.
+La velocità riportata è la media delle velocità effettive dei singoli episodi riusciti, ciascuna calcolata come distanza percorsa divisa per il tempo totale. Lo stesso criterio è usato nelle tabelle di confronto e nei riepiloghi a 18~m. La percentuale di successo è calcolata sulle dieci missioni della categoria, mentre le medie di distanza, energia, tempo e velocità comprendono soltanto le esecuzioni concluse con successo.
 I calcoli utilizzano i valori registrati prima dell'arrotondamento mostrato nelle tabelle.
 
 \input{tabelle/big_map_12m_statistiche.tex}
@@ -324,17 +183,15 @@ La distanza effettivamente percorsa dipende invece dalla traiettoria e dal punto
 
 Le stesse 40 missioni sono state ripetute senza la policy di navigazione appresa, mantenendo il controllore locomotorio, la mappa, gli start, i goal, gli orientamenti iniziali e gli stessi criteri di conclusione. Dopo la rotazione iniziale verso il goal, il robot segue il segmento start--goal con correzioni di direzione che compensano le deviazioni, senza scegliere il percorso in base ai terreni. Per ogni missione sono state calcolate due medie dei comandi registrati nel corrispondente episodio con policy, pesando ciascun comando per la sua durata. Durante l'avanzamento si usa la velocità lineare comandata media della sola fase di navigazione. Per la rotazione iniziale si usa invece il modulo della velocità angolare comandata media della fase di allineamento, mantenendo nullo l'avanzamento. Il verso della rotazione segue l'errore di orientamento e il robot si ferma quando rientra nella tolleranza prevista, prima di iniziare la navigazione. Questa scelta ha lo scopo di ottenere velocità effettive simili nei due metodi, pur senza garantirne l'uguaglianza su ogni terreno. Tempo ed energia comprendono l'allineamento iniziale in entrambi i metodi.
 
-Le quattro tabelle seguenti riportano i risultati del riferimento rettilineo. L'energia è il lavoro meccanico assoluto ai giunti; la velocità media è la distanza effettivamente percorsa divisa per il tempo totale. In caso di fallimento, distanza, energia, tempo e velocità media sono sostituiti da un trattino. I dati fino all'interruzione restano conservati nei file originali.
+I risultati del riferimento rettilineo per le singole missioni sono riportati nelle tabelle~\ref{tab:big-map-12m-baseline-cat1}--\ref{tab:big-map-12m-baseline-cat4} dell'appendice~\ref{app:missioni}.
 
-\input{tabelle/big_map_12m_rettilineo.tex}
+La tabella~\ref{tab:big-map-12m-confronto-statistiche} riassume i risultati senza la policy di navigazione. Il successo è calcolato sulle dieci missioni di ciascuna categoria, mentre le medie comprendono soltanto le esecuzioni concluse con successo. I risultati con la policy sono già riportati nella tabella~\ref{tab:big-map-12m-statistiche}. Gli insiemi di missioni riuscite possono essere diversi nei due metodi: il confronto successivo tiene conto di questa differenza.
 
-La tabella~\ref{tab:big-map-12m-confronto-statistiche} affianca i due metodi. Per ciascuno, il successo è calcolato sulle dieci missioni della categoria e le medie comprendono soltanto i suoi successi. Gli insiemi di missioni riuscite possono quindi essere diversi: queste medie descrivono i risultati dei due metodi, ma non costituiscono da sole un confronto energetico a parità di missione.
-
-Le statistiche del riferimento rettilineo sono calcolate sui valori disponibili nelle nuove tabelle: distanza al centesimo di metro, energia al decimo di joule e tempo al decimo di secondo. Per la policy si usano i dati originali prima dell'arrotondamento.
+Le statistiche del riferimento rettilineo sono calcolate sui valori disponibili nelle tabelle di dettaglio: distanza al centesimo di metro, energia al decimo di joule e tempo al decimo di secondo. Per la policy si usano i dati originali prima dell'arrotondamento.
 
 \input{tabelle/big_map_12m_confronto_statistiche.tex}
 
-La variazione del successo è espressa in \textbf{punti percentuali}, sottraendo la percentuale del riferimento rettilineo da quella della policy. Il risparmio energetico e l'allungamento del percorso sono invece calcolati \textbf{soltanto sulle stesse missioni riuscite con entrambi i metodi}, il cui numero è indicato con $N$. Il risparmio è la riduzione percentuale dell'energia media con la policy rispetto al riferimento; un valore negativo indica un consumo maggiore con la policy. L'allungamento è l'aumento percentuale della distanza media rispetto al riferimento. Quando non ci sono successi comuni, queste due variazioni sono indicate con un trattino.
+La variazione del successo è espressa in \textbf{punti percentuali}, sottraendo la percentuale del riferimento rettilineo da quella della policy. Il risparmio energetico, la modifica del percorso e la modifica temporale sono invece calcolati \textbf{soltanto sulle stesse missioni riuscite con entrambi i metodi}. La colonna \textit{n\textdegree{} successi comuni} indica quante missioni sono state completate sia con la policy sia con il riferimento rettilineo. Il risparmio energetico è la riduzione percentuale dell'energia media con la policy rispetto al riferimento; un valore negativo indica un consumo maggiore con la policy. La modifica del percorso è la variazione percentuale della distanza media rispetto al riferimento: se è positiva, la policy percorre più strada; se è negativa, ne percorre meno. La modifica temporale è calcolata allo stesso modo sul tempo medio: un valore positivo indica che la policy impiega più tempo, uno negativo che ne impiega meno. Quando non ci sono successi comuni, i tre confronti sono indicati con un trattino.
 
 \input{tabelle/big_map_12m_confronto_variazioni.tex}
 
@@ -383,7 +240,7 @@ Le celle citate di seguito sono indicate come (riga, colonna), secondo gli indic
 
 \subsubsubsection{Descrizione dei fallimenti}
 
-\textbf{Questa parte potrà essere mantenuta come approfondimento separato.} Nelle 40 missioni presentate si verificano quattro cadute: episodi 3 e 9 della categoria 1, episodio 12 della categoria 2 ed episodio 22 della categoria 3. Non ci sono timeout o uscite dalla mappa in questa selezione. In tutti e quattro i casi, il registro della simulazione segnala una perdita di stabilità associata all'inclinazione del robot.
+Nelle 40 missioni presentate si verificano quattro cadute: episodi 3 e 9 della categoria 1, episodio 12 della categoria 2 ed episodio 22 della categoria 3. Non ci sono timeout o uscite dalla mappa in questa selezione. In tutti e quattro i casi, il registro della simulazione segnala una perdita di stabilità associata all'inclinazione del robot.
 
 Gli episodi 3 e 9 mostrano che l'assenza di ghiaccio e scale sul segmento diretto non garantisce il successo: il percorso realmente seguito può avvicinarsi a zone critiche che non erano necessarie per collegare start e goal. Nell'episodio 3 il robot entra nella cella scivolosa $(3,6)$ prima della caduta; nell'episodio 9 passa sul ghiaccio in $(1,5)$ poco prima dell'interruzione vicino alla rampa adiacente. Questi casi evidenziano l'importanza di considerare il margine dai terreni vicini, oltre ai materiali che si trovano sulla direzione del goal.
 
@@ -393,27 +250,11 @@ Nell'episodio 22, mostrato nella figura, le scale vengono aggirate, ma il robot 
 \subsubsection{Esperimenti eseguiti su lunghe distanze (18 m)}
 \label{sec:risultati-big-map-18m}
 
-\subsubsubsection{Tabelle dei risultati}
+Le coordinate, gli esiti e le misure delle singole esecuzioni sono riportati nell'appendice~\ref{app:missioni}, tabelle~\ref{tab:big-map-18m-cat1}--\ref{tab:big-map-18m-cat4}. Nel testo si riportano le statistiche per categoria e il confronto sulle coppie. L'energia e il tempo comprendono la rotazione iniziale. La scadenza per le missioni a 18~m è di 87~s.
 
-Le tabelle seguenti riportano le 40 missioni selezionate con start e goal distanti 18~m in linea retta. Come per i percorsi brevi, considero quattro categorie:
-\begin{itemize}
-\item categoria 1, terreno regolare;
-\item categoria 2, ghiaccio;
-\item categoria 3, scale;
-\item categoria 4, più superfici e scelte successive di percorso.
-\end{itemize}
+\subsubsubsection{Risultati per categoria}
 
-Ogni missione è stata eseguita una volta con la policy. La numerazione riparte da 1 per questo gruppo: episodi 1--10 nella categoria 1, 11--20 nella categoria 2, 21--30 nella categoria 3 e 31--40 nella categoria 4. La stessa numerazione compare nei grafici e nei commenti seguenti.
-
-Riporto le coordinate $(x;y)$ di start e goal, la distanza effettivamente percorsa, il lavoro meccanico assoluto ai giunti, il tempo, la velocità media e l'esito. Energia e tempo comprendono l'allineamento iniziale del robot. La soglia di arrivo è di 0,55~m dal goal e il limite di tempo per le missioni a 18~m è di 87~s.
-
-Anche in queste tabelle, \textbf{in caso di fallimento, distanza, energia, tempo e velocità media sono sostituiti da un trattino}. La causa dell'interruzione è indicata tra parentesi nell'esito, mentre tutte le misure restano conservate nei dati originali. Nei casi selezionati si verificano due cadute e un'uscita dall'area ammessa; non ci sono timeout.
-
-\input{tabelle/big_map_18m_risultati.tex}
-
-\subsubsubsection{Analisi statistica dei risultati}
-
-La tabella~\ref{tab:big-map-18m-statistiche} riassume i risultati delle missioni selezionate. La percentuale di successo è calcolata sulle dieci esecuzioni della categoria. Le medie di distanza, energia e tempo comprendono invece soltanto i successi e sono ottenute dai dati non arrotondati, con lo stesso criterio utilizzato per i 12~m.
+La tabella~\ref{tab:big-map-18m-statistiche} riassume i risultati delle missioni selezionate. La percentuale di successo è calcolata sulle dieci esecuzioni della categoria. Le medie di distanza, energia, tempo e velocità comprendono invece soltanto i successi e sono ottenute dai dati non arrotondati, con lo stesso criterio utilizzato per i 12~m.
 
 \input{tabelle/big_map_18m_statistiche.tex}
 
@@ -425,17 +266,15 @@ Le differenze fra le categorie dipendono anche dai terreni e dalle missioni scel
 
 Le stesse 40 missioni sono state ripetute senza la policy di navigazione appresa, mantenendo il controllore locomotorio, la mappa, gli start, i goal, gli orientamenti iniziali e gli stessi criteri di conclusione. Dopo la rotazione iniziale verso il goal, il robot segue il segmento start--goal con correzioni di direzione che compensano le deviazioni, senza scegliere il percorso in base ai terreni. Per ogni missione sono state calcolate due medie dei comandi registrati nel corrispondente episodio con policy, pesando ciascun comando per la sua durata. Durante l'avanzamento si usa la velocità lineare comandata media della sola fase di navigazione. Per la rotazione iniziale si usa invece il modulo della velocità angolare comandata media della fase di allineamento, mantenendo nullo l'avanzamento. Il verso della rotazione segue l'errore di orientamento e il robot si ferma quando rientra nella tolleranza prevista, prima di iniziare la navigazione. Questa scelta ha lo scopo di ottenere velocità effettive simili nei due metodi, pur senza garantirne l'uguaglianza su ogni terreno. Tempo ed energia comprendono l'allineamento iniziale in entrambi i metodi.
 
-Le quattro tabelle seguenti riportano i risultati del riferimento rettilineo. L'energia è il lavoro meccanico assoluto ai giunti; la velocità media è la distanza effettivamente percorsa divisa per il tempo totale. In caso di fallimento, distanza, energia, tempo e velocità media sono sostituiti da un trattino. I dati fino all'interruzione restano conservati nei file originali.
+I risultati del riferimento rettilineo per le singole missioni sono riportati nelle tabelle~\ref{tab:big-map-18m-baseline-cat1}--\ref{tab:big-map-18m-baseline-cat4} dell'appendice~\ref{app:missioni}.
 
-\input{tabelle/big_map_18m_rettilineo.tex}
+La tabella~\ref{tab:big-map-18m-confronto-statistiche} riassume i risultati senza la policy di navigazione. Il successo è calcolato sulle dieci missioni di ciascuna categoria, mentre le medie comprendono soltanto le esecuzioni concluse con successo. I risultati con la policy sono già riportati nella tabella~\ref{tab:big-map-18m-statistiche}. Gli insiemi di missioni riuscite possono essere diversi nei due metodi: il confronto successivo tiene conto di questa differenza.
 
-La tabella~\ref{tab:big-map-18m-confronto-statistiche} affianca i due metodi. Per ciascuno, il successo è calcolato sulle dieci missioni della categoria e le medie comprendono soltanto i suoi successi. Gli insiemi di missioni riuscite possono quindi essere diversi: queste medie descrivono i risultati dei due metodi, ma non costituiscono da sole un confronto energetico a parità di missione.
-
-Le statistiche del riferimento rettilineo sono calcolate sui valori disponibili nelle nuove tabelle: distanza al centesimo di metro, energia al decimo di joule e tempo al decimo di secondo. Per la policy si usano i dati originali prima dell'arrotondamento.
+Le statistiche del riferimento rettilineo sono calcolate sui valori disponibili nelle tabelle di dettaglio: distanza al centesimo di metro, energia al decimo di joule e tempo al decimo di secondo. Per la policy si usano i dati originali prima dell'arrotondamento.
 
 \input{tabelle/big_map_18m_confronto_statistiche.tex}
 
-La variazione del successo è espressa in \textbf{punti percentuali}, sottraendo la percentuale del riferimento rettilineo da quella della policy. Il risparmio energetico e l'allungamento del percorso sono invece calcolati \textbf{soltanto sulle stesse missioni riuscite con entrambi i metodi}, il cui numero è indicato con $N$. Il risparmio è la riduzione percentuale dell'energia media con la policy rispetto al riferimento; un valore negativo indica un consumo maggiore con la policy. L'allungamento è l'aumento percentuale della distanza media rispetto al riferimento. Quando non ci sono successi comuni, queste due variazioni sono indicate con un trattino.
+La variazione del successo è espressa in \textbf{punti percentuali}, sottraendo la percentuale del riferimento rettilineo da quella della policy. Il risparmio energetico, la modifica del percorso e la modifica temporale sono invece calcolati \textbf{soltanto sulle stesse missioni riuscite con entrambi i metodi}. La colonna \textit{n\textdegree{} successi comuni} indica quante missioni sono state completate sia con la policy sia con il riferimento rettilineo. Il risparmio energetico è la riduzione percentuale dell'energia media con la policy rispetto al riferimento; un valore negativo indica un consumo maggiore con la policy. La modifica del percorso è la variazione percentuale della distanza media rispetto al riferimento: se è positiva, la policy percorre più strada; se è negativa, ne percorre meno. La modifica temporale è calcolata allo stesso modo sul tempo medio: un valore positivo indica che la policy impiega più tempo, uno negativo che ne impiega meno. Quando non ci sono successi comuni, i tre confronti sono indicati con un trattino.
 
 \input{tabelle/big_map_18m_confronto_variazioni.tex}
 
@@ -482,7 +321,7 @@ La figura~\ref{fig:big-map-18m-show-routes} mostra otto episodi scelti fra quell
 
 \subsubsubsection{Descrizione dei fallimenti}
 
-\textbf{Questa parte potrà essere mantenuta come approfondimento separato.} Le missioni selezionate a 18~m comprendono tre fallimenti: l'episodio 9 della categoria 1 termina per \textit{out of bounds}, mentre gli episodi 14 e 19 della categoria 2 terminano per caduta. Non ci sono timeout, né fallimenti nelle categorie 3 e 4 di questa selezione.
+Le missioni selezionate a 18~m comprendono tre fallimenti: l'episodio 9 della categoria 1 termina per \textit{out of bounds}, mentre gli episodi 14 e 19 della categoria 2 terminano per caduta. Non ci sono timeout, né fallimenti nelle categorie 3 e 4 di questa selezione.
 
 Nell'episodio 9, start e goal sono vicini al lato inferiore della mappa. Il robot curva verso il bordo, invece di mantenere la direzione verso il goal, e supera il limite ammesso per il movimento. L'interruzione avviene quando la posizione del robot raggiunge il margine di sicurezza vicino al confine della scena, senza una caduta registrata. Questo caso mostra un limite nella gestione dello spazio disponibile: la scelta del percorso deve tenere conto anche dei bordi della mappa, non soltanto dei terreni.
 
@@ -490,4 +329,84 @@ Nell'episodio 14, il robot tenta di aggirare dal basso il ghiaccio in $(1,5)$, p
 
 I due casi mostrano che evitare inizialmente la direzione del ghiaccio non basta se la deviazione si chiude troppo presto o si avvicina nuovamente alla superficie critica. Questo limite va distinto dall'uscita dall'area osservata nell'episodio 9. Le traiettorie permettono di individuare dove avviene l'interruzione; per stabilire con certezza il contributo del terreno, dei comandi e della dinamica del robot serve un'analisi più dettagliata dei dati e dell'esecuzione.
 
+
+\subsection{Confronto appaiato fra policy e riferimento rettilineo}\label{sec:confronto-appaiato}
+
+L'unità di confronto è la missione. Per ogni coppia che arriva al goal con entrambi i metodi si sottrae il lavoro con la policy da quello del riferimento rettilineo. Una differenza positiva indica quindi un risparmio con la policy. Si applica un test $t$ bilaterale per dati appaiati, separatamente a 12 e 18~m, con ipotesi nulla di differenza media pari a zero. L'intervallo di confidenza (IC) al 95\% è calcolato sulle differenze individuali. Per ogni distanza il test assume missioni indipendenti e una distribuzione delle differenze approssimativamente normale. Entrambi i gruppi utilizzano un'unica mappa e un unico modello. Per il riferimento rettilineo si dispone dell'energia arrotondata al decimo di joule.
+
+\begin{table}[htbp]
+\centering
+\caption{Risparmio di lavoro meccanico con la policy sui successi comuni. Intervalli al 95\% e valori di $p$ bilaterali per ciascuna distanza.}
+\label{tab:big-map-test-energia}
+\small
+\begin{tabular}{@{}cccccc@{}}\toprule
+Distanza & Coppie & Media [J] & IC 95\% [J] & $t$ (g.l.) & $p$ \\\midrule
+12~m & 19 & 58,9 & [41,7\,;\,76,1] & 7,20 (18) & $1{,}07\cdot10^{-6}$ \\
+18~m & 11 & 78,2 & [45,4\,;\,111,0] & 5,31 (10) & $3{,}41\cdot10^{-4}$ \\
+\bottomrule\end{tabular}
+\end{table}
+
+La tabella~\ref{tab:big-map-test-energia} quantifica un risparmio medio di circa il 2,3\% a 12~m e il 2,0\% a 18~m. L'analisi riguarda 19 e 11 successi comuni su 40. In particolare, nella categoria con ghiaccio il riferimento rettilineo fallisce sempre. Per quelle missioni si può valutare il vantaggio di raggiungere il goal, ma manca un costo rettilineo di completamento con cui confrontarsi.
+
+Per gli esiti si usa il test esatto bilaterale di McNemar.\footnote{Per i metodi si vedano le schede NIST dedicate al \href{https://www.itl.nist.gov/div898/handbook/prc/section3/prc311.htm}{confronto fra osservazioni appaiate} e al \href{https://www.itl.nist.gov/div898/software/dataplot/refman1/auxillar/mcnemar.htm}{test di McNemar}.} Entrano tutte le 40 coppie di ciascuna distanza. Il test conta le missioni in cui riesce soltanto uno dei due metodi e verifica se i due versi di discordanza sono ugualmente probabili. A 12~m riesce solo la policy in 17 missioni e solo il riferimento in 2 ($p=0{,}000729$). A 18~m i conteggi sono rispettivamente 26 e 1 ($p=4{,}17\cdot10^{-7}$). A entrambe le distanze due missioni falliscono con entrambi i metodi. Il vantaggio osservato nel completamento è quindi di 37,5 e 62,5 punti percentuali. La differenza nel lavoro meccanico, pur favorevole alla policy sulle missioni confrontabili, è di entità più contenuta.
+
+I valori di $p$ sono riportati senza correzione. Anche adottando una soglia di $0{,}05/4=0{,}0125$ per i quattro confronti, tutti i valori restano inferiori alla soglia. I registri della raccolta descrivono una selezione anche in base all'esito fra più esecuzioni. Per questo motivo i test e gli intervalli hanno valore esplorativo per le missioni tabulate. Un'interpretazione estesa alla popolazione delle missioni richiederebbe una selezione documentata indipendente dall'esito.
+
+
+\section{Risultati delle prove indoor sul robot reale}
+
+I grafici della figura~\ref{fig:indoor-traiettorie} mostrano le traiettorie percorse dal robot nelle cinque esecuzioni di ciascuna delle quattro categorie. In tutte le venti prove presentate Spot entra nella zona di arrivo. Al termine, la distanza dal centro del goal è compresa fra 0,51 e 0,55~m. Questo spiega perché le traiettorie si interrompano sul bordo del cerchio e perché la distanza percorsa possa risultare inferiore ai 3~m iniziali.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.46\linewidth,height=.365\textheight,keepaspectratio]{figure/exp_traiettorie_nocart.pdf}\hspace{0.025\linewidth}%
+\includegraphics[width=.46\linewidth,height=.365\textheight,keepaspectratio]{figure/exp_traiettorie_dx.pdf}\par\smallskip
+\includegraphics[width=.46\linewidth,height=.365\textheight,keepaspectratio]{figure/exp_traiettorie_centro.pdf}\hspace{0.025\linewidth}%
+\includegraphics[width=.46\linewidth,height=.365\textheight,keepaspectratio]{figure/exp_traiettorie_sx.pdf}
+\caption{Traiettorie odometriche di Spot nelle quattro configurazioni, nello stesso ordine della figura~\ref{fig:indoor-scene}. Ogni linea rappresenta un'esecuzione. Il cerchio tratteggiato indica la zona di arrivo.}
+\label{fig:indoor-traiettorie}
+\end{figure}
+
+La tabella~\ref{tab:robot-reale-riepilogo} riporta le medie delle cinque esecuzioni di ogni categoria. Per ogni prova, la velocità media è il rapporto fra distanza percorsa e tempo impiegato. La rotazione massima misura il più grande scarto assoluto fra l'orientamento della base durante la navigazione e la direzione iniziale del goal. La deviazione laterale misura invece una posizione. Viene calcolata al primo passaggio a 2,05~m di avanzamento, a metà della lunghezza del cartoncino nelle scene che lo comprendono. Il segno positivo indica uno spostamento verso destra.
+
+\begin{table}[H]
+\centering
+\caption{Risultati medi delle prove sul robot reale, con cinque esecuzioni selezionate per categoria.}
+\label{tab:robot-reale-riepilogo}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Categoria & \shortstack{Tempo\\medio [s]} & \shortstack{Velocità\\media [m/s]} & \shortstack{Distanza media\\percorsa [m]} & \shortstack{Rotazione\\massima media [$^\circ$]} & \shortstack{Deviazione\\laterale media [cm]} \\
+\midrule
+Senza cartoncino      & $14{,}62$ & $0{,}194$ & $2{,}79$ & $12{,}9$ & $+12{,}2$ \\
+Cartoncino a destra   & $18{,}88$ & $0{,}171$ & $3{,}08$ & $16{,}3$ & $+19{,}3$ \\
+Cartoncino al centro  & $16{,}10$ & $0{,}181$ & $2{,}87$ & $18{,}4$ & $+18{,}4$ \\
+Cartoncino a sinistra & $16{,}60$ & $0{,}179$ & $2{,}87$ & $18{,}0$ & $+23{,}3$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Sul pavimento libero Spot segue in media il percorso più corto (2,79~m) e impiega meno tempo (14,62~s). La differenza maggiore rispetto a questo riferimento si osserva con il cartoncino a destra. Il percorso medio aumenta di 29~cm e il tempo di 4,26~s, mentre la velocità media scende da 0,194 a 0,171~m/s. Con il cartoncino centrale o a sinistra le lunghezze medie sono simili (2,87~m), pur con traiettorie e tempi diversi.
+
+Alla distanza di osservazione la deviazione media è positiva in tutte e quattro le scene. Spot tende dunque a spostarsi a destra anche sul pavimento libero ($+12{,}2$~cm). Lo scarto maggiore si osserva con il cartoncino a sinistra ($+23{,}3$~cm), nella direzione che allontana il robot dal cartoncino. Quando il cartoncino è a destra, lo scarto medio resta positivo ($+19{,}3$~cm). Le prove mostrano quindi che la policy trasferita riesce a condurre il robot al goal, ma la direzione della deviazione da sola non dimostra un aggiramento sistematico del verde. Inoltre, sul pavimento reale manca il contrasto di resistenza usato nel training. Per attribuire alla scelta del percorso un risparmio di lavoro meccanico servirebbe un confronto su superfici con costi fisici diversi.
+
+
+\clearpage\appendix
+\section{Risultati delle singole missioni sulla mappa estesa}\label{app:missioni}
+
+Le tabelle sono ordinate per distanza e metodo. Gli identificativi E1--E40 ripartono da uno a ogni distanza e consentono di ritrovare la stessa missione nelle due condizioni. Il trattino indica che l'esecuzione è terminata prima del goal. Le medie e i confronti fra coppie sono discussi nel testo.
+
+\subsection{Missioni a 12~m}
+\subsubsection*{Navigazione con la policy}
+\input{tabelle/big_map_12m_risultati.tex}
+\subsubsection*{Riferimento rettilineo}
+\input{tabelle/big_map_12m_rettilineo.tex}
+
+
+\subsection{Missioni a 18~m}
+\subsubsection*{Navigazione con la policy}
+\input{tabelle/big_map_18m_risultati.tex}
+\subsubsection*{Riferimento rettilineo}
+\input{tabelle/big_map_18m_rettilineo.tex}
 \end{document}

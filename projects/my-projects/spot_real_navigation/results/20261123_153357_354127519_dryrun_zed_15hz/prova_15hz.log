@@ -1,0 +1,33 @@
+RESULTS: /home/zoe/spot_real_navigation/results/20261123_153438_326331_test12_dryrun
+MODE: READ ONLY; no velocity publisher
+Loading weights:   0%|          | 0/223 [00:00<?, ?it/s]Loading weights: 100%|██████████| 223/223 [00:00<00:00, 9139.79it/s]
+FIXED GOAL odom=[0.11125454708333772, 2.1576594142618335], initial distance=2.00 m, deadline=30 s
+alignment: distance=2.00m, proposal vx,wz=[ 0. -0.], energy=0.0J, pipeline=65ms
+navigation: distance=2.00m, proposal vx,wz=[ 0.4 -0.5], energy=0.1J, pipeline=58ms
+navigation: distance=2.00m, proposal vx,wz=[ 0.4 -0.5], energy=0.1J, pipeline=57ms
+navigation: distance=2.00m, proposal vx,wz=[ 0.4 -0.5], energy=0.2J, pipeline=56ms
+navigation: distance=2.00m, proposal vx,wz=[0.4 0.5], energy=0.2J, pipeline=65ms
+navigation: distance=2.00m, proposal vx,wz=[ 0.4   -0.039], energy=0.3J, pipeline=62ms
+navigation: distance=2.00m, proposal vx,wz=[0.4   0.079], energy=0.3J, pipeline=64ms
+navigation: distance=2.00m, proposal vx,wz=[ 0.4 -0.5], energy=0.4J, pipeline=64ms
+navigation: distance=2.00m, proposal vx,wz=[ 0.4 -0.5], energy=0.4J, pipeline=68ms
+navigation: distance=2.00m, proposal vx,wz=[0.4   0.036], energy=0.5J, pipeline=66ms
+navigation: distance=2.00m, proposal vx,wz=[ 0.4   -0.002], energy=0.5J, pipeline=67ms
+navigation: distance=2.00m, proposal vx,wz=[ 0.4   -0.232], energy=0.6J, pipeline=71ms
+navigation: distance=2.00m, proposal vx,wz=[ 0.018 -0.5  ], energy=0.7J, pipeline=61ms
+navigation: distance=2.00m, proposal vx,wz=[0.4   0.091], energy=0.7J, pipeline=67ms
+navigation: distance=2.00m, proposal vx,wz=[0.4  0.07], energy=0.8J, pipeline=64ms
+navigation: distance=2.00m, proposal vx,wz=[0.4   0.269], energy=0.8J, pipeline=65ms
+navigation: distance=2.00m, proposal vx,wz=[0.4   0.313], energy=0.9J, pipeline=61ms
+navigation: distance=2.00m, proposal vx,wz=[ 0.4   -0.025], energy=1.0J, pipeline=65ms
+navigation: distance=2.00m, proposal vx,wz=[ 0.4   -0.001], energy=1.0J, pipeline=64ms
+navigation: distance=2.00m, proposal vx,wz=[0.4   0.476], energy=1.1J, pipeline=66ms
+navigation: distance=2.00m, proposal vx,wz=[ 0.4 -0.5], energy=1.1J, pipeline=61ms
+navigation: distance=2.00m, proposal vx,wz=[ 0.4   -0.051], energy=1.2J, pipeline=63ms
+navigation: distance=2.00m, proposal vx,wz=[ 0.4   -0.046], energy=1.2J, pipeline=65ms
+navigation: distance=2.00m, proposal vx,wz=[ 0.4   -0.045], energy=1.3J, pipeline=65ms
+navigation: distance=2.00m, proposal vx,wz=[ 0.4  -0.09], energy=1.4J, pipeline=60ms
+navigation: distance=2.00m, proposal vx,wz=[ 0.4   -0.054], energy=1.4J, pipeline=58ms
+navigation: distance=2.00m, proposal vx,wz=[ 0.4 -0.5], energy=1.5J, pipeline=62ms
+navigation: distance=2.00m, proposal vx,wz=[0.4   0.008], energy=1.5J, pipeline=59ms
+FINISHED: dryrun_finished; results: /home/zoe/spot_real_navigation/results/20261123_153438_326331_test12_dryrun

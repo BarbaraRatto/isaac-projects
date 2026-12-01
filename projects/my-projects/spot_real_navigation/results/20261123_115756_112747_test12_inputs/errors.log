@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "/home/zoe/spot_real_navigation/src/spot_real/runner.py", line 125, in main
+    snap = node.snapshot()
+  File "/home/zoe/spot_real_navigation/src/spot_real/ros_io.py", line 165, in snapshot
+    raise ValueError(str(self.errors))
+ValueError: {'odom': 'Non-increasing odometry timestamps', 'joints': 'Joint timestamps reversed/duplicated or missing samples'}

@@ -1,0 +1,16 @@
+Velocity proposals: /zed_test/cmd_vel
+RESULTS: results/20261123_224115_zed_continuous/policy1/20261123_224129_503637_test13_zed_only
+MODE: READ ONLY; no velocity publisher
+Loading weights:   0%|          | 0/223 [00:00<?, ?it/s]Loading weights: 100%|██████████| 223/223 [00:00<00:00, 12337.65it/s]
+WAITING: Stale/mismatched clock: age=2.687s (limit 1.0s)
+WAITING: Stale/mismatched clock: age=4.492s (limit 1.0s)
+WAITING: Stale/mismatched clock: age=6.497s (limit 1.0s)
+FIXED GOAL odom=[1.0, 0.0], initial distance=1.00 m, deadline=30 s
+STOP: No new camera frame at the navigation tick; check camera rate
+Details: results/20261123_224115_zed_continuous/policy1/20261123_224129_503637_test13_zed_only/errors.log
+CAMERA rgb: {'count': 22, 'hz': 2.69, 'max_gap_ms': 3759.75, 'max_age_ms': 3732.147875, 'gaps_over_policy_period': 2}
+CAMERA depth: {'count': 10, 'hz': 1.19, 'max_gap_ms': 3874.31, 'max_age_ms': 3735.877531, 'gaps_over_policy_period': 3}
+CAMERA camera_info: {'count': 23, 'hz': 2.69, 'max_gap_ms': 3762.08, 'max_age_ms': 3729.767744, 'gaps_over_policy_period': 3}
+CAMERA accepted_pair: {'count': 9, 'hz': 1.07, 'max_gap_ms': 3852.73, 'max_age_ms': 3745.225722, 'gaps_over_policy_period': 3, 'max_rgb_depth_skew_ms': 0.0}
+CAMERA policy_tick: {'count': 4, 'hz': 5.0, 'max_gap_ms': 200.32, 'max_age_ms': 364.529623, 'gaps_over_policy_period': 3}
+FINISHED: error; results: results/20261123_224115_zed_continuous/policy1/20261123_224129_503637_test13_zed_only

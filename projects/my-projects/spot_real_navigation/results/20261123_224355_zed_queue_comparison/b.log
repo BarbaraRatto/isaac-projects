@@ -1,0 +1,14 @@
+Velocity proposals: /zed_test/cmd_vel
+RESULTS: results/20261123_224355_zed_queue_comparison/b/20261123_224405_152912_test13_zed_only
+MODE: READ ONLY; no velocity publisher
+Loading weights:   0%|          | 0/223 [00:00<?, ?it/s]Loading weights: 100%|██████████| 223/223 [00:00<00:00, 12815.19it/s]
+FIXED GOAL odom=[1.0, 0.0], initial distance=1.00 m, deadline=30 s
+alignment: distance=1.00m, proposal vx,wz=[0. 0.], energy=0.0J, pipeline=56ms
+STOP: No new camera frame at the navigation tick; check camera rate
+Details: results/20261123_224355_zed_queue_comparison/b/20261123_224405_152912_test13_zed_only/errors.log
+CAMERA rgb: {'count': 52, 'hz': 14.68, 'max_gap_ms': 160.77, 'max_age_ms': 330.047101, 'gaps_over_policy_period': 0}
+CAMERA depth: {'count': 36, 'hz': 9.94, 'max_gap_ms': 400.63, 'max_age_ms': 351.078279, 'gaps_over_policy_period': 3}
+CAMERA camera_info: {'count': 56, 'hz': 14.12, 'max_gap_ms': 347.04, 'max_age_ms': 132.202445, 'gaps_over_policy_period': 1}
+CAMERA accepted_pair: {'count': 36, 'hz': 10.0, 'max_gap_ms': 406.51, 'max_age_ms': 377.893834, 'gaps_over_policy_period': 4, 'max_rgb_depth_skew_ms': 66.903}
+CAMERA policy_tick: {'count': 2, 'hz': 4.99, 'max_gap_ms': 200.32, 'max_age_ms': 305.629978, 'gaps_over_policy_period': 1}
+FINISHED: error; results: results/20261123_224355_zed_queue_comparison/b/20261123_224405_152912_test13_zed_only

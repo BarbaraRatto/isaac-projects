@@ -1,0 +1,21 @@
+RESULTS: /home/zoe/spot_real_navigation/results/20261123_155016_948544_test12_dryrun
+MODE: READ ONLY; no velocity publisher
+Loading weights:   0%|          | 0/223 [00:00<?, ?it/s]Loading weights: 100%|██████████| 223/223 [00:00<00:00, 8808.58it/s]
+FIXED GOAL odom=[0.11197299699987852, 2.156593196562429], initial distance=2.00 m, deadline=30 s
+alignment: distance=2.00m, proposal vx,wz=[0. 0.], energy=0.0J, pipeline=71ms
+navigation: distance=2.00m, proposal vx,wz=[0.  0.5], energy=0.1J, pipeline=54ms
+navigation: distance=2.00m, proposal vx,wz=[0.012 0.15 ], energy=0.1J, pipeline=67ms
+navigation: distance=2.00m, proposal vx,wz=[0.  0.5], energy=0.2J, pipeline=64ms
+navigation: distance=2.00m, proposal vx,wz=[ 0.4   -0.087], energy=0.2J, pipeline=70ms
+navigation: distance=2.00m, proposal vx,wz=[0.001 0.183], energy=0.2J, pipeline=78ms
+navigation: distance=2.00m, proposal vx,wz=[0.    0.083], energy=0.3J, pipeline=69ms
+navigation: distance=2.00m, proposal vx,wz=[0.  0.5], energy=0.3J, pipeline=69ms
+navigation: distance=2.00m, proposal vx,wz=[0.4 0.5], energy=0.4J, pipeline=63ms
+navigation: distance=2.00m, proposal vx,wz=[ 0.4 -0.5], energy=0.4J, pipeline=59ms
+navigation: distance=2.00m, proposal vx,wz=[ 0.4 -0.1], energy=0.5J, pipeline=68ms
+navigation: distance=2.00m, proposal vx,wz=[0.  0.5], energy=0.5J, pipeline=60ms
+navigation: distance=2.00m, proposal vx,wz=[0.4   0.399], energy=0.6J, pipeline=66ms
+navigation: distance=2.00m, proposal vx,wz=[0.4 0.5], energy=0.6J, pipeline=64ms
+STOP: No new camera frame at the navigation tick; check camera rate
+Details: /home/zoe/spot_real_navigation/results/20261123_155016_948544_test12_dryrun/errors.log
+FINISHED: error; results: /home/zoe/spot_real_navigation/results/20261123_155016_948544_test12_dryrun

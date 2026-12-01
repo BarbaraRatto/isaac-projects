@@ -4,6 +4,8 @@
 % DOCUMENT CLASS
 % La classe carica babel con l'inglese: aggiungere l'italiano per il manoscritto.
 \PassOptionsToPackage{italian}{babel}
+% La classe carica hyperref. Preparare prima i float per i rimandi alle tabelle.
+\RequirePackage{float}
 \documentclass[oneside,12pt]{Classes/RoboticsLaTeX}
 % Codifica e font vettoriali per l'italiano e i diacritici della bibliografia.
 \usepackage[T1]{fontenc}
@@ -16,6 +18,7 @@
 \usepackage{amsfonts}
 \usepackage{algorithm}
 \usepackage{algorithmic}
+\usepackage{adjustbox}
 \AtBeginDocument{\selectlanguage{italian}}
 
 % SPECIAL COMMANDS
@@ -116,8 +119,8 @@
 
 \include{Chapter5/conclusions}
 
-%\appendix
-%\include{Appendix1/appendix1}
+\appendix
+\include{Appendix1/appendix1}
 
 \bibliographystyle{Classes/RoboticsBiblio}    % bibliography style
 \renewcommand{\bibname}{Bibliografia}

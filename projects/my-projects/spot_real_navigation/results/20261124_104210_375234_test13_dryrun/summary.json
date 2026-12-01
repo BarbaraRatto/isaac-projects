@@ -1,0 +1,19 @@
+{
+  "outcome": "error",
+  "motion_enabled": false,
+  "energy_definition": "sum(abs(joint torque Nm * joint speed rad/s)), integrated by timestamps",
+  "profile": "test13",
+  "reused_frame_ticks": 0,
+  "goal_odom": [
+    -0.12212162755079242,
+    1.1853012993946053
+  ],
+  "start_odom": [
+    -0.05181440324631037,
+    0.18777591414839553,
+    0.9638062829681622
+  ],
+  "deadline_s": 300.0,
+  "error": "No bracketing odometry for this image yet; check clocks and frequencies",
+  "wall_s": 26.880911978999848
+}

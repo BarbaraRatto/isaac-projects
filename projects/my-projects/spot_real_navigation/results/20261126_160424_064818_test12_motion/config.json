@@ -1,0 +1,346 @@
+{
+  "arguments": {
+    "profile": "test12",
+    "config": "config/hardware.yaml",
+    "goal_forward": 3.0,
+    "goal_left": 3.0,
+    "goal_odom": null,
+    "device": "cuda:0",
+    "enable_motion": true,
+    "check_inputs": false,
+    "seconds": 10.0,
+    "duration_s": null,
+    "save_rgbd": false,
+    "reuse_last_frame": true,
+    "results_dir": "/home/zoe/spot_real_navigation/results"
+  },
+  "hardware": {
+    "ros": {
+      "topics": {
+        "rgb": "/zed/zed_node/rgb/color/rect/image",
+        "depth": "/zed/zed_node/depth/depth_registered",
+        "camera_info": "/zed/zed_node/rgb/color/rect/camera_info",
+        "odom": "/odometry",
+        "joints": "/joint_states",
+        "command": "/cmd_vel"
+      },
+      "frames": {
+        "odom": "odom",
+        "body": "body",
+        "camera_optical": "zed_left_camera_frame_optical"
+      },
+      "command_type": "geometry_msgs/msg/Twist",
+      "sensor_reliability": "best_effort"
+    },
+    "camera": {
+      "intrinsics": "P",
+      "uint16_depth_scale_m": 0.001,
+      "sync_slop_s": 0.08,
+      "max_invalid_fraction": 0.95,
+      "self_filter_frames": [
+        "body",
+        "front_left_hip",
+        "front_left_upper_leg",
+        "front_left_lower_leg",
+        "front_right_hip",
+        "front_right_upper_leg",
+        "front_right_lower_leg",
+        "rear_left_hip",
+        "rear_left_upper_leg",
+        "rear_left_lower_leg",
+        "rear_right_hip",
+        "rear_right_upper_leg",
+        "rear_right_lower_leg"
+      ],
+      "self_filter_radius_m": 0.08
+    },
+    "energy": {
+      "joint_names": [
+        "front_left_hip_x",
+        "front_left_hip_y",
+        "front_left_knee",
+        "front_right_hip_x",
+        "front_right_hip_y",
+        "front_right_knee",
+        "rear_left_hip_x",
+        "rear_left_hip_y",
+        "rear_left_knee",
+        "rear_right_hip_x",
+        "rear_right_hip_y",
+        "rear_right_knee"
+      ],
+      "effort_scale_nm": 1.0,
+      "max_joint_gap_s": 0.2
+    },
+    "timing": {
+      "control_hz": 5.0,
+      "publish_hz": 20.0,
+      "max_sensor_age_s": 2.5,
+      "max_joint_age_s": 2.5,
+      "pose_bracket_max_s": 0.2,
+      "command_ttl_s": 1.0,
+      "max_inference_s": 0.35,
+      "startup_timeout_s": 30.0
+    },
+    "safety": {
+      "max_vx_m_s": 1.6,
+      "max_wz_rad_s": 1.5,
+      "max_tilt_deg": 55.0,
+      "max_pose_jump_m": 0.8,
+      "frames_and_units_verified": true,
+      "camera_mount_verified": true,
+      "driver_timeout_verified": true,
+      "effort_is_joint_torque_verified": true,
+      "self_filter_verified": true
+    }
+  },
+  "profile": {
+    "name": "test12",
+    "description": "SAC Re grigio/verde; policy_best dei test new_map_eval del 13 novembre",
+    "model_directory": "models/test12"
+  },
+  "model_manifest": {
+    "schema": 1,
+    "profile": "test12",
+    "source_checkpoint": "spot_rl_energy_navigation/train_general_big_map_test12_SAC_Re/runs/general_map_test12_sac_re_20261109_203415_65592/policy_best.pt",
+    "source_sha256": "7c14b0a4157cce6251d5f9fd04ace0c0c4e67fdba40f3d14814bb48be6cc3c63",
+    "transitions": 912178,
+    "reference_evaluation": "new_map_eval_01_20261113_004658_779030",
+    "signature": {
+      "schema": 3,
+      "experiment": "train_general_big_map_test12_SAC_Re",
+      "terrain_model": {
+        "grid_shape": [
+          5,
+          5
+        ],
+        "cell_size_m": 3.0,
+        "green_cells": 8,
+        "horizontal_drag_ns_per_m": 90.0,
+        "activation": "base_xy_inside_green",
+        "force": "world_xy_opposite_actual_base_velocity",
+        "applies_during_alignment": true,
+        "artificial_energy_addition": false
+      },
+      "goal_scaling": {
+        "mode": "fixed_scale_no_centering",
+        "scale_m": 10.0,
+        "clip": false
+      },
+      "pca_calibration": "lab_two_material_views_v1",
+      "algorithm": "asymmetric_twin_Q_SAC",
+      "navigation": {
+        "physics_dt": 0.005,
+        "physics_steps_per_action": 40,
+        "settle_seconds": 2.0,
+        "max_episode_seconds": 90.0,
+        "spawn_height_m": 0.75,
+        "goal_radius_m": 0.55,
+        "minimum_body_height_m": 0.25,
+        "fall_tilt_deg": 90.0,
+        "fall_persistence_seconds": 1.0,
+        "body_contact_threshold_n": 1.0,
+        "max_forward_m_s": 1.6,
+        "max_yaw_rad_s": 1.5,
+        "progress_reward_per_m": 30.0,
+        "time_penalty_per_step": 0.02,
+        "success_bonus": 1000.0,
+        "failure_penalty": 1000.0,
+        "energy_reference_j": 100.0,
+        "energy_weight": 1.0,
+        "power_filter_seconds": 1.0,
+        "heading_penalty_start_deg": 110.0,
+        "heading_penalty_per_second": 2.0
+      },
+      "sac": {
+        "timesteps": 1500000,
+        "num_envs": 128,
+        "buffer_size": 100000,
+        "learning_starts": 4096,
+        "batch_size": 256,
+        "learning_rate": 0.0003,
+        "gamma": 0.999,
+        "tau": 0.005,
+        "initial_alpha": 1.0,
+        "target_entropy": -2.0,
+        "gradient_steps": 16,
+        "checkpoint_every": 10000,
+        "eval_every": 10000,
+        "eval_episodes_per_env": 1,
+        "log_every": 1000
+      },
+      "actor_size": 3255,
+      "critic_size": 3279,
+      "layers": [
+        128,
+        64
+      ],
+      "state_layers": [
+        64,
+        32
+      ],
+      "map_layers": [
+        1024,
+        512,
+        256,
+        128
+      ],
+      "alignment": {
+        "tolerance_deg": 10.0,
+        "stable_steps": 3,
+        "gain": 1.5,
+        "max_yaw_rad_s": 0.8,
+        "max_seconds": 12.0,
+        "max_steps_without_navigation": 300
+      },
+      "separate_actor_critic_optimizers": true,
+      "scalar_reward": "navigation_minus_weighted_energy",
+      "policy_distribution": "state_dependent_squashed_gaussian",
+      "target_critics": 2,
+      "replay_storage": "raw_actor_plus_privileged_navigation_only",
+      "critic_state_size": 41,
+      "feature_dim": 32,
+      "state_order": [
+        "goal_xy",
+        "linear_velocity_xyz",
+        "angular_velocity_xyz",
+        "projected_gravity_xyz",
+        "previous_action_xy",
+        "power_ema",
+        "time_left"
+      ],
+      "cell_order": [
+        "pca32",
+        "relative_height",
+        "slope_x",
+        "slope_y",
+        "roughness",
+        "visual_valid",
+        "geometry_valid",
+        "visual_age",
+        "geometry_age"
+      ],
+      "privileged_order": [
+        "mu_static_dynamic_4x2",
+        "contact4",
+        "normal_force4",
+        "slip4x2"
+      ],
+      "feet": [
+        "fl_foot",
+        "fr_foot",
+        "hl_foot",
+        "hr_foot"
+      ],
+      "look_x": [
+        -2.0,
+        -1.5,
+        -1.0,
+        -0.5,
+        0.0,
+        0.5,
+        1.0,
+        1.5,
+        2.0
+      ],
+      "look_y": [
+        -2.0,
+        -1.5,
+        -1.0,
+        -0.5,
+        0.0,
+        0.5,
+        1.0,
+        1.5,
+        2.0
+      ],
+      "cell_resolution_m": 0.5,
+      "map_persistent": true,
+      "memory_resolution_m": 0.1,
+      "memory_age_seconds": 90.0,
+      "memory_fusion": "latest_per_world_xy_bin",
+      "memory_age_aggregation": "sample_weighted_mean",
+      "localization": "simulator_pose",
+      "depth_stride": 4,
+      "geometry_min_points": 10,
+      "geometry_min_xy_eigenvalue": 0.0001,
+      "terminal_timeout": true,
+      "missions": {
+        "distance_bands": [
+          [
+            1.5,
+            3.0
+          ],
+          [
+            3.0,
+            6.0
+          ],
+          [
+            6.0,
+            10.0
+          ],
+          [
+            10.0,
+            14.0
+          ]
+        ],
+        "heading_limits_deg": [
+          180.0,
+          180.0,
+          180.0,
+          180.0
+        ],
+        "evaluation_intervals": [
+          10000,
+          10000,
+          30000,
+          30000
+        ],
+        "white_only_stages": 1,
+        "stage_names": [
+          "grigio 1.5\u20133 m",
+          "grigio/verde 3\u20136 m",
+          "grigio/verde 6\u201310 m",
+          "grigio/verde 10\u201314 m"
+        ],
+        "easier_probability": 0.25,
+        "promotion_success": 0.8,
+        "promotion_evaluations": 2,
+        "spawn_excluded": [],
+        "goal_excluded": [],
+        "cell_margin_m": 0.65,
+        "footprint_radius_m": 0.55,
+        "max_spawn_relief_m": 0.16,
+        "deadline_min_s": 30.0,
+        "deadline_max_s": 90.0,
+        "deadline_base_s": 15.0,
+        "deadline_seconds_per_m": 4.0,
+        "evaluation_seed": 710031,
+        "reachability_filter": false,
+        "distance_metric": "euclidean_xy"
+      },
+      "fall_detection": "physics_step_persistence_v1",
+      "body_contact_name": "body",
+      "env_spacing_m": 80.0,
+      "camera_far_clip_m": 20.0,
+      "reset_pose": "startup_settled_stance_above_local_footprint",
+      "startup_clearance_m": 0.02
+    },
+    "dino": {
+      "config.json": "1809f83e3bdb1609a501a610ad4a742f4fd8ae44d72ca4aa0df52d1f2ac8628d",
+      "preprocessor_config.json": "14e780d86fa1861f8751f868d7f45425b5feb55c38ca26f152ca5097ab30f828",
+      "model.safetensors": "ae1e99fcefd534ed978cdeb8326f08030c96e28b7a81ffcbc98a857c84d14be1"
+    },
+    "files": {
+      "actor.pt": "b8b48df86a24e49698ab77f7922d148445c75f090fbd4a2c7e8faf56e4fb8579",
+      "pca32.npz": "7b46eeb8c02879be45f68b22421f73a4f583a6c9dc38332fb892f93a758a4f8f",
+      "reference.npz": "53274f1bb45dc3a7d22f2016ae25e0aac16cea3d0a2e25ae3b9d319194dc0316",
+      "vision_reference.npz": "05059b2657ddf6152d126d3db94d9741585f059de79c327fad8f044a4f3f0f28"
+    },
+    "verification": {
+      "samples": 32,
+      "max_actor_error": 0.0,
+      "max_feature_error": 0.0
+    }
+  }
+}

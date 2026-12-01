@@ -10,6 +10,7 @@
       "missions": 10,
       "successes": 8,
       "success_percent": 80.0,
+      "mean_speed_m_s": 1.1090349467846303,
       "mean_path_m": 12.317405462265015,
       "mean_energy_j": 2433.6074829101562,
       "mean_time_s": 11.15
@@ -20,6 +21,7 @@
       "missions": 10,
       "successes": 9,
       "success_percent": 90.0,
+      "mean_speed_m_s": 1.0890433458360314,
       "mean_path_m": 12.397232797410753,
       "mean_energy_j": 2494.047553168403,
       "mean_time_s": 11.488888888888889
@@ -30,6 +32,7 @@
       "missions": 10,
       "successes": 9,
       "success_percent": 90.0,
+      "mean_speed_m_s": 1.0925051828296926,
       "mean_path_m": 12.300909148322212,
       "mean_energy_j": 2457.8133951822915,
       "mean_time_s": 11.444444444444445
@@ -40,6 +43,7 @@
       "missions": 10,
       "successes": 10,
       "success_percent": 100.0,
+      "mean_speed_m_s": 1.0891658279465635,
       "mean_path_m": 12.447985172271729,
       "mean_energy_j": 2501.752392578125,
       "mean_time_s": 11.56

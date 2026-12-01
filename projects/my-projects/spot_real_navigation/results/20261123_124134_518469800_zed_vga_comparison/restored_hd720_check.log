@@ -1,0 +1,14 @@
+RESULTS: /home/zoe/spot_real_navigation/results/20261123_124757_066006_test12_inputs
+MODE: READ ONLY; no velocity publisher
+WAITING: Waiting for odom, joints, synchronized RGB/depth and CameraInfo
+INPUTS OK: x,y=[-0.02212313  0.16769886], joint energy=0.0 J, RGB=(720, 1280, 3), valid depth=29.5%
+INPUTS OK: x,y=[-0.02193833  0.16752417], joint energy=0.1 J, RGB=(720, 1280, 3), valid depth=28.0%
+INPUTS OK: x,y=[-0.02177325  0.16738199], joint energy=0.1 J, RGB=(720, 1280, 3), valid depth=28.7%
+INPUTS OK: x,y=[-0.02166648  0.1672121 ], joint energy=0.2 J, RGB=(720, 1280, 3), valid depth=30.0%
+INPUTS OK: x,y=[-0.02148858  0.16707201], joint energy=0.2 J, RGB=(720, 1280, 3), valid depth=28.6%
+INPUTS OK: x,y=[-0.02136696  0.16693546], joint energy=0.2 J, RGB=(720, 1280, 3), valid depth=28.9%
+INPUTS OK: x,y=[-0.02123267  0.16682172], joint energy=0.3 J, RGB=(720, 1280, 3), valid depth=29.2%
+INPUTS OK: x,y=[-0.02113597  0.16675294], joint energy=0.3 J, RGB=(720, 1280, 3), valid depth=28.5%
+INPUTS OK: x,y=[-0.02093827  0.16666712], joint energy=0.4 J, RGB=(720, 1280, 3), valid depth=30.4%
+INPUTS OK: x,y=[-0.02084574  0.16660813], joint energy=0.4 J, RGB=(720, 1280, 3), valid depth=29.3%
+FINISHED: inputs_passed; results: /home/zoe/spot_real_navigation/results/20261123_124757_066006_test12_inputs

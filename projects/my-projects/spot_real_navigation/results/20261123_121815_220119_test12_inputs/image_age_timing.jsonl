@@ -1,0 +1,13 @@
+{"kind": "take", "wall_ns": 1795432698467179998, "topic": "/zed/zed_node/rgb/color/rect/image", "stamp_ns": 1795432698411501518, "published_ns": 1795432698459521651, "received_ns": 1795432698460366761}
+{"kind": "callback", "wall_ns": 1795432698467203462, "topic": "/zed/zed_node/rgb/color/rect/image", "stamp_ns": 1795432698411501518}
+{"kind": "take", "wall_ns": 1795432698476454432, "topic": "/zed/zed_node/depth/depth_registered", "stamp_ns": 1795432698411501518, "published_ns": 1795432698461344483, "received_ns": 1795432698461846810}
+{"kind": "callback", "wall_ns": 1795432698476466916, "topic": "/zed/zed_node/depth/depth_registered", "stamp_ns": 1795432698411501518}
+{"kind": "pair", "wall_ns": 1795432698488216203, "stamp_ns": 1795432698411501518, "depth_stamp_ns": 1795432698411501518}
+{"kind": "take", "wall_ns": 1795432698781957578, "topic": "/zed/zed_node/rgb/color/rect/image", "stamp_ns": 1795432698445009518, "published_ns": 1795432698773047708, "received_ns": 1795432698774024829}
+{"kind": "callback", "wall_ns": 1795432698781972987, "topic": "/zed/zed_node/rgb/color/rect/image", "stamp_ns": 1795432698445009518}
+{"kind": "take", "wall_ns": 1795432698789759768, "topic": "/zed/zed_node/depth/depth_registered", "stamp_ns": 1795432698445009518, "published_ns": 1795432698775250293, "received_ns": 1795432698776698000}
+{"kind": "callback", "wall_ns": 1795432698789771801, "topic": "/zed/zed_node/depth/depth_registered", "stamp_ns": 1795432698445009518}
+{"kind": "pair", "wall_ns": 1795432698800858937, "stamp_ns": 1795432698445009518, "depth_stamp_ns": 1795432698445009518}
+{"kind": "freshness_failure", "wall_ns": 1795432698810426700, "stamp_ns": 1795432698445009408, "rgb_ns": 1795432698445009518, "line": 173, "limit_ms": 350.0}
+{"kind": "freshness_failure", "wall_ns": 1795432698860596324, "stamp_ns": 1795432698445009408, "rgb_ns": 1795432698445009518, "line": 173, "limit_ms": 350.0}
+{"kind": "freshness_failure", "wall_ns": 1795432698860983632, "stamp_ns": 1795432698445009408, "rgb_ns": 1795432698445009518, "line": 173, "limit_ms": 350.0}

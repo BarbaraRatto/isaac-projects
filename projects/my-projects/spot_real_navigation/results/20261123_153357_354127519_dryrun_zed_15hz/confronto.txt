@@ -1,0 +1,14 @@
+riferimento
+coppie Hz: 29.63 pausa max ms: 74.7
+RGB età mediana/max all’arrivo 37.4 49.2 età mediana alla pubblicazione 34.7
+depth età mediana/max all’arrivo 45.5 74.2 età mediana alla pubblicazione 36.5
+RGB usati: 150 età mediana/max fine calcolo ms 127.9 178.9 oltre 350ms: 0
+esito: dryrun_finished secondi: 30.04 comandi pubblicati: 0
+pipeline mediana/max ms: 67.0 98.1
+prova_15hz
+coppie Hz: 14.79 pausa max ms: 137.2
+RGB età mediana/max all’arrivo 37.5 89.2 età mediana alla pubblicazione 34.7
+depth età mediana/max all’arrivo 39.5 90.0 età mediana alla pubblicazione 36.6
+RGB usati: 150 età mediana/max fine calcolo ms 120.2 204.6 oltre 350ms: 0
+esito: dryrun_finished secondi: 30.03 comandi pubblicati: 0
+pipeline mediana/max ms: 63.7 125.8

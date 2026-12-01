@@ -1,0 +1,12 @@
+Finestra 1 Counter({'depth': 142, 'rgb': 141, 'pair': 140})
+  coppie 13.97 Hz, scarto timestamp mediano/max 0.000/0.000 ms, pausa max 173.8 ms
+  rgb pausa max 161.7 ms
+  depth pausa max 173.8 ms
+Finestra 2 Counter({'depth': 136, 'pair': 134, 'rgb': 134})
+  coppie 13.36 Hz, scarto timestamp mediano/max 0.000/0.000 ms, pausa max 194.3 ms
+  rgb pausa max 193.7 ms
+  depth pausa max 194.1 ms
+Finestra 3 Counter({'rgb': 127, 'depth': 126, 'pair': 126})
+  coppie 12.48 Hz, scarto timestamp mediano/max 0.000/0.000 ms, pausa max 236.7 ms
+  rgb pausa max 125.0 ms
+  depth pausa max 236.7 ms

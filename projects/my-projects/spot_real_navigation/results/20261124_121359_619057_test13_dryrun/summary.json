@@ -1,0 +1,19 @@
+{
+  "outcome": "error",
+  "motion_enabled": false,
+  "energy_definition": "sum(abs(joint torque Nm * joint speed rad/s)), integrated by timestamps",
+  "profile": "test13",
+  "reused_frame_ticks": 5,
+  "goal_odom": [
+    -0.16843903141852976,
+    1.3353374221285932
+  ],
+  "start_odom": [
+    -0.11290853154831144,
+    0.3368804307743518,
+    2.2555154297211035
+  ],
+  "deadline_s": 300.0,
+  "error": "Stale/mismatched clock: age=1.162s (limit 1.0s)",
+  "wall_s": 205.09387831599997
+}

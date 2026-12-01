@@ -1,0 +1,69 @@
+# Test da scrivania con Spot fermo. Usare una TF misurata per questa posa.
+# Copiare i valori osservati sul PC reale. CHANGE_ME non è un topic suggerito.
+# Nessun comando di movimento viene pubblicato senza --enable-motion.
+ros:
+  topics:
+    rgb: /zed/zed_node/rgb/color/rect/image
+    depth: /zed/zed_node/depth/depth_registered
+    camera_info: /zed/zed_node/rgb/color/rect/camera_info
+    odom: /odometry
+    joints: /joint_states
+    command: /cmd_vel
+  frames:
+    odom: odom
+    body: body
+    camera_optical: zed_left_camera_frame_optical
+  # Solo questi due tipi sono implementati; un tipo diverso richiede un adapter.
+  command_type: geometry_msgs/msg/Twist
+  # Il comando deve essere espresso nel frame body, x avanti e z verso l'alto.
+  sensor_reliability: best_effort  # riceve sia publisher reliable sia best effort
+camera:
+  # RGB RETTIFICATO e depth allineata alla stessa camera; pari risoluzione/frame.
+  intrinsics: P  # P di CameraInfo per immagini rettificate; K solo se appropriata
+  uint16_depth_scale_m: 0.001  # SOLO 16UC1; 32FC1 è obbligatoriamente in metri
+  sync_slop_s: 0.08
+  max_invalid_fraction: 0.95
+  # TF deve connettere odom -> body -> camera OPTICAL. Non il frame camera_link!
+  # Filtro come in simulazione: esclude sfere di 8 cm intorno ai link del robot.
+  # Aggiungere corpo e link delle zampe realmente presenti in TF.
+  self_filter_frames: []
+  self_filter_radius_m: 0.08
+energy:
+  # Tutti e soli i 12 giunti delle zampe; ordine libero ma fisso, nomi esatti.
+  joint_names:
+    - front_left_hip_x
+    - front_left_hip_y
+    - front_left_knee
+    - front_right_hip_x
+    - front_right_hip_y
+    - front_right_knee
+    - rear_left_hip_x
+    - rear_left_hip_y
+    - rear_left_knee
+    - rear_right_hip_x
+    - rear_right_hip_y
+    - rear_right_knee
+  effort_scale_nm: 1.0  # effort deve essere COPPIA articolare in Nm, non corrente
+  max_joint_gap_s: 0.2
+timing:
+  control_hz: 5.0
+  publish_hz: 20.0
+  max_sensor_age_s: 2.5
+  max_joint_age_s: 2.5
+  pose_bracket_max_s: 0.20
+  command_ttl_s: 1.0
+  max_inference_s: 0.35
+  startup_timeout_s: 30.0
+safety:
+  # Limiti prudenti per la prima prova; il training usava 1.6 m/s e 1.5 rad/s.
+  # Il clipping cambia il comportamento rispetto ai test simulati: viene registrato.
+  max_vx_m_s: 0.40
+  max_wz_rad_s: 0.50
+  max_tilt_deg: 55.0
+  max_pose_jump_m: 0.8
+  # Impostare true SOLO dopo le verifiche nella guida, non per saltare gli errori.
+  frames_and_units_verified: false
+  camera_mount_verified: false
+  driver_timeout_verified: false
+  effort_is_joint_torque_verified: false
+  self_filter_verified: false

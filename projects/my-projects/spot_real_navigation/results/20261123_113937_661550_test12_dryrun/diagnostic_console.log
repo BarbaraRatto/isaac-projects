@@ -1,0 +1,8 @@
+RESULTS: /home/zoe/spot_real_navigation/results/20261123_113937_661550_test12_dryrun
+MODE: READ ONLY; no velocity publisher
+Loading weights:   0%|          | 0/223 [00:00<?, ?it/s]Loading weights: 100%|██████████| 223/223 [00:00<00:00, 8902.82it/s]
+WAITING: Stale/mismatched clock: age=0.487s (limit 0.35s)
+FIXED GOAL odom=[0.18723296307077336, 2.175466723740913], initial distance=2.00 m, deadline=30 s
+STOP: Stale/mismatched clock: age=0.373s (limit 0.35s)
+Details: /home/zoe/spot_real_navigation/results/20261123_113937_661550_test12_dryrun/errors.log
+FINISHED: error; results: /home/zoe/spot_real_navigation/results/20261123_113937_661550_test12_dryrun

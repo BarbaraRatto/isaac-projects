@@ -22,15 +22,15 @@ def generate(distance, table, number, point, causes):
         raise ValueError('Expected exactly E1 to E40')
     prefix = f'big_map_{distance}m'
     comparison = [r'\begin{table}[H]', r'\centering',
-        r'\caption{Statistiche per categoria con e senza la policy. Le medie di ciascun metodo comprendono soltanto i suoi successi; gli insiemi di missioni riuscite possono essere diversi.}',
+        r'\caption{Riepilogo delle missioni senza la policy di navigazione, per categoria. Le medie comprendono soltanto le esecuzioni concluse con successo.}',
         rf'\label{{tab:big-map-{distance}m-confronto-statistiche}}', r'\small',
-        r'\setlength{\tabcolsep}{4pt}', r'\begin{tabular}{@{}clcccc@{}}', r'\toprule',
-        r'Categoria & Metodo & \shortstack{Successo\\{}[\%]} & \shortstack{Distanza media\\{}[m]} & \shortstack{Energia media\\{}[J]} & \shortstack{Tempo medio\\{}[s]} \\', r'\midrule']
+        r'\setlength{\tabcolsep}{4pt}', r'\begin{tabular}{@{}ccccccc@{}}', r'\toprule',
+        r'Categoria & Successi & \shortstack{Successo\\{}[\%]} & \shortstack{Distanza media\\{}[m]} & \shortstack{Energia media\\{}[J]} & \shortstack{Tempo medio\\{}[s]} & \shortstack{Velocità media\\{}[m/s]} \\', r'\midrule']
     differences = [r'\begin{table}[H]', r'\centering',
-        r'\caption{Variazioni con la policy rispetto al riferimento rettilineo. Energia e distanza sono confrontate solo sulle missioni riuscite con entrambi i metodi ($N$). Un risparmio negativo indica un maggior consumo con la policy. Il trattino indica che non ci sono successi comuni.}',
+        r'\caption{Variazioni con la policy rispetto al riferimento rettilineo. Energia, distanza e tempo sono confrontati solo sulle missioni riuscite con entrambi i metodi (successi comuni). Un risparmio negativo indica un maggior consumo con la policy. Il trattino indica che non ci sono successi comuni.}',
         rf'\label{{tab:big-map-{distance}m-confronto-variazioni}}', r'\small',
-        r'\setlength{\tabcolsep}{4pt}', r'\begin{tabular}{@{}ccccc@{}}', r'\toprule',
-        r'Categoria & $N$ & \shortstack{Variazione successo\\{}[punti percentuali]} & \shortstack{Risparmio energetico\\{}[\%]} & \shortstack{Allungamento percorso\\{}[\%]} \\', r'\midrule']
+        r'\setlength{\tabcolsep}{4pt}', r'\begin{tabular}{@{}cccccc@{}}', r'\toprule',
+        r'Categoria & \shortstack{n\textdegree{} successi\\comuni} & \shortstack{Variazione successo\\{}[punti percentuali]} & \shortstack{Risparmio\\energetico [\%]} & \shortstack{Modifica del\\percorso [\%]} & \shortstack{Modifica\\temporale [\%]} \\', r'\midrule']
     tables = []
     statistics = []
     for index, category in enumerate(panel['category_order'], 1):
@@ -49,30 +49,33 @@ def generate(distance, table, number, point, causes):
                                 ('Rettilineo', [baseline[c['episode']] for c in cases])]:
             successes = [r for r in records if r['reason'] == 'goal']
             metrics = [mean(float(r[f]) for r in successes) if successes else None for f in FIELDS]
+            speed = mean(float(r['path_m']) / float(r['time_s']) for r in successes) if successes else None
             rate = 100 * len(successes) / len(cases)
             values = [number(v, precision) if v is not None else '---' for v, precision in zip(metrics, (2, 1, 2))]
-            comparison.append(' & '.join([str(index), method, number(rate, 0)] + values) + r' \\')
-            group[method] = dict(successes=len(successes), success_percent=rate,
+            values.append(number(speed, 2) if speed is not None else '---')
+            if method == 'Rettilineo':
+                comparison.append(' & '.join([str(index), f'{len(successes)}/{len(cases)}', number(rate, 0)] + values) + r' \\')
+            group[method] = dict(successes=len(successes), success_percent=rate, mean_speed_m_s=speed,
                                  **dict(zip(FIELDS, metrics)))
         paired = [c for c in cases if c['reference_policy_result']['reason'] == 'goal'
                   and baseline[c['episode']]['reason'] == 'goal']
         delta = group['Policy']['success_percent'] - group['Rettilineo']['success_percent']
-        savings = extension = None
+        savings = extension = time_change = None
         if paired:
             pm = {f: mean(float(c['reference_policy_result'][f]) for c in paired) for f in FIELDS}
             bm = {f: mean(float(baseline[c['episode']][f]) for c in paired) for f in FIELDS}
             savings = 100 * (1 - pm['energy_j'] / bm['energy_j'])
             extension = 100 * (pm['path_m'] / bm['path_m'] - 1)
+            time_change = 100 * (pm['time_s'] / bm['time_s'] - 1)
             group['paired_means'] = dict(policy=pm, straight_line=bm)
         group.update(paired_episodes=[c['episode'] for c in paired],
                      success_change_pp=delta, energy_saving_percent=savings,
-                     path_extension_percent=extension)
+                     path_extension_percent=extension, time_change_percent=time_change)
         statistics.append(group)
         differences.append(' & '.join([str(index), str(len(paired)), number(delta, 0),
             number(savings, 2) if savings is not None else '---',
-            number(extension, 2) if extension is not None else '---']) + r' \\')
-        if index < 4:
-            comparison.append(r'\addlinespace')
+            number(extension, 2) if extension is not None else '---',
+            number(time_change, 2) if time_change is not None else '---']) + r' \\')
     for content, suffix in [(comparison, 'confronto_statistiche'), (differences, 'confronto_variazioni')]:
         content += [r'\bottomrule', r'\end{tabular}', r'\end{table}', '']
         (HERE / f'{prefix}_{suffix}.tex').write_text('\n'.join(content))

@@ -1,0 +1,624 @@
+{"kind": "image", "wall_ns": 1795445439545290123, "mono_ns": 19886098943995, "topic": "/zed/zed_node/rgb/color/rect/image", "stamp_ns": 1795445439322154877, "publish_ns": 1795445439374638315, "receive_ns": 1795445439375180041}
+{"kind": "image", "wall_ns": 1795445439553172256, "mono_ns": 19886106825648, "topic": "/zed/zed_node/depth/depth_registered", "stamp_ns": 1795445439322154877, "publish_ns": 1795445439376231324, "receive_ns": 1795445439376895341}
+{"kind": "pair", "wall_ns": 1795445439570167183, "mono_ns": 19886123820654, "stamp_ns": 1795445439322154877, "depth_stamp_ns": 1795445439322154877}
+{"kind": "image", "wall_ns": 1795445439649414544, "mono_ns": 19886203068236, "topic": "/zed/zed_node/rgb/color/rect/image", "stamp_ns": 1795445439488720877, "publish_ns": 1795445439640296551, "receive_ns": 1795445439640952793}
+{"kind": "image", "wall_ns": 1795445439658105044, "mono_ns": 19886211758806, "topic": "/zed/zed_node/rgb/color/rect/image", "stamp_ns": 1795445439588725877, "publish_ns": 1795445439645582512, "receive_ns": 1795445439646367815}
+{"kind": "image", "wall_ns": 1795445439666731684, "mono_ns": 19886220386127, "topic": "/zed/zed_node/depth/depth_registered", "stamp_ns": 1795445439488720877, "publish_ns": 1795445439642014916, "receive_ns": 1795445439642796062}
+{"kind": "pair", "wall_ns": 1795445439679980069, "mono_ns": 19886233633540, "stamp_ns": 1795445439488720877, "depth_stamp_ns": 1795445439488720877}
+{"kind": "image", "wall_ns": 1795445439689373488, "mono_ns": 19886243027831, "topic": "/zed/zed_node/depth/depth_registered", "stamp_ns": 1795445439588725877, "publish_ns": 1795445439647433986, "receive_ns": 1795445439648075210}
+{"kind": "pair", "wall_ns": 1795445439703378663, "mono_ns": 19886257031984, "stamp_ns": 1795445439588725877, "depth_stamp_ns": 1795445439588725877}
+{"kind": "image", "wall_ns": 1795445439774963574, "mono_ns": 19886328617366, "topic": "/zed/zed_node/rgb/color/rect/image", "stamp_ns": 1795445439622100877, "publish_ns": 1795445439762137522, "receive_ns": 1795445439762947332}
+{"kind": "image", "wall_ns": 1795445439778065485, "mono_ns": 19886331719137, "topic": "/zed/zed_node/depth/depth_registered", "stamp_ns": 1795445439622100877, "publish_ns": 1795445439764030595, "receive_ns": 1795445439764877714}
+{"kind": "pair", "wall_ns": 1795445439791122841, "mono_ns": 19886344776413, "stamp_ns": 1795445439622100877, "depth_stamp_ns": 1795445439622100877}
+{"kind": "image", "wall_ns": 1795445439907407274, "mono_ns": 19886461061426, "topic": "/zed/zed_node/rgb/color/rect/image", "stamp_ns": 1795445439755504877, "publish_ns": 1795445439898428231, "receive_ns": 1795445439899567490}
+{"kind": "image", "wall_ns": 1795445439911247981, "mono_ns": 19886464901403, "topic": "/zed/zed_node/depth/depth_registered", "stamp_ns": 1795445439755504877, "publish_ns": 1795445439900574931, "receive_ns": 1795445439901248064}
+{"kind": "pair", "wall_ns": 1795445439920401992, "mono_ns": 19886474055634, "stamp_ns": 1795445439755504877, "depth_stamp_ns": 1795445439755504877}
+{"kind": "image", "wall_ns": 1795445439930241048, "mono_ns": 19886483894589, "topic": "/zed/zed_node/depth/depth_registered", "stamp_ns": 1795445439855475877, "publish_ns": 1795445439905595753, "receive_ns": 1795445439906464905}
+{"kind": "image", "wall_ns": 1795445440067615612, "mono_ns": 19886621269153, "topic": "/zed/zed_node/rgb/color/rect/image", "stamp_ns": 1795445439888602877, "publish_ns": 1795445440057431899, "receive_ns": 1795445440058165536}
+{"kind": "pair", "wall_ns": 1795445440079981711, "mono_ns": 19886633635282, "stamp_ns": 1795445439888602877, "depth_stamp_ns": 1795445439855475877}
+{"kind": "image", "wall_ns": 1795445440090501564, "mono_ns": 19886644154955, "topic": "/zed/zed_node/rgb/color/rect/image", "stamp_ns": 1795445440022097877, "publish_ns": 1795445440062592995, "receive_ns": 1795445440063579226}
+{"kind": "image", "wall_ns": 1795445440099043165, "mono_ns": 19886652697157, "topic": "/zed/zed_node/depth/depth_registered", "stamp_ns": 1795445439888602877, "publish_ns": 1795445440059184939, "receive_ns": 1795445440059992034}
+{"kind": "image", "wall_ns": 1795445440103152557, "mono_ns": 19886656805979, "topic": "/zed/zed_node/depth/depth_registered", "stamp_ns": 1795445440022097877, "publish_ns": 1795445440064710079, "receive_ns": 1795445440065439167}
+{"kind": "pair", "wall_ns": 1795445440121578650, "mono_ns": 19886675232251, "stamp_ns": 1795445440022097877, "depth_stamp_ns": 1795445440022097877}
+{"kind": "image", "wall_ns": 1795445440216041888, "mono_ns": 19886769695830, "topic": "/zed/zed_node/rgb/color/rect/image", "stamp_ns": 1795445440055481877, "publish_ns": 1795445440211802622, "receive_ns": 1795445440212543492}
+{"kind": "image", "wall_ns": 1795445440225924396, "mono_ns": 19886779577967, "topic": "/zed/zed_node/depth/depth_registered", "stamp_ns": 1795445440055481877, "publish_ns": 1795445440213584436, "receive_ns": 1795445440214479185}
+{"kind": "pair", "wall_ns": 1795445440249201632, "mono_ns": 19886802855083, "stamp_ns": 1795445440055481877, "depth_stamp_ns": 1795445440055481877}
+{"kind": "image", "wall_ns": 1795445440260170178, "mono_ns": 19886813823689, "topic": "/zed/zed_node/rgb/color/rect/image", "stamp_ns": 1795445440155461877, "publish_ns": 1795445440217365833, "receive_ns": 1795445440218516422}
+{"kind": "image", "wall_ns": 1795445440273334875, "mono_ns": 19886826988457, "topic": "/zed/zed_node/depth/depth_registered", "stamp_ns": 1795445440155461877, "publish_ns": 1795445440219517331, "receive_ns": 1795445440220093302}
+{"kind": "pair", "wall_ns": 1795445440294789732, "mono_ns": 19886848443323, "stamp_ns": 1795445440155461877, "depth_stamp_ns": 1795445440155461877}
+{"kind": "image", "wall_ns": 1795445440360169246, "mono_ns": 19886913822847, "topic": "/zed/zed_node/rgb/color/rect/image", "stamp_ns": 1795445440188596877, "publish_ns": 1795445440349636167, "receive_ns": 1795445440350342683}
+{"kind": "image", "wall_ns": 1795445440363144510, "mono_ns": 19886916798342, "topic": "/zed/zed_node/rgb/color/rect/image", "stamp_ns": 1795445440288606877, "publish_ns": 1795445440355032475, "receive_ns": 1795445440355806237}
+{"kind": "image", "wall_ns": 1795445440365470435, "mono_ns": 19886919123906, "topic": "/zed/zed_node/depth/depth_registered", "stamp_ns": 1795445440188596877, "publish_ns": 1795445440351441355, "receive_ns": 1795445440352096385}
+{"kind": "pair", "wall_ns": 1795445440446858634, "mono_ns": 19887000512035, "stamp_ns": 1795445440188596877, "depth_stamp_ns": 1795445440188596877}
+{"kind": "image", "wall_ns": 1795445440453597933, "mono_ns": 19887007251524, "topic": "/zed/zed_node/depth/depth_registered", "stamp_ns": 1795445440288606877, "publish_ns": 1795445440356790455, "receive_ns": 1795445440357591197}
+{"kind": "pair", "wall_ns": 1795445440594659547, "mono_ns": 19887148313369, "stamp_ns": 1795445440288606877, "depth_stamp_ns": 1795445440288606877}
+{"kind": "image", "wall_ns": 1795445440605282063, "mono_ns": 19887158936216, "topic": "/zed/zed_node/rgb/color/rect/image", "stamp_ns": 1795445440322100877, "publish_ns": 1795445440478489970, "receive_ns": 1795445440479209921}
+{"kind": "image", "wall_ns": 1795445440608239604, "mono_ns": 19887161893085, "topic": "/zed/zed_node/depth/depth_registered", "stamp_ns": 1795445440322100877, "publish_ns": 1795445440480232320, "receive_ns": 1795445440480982308}
+{"kind": "pair", "wall_ns": 1795445440626160778, "mono_ns": 19887179814700, "stamp_ns": 1795445440322100877, "depth_stamp_ns": 1795445440322100877}
+{"kind": "image", "wall_ns": 1795445440635983834, "mono_ns": 19887189637816, "topic": "/zed/zed_node/rgb/color/rect/image", "stamp_ns": 1795445440455470877, "publish_ns": 1795445440623707133, "receive_ns": 1795445440624572667}
+{"kind": "image", "wall_ns": 1795445440639046312, "mono_ns": 19887192699783, "topic": "/zed/zed_node/rgb/color/rect/image", "stamp_ns": 1795445440588852877, "publish_ns": 1795445440629242582, "receive_ns": 1795445440630291240}
+{"kind": "image", "wall_ns": 1795445440641884989, "mono_ns": 19887195538311, "topic": "/zed/zed_node/depth/depth_registered", "stamp_ns": 1795445440455470877, "publish_ns": 1795445440625640983, "receive_ns": 1795445440626377846}
+{"kind": "pair", "wall_ns": 1795445440651047365, "mono_ns": 19887204701528, "stamp_ns": 1795445440455470877, "depth_stamp_ns": 1795445440455470877}
+{"kind": "image", "wall_ns": 1795445440659725763, "mono_ns": 19887213379986, "topic": "/zed/zed_node/depth/depth_registered", "stamp_ns": 1795445440588852877, "publish_ns": 1795445440631337364, "receive_ns": 1795445440631970782}
+{"kind": "pair", "wall_ns": 1795445440678915809, "mono_ns": 19887232569410, "stamp_ns": 1795445440588852877, "depth_stamp_ns": 1795445440588852877}
+{"kind": "image", "wall_ns": 1795445440759948701, "mono_ns": 19887313602703, "topic": "/zed/zed_node/rgb/color/rect/image", "stamp_ns": 1795445440621985877, "publish_ns": 1795445440757072473, "receive_ns": 1795445440757970298}
+{"kind": "image", "wall_ns": 1795445440764779828, "mono_ns": 19887318434953, "topic": "/zed/zed_node/depth/depth_registered", "stamp_ns": 1795445440621985877, "publish_ns": 1795445440759127179, "receive_ns": 1795445440759940566}
+{"kind": "pair", "wall_ns": 1795445440773996386, "mono_ns": 19887327650348, "stamp_ns": 1795445440621985877, "depth_stamp_ns": 1795445440621985877}
+{"kind": "image", "wall_ns": 1795445440782258903, "mono_ns": 19887335912444, "topic": "/zed/zed_node/rgb/color/rect/image", "stamp_ns": 1795445440721985877, "publish_ns": 1795445440762850086, "receive_ns": 1795445440763639858}
+{"kind": "image", "wall_ns": 1795445440785255577, "mono_ns": 19887338909499, "topic": "/zed/zed_node/depth/depth_registered", "stamp_ns": 1795445440721985877, "publish_ns": 1795445440764797521, "receive_ns": 1795445440765817135}
+{"kind": "pair", "wall_ns": 1795445440793454635, "mono_ns": 19887347108467, "stamp_ns": 1795445440721985877, "depth_stamp_ns": 1795445440721985877}
+{"kind": "image", "wall_ns": 1795445440906670538, "mono_ns": 19887460325432, "topic": "/zed/zed_node/rgb/color/rect/image", "stamp_ns": 1795445440755468877, "publish_ns": 1795445440902140777, "receive_ns": 1795445440902839859}
+{"kind": "image", "wall_ns": 1795445440917305929, "mono_ns": 19887470959520, "topic": "/zed/zed_node/depth/depth_registered", "stamp_ns": 1795445440755468877, "publish_ns": 1795445440903986110, "receive_ns": 1795445440904663581}
+{"kind": "pair", "wall_ns": 1795445440927963871, "mono_ns": 19887481617373, "stamp_ns": 1795445440755468877, "depth_stamp_ns": 1795445440755468877}
+{"kind": "image", "wall_ns": 1795445440937619313, "mono_ns": 19887491273596, "topic": "/zed/zed_node/rgb/color/rect/image", "stamp_ns": 1795445440855474877, "publish_ns": 1795445440907540611, "receive_ns": 1795445440908263518}
+{"kind": "image", "wall_ns": 1795445441051772445, "mono_ns": 19887605427750, "topic": "/zed/zed_node/rgb/color/rect/image", "stamp_ns": 1795445440888843877, "publish_ns": 1795445441046322807, "receive_ns": 1795445441047032138}
+{"kind": "image", "wall_ns": 1795445441056767059, "mono_ns": 19887610420931, "topic": "/zed/zed_node/rgb/color/rect/image", "stamp_ns": 1795445440988853877, "publish_ns": 1795445441052202933, "receive_ns": 1795445441052985722}
+{"kind": "image", "wall_ns": 1795445441059899167, "mono_ns": 19887613552569, "topic": "/zed/zed_node/depth/depth_registered", "stamp_ns": 1795445440888843877, "publish_ns": 1795445441047989626, "receive_ns": 1795445441048907649}
+{"kind": "pair", "wall_ns": 1795445441076835634, "mono_ns": 19887630489195, "stamp_ns": 1795445440888843877, "depth_stamp_ns": 1795445440888843877}
+{"kind": "image", "wall_ns": 1795445441079094163, "mono_ns": 19887632747844, "topic": "/zed/zed_node/depth/depth_registered", "stamp_ns": 1795445440988853877, "publish_ns": 1795445441054010546, "receive_ns": 1795445441054732631}
+{"kind": "pair", "wall_ns": 1795445441089163090, "mono_ns": 19887642816661, "stamp_ns": 1795445440988853877, "depth_stamp_ns": 1795445440988853877}
+{"kind": "image", "wall_ns": 1795445441189741686, "mono_ns": 19887743396429, "topic": "/zed/zed_node/rgb/color/rect/image", "stamp_ns": 1795445441021982877, "publish_ns": 1795445441184808557, "receive_ns": 1795445441185544108}
+{"kind": "image", "wall_ns": 1795445441192849469, "mono_ns": 19887746503571, "topic": "/zed/zed_node/depth/depth_registered", "stamp_ns": 1795445441021982877, "publish_ns": 1795445441186474985, "receive_ns": 1795445441187154400}
+{"kind": "pair", "wall_ns": 1795445441208160875, "mono_ns": 19887761814386, "stamp_ns": 1795445441021982877, "depth_stamp_ns": 1795445441021982877}
+{"kind": "image", "wall_ns": 1795445441210697135, "mono_ns": 19887764352029, "topic": "/zed/zed_node/rgb/color/rect/image", "stamp_ns": 1795445441155506877, "publish_ns": 1795445441190241444, "receive_ns": 1795445441191007792}
+{"kind": "image", "wall_ns": 1795445441212267031, "mono_ns": 19887765920683, "topic": "/zed/zed_node/depth/depth_registered", "stamp_ns": 1795445441155506877, "publish_ns": 1795445441191990727, "receive_ns": 1795445441192732890}
+{"kind": "pair", "wall_ns": 1795445441221169008, "mono_ns": 19887774822650, "stamp_ns": 1795445441155506877, "depth_stamp_ns": 1795445441155506877}
+{"kind": "image", "wall_ns": 1795445441311936821, "mono_ns": 19887865591515, "topic": "/zed/zed_node/rgb/color/rect/image", "stamp_ns": 1795445441188873877, "publish_ns": 1795445441309224491, "receive_ns": 1795445441309866536}
+{"kind": "image", "wall_ns": 1795445441314274609, "mono_ns": 19887867928151, "topic": "/zed/zed_node/depth/depth_registered", "stamp_ns": 1795445441188873877, "publish_ns": 1795445441310988051, "receive_ns": 1795445441311829800}
+{"kind": "pair", "wall_ns": 1795445441325450354, "mono_ns": 19887879104256, "stamp_ns": 1795445441188873877, "depth_stamp_ns": 1795445441188873877}
+{"kind": "image", "wall_ns": 1795445441449098586, "mono_ns": 19888002752749, "topic": "/zed/zed_node/rgb/color/rect/image", "stamp_ns": 1795445441288850877, "publish_ns": 1795445441445681113, "receive_ns": 1795445441446629232}
+{"kind": "image", "wall_ns": 1795445441454599871, "mono_ns": 19888008253623, "topic": "/zed/zed_node/rgb/color/rect/image", "stamp_ns": 1795445441388848877, "publish_ns": 1795445441451604630, "receive_ns": 1795445441452338147}
+{"kind": "image", "wall_ns": 1795445441456398868, "mono_ns": 19888010052239, "topic": "/zed/zed_node/depth/depth_registered", "stamp_ns": 1795445441388848877, "publish_ns": 1795445441453295584, "receive_ns": 1795445441454016797}
+{"kind": "pair", "wall_ns": 1795445441466931094, "mono_ns": 19888020584806, "stamp_ns": 1795445441388848877, "depth_stamp_ns": 1795445441388848877}
+{"kind": "image", "wall_ns": 1795445441590128021, "mono_ns": 19888143782003, "topic": "/zed/zed_node/rgb/color/rect/image", "stamp_ns": 1795445441422251877, "publish_ns": 1795445441587028924, "receive_ns": 1795445441587962266}
+{"kind": "image", "wall_ns": 1795445441751148414, "mono_ns": 19888304803428, "topic": "/zed/zed_node/rgb/color/rect/image", "stamp_ns": 1795445441588857877, "publish_ns": 1795445441746951997, "receive_ns": 1795445441747668652}
+{"kind": "image", "wall_ns": 1795445441755120288, "mono_ns": 19888308774521, "topic": "/zed/zed_node/depth/depth_registered", "stamp_ns": 1795445441588857877, "publish_ns": 1795445441748723172, "receive_ns": 1795445441749382710}
+{"kind": "pair", "wall_ns": 1795445441770869586, "mono_ns": 19888324523027, "stamp_ns": 1795445441588857877, "depth_stamp_ns": 1795445441588857877}
+{"kind": "image", "wall_ns": 1795445441772746128, "mono_ns": 19888326399529, "topic": "/zed/zed_node/rgb/color/rect/image", "stamp_ns": 1795445441688852877, "publish_ns": 1795445441752653468, "receive_ns": 1795445441753513312}
+{"kind": "image", "wall_ns": 1795445441773679810, "mono_ns": 19888327332841, "topic": "/zed/zed_node/depth/depth_registered", "stamp_ns": 1795445441688852877, "publish_ns": 1795445441754501627, "receive_ns": 1795445441755071116}
+{"kind": "pair", "wall_ns": 1795445441783323560, "mono_ns": 19888336977071, "stamp_ns": 1795445441688852877, "depth_stamp_ns": 1795445441688852877}
+{"kind": "image", "wall_ns": 1795445441883961497, "mono_ns": 19888437615710, "topic": "/zed/zed_node/rgb/color/rect/image", "stamp_ns": 1795445441722228877, "publish_ns": 1795445441880082266, "receive_ns": 1795445441880752645}
+{"kind": "image", "wall_ns": 1795445441887240521, "mono_ns": 19888440894533, "topic": "/zed/zed_node/depth/depth_registered", "stamp_ns": 1795445441722228877, "publish_ns": 1795445441881791084, "receive_ns": 1795445441882615060}
+{"kind": "pair", "wall_ns": 1795445441899770437, "mono_ns": 19888453423909, "stamp_ns": 1795445441722228877, "depth_stamp_ns": 1795445441722228877}
+{"kind": "image", "wall_ns": 1795445441901627482, "mono_ns": 19888455280944, "topic": "/zed/zed_node/rgb/color/rect/image", "stamp_ns": 1795445441822223877, "publish_ns": 1795445441885533317, "receive_ns": 1795445441886294726}
+{"kind": "image", "wall_ns": 1795445441903246822, "mono_ns": 19888456899972, "topic": "/zed/zed_node/depth/depth_registered", "stamp_ns": 1795445441822223877, "publish_ns": 1795445441887311324, "receive_ns": 1795445441887977264}
+{"kind": "pair", "wall_ns": 1795445441915792066, "mono_ns": 19888469445909, "stamp_ns": 1795445441822223877, "depth_stamp_ns": 1795445441822223877}
+{"kind": "image", "wall_ns": 1795445442014214095, "mono_ns": 19888567867857, "topic": "/zed/zed_node/rgb/color/rect/image", "stamp_ns": 1795445441855349877, "publish_ns": 1795445442011339710, "receive_ns": 1795445442012047719}
+{"kind": "image", "wall_ns": 1795445442016298046, "mono_ns": 19888569951558, "topic": "/zed/zed_node/depth/depth_registered", "stamp_ns": 1795445441855349877, "publish_ns": 1795445442013145389, "receive_ns": 1795445442014003510}
+{"kind": "pair", "wall_ns": 1795445442037698751, "mono_ns": 19888591352312, "stamp_ns": 1795445441855349877, "depth_stamp_ns": 1795445441855349877}
+{"kind": "image", "wall_ns": 1795445442194974596, "mono_ns": 19888748628579, "topic": "/zed/zed_node/rgb/color/rect/image", "stamp_ns": 1795445441988857877, "publish_ns": 1795445442150107610, "receive_ns": 1795445442150816531}
+{"kind": "image", "wall_ns": 1795445442197417371, "mono_ns": 19888751070742, "topic": "/zed/zed_node/depth/depth_registered", "stamp_ns": 1795445441988857877, "publish_ns": 1795445442151893692, "receive_ns": 1795445442152561415}
+{"kind": "pair", "wall_ns": 1795445442214149784, "mono_ns": 19888767803296, "stamp_ns": 1795445441988857877, "depth_stamp_ns": 1795445441988857877}
+{"kind": "image", "wall_ns": 1795445442215836129, "mono_ns": 19888769489591, "topic": "/zed/zed_node/rgb/color/rect/image", "stamp_ns": 1795445442088725877, "publish_ns": 1795445442155177425, "receive_ns": 1795445442155893729}
+{"kind": "image", "wall_ns": 1795445442217086256, "mono_ns": 19888770739457, "topic": "/zed/zed_node/depth/depth_registered", "stamp_ns": 1795445442088725877, "publish_ns": 1795445442156882014, "receive_ns": 1795445442157426216}
+{"kind": "pair", "wall_ns": 1795445442233058392, "mono_ns": 19888786712014, "stamp_ns": 1795445442088725877, "depth_stamp_ns": 1795445442088725877}
+{"kind": "image", "wall_ns": 1795445442281010158, "mono_ns": 19888834664230, "topic": "/zed/zed_node/rgb/color/rect/image", "stamp_ns": 1795445442122230877, "publish_ns": 1795445442277056368, "receive_ns": 1795445442278004096}
+{"kind": "image", "wall_ns": 1795445442283646877, "mono_ns": 19888837300559, "topic": "/zed/zed_node/depth/depth_registered", "stamp_ns": 1795445442122230877, "publish_ns": 1795445442279037215, "receive_ns": 1795445442279829282}
+{"kind": "pair", "wall_ns": 1795445442297386753, "mono_ns": 19888851040205, "stamp_ns": 1795445442122230877, "depth_stamp_ns": 1795445442122230877}
+{"kind": "image", "wall_ns": 1795445442404007890, "mono_ns": 19888957662474, "topic": "/zed/zed_node/rgb/color/rect/image", "stamp_ns": 1795445442255593877, "publish_ns": 1795445442401402029, "receive_ns": 1795445442402105189}
+{"kind": "image", "wall_ns": 1795445442406400901, "mono_ns": 19888960054583, "topic": "/zed/zed_node/depth/depth_registered", "stamp_ns": 1795445442255593877, "publish_ns": 1795445442403236492, "receive_ns": 1795445442404193419}
+{"kind": "pair", "wall_ns": 1795445442415566243, "mono_ns": 19888969219855, "stamp_ns": 1795445442255593877, "depth_stamp_ns": 1795445442255593877}
+{"kind": "image", "wall_ns": 1795445442417190431, "mono_ns": 19888970844293, "topic": "/zed/zed_node/rgb/color/rect/image", "stamp_ns": 1795445442355616877, "publish_ns": 1795445442407092409, "receive_ns": 1795445442407816598}
+{"kind": "image", "wall_ns": 1795445442418311635, "mono_ns": 19888971965207, "topic": "/zed/zed_node/depth/depth_registered", "stamp_ns": 1795445442355616877, "publish_ns": 1795445442408828227, "receive_ns": 1795445442409447089}
+{"kind": "pair", "wall_ns": 1795445442426761384, "mono_ns": 19888980415346, "stamp_ns": 1795445442355616877, "depth_stamp_ns": 1795445442355616877}
+{"kind": "image", "wall_ns": 1795445442529893502, "mono_ns": 19889083547194, "topic": "/zed/zed_node/rgb/color/rect/image", "stamp_ns": 1795445442388726877, "publish_ns": 1795445442525872115, "receive_ns": 1795445442526583621}
+{"kind": "image", "wall_ns": 1795445442532093401, "mono_ns": 19889085747033, "topic": "/zed/zed_node/depth/depth_registered", "stamp_ns": 1795445442388726877, "publish_ns": 1795445442527590981, "receive_ns": 1795445442528270015}
+{"kind": "pair", "wall_ns": 1795445442562622528, "mono_ns": 19889116276100, "stamp_ns": 1795445442388726877, "depth_stamp_ns": 1795445442388726877}
+{"kind": "image", "wall_ns": 1795445442650083655, "mono_ns": 19889203737868, "topic": "/zed/zed_node/rgb/color/rect/image", "stamp_ns": 1795445442522229877, "publish_ns": 1795445442644114192, "receive_ns": 1795445442644912079}
+{"kind": "image", "wall_ns": 1795445442651325827, "mono_ns": 19889204979719, "topic": "/zed/zed_node/depth/depth_registered", "stamp_ns": 1795445442522229877, "publish_ns": 1795445442645894874, "receive_ns": 1795445442646769465}
+{"kind": "pair", "wall_ns": 1795445442660586227, "mono_ns": 19889214240109, "stamp_ns": 1795445442522229877, "depth_stamp_ns": 1795445442522229877}
+{"kind": "image", "wall_ns": 1795445442662684805, "mono_ns": 19889216338277, "topic": "/zed/zed_node/rgb/color/rect/image", "stamp_ns": 1795445442588730877, "publish_ns": 1795445442649358354, "receive_ns": 1795445442650152304}
+{"kind": "image", "wall_ns": 1795445442664085184, "mono_ns": 19889217738344, "topic": "/zed/zed_node/depth/depth_registered", "stamp_ns": 1795445442588730877, "publish_ns": 1795445442651360311, "receive_ns": 1795445442652383622}
+{"kind": "pair", "wall_ns": 1795445442675679494, "mono_ns": 19889229332995, "stamp_ns": 1795445442588730877, "depth_stamp_ns": 1795445442588730877}
+{"kind": "image", "wall_ns": 1795445442878398597, "mono_ns": 19889432052339, "topic": "/zed/zed_node/rgb/color/rect/image", "stamp_ns": 1795445442622244877, "publish_ns": 1795445442769459741, "receive_ns": 1795445442770132183}
+{"kind": "image", "wall_ns": 1795445442879137925, "mono_ns": 19889432791075, "topic": "/zed/zed_node/depth/depth_registered", "stamp_ns": 1795445442622244877, "publish_ns": 1795445442771158329, "receive_ns": 1795445442771899820}
+{"kind": "pair", "wall_ns": 1795445442899392128, "mono_ns": 19889453046170, "stamp_ns": 1795445442622244877, "depth_stamp_ns": 1795445442622244877}
+{"kind": "image", "wall_ns": 1795445442902675540, "mono_ns": 19889456329883, "topic": "/zed/zed_node/rgb/color/rect/image", "stamp_ns": 1795445442755612877, "publish_ns": 1795445442897876974, "receive_ns": 1795445442898665845}
+{"kind": "image", "wall_ns": 1795445442903893306, "mono_ns": 19889457546677, "topic": "/zed/zed_node/depth/depth_registered", "stamp_ns": 1795445442755612877, "publish_ns": 1795445442899679216, "receive_ns": 1795445442900310962}
+{"kind": "pair", "wall_ns": 1795445442922373179, "mono_ns": 19889476026690, "stamp_ns": 1795445442755612877, "depth_stamp_ns": 1795445442755612877}
+{"kind": "image", "wall_ns": 1795445442923940520, "mono_ns": 19889477594052, "topic": "/zed/zed_node/rgb/color/rect/image", "stamp_ns": 1795445442855632877, "publish_ns": 1795445442903431439, "receive_ns": 1795445442904373246}
+{"kind": "image", "wall_ns": 1795445442925170699, "mono_ns": 19889478823950, "topic": "/zed/zed_node/depth/depth_registered", "stamp_ns": 1795445442855632877, "publish_ns": 1795445442905295808, "receive_ns": 1795445442905854316}
+{"kind": "pair", "wall_ns": 1795445442939031323, "mono_ns": 19889492685295, "stamp_ns": 1795445442855632877, "depth_stamp_ns": 1795445442855632877}
+{"kind": "image", "wall_ns": 1795445443056593283, "mono_ns": 19889610247185, "topic": "/zed/zed_node/rgb/color/rect/image", "stamp_ns": 1795445442888851877, "publish_ns": 1795445443052996543, "receive_ns": 1795445443053746330}
+{"kind": "image", "wall_ns": 1795445443059100749, "mono_ns": 19889612755062, "topic": "/zed/zed_node/depth/depth_registered", "stamp_ns": 1795445442888851877, "publish_ns": 1795445443054722191, "receive_ns": 1795445443055708803}
+{"kind": "pair", "wall_ns": 1795445443074848995, "mono_ns": 19889628502487, "stamp_ns": 1795445442888851877, "depth_stamp_ns": 1795445442888851877}
+{"kind": "image", "wall_ns": 1795445443081978055, "mono_ns": 19889635631557, "topic": "/zed/zed_node/rgb/color/rect/image", "stamp_ns": 1795445443022100877, "publish_ns": 1795445443059183084, "receive_ns": 1795445443060169435}
+{"kind": "image", "wall_ns": 1795445443083206140, "mono_ns": 19889636859401, "topic": "/zed/zed_node/depth/depth_registered", "stamp_ns": 1795445443022100877, "publish_ns": 1795445443061224725, "receive_ns": 1795445443061893370}
+{"kind": "pair", "wall_ns": 1795445443102899120, "mono_ns": 19889656552461, "stamp_ns": 1795445443022100877, "depth_stamp_ns": 1795445443022100877}
+{"kind": "image", "wall_ns": 1795445443181269285, "mono_ns": 19889734923017, "topic": "/zed/zed_node/rgb/color/rect/image", "stamp_ns": 1795445443055601877, "publish_ns": 1795445443171091403, "receive_ns": 1795445443171807798}
+{"kind": "image", "wall_ns": 1795445443300471504, "mono_ns": 19889854125817, "topic": "/zed/zed_node/rgb/color/rect/image", "stamp_ns": 1795445443155618877, "publish_ns": 1795445443297192781, "receive_ns": 1795445443298289369}
+{"kind": "image", "wall_ns": 1795445443302876829, "mono_ns": 19889856531182, "topic": "/zed/zed_node/depth/depth_registered", "stamp_ns": 1795445443155618877, "publish_ns": 1795445443299635575, "receive_ns": 1795445443300630563}
+{"kind": "pair", "wall_ns": 1795445443310750185, "mono_ns": 19889864403767, "stamp_ns": 1795445443155618877, "depth_stamp_ns": 1795445443155618877}
+{"kind": "image", "wall_ns": 1795445443312167205, "mono_ns": 19889865821007, "topic": "/zed/zed_node/rgb/color/rect/image", "stamp_ns": 1795445443255611877, "publish_ns": 1795445443303216666, "receive_ns": 1795445443304005216}
+{"kind": "image", "wall_ns": 1795445443313024704, "mono_ns": 19889866677935, "topic": "/zed/zed_node/depth/depth_registered", "stamp_ns": 1795445443255611877, "publish_ns": 1795445443304992309, "receive_ns": 1795445443305611571}
+{"kind": "pair", "wall_ns": 1795445443320461762, "mono_ns": 19889874115484, "stamp_ns": 1795445443255611877, "depth_stamp_ns": 1795445443255611877}
+{"kind": "image", "wall_ns": 1795445443445270894, "mono_ns": 19889998925387, "topic": "/zed/zed_node/rgb/color/rect/image", "stamp_ns": 1795445443288976877, "publish_ns": 1795445443442446022, "receive_ns": 1795445443443370978}
+{"kind": "image", "wall_ns": 1795445443447203471, "mono_ns": 19890000857053, "topic": "/zed/zed_node/depth/depth_registered", "stamp_ns": 1795445443288976877, "publish_ns": 1795445443444494397, "receive_ns": 1795445443445482712}
+{"kind": "pair", "wall_ns": 1795445443454922228, "mono_ns": 19890008576060, "stamp_ns": 1795445443288976877, "depth_stamp_ns": 1795445443288976877}
+{"kind": "image", "wall_ns": 1795445443460049861, "mono_ns": 19890013703773, "topic": "/zed/zed_node/rgb/color/rect/image", "stamp_ns": 1795445443389008877, "publish_ns": 1795445443457437589, "receive_ns": 1795445443458056480}
+{"kind": "image", "wall_ns": 1795445443462131859, "mono_ns": 19890015785190, "topic": "/zed/zed_node/depth/depth_registered", "stamp_ns": 1795445443389008877, "publish_ns": 1795445443459109797, "receive_ns": 1795445443459809490}
+{"kind": "pair", "wall_ns": 1795445443468731134, "mono_ns": 19890022384866, "stamp_ns": 1795445443389008877, "depth_stamp_ns": 1795445443389008877}
+{"kind": "tick_snapshot", "wall_ns": 1795445443532977432, "mono_ns": 19890086630583, "stamp_ns": 1795445443389008877}
+{"kind": "image", "wall_ns": 1795445443571008208, "mono_ns": 19890124661730, "topic": "/zed/zed_node/rgb/color/rect/image", "stamp_ns": 1795445443422139877, "publish_ns": 1795445443567817029, "receive_ns": 1795445443568525859}
+{"kind": "image", "wall_ns": 1795445443573071441, "mono_ns": 19890126725343, "topic": "/zed/zed_node/depth/depth_registered", "stamp_ns": 1795445443422139877, "publish_ns": 1795445443569522279, "receive_ns": 1795445443570325547}
+{"kind": "pair", "wall_ns": 1795445443590552840, "mono_ns": 19890144206501, "stamp_ns": 1795445443422139877, "depth_stamp_ns": 1795445443422139877}
+{"kind": "post_inference_age", "wall_ns": 1795445443598200623, "mono_ns": 19890151853774, "stamp_ns": 1795445443389008640, "age_ms": 209.17272567749023, "line": 250}
+{"kind": "post_inference_age", "wall_ns": 1795445443598211193, "mono_ns": 19890151864073, "stamp_ns": 1795445443389008640, "age_ms": 209.1963291168213, "line": 251}
+{"kind": "image", "wall_ns": 1795445443688064229, "mono_ns": 19890241717961, "topic": "/zed/zed_node/rgb/color/rect/image", "stamp_ns": 1795445443555635877, "publish_ns": 1795445443684405382, "receive_ns": 1795445443685280565}
+{"kind": "image", "wall_ns": 1795445443690383863, "mono_ns": 19890244037574, "topic": "/zed/zed_node/depth/depth_registered", "stamp_ns": 1795445443555635877, "publish_ns": 1795445443686318573, "receive_ns": 1795445443687214955}
+{"kind": "pair", "wall_ns": 1795445443701440003, "mono_ns": 19890255093815, "stamp_ns": 1795445443555635877, "depth_stamp_ns": 1795445443555635877}
+{"kind": "image", "wall_ns": 1795445443703217739, "mono_ns": 19890256871381, "topic": "/zed/zed_node/rgb/color/rect/image", "stamp_ns": 1795445443622259877, "publish_ns": 1795445443690095091, "receive_ns": 1795445443690865487}
+{"kind": "image", "wall_ns": 1795445443704127336, "mono_ns": 19890257780547, "topic": "/zed/zed_node/depth/depth_registered", "stamp_ns": 1795445443622259877, "publish_ns": 1795445443691822092, "receive_ns": 1795445443692425434}
+{"kind": "pair", "wall_ns": 1795445443711061741, "mono_ns": 19890264715232, "stamp_ns": 1795445443622259877, "depth_stamp_ns": 1795445443622259877}
+{"kind": "tick_snapshot", "wall_ns": 1795445443733160366, "mono_ns": 19890286813607, "stamp_ns": 1795445443622259877}
+{"kind": "post_inference_age", "wall_ns": 1795445443789398033, "mono_ns": 19890343051133, "stamp_ns": 1795445443622259968, "age_ms": 167.12379455566406, "line": 250}
+{"kind": "post_inference_age", "wall_ns": 1795445443789407631, "mono_ns": 19890343060491, "stamp_ns": 1795445443622259968, "age_ms": 167.14215278625488, "line": 251}
+{"kind": "image", "wall_ns": 1795445443816884720, "mono_ns": 19890370538472, "topic": "/zed/zed_node/rgb/color/rect/image", "stamp_ns": 1795445443655507877, "publish_ns": 1795445443814216001, "receive_ns": 1795445443815149323}
+{"kind": "image", "wall_ns": 1795445443819301766, "mono_ns": 19890372955217, "topic": "/zed/zed_node/depth/depth_registered", "stamp_ns": 1795445443655507877, "publish_ns": 1795445443816315471, "receive_ns": 1795445443817365582}
+{"kind": "pair", "wall_ns": 1795445443826580296, "mono_ns": 19890380234349, "stamp_ns": 1795445443655507877, "depth_stamp_ns": 1795445443655507877}
+{"kind": "tick_snapshot", "wall_ns": 1795445443933276724, "mono_ns": 19890486930316, "stamp_ns": 1795445443655507877}
+{"kind": "image", "wall_ns": 1795445443937153400, "mono_ns": 19890490807814, "topic": "/zed/zed_node/rgb/color/rect/image", "stamp_ns": 1795445443788978877, "publish_ns": 1795445443934239652, "receive_ns": 1795445443935402815}
+{"kind": "image", "wall_ns": 1795445443939538146, "mono_ns": 19890493192739, "topic": "/zed/zed_node/depth/depth_registered", "stamp_ns": 1795445443788978877, "publish_ns": 1795445443936547563, "receive_ns": 1795445443937522734}
+{"kind": "pair", "wall_ns": 1795445443950320382, "mono_ns": 19890503973833, "stamp_ns": 1795445443788978877, "depth_stamp_ns": 1795445443788978877}
+{"kind": "image", "wall_ns": 1795445443953516551, "mono_ns": 19890507170102, "topic": "/zed/zed_node/rgb/color/rect/image", "stamp_ns": 1795445443888985877, "publish_ns": 1795445443940286420, "receive_ns": 1795445443940937753}
+{"kind": "image", "wall_ns": 1795445443955745624, "mono_ns": 19890509399316, "topic": "/zed/zed_node/depth/depth_registered", "stamp_ns": 1795445443888985877, "publish_ns": 1795445443941950443, "receive_ns": 1795445443942707023}
+{"kind": "pair", "wall_ns": 1795445443962890664, "mono_ns": 19890516544246, "stamp_ns": 1795445443888985877, "depth_stamp_ns": 1795445443888985877}
+{"kind": "post_inference_age", "wall_ns": 1795445444001847749, "mono_ns": 19890555500970, "stamp_ns": 1795445443655507712, "age_ms": 346.32205963134766, "line": 250}
+{"kind": "post_inference_age", "wall_ns": 1795445444001858178, "mono_ns": 19890555511049, "stamp_ns": 1795445443655507712, "age_ms": 346.3442325592041, "line": 251}
+{"kind": "image", "wall_ns": 1795445444080316319, "mono_ns": 19890633970141, "topic": "/zed/zed_node/rgb/color/rect/image", "stamp_ns": 1795445443922367877, "publish_ns": 1795445444077702824, "receive_ns": 1795445444078343406}
+{"kind": "image", "wall_ns": 1795445444082057807, "mono_ns": 19890635711579, "topic": "/zed/zed_node/depth/depth_registered", "stamp_ns": 1795445443922367877, "publish_ns": 1795445444079429515, "receive_ns": 1795445444080204349}
+{"kind": "pair", "wall_ns": 1795445444090035550, "mono_ns": 19890643689362, "stamp_ns": 1795445443922367877, "depth_stamp_ns": 1795445443922367877}
+{"kind": "image", "wall_ns": 1795445444092201635, "mono_ns": 19890645855277, "topic": "/zed/zed_node/rgb/color/rect/image", "stamp_ns": 1795445444022386877, "publish_ns": 1795445444083148715, "receive_ns": 1795445444084084872}
+{"kind": "image", "wall_ns": 1795445444095070209, "mono_ns": 19890648723410, "topic": "/zed/zed_node/depth/depth_registered", "stamp_ns": 1795445444022386877, "publish_ns": 1795445444085193432, "receive_ns": 1795445444085974288}
+{"kind": "pair", "wall_ns": 1795445444103530067, "mono_ns": 19890657183478, "stamp_ns": 1795445444022386877, "depth_stamp_ns": 1795445444022386877}
+{"kind": "tick_snapshot", "wall_ns": 1795445444133367876, "mono_ns": 19890687021277, "stamp_ns": 1795445444022386877}
+{"kind": "post_inference_age", "wall_ns": 1795445444190900564, "mono_ns": 19890744554095, "stamp_ns": 1795445444022386688, "age_ms": 168.49660873413086, "line": 250}
+{"kind": "post_inference_age", "wall_ns": 1795445444190910022, "mono_ns": 19890744562872, "stamp_ns": 1795445444022386688, "age_ms": 168.5175895690918, "line": 251}
+{"kind": "image", "wall_ns": 1795445444199731548, "mono_ns": 19890753385490, "topic": "/zed/zed_node/rgb/color/rect/image", "stamp_ns": 1795445444055482877, "publish_ns": 1795445444197264718, "receive_ns": 1795445444198431518}
+{"kind": "image", "wall_ns": 1795445444201682650, "mono_ns": 19890755336291, "topic": "/zed/zed_node/depth/depth_registered", "stamp_ns": 1795445444055482877, "publish_ns": 1795445444199555427, "receive_ns": 1795445444200641075}
+{"kind": "pair", "wall_ns": 1795445444209069874, "mono_ns": 19890762723496, "stamp_ns": 1795445444055482877, "depth_stamp_ns": 1795445444055482877}
+{"kind": "image", "wall_ns": 1795445444322928074, "mono_ns": 19890876582547, "topic": "/zed/zed_node/rgb/color/rect/image", "stamp_ns": 1795445444188975877, "publish_ns": 1795445444320077714, "receive_ns": 1795445444321012008}
+{"kind": "image", "wall_ns": 1795445444324741868, "mono_ns": 19890878395890, "topic": "/zed/zed_node/depth/depth_registered", "stamp_ns": 1795445444188975877, "publish_ns": 1795445444322034657, "receive_ns": 1795445444322939194}
+{"kind": "pair", "wall_ns": 1795445444332853912, "mono_ns": 19890886507534, "stamp_ns": 1795445444188975877, "depth_stamp_ns": 1795445444188975877}
+{"kind": "tick_snapshot", "wall_ns": 1795445444334443636, "mono_ns": 19890888096927, "stamp_ns": 1795445444188975877}
+{"kind": "image", "wall_ns": 1795445444336294590, "mono_ns": 19890889947931, "topic": "/zed/zed_node/rgb/color/rect/image", "stamp_ns": 1795445444288985877, "publish_ns": 1795445444325537180, "receive_ns": 1795445444326199483}
+{"kind": "image", "wall_ns": 1795445444337108257, "mono_ns": 19890890761438, "topic": "/zed/zed_node/depth/depth_registered", "stamp_ns": 1795445444288985877, "publish_ns": 1795445444327156890, "receive_ns": 1795445444327816408}
+{"kind": "pair", "wall_ns": 1795445444344264608, "mono_ns": 19890897918510, "stamp_ns": 1795445444288985877, "depth_stamp_ns": 1795445444288985877}
+{"kind": "post_inference_age", "wall_ns": 1795445444392413013, "mono_ns": 19890946066154, "stamp_ns": 1795445444188975872, "age_ms": 203.42159271240234, "line": 250}
+{"kind": "post_inference_age", "wall_ns": 1795445444392423553, "mono_ns": 19890946076423, "stamp_ns": 1795445444188975872, "age_ms": 203.44138145446777, "line": 251}
+{"kind": "image", "wall_ns": 1795445444452447576, "mono_ns": 19891006101659, "topic": "/zed/zed_node/rgb/color/rect/image", "stamp_ns": 1795445444322968877, "publish_ns": 1795445444448821351, "receive_ns": 1795445444449648082}
+{"kind": "image", "wall_ns": 1795445444454462508, "mono_ns": 19891008116069, "topic": "/zed/zed_node/depth/depth_registered", "stamp_ns": 1795445444322968877, "publish_ns": 1795445444450633772, "receive_ns": 1795445444451724830}
+{"kind": "pair", "wall_ns": 1795445444461409105, "mono_ns": 19891015063048, "stamp_ns": 1795445444322968877, "depth_stamp_ns": 1795445444322968877}
+{"kind": "tick_snapshot", "wall_ns": 1795445444534521934, "mono_ns": 19891088175205, "stamp_ns": 1795445444322968877}
+{"kind": "image", "wall_ns": 1795445444583466543, "mono_ns": 19891137121377, "topic": "/zed/zed_node/rgb/color/rect/image", "stamp_ns": 1795445444422348877, "publish_ns": 1795445444577091949, "receive_ns": 1795445444577750435}
+{"kind": "image", "wall_ns": 1795445444585207952, "mono_ns": 19891138862164, "topic": "/zed/zed_node/depth/depth_registered", "stamp_ns": 1795445444422348877, "publish_ns": 1795445444578757515, "receive_ns": 1795445444579516069}
+{"kind": "pair", "wall_ns": 1795445444599608849, "mono_ns": 19891153262330, "stamp_ns": 1795445444422348877, "depth_stamp_ns": 1795445444422348877}
+{"kind": "image", "wall_ns": 1795445444601107562, "mono_ns": 19891154760853, "topic": "/zed/zed_node/rgb/color/rect/image", "stamp_ns": 1795445444522356877, "publish_ns": 1795445444582227758, "receive_ns": 1795445444582913726}
+{"kind": "image", "wall_ns": 1795445444601982594, "mono_ns": 19891155635835, "topic": "/zed/zed_node/depth/depth_registered", "stamp_ns": 1795445444522356877, "publish_ns": 1795445444584003090, "receive_ns": 1795445444584858185}
+{"kind": "post_inference_age", "wall_ns": 1795445444609489253, "mono_ns": 19891163142343, "stamp_ns": 1795445444322968832, "age_ms": 286.4983081817627, "line": 250}
+{"kind": "post_inference_age", "wall_ns": 1795445444609499702, "mono_ns": 19891163152542, "stamp_ns": 1795445444322968832, "age_ms": 286.52477264404297, "line": 251}
+{"kind": "pair", "wall_ns": 1795445444610417054, "mono_ns": 19891164070255, "stamp_ns": 1795445444522356877, "depth_stamp_ns": 1795445444522356877}
+{"kind": "image", "wall_ns": 1795445444713148110, "mono_ns": 19891266801792, "topic": "/zed/zed_node/rgb/color/rect/image", "stamp_ns": 1795445444555733877, "publish_ns": 1795445444710712439, "receive_ns": 1795445444711669104}
+{"kind": "image", "wall_ns": 1795445444714914685, "mono_ns": 19891268568187, "topic": "/zed/zed_node/depth/depth_registered", "stamp_ns": 1795445444555733877, "publish_ns": 1795445444712842547, "receive_ns": 1795445444713615297}
+{"kind": "pair", "wall_ns": 1795445444722779336, "mono_ns": 19891276433308, "stamp_ns": 1795445444555733877, "depth_stamp_ns": 1795445444555733877}
+{"kind": "image", "wall_ns": 1795445444727179644, "mono_ns": 19891280833126, "topic": "/zed/zed_node/rgb/color/rect/image", "stamp_ns": 1795445444655730877, "publish_ns": 1795445444716316907, "receive_ns": 1795445444717305092}
+{"kind": "image", "wall_ns": 1795445444728013740, "mono_ns": 19891281666841, "topic": "/zed/zed_node/depth/depth_registered", "stamp_ns": 1795445444655730877, "publish_ns": 1795445444718455301, "receive_ns": 1795445444719172537}
+{"kind": "tick_snapshot", "wall_ns": 1795445444734622624, "mono_ns": 19891288275905, "stamp_ns": 1795445444555733877}
+{"kind": "pair", "wall_ns": 1795445444735201891, "mono_ns": 19891288855162, "stamp_ns": 1795445444655730877, "depth_stamp_ns": 1795445444655730877}
+{"kind": "post_inference_age", "wall_ns": 1795445444787310538, "mono_ns": 19891340963819, "stamp_ns": 1795445444555734016, "age_ms": 231.55760765075684, "line": 250}
+{"kind": "post_inference_age", "wall_ns": 1795445444787321038, "mono_ns": 19891340973898, "stamp_ns": 1795445444555734016, "age_ms": 231.5812110900879, "line": 251}
+{"kind": "image", "wall_ns": 1795445444843426096, "mono_ns": 19891397079768, "topic": "/zed/zed_node/rgb/color/rect/image", "stamp_ns": 1795445444688856877, "publish_ns": 1795445444840008833, "receive_ns": 1795445444841192835}
+{"kind": "image", "wall_ns": 1795445444844802860, "mono_ns": 19891398456312, "topic": "/zed/zed_node/depth/depth_registered", "stamp_ns": 1795445444688856877, "publish_ns": 1795445444842198001, "receive_ns": 1795445444843343060}
+{"kind": "pair", "wall_ns": 1795445444851866477, "mono_ns": 19891405520560, "stamp_ns": 1795445444688856877, "depth_stamp_ns": 1795445444688856877}
+{"kind": "tick_snapshot", "wall_ns": 1795445444934717933, "mono_ns": 19891488371445, "stamp_ns": 1795445444688856877}
+{"kind": "image", "wall_ns": 1795445444981993740, "mono_ns": 19891535647372, "topic": "/zed/zed_node/rgb/color/rect/image", "stamp_ns": 1795445444822360877, "publish_ns": 1795445444968813444, "receive_ns": 1795445444969594239}
+{"kind": "image", "wall_ns": 1795445444984709848, "mono_ns": 19891538363500, "topic": "/zed/zed_node/depth/depth_registered", "stamp_ns": 1795445444822360877, "publish_ns": 1795445444970621096, "receive_ns": 1795445444971382475}
+{"kind": "post_inference_age", "wall_ns": 1795445444997206432, "mono_ns": 19891550859613, "stamp_ns": 1795445444688856832, "age_ms": 308.32409858703613, "line": 250}
+{"kind": "post_inference_age", "wall_ns": 1795445444997218134, "mono_ns": 19891550870994, "stamp_ns": 1795445444688856832, "age_ms": 308.35437774658203, "line": 251}
+{"kind": "pair", "wall_ns": 1795445444997356313, "mono_ns": 19891551009324, "stamp_ns": 1795445444822360877, "depth_stamp_ns": 1795445444822360877}
+{"kind": "image", "wall_ns": 1795445444999213629, "mono_ns": 19891552867060, "topic": "/zed/zed_node/rgb/color/rect/image", "stamp_ns": 1795445444922364877, "publish_ns": 1795445444974038901, "receive_ns": 1795445444974789349}
+{"kind": "image", "wall_ns": 1795445445000082149, "mono_ns": 19891553735180, "topic": "/zed/zed_node/depth/depth_registered", "stamp_ns": 1795445444922364877, "publish_ns": 1795445444975881178, "receive_ns": 1795445444976783452}
+{"kind": "pair", "wall_ns": 1795445445007180411, "mono_ns": 19891560833922, "stamp_ns": 1795445444922364877, "depth_stamp_ns": 1795445444922364877}
+{"kind": "image", "wall_ns": 1795445445091383464, "mono_ns": 19891645037095, "topic": "/zed/zed_node/rgb/color/rect/image", "stamp_ns": 1795445444955735877, "publish_ns": 1795445445087571008, "receive_ns": 1795445445088637831}
+{"kind": "image", "wall_ns": 1795445445093473957, "mono_ns": 19891647127439, "topic": "/zed/zed_node/depth/depth_registered", "stamp_ns": 1795445444955735877, "publish_ns": 1795445445089655901, "receive_ns": 1795445445090638636}
+{"kind": "pair", "wall_ns": 1795445445100169864, "mono_ns": 19891653823506, "stamp_ns": 1795445444955735877, "depth_stamp_ns": 1795445444955735877}
+{"kind": "tick_snapshot", "wall_ns": 1795445445134813774, "mono_ns": 19891688466945, "stamp_ns": 1795445444955735877}
+{"kind": "post_inference_age", "wall_ns": 1795445445187989865, "mono_ns": 19891741642976, "stamp_ns": 1795445444955735808, "age_ms": 232.23352432250977, "line": 250}
+{"kind": "post_inference_age", "wall_ns": 1795445445188000525, "mono_ns": 19891741653405, "stamp_ns": 1795445444955735808, "age_ms": 232.25831985473633, "line": 251}
+{"kind": "image", "wall_ns": 1795445445223413589, "mono_ns": 19891777067481, "topic": "/zed/zed_node/rgb/color/rect/image", "stamp_ns": 1795445445088861877, "publish_ns": 1795445445221017462, "receive_ns": 1795445445222107357}
+{"kind": "image", "wall_ns": 1795445445225881230, "mono_ns": 19891779534892, "topic": "/zed/zed_node/depth/depth_registered", "stamp_ns": 1795445445088861877, "publish_ns": 1795445445223264008, "receive_ns": 1795445445224286317}
+{"kind": "pair", "wall_ns": 1795445445233088787, "mono_ns": 19891786742238, "stamp_ns": 1795445445088861877, "depth_stamp_ns": 1795445445088861877}
+{"kind": "tick_snapshot", "wall_ns": 1795445445334877535, "mono_ns": 19891888530926, "stamp_ns": 1795445445088861877}
+{"kind": "image", "wall_ns": 1795445445363049167, "mono_ns": 19891916703190, "topic": "/zed/zed_node/rgb/color/rect/image", "stamp_ns": 1795445445222262877, "publish_ns": 1795445445360910353, "receive_ns": 1795445445361569611}
+{"kind": "image", "wall_ns": 1795445445365134862, "mono_ns": 19891918788794, "topic": "/zed/zed_node/depth/depth_registered", "stamp_ns": 1795445445222262877, "publish_ns": 1795445445362691055, "receive_ns": 1795445445363620971}
+{"kind": "pair", "wall_ns": 1795445445387430136, "mono_ns": 19891941083567, "stamp_ns": 1795445445222262877, "depth_stamp_ns": 1795445445222262877}
+{"kind": "image", "wall_ns": 1795445445389451449, "mono_ns": 19891943104790, "topic": "/zed/zed_node/rgb/color/rect/image", "stamp_ns": 1795445445322236877, "publish_ns": 1795445445371213150, "receive_ns": 1795445445371861607}
+{"kind": "image", "wall_ns": 1795445445390263954, "mono_ns": 19891943917065, "topic": "/zed/zed_node/depth/depth_registered", "stamp_ns": 1795445445322236877, "publish_ns": 1795445445372854610, "receive_ns": 1795445445373445148}
+{"kind": "post_inference_age", "wall_ns": 1795445445402973848, "mono_ns": 19891956627029, "stamp_ns": 1795445445088861952, "age_ms": 314.0878677368164, "line": 250}
+{"kind": "post_inference_age", "wall_ns": 1795445445402985781, "mono_ns": 19891956638641, "stamp_ns": 1795445445088861952, "age_ms": 314.1162395477295, "line": 251}
+{"kind": "pair", "wall_ns": 1795445445403518851, "mono_ns": 19891957171922, "stamp_ns": 1795445445322236877, "depth_stamp_ns": 1795445445322236877}
+{"kind": "image", "wall_ns": 1795445445499842642, "mono_ns": 19892053496514, "topic": "/zed/zed_node/depth/depth_registered", "stamp_ns": 1795445445355729877, "publish_ns": 1795445445496789682, "receive_ns": 1795445445497732221}
+{"kind": "image", "wall_ns": 1795445445502703321, "mono_ns": 19892056357013, "topic": "/zed/zed_node/rgb/color/rect/image", "stamp_ns": 1795445445455738877, "publish_ns": 1795445445500578152, "receive_ns": 1795445445501394935}
+{"kind": "image", "wall_ns": 1795445445504332329, "mono_ns": 19892057986151, "topic": "/zed/zed_node/depth/depth_registered", "stamp_ns": 1795445445455738877, "publish_ns": 1795445445502492575, "receive_ns": 1795445445503238475}
+{"kind": "pair", "wall_ns": 1795445445511442292, "mono_ns": 19892065095734, "stamp_ns": 1795445445455738877, "depth_stamp_ns": 1795445445455738877}
+{"kind": "tick_snapshot", "wall_ns": 1795445445535016266, "mono_ns": 19892088669677, "stamp_ns": 1795445445455738877}
+{"kind": "post_inference_age", "wall_ns": 1795445445588192838, "mono_ns": 19892141845979, "stamp_ns": 1795445445455738880, "age_ms": 132.43818283081055, "line": 250}
+{"kind": "post_inference_age", "wall_ns": 1795445445588203378, "mono_ns": 19892141856238, "stamp_ns": 1795445445455738880, "age_ms": 132.45868682861328, "line": 251}
+{"kind": "image", "wall_ns": 1795445445613792824, "mono_ns": 19892167446897, "topic": "/zed/zed_node/rgb/color/rect/image", "stamp_ns": 1795445445489107877, "publish_ns": 1795445445610982941, "receive_ns": 1795445445611663237}
+{"kind": "image", "wall_ns": 1795445445615832212, "mono_ns": 19892169485703, "topic": "/zed/zed_node/depth/depth_registered", "stamp_ns": 1795445445489107877, "publish_ns": 1795445445612760557, "receive_ns": 1795445445613559727}
+{"kind": "pair", "wall_ns": 1795445445623463204, "mono_ns": 19892177116825, "stamp_ns": 1795445445489107877, "depth_stamp_ns": 1795445445489107877}
+{"kind": "image", "wall_ns": 1795445445727959974, "mono_ns": 19892281614056, "topic": "/zed/zed_node/rgb/color/rect/image", "stamp_ns": 1795445445589116877, "publish_ns": 1795445445724800354, "receive_ns": 1795445445725775935}
+{"kind": "image", "wall_ns": 1795445445730121741, "mono_ns": 19892283775934, "topic": "/zed/zed_node/depth/depth_registered", "stamp_ns": 1795445445589116877, "publish_ns": 1795445445726821848, "receive_ns": 1795445445727574000}
+{"kind": "tick_snapshot", "wall_ns": 1795445445735079486, "mono_ns": 19892288732977, "stamp_ns": 1795445445489107877}
+{"kind": "pair", "wall_ns": 1795445445738684392, "mono_ns": 19892292338194, "stamp_ns": 1795445445589116877, "depth_stamp_ns": 1795445445589116877}
+{"kind": "image", "wall_ns": 1795445445741166911, "mono_ns": 19892294820432, "topic": "/zed/zed_node/rgb/color/rect/image", "stamp_ns": 1795445445689108877, "publish_ns": 1795445445730408359, "receive_ns": 1795445445731428133}
+{"kind": "image", "wall_ns": 1795445445741955501, "mono_ns": 19892295608551, "topic": "/zed/zed_node/depth/depth_registered", "stamp_ns": 1795445445689108877, "publish_ns": 1795445445732401620, "receive_ns": 1795445445732974876}
+{"kind": "pair", "wall_ns": 1795445445750038591, "mono_ns": 19892303692303, "stamp_ns": 1795445445689108877, "depth_stamp_ns": 1795445445689108877}
+{"kind": "post_inference_age", "wall_ns": 1795445445794930515, "mono_ns": 19892348583766, "stamp_ns": 1795445445489107968, "age_ms": 305.802583694458, "line": 250}
+{"kind": "post_inference_age", "wall_ns": 1795445445794940123, "mono_ns": 19892348592963, "stamp_ns": 1795445445489107968, "age_ms": 305.82690238952637, "line": 251}
+{"kind": "image", "wall_ns": 1795445445846769055, "mono_ns": 19892400423529, "topic": "/zed/zed_node/rgb/color/rect/image", "stamp_ns": 1795445445722230877, "publish_ns": 1795445445843723269, "receive_ns": 1795445445844707176}
+{"kind": "image", "wall_ns": 1795445445848288447, "mono_ns": 19892401942149, "topic": "/zed/zed_node/depth/depth_registered", "stamp_ns": 1795445445722230877, "publish_ns": 1795445445845713635, "receive_ns": 1795445445846950827}
+{"kind": "pair", "wall_ns": 1795445445855198696, "mono_ns": 19892408852458, "stamp_ns": 1795445445722230877, "depth_stamp_ns": 1795445445722230877}
+{"kind": "tick_snapshot", "wall_ns": 1795445445935149238, "mono_ns": 19892488802649, "stamp_ns": 1795445445722230877}
+{"kind": "image", "wall_ns": 1795445445984192843, "mono_ns": 19892537846715, "topic": "/zed/zed_node/rgb/color/rect/image", "stamp_ns": 1795445445822232877, "publish_ns": 1795445445980914480, "receive_ns": 1795445445981649019}
+{"kind": "image", "wall_ns": 1795445445986812410, "mono_ns": 19892540466773, "topic": "/zed/zed_node/depth/depth_registered", "stamp_ns": 1795445445822232877, "publish_ns": 1795445445982649687, "receive_ns": 1795445445983392090}
+{"kind": "post_inference_age", "wall_ns": 1795445445994000049, "mono_ns": 19892547653230, "stamp_ns": 1795445445722230784, "age_ms": 271.7466354370117, "line": 250}
+{"kind": "post_inference_age", "wall_ns": 1795445445994011781, "mono_ns": 19892547664622, "stamp_ns": 1795445445722230784, "age_ms": 271.7740535736084, "line": 251}
+{"kind": "pair", "wall_ns": 1795445445996742657, "mono_ns": 19892550396128, "stamp_ns": 1795445445822232877, "depth_stamp_ns": 1795445445822232877}
+{"kind": "image", "wall_ns": 1795445445999986344, "mono_ns": 19892553640377, "topic": "/zed/zed_node/rgb/color/rect/image", "stamp_ns": 1795445445922237877, "publish_ns": 1795445445986816928, "receive_ns": 1795445445987635945}
+{"kind": "image", "wall_ns": 1795445446000832783, "mono_ns": 19892554485964, "topic": "/zed/zed_node/depth/depth_registered", "stamp_ns": 1795445445922237877, "publish_ns": 1795445445988606386, "receive_ns": 1795445445989524029}
+{"kind": "pair", "wall_ns": 1795445446009002596, "mono_ns": 19892562656318, "stamp_ns": 1795445445922237877, "depth_stamp_ns": 1795445445922237877}
+{"kind": "image", "wall_ns": 1795445446110481563, "mono_ns": 19892664135445, "topic": "/zed/zed_node/rgb/color/rect/image", "stamp_ns": 1795445445955764877, "publish_ns": 1795445446108216943, "receive_ns": 1795445446108987038}
+{"kind": "image", "wall_ns": 1795445446112476898, "mono_ns": 19892666130690, "topic": "/zed/zed_node/depth/depth_registered", "stamp_ns": 1795445445955764877, "publish_ns": 1795445446110075821, "receive_ns": 1795445446110919865}
+{"kind": "pair", "wall_ns": 1795445446120899455, "mono_ns": 19892674553107, "stamp_ns": 1795445445955764877, "depth_stamp_ns": 1795445445955764877}
+{"kind": "tick_snapshot", "wall_ns": 1795445446135255559, "mono_ns": 19892688908930, "stamp_ns": 1795445445955764877}
+{"kind": "post_inference_age", "wall_ns": 1795445446190172156, "mono_ns": 19892743825257, "stamp_ns": 1795445445955764736, "age_ms": 234.3919277191162, "line": 250}
+{"kind": "post_inference_age", "wall_ns": 1795445446190183798, "mono_ns": 19892743836679, "stamp_ns": 1795445445955764736, "age_ms": 234.41171646118164, "line": 251}
+{"kind": "image", "wall_ns": 1795445446248297577, "mono_ns": 19892801951980, "topic": "/zed/zed_node/rgb/color/rect/image", "stamp_ns": 1795445446089115877, "publish_ns": 1795445446245762429, "receive_ns": 1795445446246520722}
+{"kind": "image", "wall_ns": 1795445446250210447, "mono_ns": 19892803864339, "topic": "/zed/zed_node/depth/depth_registered", "stamp_ns": 1795445446089115877, "publish_ns": 1795445446247598845, "receive_ns": 1795445446248438651}
+{"kind": "pair", "wall_ns": 1795445446261341888, "mono_ns": 19892814995590, "stamp_ns": 1795445446089115877, "depth_stamp_ns": 1795445446089115877}
+{"kind": "image", "wall_ns": 1795445446262952551, "mono_ns": 19892816606143, "topic": "/zed/zed_node/rgb/color/rect/image", "stamp_ns": 1795445446189111877, "publish_ns": 1795445446251086491, "receive_ns": 1795445446251925005}
+{"kind": "image", "wall_ns": 1795445446263875684, "mono_ns": 19892817528744, "topic": "/zed/zed_node/depth/depth_registered", "stamp_ns": 1795445446189111877, "publish_ns": 1795445446252878414, "receive_ns": 1795445446253493168}
+{"kind": "pair", "wall_ns": 1795445446270448289, "mono_ns": 19892824101741, "stamp_ns": 1795445446189111877, "depth_stamp_ns": 1795445446189111877}
+{"kind": "tick_snapshot", "wall_ns": 1795445446335332625, "mono_ns": 19892888985986, "stamp_ns": 1795445446189111877}
+{"kind": "image", "wall_ns": 1795445446371001859, "mono_ns": 19892924655330, "topic": "/zed/zed_node/rgb/color/rect/image", "stamp_ns": 1795445446222483877, "publish_ns": 1795445446368243061, "receive_ns": 1795445446369050236}
+{"kind": "image", "wall_ns": 1795445446373193382, "mono_ns": 19892926846944, "topic": "/zed/zed_node/depth/depth_registered", "stamp_ns": 1795445446222483877, "publish_ns": 1795445446370155871, "receive_ns": 1795445446371069225}
+{"kind": "pair", "wall_ns": 1795445446393881540, "mono_ns": 19892947534690, "stamp_ns": 1795445446222483877, "depth_stamp_ns": 1795445446222483877}
+{"kind": "post_inference_age", "wall_ns": 1795445446398914505, "mono_ns": 19892952567626, "stamp_ns": 1795445446189112064, "age_ms": 209.78188514709473, "line": 250}
+{"kind": "post_inference_age", "wall_ns": 1795445446398924995, "mono_ns": 19892952577865, "stamp_ns": 1795445446189112064, "age_ms": 209.8071575164795, "line": 251}
+{"kind": "image", "wall_ns": 1795445446494641827, "mono_ns": 19893048296090, "topic": "/zed/zed_node/rgb/color/rect/image", "stamp_ns": 1795445446355614877, "publish_ns": 1795445446492384160, "receive_ns": 1795445446493081639}
+{"kind": "image", "wall_ns": 1795445446496330647, "mono_ns": 19893049984890, "topic": "/zed/zed_node/depth/depth_registered", "stamp_ns": 1795445446355614877, "publish_ns": 1795445446494191192, "receive_ns": 1795445446495075381}
+{"kind": "pair", "wall_ns": 1795445446504667564, "mono_ns": 19893058321536, "stamp_ns": 1795445446355614877, "depth_stamp_ns": 1795445446355614877}
+{"kind": "image", "wall_ns": 1795445446506114459, "mono_ns": 19893059768131, "topic": "/zed/zed_node/rgb/color/rect/image", "stamp_ns": 1795445446455646877, "publish_ns": 1795445446498186861, "receive_ns": 1795445446499078524}
+{"kind": "image", "wall_ns": 1795445446507103505, "mono_ns": 19893060756736, "topic": "/zed/zed_node/depth/depth_registered", "stamp_ns": 1795445446455646877, "publish_ns": 1795445446500083180, "receive_ns": 1795445446500686452}
+{"kind": "pair", "wall_ns": 1795445446514311924, "mono_ns": 19893067965706, "stamp_ns": 1795445446455646877, "depth_stamp_ns": 1795445446455646877}
+{"kind": "tick_snapshot", "wall_ns": 1795445446535396626, "mono_ns": 19893089049787, "stamp_ns": 1795445446455646877}
+{"kind": "post_inference_age", "wall_ns": 1795445446595026079, "mono_ns": 19893148679330, "stamp_ns": 1795445446455646976, "age_ms": 139.36090469360352, "line": 250}
+{"kind": "post_inference_age", "wall_ns": 1795445446595035968, "mono_ns": 19893148688838, "stamp_ns": 1795445446455646976, "age_ms": 139.38331604003906, "line": 251}
+{"kind": "image", "wall_ns": 1795445446623342554, "mono_ns": 19893176996336, "topic": "/zed/zed_node/rgb/color/rect/image", "stamp_ns": 1795445446489102877, "publish_ns": 1795445446620046007, "receive_ns": 1795445446620731243}
+{"kind": "image", "wall_ns": 1795445446625708294, "mono_ns": 19893179361975, "topic": "/zed/zed_node/depth/depth_registered", "stamp_ns": 1795445446489102877, "publish_ns": 1795445446621797304, "receive_ns": 1795445446622764018}
+{"kind": "pair", "wall_ns": 1795445446633490479, "mono_ns": 19893187144131, "stamp_ns": 1795445446489102877, "depth_stamp_ns": 1795445446489102877}
+{"kind": "tick_snapshot", "wall_ns": 1795445446735475616, "mono_ns": 19893289129258, "stamp_ns": 1795445446489102877}
+{"kind": "image", "wall_ns": 1795445446764083337, "mono_ns": 19893317737540, "topic": "/zed/zed_node/rgb/color/rect/image", "stamp_ns": 1795445446622485877, "publish_ns": 1795445446761817474, "receive_ns": 1795445446762549238}
+{"kind": "image", "wall_ns": 1795445446766037855, "mono_ns": 19893319691777, "topic": "/zed/zed_node/depth/depth_registered", "stamp_ns": 1795445446622485877, "publish_ns": 1795445446763664160, "receive_ns": 1795445446764469121}
+{"kind": "pair", "wall_ns": 1795445446788506194, "mono_ns": 19893342160156, "stamp_ns": 1795445446622485877, "depth_stamp_ns": 1795445446622485877}
+{"kind": "image", "wall_ns": 1795445446790445634, "mono_ns": 19893344099456, "topic": "/zed/zed_node/rgb/color/rect/image", "stamp_ns": 1795445446722486877, "publish_ns": 1795445446772016306, "receive_ns": 1795445446772823731}
+{"kind": "image", "wall_ns": 1795445446791430753, "mono_ns": 19893345084034, "topic": "/zed/zed_node/depth/depth_registered", "stamp_ns": 1795445446722486877, "publish_ns": 1795445446773841711, "receive_ns": 1795445446774578234}
+{"kind": "post_inference_age", "wall_ns": 1795445446802748163, "mono_ns": 19893356401384, "stamp_ns": 1795445446489102848, "age_ms": 313.61913681030273, "line": 250}
+{"kind": "post_inference_age", "wall_ns": 1795445446802761288, "mono_ns": 19893356414158, "stamp_ns": 1795445446489102848, "age_ms": 313.65084648132324, "line": 251}
+{"kind": "pair", "wall_ns": 1795445446803679181, "mono_ns": 19893357332392, "stamp_ns": 1795445446722486877, "depth_stamp_ns": 1795445446722486877}
+{"kind": "image", "wall_ns": 1795445446890858670, "mono_ns": 19893444512742, "topic": "/zed/zed_node/rgb/color/rect/image", "stamp_ns": 1795445446755749877, "publish_ns": 1795445446887997149, "receive_ns": 1795445446888779488}
+{"kind": "image", "wall_ns": 1795445446892790435, "mono_ns": 19893446443927, "topic": "/zed/zed_node/depth/depth_registered", "stamp_ns": 1795445446755749877, "publish_ns": 1795445446889867279, "receive_ns": 1795445446890671028}
+{"kind": "pair", "wall_ns": 1795445446900905055, "mono_ns": 19893454558606, "stamp_ns": 1795445446755749877, "depth_stamp_ns": 1795445446755749877}
+{"kind": "tick_snapshot", "wall_ns": 1795445446935545508, "mono_ns": 19893489198779, "stamp_ns": 1795445446755749877}
+{"kind": "post_inference_age", "wall_ns": 1795445446988740595, "mono_ns": 19893542393796, "stamp_ns": 1795445446755749888, "age_ms": 232.9702377319336, "line": 250}
+{"kind": "post_inference_age", "wall_ns": 1795445446988750474, "mono_ns": 19893542403324, "stamp_ns": 1795445446755749888, "age_ms": 232.99455642700195, "line": 251}
+{"kind": "image", "wall_ns": 1795445447029004894, "mono_ns": 19893582658636, "topic": "/zed/zed_node/rgb/color/rect/image", "stamp_ns": 1795445446888988877, "publish_ns": 1795445447026744531, "receive_ns": 1795445447027436830}
+{"kind": "image", "wall_ns": 1795445447031292607, "mono_ns": 19893584946269, "topic": "/zed/zed_node/depth/depth_registered", "stamp_ns": 1795445446888988877, "publish_ns": 1795445447028607007, "receive_ns": 1795445447029385478}
+{"kind": "pair", "wall_ns": 1795445447039714273, "mono_ns": 19893593367995, "stamp_ns": 1795445446888988877, "depth_stamp_ns": 1795445446888988877}
+{"kind": "image", "wall_ns": 1795445447042462211, "mono_ns": 19893596115662, "topic": "/zed/zed_node/rgb/color/rect/image", "stamp_ns": 1795445446989019877, "publish_ns": 1795445447031988744, "receive_ns": 1795445447032526653}
+{"kind": "image", "wall_ns": 1795445447044837448, "mono_ns": 19893598490759, "topic": "/zed/zed_node/depth/depth_registered", "stamp_ns": 1795445446989019877, "publish_ns": 1795445447033546357, "receive_ns": 1795445447034101168}
+{"kind": "pair", "wall_ns": 1795445447052420129, "mono_ns": 19893606073901, "stamp_ns": 1795445446989019877, "depth_stamp_ns": 1795445446989019877}
+{"kind": "tick_snapshot", "wall_ns": 1795445447135633325, "mono_ns": 19893689286866, "stamp_ns": 1795445446989019877}
+{"kind": "image", "wall_ns": 1795445447170683958, "mono_ns": 19893724337820, "topic": "/zed/zed_node/rgb/color/rect/image", "stamp_ns": 1795445447022513877, "publish_ns": 1795445447167813821, "receive_ns": 1795445447168733638}
+{"kind": "image", "wall_ns": 1795445447172865643, "mono_ns": 19893726519244, "topic": "/zed/zed_node/depth/depth_registered", "stamp_ns": 1795445447022513877, "publish_ns": 1795445447169795280, "receive_ns": 1795445447171005371}
+{"kind": "pair", "wall_ns": 1795445447191375231, "mono_ns": 19893745028683, "stamp_ns": 1795445447022513877, "depth_stamp_ns": 1795445447022513877}
+{"kind": "image", "wall_ns": 1795445447193319451, "mono_ns": 19893746973293, "topic": "/zed/zed_node/rgb/color/rect/image", "stamp_ns": 1795445447122486877, "publish_ns": 1795445447173560527, "receive_ns": 1795445447174369435}
+{"kind": "image", "wall_ns": 1795445447194437349, "mono_ns": 19893748090670, "topic": "/zed/zed_node/depth/depth_registered", "stamp_ns": 1795445447122486877, "publish_ns": 1795445447175406942, "receive_ns": 1795445447176170696}
+{"kind": "post_inference_age", "wall_ns": 1795445447202061518, "mono_ns": 19893755714869, "stamp_ns": 1795445446989019904, "age_ms": 213.01841735839844, "line": 250}
+{"kind": "post_inference_age", "wall_ns": 1795445447202072037, "mono_ns": 19893755724888, "stamp_ns": 1795445446989019904, "age_ms": 213.04607391357422, "line": 251}
+{"kind": "pair", "wall_ns": 1795445447204217484, "mono_ns": 19893757870855, "stamp_ns": 1795445447122486877, "depth_stamp_ns": 1795445447122486877}
+{"kind": "image", "wall_ns": 1795445447285989675, "mono_ns": 19893839643657, "topic": "/zed/zed_node/rgb/color/rect/image", "stamp_ns": 1795445447155861877, "publish_ns": 1795445447283331867, "receive_ns": 1795445447284119094}
+{"kind": "image", "wall_ns": 1795445447288327673, "mono_ns": 19893841981224, "topic": "/zed/zed_node/depth/depth_registered", "stamp_ns": 1795445447155861877, "publish_ns": 1795445447285395419, "receive_ns": 1795445447286224335}
+{"kind": "pair", "wall_ns": 1795445447295370371, "mono_ns": 19893849024012, "stamp_ns": 1795445447155861877, "depth_stamp_ns": 1795445447155861877}
+{"kind": "tick_snapshot", "wall_ns": 1795445447335802885, "mono_ns": 19893889456356, "stamp_ns": 1795445447155861877}
+{"kind": "post_inference_age", "wall_ns": 1795445447390830210, "mono_ns": 19893944483411, "stamp_ns": 1795445447155861760, "age_ms": 234.9536418914795, "line": 250}
+{"kind": "post_inference_age", "wall_ns": 1795445447390840650, "mono_ns": 19893944493490, "stamp_ns": 1795445447155861760, "age_ms": 234.97247695922852, "line": 251}
+{"kind": "image", "wall_ns": 1795445447402996975, "mono_ns": 19893956650717, "topic": "/zed/zed_node/rgb/color/rect/image", "stamp_ns": 1795445447255861877, "publish_ns": 1795445447399532814, "receive_ns": 1795445447400253867}
+{"kind": "image", "wall_ns": 1795445447405958594, "mono_ns": 19893959612826, "topic": "/zed/zed_node/depth/depth_registered", "stamp_ns": 1795445447255861877, "publish_ns": 1795445447401231131, "receive_ns": 1795445447402061539}
+{"kind": "pair", "wall_ns": 1795445447414367706, "mono_ns": 19893968021317, "stamp_ns": 1795445447255861877, "depth_stamp_ns": 1795445447255861877}
+{"kind": "image", "wall_ns": 1795445447416666110, "mono_ns": 19893970319761, "topic": "/zed/zed_node/rgb/color/rect/image", "stamp_ns": 1795445447355865877, "publish_ns": 1795445447404868608, "receive_ns": 1795445447405687134}
+{"kind": "image", "wall_ns": 1795445447417504082, "mono_ns": 19893971157273, "topic": "/zed/zed_node/depth/depth_registered", "stamp_ns": 1795445447355865877, "publish_ns": 1795445447406769115, "receive_ns": 1795445447407519423}
+{"kind": "pair", "wall_ns": 1795445447424476047, "mono_ns": 19893978129779, "stamp_ns": 1795445447355865877, "depth_stamp_ns": 1795445447355865877}
+{"kind": "image", "wall_ns": 1795445447527017177, "mono_ns": 19894080671170, "topic": "/zed/zed_node/rgb/color/rect/image", "stamp_ns": 1795445447388988877, "publish_ns": 1795445447523419786, "receive_ns": 1795445447524140138}
+{"kind": "image", "wall_ns": 1795445447528879943, "mono_ns": 19894082533485, "topic": "/zed/zed_node/depth/depth_registered", "stamp_ns": 1795445447388988877, "publish_ns": 1795445447525228861, "receive_ns": 1795445447526289772}
+{"kind": "tick_snapshot", "wall_ns": 1795445447535824717, "mono_ns": 19894089477808, "stamp_ns": 1795445447355865877}
+{"kind": "pair", "wall_ns": 1795445447536803254, "mono_ns": 19894090456385, "stamp_ns": 1795445447388988877, "depth_stamp_ns": 1795445447388988877}
+{"kind": "post_inference_age", "wall_ns": 1795445447589925604, "mono_ns": 19894143578775, "stamp_ns": 1795445447355865856, "age_ms": 234.0397834777832, "line": 250}
+{"kind": "post_inference_age", "wall_ns": 1795445447589935864, "mono_ns": 19894143588724, "stamp_ns": 1795445447355865856, "age_ms": 234.06410217285156, "line": 251}
+{"kind": "image", "wall_ns": 1795445447660783641, "mono_ns": 19894214437674, "topic": "/zed/zed_node/rgb/color/rect/image", "stamp_ns": 1795445447522484877, "publish_ns": 1795445447657512342, "receive_ns": 1795445447658320418}
+{"kind": "image", "wall_ns": 1795445447662344741, "mono_ns": 19894215998323, "topic": "/zed/zed_node/depth/depth_registered", "stamp_ns": 1795445447522484877, "publish_ns": 1795445447659444959, "receive_ns": 1795445447660483067}
+{"kind": "pair", "wall_ns": 1795445447669430410, "mono_ns": 19894223084071, "stamp_ns": 1795445447522484877, "depth_stamp_ns": 1795445447522484877}
+{"kind": "tick_snapshot", "wall_ns": 1795445447735887297, "mono_ns": 19894289540467, "stamp_ns": 1795445447522484877}
+{"kind": "post_inference_age", "wall_ns": 1795445447790010766, "mono_ns": 19894343663977, "stamp_ns": 1795445447522484736, "age_ms": 267.51160621643066, "line": 250}
+{"kind": "post_inference_age", "wall_ns": 1795445447790021326, "mono_ns": 19894343674196, "stamp_ns": 1795445447522484736, "age_ms": 267.531156539917, "line": 251}
+{"kind": "image", "wall_ns": 1795445447801342914, "mono_ns": 19894354996696, "topic": "/zed/zed_node/rgb/color/rect/image", "stamp_ns": 1795445447655864877, "publish_ns": 1795445447798156013, "receive_ns": 1795445447798978767}
+{"kind": "image", "wall_ns": 1795445447803426174, "mono_ns": 19894357080106, "topic": "/zed/zed_node/depth/depth_registered", "stamp_ns": 1795445447655864877, "publish_ns": 1795445447799986839, "receive_ns": 1795445447800810615}
+{"kind": "pair", "wall_ns": 1795445447810953952, "mono_ns": 19894364607714, "stamp_ns": 1795445447655864877, "depth_stamp_ns": 1795445447655864877}
+{"kind": "image", "wall_ns": 1795445447812508119, "mono_ns": 19894366161571, "topic": "/zed/zed_node/rgb/color/rect/image", "stamp_ns": 1795445447755861877, "publish_ns": 1795445447803994661, "receive_ns": 1795445447804642797}
+{"kind": "image", "wall_ns": 1795445447813369035, "mono_ns": 19894367022356, "topic": "/zed/zed_node/depth/depth_registered", "stamp_ns": 1795445447755861877, "publish_ns": 1795445447805646852, "receive_ns": 1795445447806244383}
+{"kind": "pair", "wall_ns": 1795445447821205372, "mono_ns": 19894374858914, "stamp_ns": 1795445447755861877, "depth_stamp_ns": 1795445447755861877}
+{"kind": "image", "wall_ns": 1795445447915726751, "mono_ns": 19894469380783, "topic": "/zed/zed_node/rgb/color/rect/image", "stamp_ns": 1795445447789238877, "publish_ns": 1795445447913066518, "receive_ns": 1795445447913796398}
+{"kind": "image", "wall_ns": 1795445447917837242, "mono_ns": 19894471491344, "topic": "/zed/zed_node/depth/depth_registered", "stamp_ns": 1795445447789238877, "publish_ns": 1795445447914865584, "receive_ns": 1795445447915719727}
+{"kind": "pair", "wall_ns": 1795445447925177558, "mono_ns": 19894478831150, "stamp_ns": 1795445447789238877, "depth_stamp_ns": 1795445447789238877}
+{"kind": "tick_snapshot", "wall_ns": 1795445447936018494, "mono_ns": 19894489671785, "stamp_ns": 1795445447789238877}
+{"kind": "post_inference_age", "wall_ns": 1795445447994722520, "mono_ns": 19894548375631, "stamp_ns": 1795445447789239040, "age_ms": 205.46746253967285, "line": 250}
+{"kind": "post_inference_age", "wall_ns": 1795445447994732519, "mono_ns": 19894548385349, "stamp_ns": 1795445447789239040, "age_ms": 205.48748970031738, "line": 251}
+{"kind": "image", "wall_ns": 1795445448044117896, "mono_ns": 19894597772650, "topic": "/zed/zed_node/rgb/color/rect/image", "stamp_ns": 1795445447889238877, "publish_ns": 1795445448041338259, "receive_ns": 1795445448042116901}
+{"kind": "image", "wall_ns": 1795445448046047859, "mono_ns": 19894599701661, "topic": "/zed/zed_node/depth/depth_registered", "stamp_ns": 1795445447889238877, "publish_ns": 1795445448043327022, "receive_ns": 1795445448044153513}
+{"kind": "pair", "wall_ns": 1795445448053855963, "mono_ns": 19894607509695, "stamp_ns": 1795445447889238877, "depth_stamp_ns": 1795445447889238877}
+{"kind": "image", "wall_ns": 1795445448056088042, "mono_ns": 19894609741664, "topic": "/zed/zed_node/rgb/color/rect/image", "stamp_ns": 1795445447989239877, "publish_ns": 1795445448046970871, "receive_ns": 1795445448047772325}
+{"kind": "image", "wall_ns": 1795445448059349323, "mono_ns": 19894613002734, "topic": "/zed/zed_node/depth/depth_registered", "stamp_ns": 1795445447989239877, "publish_ns": 1795445448048792369, "receive_ns": 1795445448049414026}
+{"kind": "pair", "wall_ns": 1795445448067633791, "mono_ns": 19894621287693, "stamp_ns": 1795445447989239877, "depth_stamp_ns": 1795445447989239877}
+{"kind": "tick_snapshot", "wall_ns": 1795445448136127170, "mono_ns": 19894689780622, "stamp_ns": 1795445447989239877}
+{"kind": "image", "wall_ns": 1795445448181234668, "mono_ns": 19894734888390, "topic": "/zed/zed_node/rgb/color/rect/image", "stamp_ns": 1795445448022365877, "publish_ns": 1795445448173734412, "receive_ns": 1795445448174450165}
+{"kind": "image", "wall_ns": 1795445448182116293, "mono_ns": 19894735769284, "topic": "/zed/zed_node/depth/depth_registered", "stamp_ns": 1795445448022365877, "publish_ns": 1795445448175485058, "receive_ns": 1795445448176161537}
+{"kind": "post_inference_age", "wall_ns": 1795445448195698184, "mono_ns": 19894749351655, "stamp_ns": 1795445447989239808, "age_ms": 206.4347267150879, "line": 250}
+{"kind": "post_inference_age", "wall_ns": 1795445448195709765, "mono_ns": 19894749362646, "stamp_ns": 1795445447989239808, "age_ms": 206.46333694458008, "line": 251}
+{"kind": "pair", "wall_ns": 1795445448195840962, "mono_ns": 19894749493962, "stamp_ns": 1795445448022365877, "depth_stamp_ns": 1795445448022365877}
+{"kind": "image", "wall_ns": 1795445448319056163, "mono_ns": 19894872710526, "topic": "/zed/zed_node/rgb/color/rect/image", "stamp_ns": 1795445448155863877, "publish_ns": 1795445448316858939, "receive_ns": 1795445448317643662}
+{"kind": "image", "wall_ns": 1795445448321025109, "mono_ns": 19894874679051, "topic": "/zed/zed_node/depth/depth_registered", "stamp_ns": 1795445448155863877, "publish_ns": 1795445448318897515, "receive_ns": 1795445448319690614}
+{"kind": "pair", "wall_ns": 1795445448328228889, "mono_ns": 19894881882781, "stamp_ns": 1795445448155863877, "depth_stamp_ns": 1795445448155863877}
+{"kind": "image", "wall_ns": 1795445448330117203, "mono_ns": 19894883770955, "topic": "/zed/zed_node/rgb/color/rect/image", "stamp_ns": 1795445448255864877, "publish_ns": 1795445448322934662, "receive_ns": 1795445448323644154}
+{"kind": "image", "wall_ns": 1795445448331078547, "mono_ns": 19894884731688, "topic": "/zed/zed_node/depth/depth_registered", "stamp_ns": 1795445448255864877, "publish_ns": 1795445448324588476, "receive_ns": 1795445448325144520}
+{"kind": "tick_snapshot", "wall_ns": 1795445448336212312, "mono_ns": 19894889865543, "stamp_ns": 1795445448155863877}
+{"kind": "pair", "wall_ns": 1795445448341325228, "mono_ns": 19894894978960, "stamp_ns": 1795445448255864877, "depth_stamp_ns": 1795445448255864877}
+{"kind": "post_inference_age", "wall_ns": 1795445448392255154, "mono_ns": 19894945908515, "stamp_ns": 1795445448155863808, "age_ms": 236.3755702972412, "line": 250}
+{"kind": "post_inference_age", "wall_ns": 1795445448392265183, "mono_ns": 19894945918033, "stamp_ns": 1795445448155863808, "age_ms": 236.39559745788574, "line": 251}
+{"kind": "image", "wall_ns": 1795445448448442527, "mono_ns": 19895002096339, "topic": "/zed/zed_node/rgb/color/rect/image", "stamp_ns": 1795445448289241877, "publish_ns": 1795445448445544508, "receive_ns": 1795445448446166836}
+{"kind": "image", "wall_ns": 1795445448450245651, "mono_ns": 19895003899403, "topic": "/zed/zed_node/depth/depth_registered", "stamp_ns": 1795445448289241877, "publish_ns": 1795445448447251562, "receive_ns": 1795445448448040322}
+{"kind": "pair", "wall_ns": 1795445448457398686, "mono_ns": 19895011052378, "stamp_ns": 1795445448289241877, "depth_stamp_ns": 1795445448289241877}
+{"kind": "tick_snapshot", "wall_ns": 1795445448536285041, "mono_ns": 19895089938342, "stamp_ns": 1795445448289241877}
+{"kind": "image", "wall_ns": 1795445448572478839, "mono_ns": 19895126132972, "topic": "/zed/zed_node/rgb/color/rect/image", "stamp_ns": 1795445448422492877, "publish_ns": 1795445448569698932, "receive_ns": 1795445448570391722}
+{"kind": "image", "wall_ns": 1795445448574900735, "mono_ns": 19895128554416, "topic": "/zed/zed_node/depth/depth_registered", "stamp_ns": 1795445448422492877, "publish_ns": 1795445448571473753, "receive_ns": 1795445448572389432}
+{"kind": "pair", "wall_ns": 1795445448598154047, "mono_ns": 19895151807618, "stamp_ns": 1795445448422492877, "depth_stamp_ns": 1795445448422492877}
+{"kind": "image", "wall_ns": 1795445448600066526, "mono_ns": 19895153720599, "topic": "/zed/zed_node/rgb/color/rect/image", "stamp_ns": 1795445448522607877, "publish_ns": 1795445448575603694, "receive_ns": 1795445448576279032}
+{"kind": "image", "wall_ns": 1795445448601033691, "mono_ns": 19895154686822, "topic": "/zed/zed_node/depth/depth_registered", "stamp_ns": 1795445448522607877, "publish_ns": 1795445448577354841, "receive_ns": 1795445448577988791}
+{"kind": "post_inference_age", "wall_ns": 1795445448612241797, "mono_ns": 19895165894928, "stamp_ns": 1795445448289241856, "age_ms": 322.97754287719727, "line": 250}
+{"kind": "post_inference_age", "wall_ns": 1795445448612251856, "mono_ns": 19895165904706, "stamp_ns": 1795445448289241856, "age_ms": 323.00448417663574, "line": 251}
+{"kind": "pair", "wall_ns": 1795445448612837836, "mono_ns": 19895166491187, "stamp_ns": 1795445448522607877, "depth_stamp_ns": 1795445448522607877}
+{"kind": "image", "wall_ns": 1795445448712823930, "mono_ns": 19895266477632, "topic": "/zed/zed_node/rgb/color/rect/image", "stamp_ns": 1795445448555744877, "publish_ns": 1795445448709916343, "receive_ns": 1795445448710763764}
+{"kind": "image", "wall_ns": 1795445448717062986, "mono_ns": 19895270717089, "topic": "/zed/zed_node/depth/depth_registered", "stamp_ns": 1795445448555744877, "publish_ns": 1795445448712134036, "receive_ns": 1795445448712963342}
+{"kind": "pair", "wall_ns": 1795445448724431085, "mono_ns": 19895278084797, "stamp_ns": 1795445448555744877, "depth_stamp_ns": 1795445448555744877}
+{"kind": "image", "wall_ns": 1795445448726277109, "mono_ns": 19895279930591, "topic": "/zed/zed_node/rgb/color/rect/image", "stamp_ns": 1795445448655738877, "publish_ns": 1795445448715689869, "receive_ns": 1795445448716506422}
+{"kind": "image", "wall_ns": 1795445448727151871, "mono_ns": 19895280804952, "topic": "/zed/zed_node/depth/depth_registered", "stamp_ns": 1795445448655738877, "publish_ns": 1795445448717567143, "receive_ns": 1795445448718207544}
+{"kind": "pair", "wall_ns": 1795445448735063740, "mono_ns": 19895288717282, "stamp_ns": 1795445448655738877, "depth_stamp_ns": 1795445448655738877}
+{"kind": "tick_snapshot", "wall_ns": 1795445448736315530, "mono_ns": 19895289968530, "stamp_ns": 1795445448655738877}
+{"kind": "post_inference_age", "wall_ns": 1795445448790397261, "mono_ns": 19895344050662, "stamp_ns": 1795445448655738880, "age_ms": 134.63306427001953, "line": 250}
+{"kind": "post_inference_age", "wall_ns": 1795445448790407510, "mono_ns": 19895344060360, "stamp_ns": 1795445448655738880, "age_ms": 134.66310501098633, "line": 251}
+{"kind": "image", "wall_ns": 1795445448838092476, "mono_ns": 19895391746328, "topic": "/zed/zed_node/rgb/color/rect/image", "stamp_ns": 1795445448689242877, "publish_ns": 1795445448835695537, "receive_ns": 1795445448836721533}
+{"kind": "image", "wall_ns": 1795445448839968537, "mono_ns": 19895393622219, "topic": "/zed/zed_node/depth/depth_registered", "stamp_ns": 1795445448689242877, "publish_ns": 1795445448837813151, "receive_ns": 1795445448838863723}
+{"kind": "pair", "wall_ns": 1795445448847316247, "mono_ns": 19895400970029, "stamp_ns": 1795445448689242877, "depth_stamp_ns": 1795445448689242877}
+{"kind": "tick_snapshot", "wall_ns": 1795445448936467607, "mono_ns": 19895490121389, "stamp_ns": 1795445448689242877}
+{"kind": "image", "wall_ns": 1795445448982735523, "mono_ns": 19895536389275, "topic": "/zed/zed_node/rgb/color/rect/image", "stamp_ns": 1795445448822612877, "publish_ns": 1795445448978511015, "receive_ns": 1795445448979081976}
+{"kind": "image", "wall_ns": 1795445448986567625, "mono_ns": 19895540221748, "topic": "/zed/zed_node/depth/depth_registered", "stamp_ns": 1795445448822612877, "publish_ns": 1795445448980110927, "receive_ns": 1795445448980752321}
+{"kind": "pair", "wall_ns": 1795445448998464223, "mono_ns": 19895552118075, "stamp_ns": 1795445448822612877, "depth_stamp_ns": 1795445448822612877}
+{"kind": "post_inference_age", "wall_ns": 1795445448999380933, "mono_ns": 19895553034114, "stamp_ns": 1795445448689242880, "age_ms": 310.1034164428711, "line": 250}
+{"kind": "post_inference_age", "wall_ns": 1795445448999391593, "mono_ns": 19895553044474, "stamp_ns": 1795445448689242880, "age_ms": 310.14251708984375, "line": 251}
+{"kind": "image", "wall_ns": 1795445449001301448, "mono_ns": 19895554954819, "topic": "/zed/zed_node/rgb/color/rect/image", "stamp_ns": 1795445448922631877, "publish_ns": 1795445448984009184, "receive_ns": 1795445448985011214}
+{"kind": "image", "wall_ns": 1795445449002291636, "mono_ns": 19895555944707, "topic": "/zed/zed_node/depth/depth_registered", "stamp_ns": 1795445448922631877, "publish_ns": 1795445448986266410, "receive_ns": 1795445448987178221}
+{"kind": "pair", "wall_ns": 1795445449010070436, "mono_ns": 19895563724138, "stamp_ns": 1795445448922631877, "depth_stamp_ns": 1795445448922631877}
+{"kind": "image", "wall_ns": 1795445449110926694, "mono_ns": 19895664581027, "topic": "/zed/zed_node/rgb/color/rect/image", "stamp_ns": 1795445448955752877, "publish_ns": 1795445449108194506, "receive_ns": 1795445449108938623}
+{"kind": "image", "wall_ns": 1795445449112878697, "mono_ns": 19895666532419, "topic": "/zed/zed_node/depth/depth_registered", "stamp_ns": 1795445448955752877, "publish_ns": 1795445449110026555, "receive_ns": 1795445449110877491}
+{"kind": "pair", "wall_ns": 1795445449119984664, "mono_ns": 19895673638286, "stamp_ns": 1795445448955752877, "depth_stamp_ns": 1795445448955752877}
+{"kind": "tick_snapshot", "wall_ns": 1795445449136502805, "mono_ns": 19895690156086, "stamp_ns": 1795445448955752877}
+{"kind": "post_inference_age", "wall_ns": 1795445449194472584, "mono_ns": 19895748125755, "stamp_ns": 1795445448955752960, "age_ms": 238.70229721069336, "line": 250}
+{"kind": "post_inference_age", "wall_ns": 1795445449194483013, "mono_ns": 19895748135874, "stamp_ns": 1795445448955752960, "age_ms": 238.7237548828125, "line": 251}
+{"kind": "image", "wall_ns": 1795445449240156514, "mono_ns": 19895793810266, "topic": "/zed/zed_node/rgb/color/rect/image", "stamp_ns": 1795445449089245877, "publish_ns": 1795445449236913177, "receive_ns": 1795445449237798127}
+{"kind": "image", "wall_ns": 1795445449242291230, "mono_ns": 19895795945042, "topic": "/zed/zed_node/depth/depth_registered", "stamp_ns": 1795445449089245877, "publish_ns": 1795445449238813323, "receive_ns": 1795445449239722940}
+{"kind": "pair", "wall_ns": 1795445449250244998, "mono_ns": 19895803899141, "stamp_ns": 1795445449089245877, "depth_stamp_ns": 1795445449089245877}
+{"kind": "image", "wall_ns": 1795445449252493398, "mono_ns": 19895806147701, "topic": "/zed/zed_node/rgb/color/rect/image", "stamp_ns": 1795445449189125877, "publish_ns": 1795445449242877651, "receive_ns": 1795445449243504908}
+{"kind": "image", "wall_ns": 1795445449253429204, "mono_ns": 19895807082816, "topic": "/zed/zed_node/depth/depth_registered", "stamp_ns": 1795445449189125877, "publish_ns": 1795445449244523410, "receive_ns": 1795445449245257347}
+{"kind": "pair", "wall_ns": 1795445449262320381, "mono_ns": 19895815973863, "stamp_ns": 1795445449189125877, "depth_stamp_ns": 1795445449189125877}
+{"kind": "tick_snapshot", "wall_ns": 1795445449336581796, "mono_ns": 19895890235147, "stamp_ns": 1795445449189125877}
+{"kind": "image", "wall_ns": 1795445449371594889, "mono_ns": 19895925248551, "topic": "/zed/zed_node/rgb/color/rect/image", "stamp_ns": 1795445449222619877, "publish_ns": 1795445449368220836, "receive_ns": 1795445449369025256}
+{"kind": "image", "wall_ns": 1795445449373236760, "mono_ns": 19895926890242, "topic": "/zed/zed_node/depth/depth_registered", "stamp_ns": 1795445449222619877, "publish_ns": 1795445449370035492, "receive_ns": 1795445449370931324}
+{"kind": "pair", "wall_ns": 1795445449391551333, "mono_ns": 19895945204895, "stamp_ns": 1795445449222619877, "depth_stamp_ns": 1795445449222619877}
+{"kind": "post_inference_age", "wall_ns": 1795445449401675144, "mono_ns": 19895955328275, "stamp_ns": 1795445449189125888, "age_ms": 212.52942085266113, "line": 250}
+{"kind": "post_inference_age", "wall_ns": 1795445449401684722, "mono_ns": 19895955337582, "stamp_ns": 1795445449189125888, "age_ms": 212.5535011291504, "line": 251}
+{"kind": "image", "wall_ns": 1795445449508948235, "mono_ns": 19896062602368, "topic": "/zed/zed_node/rgb/color/rect/image", "stamp_ns": 1795445449355996877, "publish_ns": 1795445449506293543, "receive_ns": 1795445449506988627}
+{"kind": "image", "wall_ns": 1795445449510767560, "mono_ns": 19896064421692, "topic": "/zed/zed_node/depth/depth_registered", "stamp_ns": 1795445449355996877, "publish_ns": 1795445449508083993, "receive_ns": 1795445449508880769}
+{"kind": "pair", "wall_ns": 1795445449521934999, "mono_ns": 19896075588601, "stamp_ns": 1795445449355996877, "depth_stamp_ns": 1795445449355996877}
+{"kind": "image", "wall_ns": 1795445449523519022, "mono_ns": 19896077172463, "topic": "/zed/zed_node/rgb/color/rect/image", "stamp_ns": 1795445449455992877, "publish_ns": 1795445449511701282, "receive_ns": 1795445449512294616}
+{"kind": "image", "wall_ns": 1795445449524536932, "mono_ns": 19896078190083, "topic": "/zed/zed_node/depth/depth_registered", "stamp_ns": 1795445449455992877, "publish_ns": 1795445449513331422, "receive_ns": 1795445449513913915}
+{"kind": "pair", "wall_ns": 1795445449532169698, "mono_ns": 19896085823710, "stamp_ns": 1795445449455992877, "depth_stamp_ns": 1795445449455992877}
+{"kind": "tick_snapshot", "wall_ns": 1795445449537007607, "mono_ns": 19896090661009, "stamp_ns": 1795445449455992877}
+{"kind": "post_inference_age", "wall_ns": 1795445449593030001, "mono_ns": 19896146683252, "stamp_ns": 1795445449455992832, "age_ms": 137.0224952697754, "line": 250}
+{"kind": "post_inference_age", "wall_ns": 1795445449593040360, "mono_ns": 19896146693210, "stamp_ns": 1795445449455992832, "age_ms": 137.0408535003662, "line": 251}
+{"kind": "image", "wall_ns": 1795445449642275155, "mono_ns": 19896195930219, "topic": "/zed/zed_node/rgb/color/rect/image", "stamp_ns": 1795445449489117877, "publish_ns": 1795445449638751001, "receive_ns": 1795445449639741750}
+{"kind": "image", "wall_ns": 1795445449644166054, "mono_ns": 19896197819545, "topic": "/zed/zed_node/depth/depth_registered", "stamp_ns": 1795445449489117877, "publish_ns": 1795445449640777674, "receive_ns": 1795445449641869583}
+{"kind": "pair", "wall_ns": 1795445449651844986, "mono_ns": 19896205499098, "stamp_ns": 1795445449489117877, "depth_stamp_ns": 1795445449489117877}
+{"kind": "tick_snapshot", "wall_ns": 1795445449737142863, "mono_ns": 19896290796315, "stamp_ns": 1795445449489117877}
+{"kind": "image", "wall_ns": 1795445449773934525, "mono_ns": 19896327588968, "topic": "/zed/zed_node/rgb/color/rect/image", "stamp_ns": 1795445449622610877, "publish_ns": 1795445449771280594, "receive_ns": 1795445449772239804}
+{"kind": "image", "wall_ns": 1795445449777042417, "mono_ns": 19896330696700, "topic": "/zed/zed_node/depth/depth_registered", "stamp_ns": 1795445449622610877, "publish_ns": 1795445449773413116, "receive_ns": 1795445449774312664}
+{"kind": "pair", "wall_ns": 1795445449797508318, "mono_ns": 19896351162240, "stamp_ns": 1795445449622610877, "depth_stamp_ns": 1795445449622610877}
+{"kind": "image", "wall_ns": 1795445449799478696, "mono_ns": 19896353132528, "topic": "/zed/zed_node/rgb/color/rect/image", "stamp_ns": 1795445449722616877, "publish_ns": 1795445449777030235, "receive_ns": 1795445449778472041}
+{"kind": "image", "wall_ns": 1795445449800418169, "mono_ns": 19896354071621, "topic": "/zed/zed_node/depth/depth_registered", "stamp_ns": 1795445449722616877, "publish_ns": 1795445449779468441, "receive_ns": 1795445449780337421}
+{"kind": "post_inference_age", "wall_ns": 1795445449808917180, "mono_ns": 19896362570381, "stamp_ns": 1795445449489117952, "age_ms": 319.7770118713379, "line": 250}
+{"kind": "post_inference_age", "wall_ns": 1795445449808928872, "mono_ns": 19896362581713, "stamp_ns": 1795445449489117952, "age_ms": 319.8049068450928, "line": 251}
+{"kind": "pair", "wall_ns": 1795445449809774640, "mono_ns": 19896363427760, "stamp_ns": 1795445449722616877, "depth_stamp_ns": 1795445449722616877}
+{"kind": "image", "wall_ns": 1795445449904892839, "mono_ns": 19896458546871, "topic": "/zed/zed_node/rgb/color/rect/image", "stamp_ns": 1795445449755993877, "publish_ns": 1795445449902792326, "receive_ns": 1795445449903548335}
+{"kind": "image", "wall_ns": 1795445449907082979, "mono_ns": 19896460736641, "topic": "/zed/zed_node/depth/depth_registered", "stamp_ns": 1795445449755993877, "publish_ns": 1795445449904792711, "receive_ns": 1795445449905543690}
+{"kind": "pair", "wall_ns": 1795445449914508816, "mono_ns": 19896468162317, "stamp_ns": 1795445449755993877, "depth_stamp_ns": 1795445449755993877}
+{"kind": "tick_snapshot", "wall_ns": 1795445449937185977, "mono_ns": 19896490839248, "stamp_ns": 1795445449755993877}
+{"kind": "post_inference_age", "wall_ns": 1795445449991456232, "mono_ns": 19896545109433, "stamp_ns": 1795445449755993856, "age_ms": 235.44788360595703, "line": 250}
+{"kind": "post_inference_age", "wall_ns": 1795445449991466361, "mono_ns": 19896545119221, "stamp_ns": 1795445449755993856, "age_ms": 235.46695709228516, "line": 251}
+{"kind": "image", "wall_ns": 1795445450055926220, "mono_ns": 19896609580082, "topic": "/zed/zed_node/rgb/color/rect/image", "stamp_ns": 1795445449889117877, "publish_ns": 1795445450053495408, "receive_ns": 1795445450054249092}
+{"kind": "image", "wall_ns": 1795445450058228721, "mono_ns": 19896611883064, "topic": "/zed/zed_node/depth/depth_registered", "stamp_ns": 1795445449889117877, "publish_ns": 1795445450055385054, "receive_ns": 1795445450056385051}
+{"kind": "pair", "wall_ns": 1795445450066453277, "mono_ns": 19896620106638, "stamp_ns": 1795445449889117877, "depth_stamp_ns": 1795445449889117877}
+{"kind": "image", "wall_ns": 1795445450069118920, "mono_ns": 19896622772301, "topic": "/zed/zed_node/rgb/color/rect/image", "stamp_ns": 1795445450022482877, "publish_ns": 1795445450059069329, "receive_ns": 1795445450059700784}
+{"kind": "image", "wall_ns": 1795445450069996838, "mono_ns": 19896623650089, "topic": "/zed/zed_node/depth/depth_registered", "stamp_ns": 1795445450022482877, "publish_ns": 1795445450060721349, "receive_ns": 1795445450061299815}
+{"kind": "pair", "wall_ns": 1795445450076733050, "mono_ns": 19896630387033, "stamp_ns": 1795445450022482877, "depth_stamp_ns": 1795445450022482877}
+{"kind": "tick_snapshot", "wall_ns": 1795445450137879581, "mono_ns": 19896691532982, "stamp_ns": 1795445450022482877}
+{"kind": "image", "wall_ns": 1795445450189960056, "mono_ns": 19896743614049, "topic": "/zed/zed_node/rgb/color/rect/image", "stamp_ns": 1795445450056000877, "publish_ns": 1795445450187171893, "receive_ns": 1795445450187906823}
+{"kind": "image", "wall_ns": 1795445450191739867, "mono_ns": 19896745393889, "topic": "/zed/zed_node/depth/depth_registered", "stamp_ns": 1795445450056000877, "publish_ns": 1795445450188908894, "receive_ns": 1795445450189777644}
+{"kind": "post_inference_age", "wall_ns": 1795445450201696013, "mono_ns": 19896755349324, "stamp_ns": 1795445450022482944, "age_ms": 179.18848991394043, "line": 250}
+{"kind": "post_inference_age", "wall_ns": 1795445450201706963, "mono_ns": 19896755359833, "stamp_ns": 1795445450022482944, "age_ms": 179.21757698059082, "line": 251}
+{"kind": "pair", "wall_ns": 1795445450202752936, "mono_ns": 19896756406307, "stamp_ns": 1795445450056000877, "depth_stamp_ns": 1795445450056000877}
+{"kind": "image", "wall_ns": 1795445450204470590, "mono_ns": 19896758124251, "topic": "/zed/zed_node/rgb/color/rect/image", "stamp_ns": 1795445450155991877, "publish_ns": 1795445450192730426, "receive_ns": 1795445450193415451}
+{"kind": "image", "wall_ns": 1795445450205308492, "mono_ns": 19896758961553, "topic": "/zed/zed_node/depth/depth_registered", "stamp_ns": 1795445450155991877, "publish_ns": 1795445450194436578, "receive_ns": 1795445450195072622}
+{"kind": "pair", "wall_ns": 1795445450212334940, "mono_ns": 19896765988652, "stamp_ns": 1795445450155991877, "depth_stamp_ns": 1795445450155991877}
+{"kind": "image", "wall_ns": 1795445450309756512, "mono_ns": 19896863410595, "topic": "/zed/zed_node/rgb/color/rect/image", "stamp_ns": 1795445450189381877, "publish_ns": 1795445450306949504, "receive_ns": 1795445450307584966}
+{"kind": "image", "wall_ns": 1795445450311419303, "mono_ns": 19896865072784, "topic": "/zed/zed_node/depth/depth_registered", "stamp_ns": 1795445450189381877, "publish_ns": 1795445450308701772, "receive_ns": 1795445450309517373}
+{"kind": "pair", "wall_ns": 1795445450320737682, "mono_ns": 19896874391514, "stamp_ns": 1795445450189381877, "depth_stamp_ns": 1795445450189381877}
+{"kind": "tick_snapshot", "wall_ns": 1795445450338358843, "mono_ns": 19896892014418, "stamp_ns": 1795445450189381877}
+{"kind": "post_inference_age", "wall_ns": 1795445450398756488, "mono_ns": 19896952409699, "stamp_ns": 1795445450189381888, "age_ms": 209.36012268066406, "line": 250}
+{"kind": "post_inference_age", "wall_ns": 1795445450398767008, "mono_ns": 19896952419868, "stamp_ns": 1795445450189381888, "age_ms": 209.37871932983398, "line": 251}
+{"kind": "image", "wall_ns": 1795445450432774353, "mono_ns": 19896986428446, "topic": "/zed/zed_node/rgb/color/rect/image", "stamp_ns": 1795445450289369877, "publish_ns": 1795445450430395288, "receive_ns": 1795445450430988221}
+{"kind": "image", "wall_ns": 1795445450435022813, "mono_ns": 19896988676685, "topic": "/zed/zed_node/depth/depth_registered", "stamp_ns": 1795445450289369877, "publish_ns": 1795445450432062547, "receive_ns": 1795445450433228215}
+{"kind": "pair", "wall_ns": 1795445450445386624, "mono_ns": 19896999040126, "stamp_ns": 1795445450289369877, "depth_stamp_ns": 1795445450289369877}
+{"kind": "image", "wall_ns": 1795445450447183817, "mono_ns": 19897000837569, "topic": "/zed/zed_node/rgb/color/rect/image", "stamp_ns": 1795445450389366877, "publish_ns": 1795445450435904839, "receive_ns": 1795445450436520594}
+{"kind": "image", "wall_ns": 1795445450448157034, "mono_ns": 19897001810325, "topic": "/zed/zed_node/depth/depth_registered", "stamp_ns": 1795445450389366877, "publish_ns": 1795445450437585703, "receive_ns": 1795445450438232427}
+{"kind": "pair", "wall_ns": 1795445450455154276, "mono_ns": 19897008808169, "stamp_ns": 1795445450389366877, "depth_stamp_ns": 1795445450389366877}
+{"kind": "tick_snapshot", "wall_ns": 1795445450538483570, "mono_ns": 19897092136961, "stamp_ns": 1795445450389366877}
+{"kind": "image", "wall_ns": 1795445450557382850, "mono_ns": 19897111037554, "topic": "/zed/zed_node/rgb/color/rect/image", "stamp_ns": 1795445450422494877, "publish_ns": 1795445450554773373, "receive_ns": 1795445450555641262}
+{"kind": "image", "wall_ns": 1795445450559752507, "mono_ns": 19897113405919, "topic": "/zed/zed_node/depth/depth_registered", "stamp_ns": 1795445450422494877, "publish_ns": 1795445450556719495, "receive_ns": 1795445450557554102}
+{"kind": "pair", "wall_ns": 1795445450568829754, "mono_ns": 19897122483376, "stamp_ns": 1795445450422494877, "depth_stamp_ns": 1795445450422494877}
+{"kind": "post_inference_age", "wall_ns": 1795445450600408682, "mono_ns": 19897154061792, "stamp_ns": 1795445450389366784, "age_ms": 211.02213859558105, "line": 250}
+{"kind": "post_inference_age", "wall_ns": 1795445450600417809, "mono_ns": 19897154070629, "stamp_ns": 1795445450389366784, "age_ms": 211.0457420349121, "line": 251}
+{"kind": "image", "wall_ns": 1795445450678851614, "mono_ns": 19897232505687, "topic": "/zed/zed_node/rgb/color/rect/image", "stamp_ns": 1795445450556000877, "publish_ns": 1795445450675886209, "receive_ns": 1795445450676855458}
+{"kind": "image", "wall_ns": 1795445450681203879, "mono_ns": 19897234857401, "topic": "/zed/zed_node/depth/depth_registered", "stamp_ns": 1795445450556000877, "publish_ns": 1795445450677919264, "receive_ns": 1795445450678754702}
+{"kind": "pair", "wall_ns": 1795445450688662908, "mono_ns": 19897242316821, "stamp_ns": 1795445450556000877, "depth_stamp_ns": 1795445450556000877}
+{"kind": "image", "wall_ns": 1795445450690198129, "mono_ns": 19897243851621, "topic": "/zed/zed_node/rgb/color/rect/image", "stamp_ns": 1795445450622504877, "publish_ns": 1795445450683028173, "receive_ns": 1795445450683826792}
+{"kind": "image", "wall_ns": 1795445450691038286, "mono_ns": 19897244691317, "topic": "/zed/zed_node/depth/depth_registered", "stamp_ns": 1795445450622504877, "publish_ns": 1795445450684831828, "receive_ns": 1795445450685794345}
+{"kind": "pair", "wall_ns": 1795445450699893586, "mono_ns": 19897253547088, "stamp_ns": 1795445450622504877, "depth_stamp_ns": 1795445450622504877}
+{"kind": "tick_snapshot", "wall_ns": 1795445450738532324, "mono_ns": 19897292185605, "stamp_ns": 1795445450622504877}
+{"kind": "post_inference_age", "wall_ns": 1795445450795686011, "mono_ns": 19897349339101, "stamp_ns": 1795445450622504960, "age_ms": 173.16651344299316, "line": 250}
+{"kind": "post_inference_age", "wall_ns": 1795445450795695368, "mono_ns": 19897349348208, "stamp_ns": 1795445450622504960, "age_ms": 173.18463325500488, "line": 251}
+{"kind": "image", "wall_ns": 1795445450829766563, "mono_ns": 19897383420516, "topic": "/zed/zed_node/rgb/color/rect/image", "stamp_ns": 1795445450655994877, "publish_ns": 1795445450827228039, "receive_ns": 1795445450828140462}
+{"kind": "image", "wall_ns": 1795445450832030352, "mono_ns": 19897385685417, "topic": "/zed/zed_node/depth/depth_registered", "stamp_ns": 1795445450655994877, "publish_ns": 1795445450829267777, "receive_ns": 1795445450829985875}
+{"kind": "pair", "wall_ns": 1795445450839811085, "mono_ns": 19897393465047, "stamp_ns": 1795445450655994877, "depth_stamp_ns": 1795445450655994877}
+{"kind": "image", "wall_ns": 1795445450841998541, "mono_ns": 19897395652022, "topic": "/zed/zed_node/rgb/color/rect/image", "stamp_ns": 1795445450789371877, "publish_ns": 1795445450832845332, "receive_ns": 1795445450833491304}
+{"kind": "image", "wall_ns": 1795445450842813550, "mono_ns": 19897396466711, "topic": "/zed/zed_node/depth/depth_registered", "stamp_ns": 1795445450789371877, "publish_ns": 1795445450834523702, "receive_ns": 1795445450835139407}
+{"kind": "pair", "wall_ns": 1795445450850845354, "mono_ns": 19897404499056, "stamp_ns": 1795445450789371877, "depth_stamp_ns": 1795445450789371877}
+{"kind": "tick_snapshot", "wall_ns": 1795445450938597559, "mono_ns": 19897492251261, "stamp_ns": 1795445450789371877}
+{"kind": "image", "wall_ns": 1795445450969606317, "mono_ns": 19897523260800, "topic": "/zed/zed_node/rgb/color/rect/image", "stamp_ns": 1795445450822734877, "publish_ns": 1795445450967093380, "receive_ns": 1795445450967773988}
+{"kind": "image", "wall_ns": 1795445450972131896, "mono_ns": 19897525785428, "topic": "/zed/zed_node/depth/depth_registered", "stamp_ns": 1795445450822734877, "publish_ns": 1795445450968845459, "receive_ns": 1795445450969895098}
+{"kind": "pair", "wall_ns": 1795445450989539798, "mono_ns": 19897543193500, "stamp_ns": 1795445450822734877, "depth_stamp_ns": 1795445450822734877}
+{"kind": "image", "wall_ns": 1795445450991563596, "mono_ns": 19897545217048, "topic": "/zed/zed_node/rgb/color/rect/image", "stamp_ns": 1795445450922746877, "publish_ns": 1795445450975153558, "receive_ns": 1795445450976017699}
+{"kind": "image", "wall_ns": 1795445450992627493, "mono_ns": 19897546281005, "topic": "/zed/zed_node/depth/depth_registered", "stamp_ns": 1795445450922746877, "publish_ns": 1795445450977043976, "receive_ns": 1795445450977740864}
+{"kind": "post_inference_age", "wall_ns": 1795445451003648317, "mono_ns": 19897557301468, "stamp_ns": 1795445450789371904, "age_ms": 214.25318717956543, "line": 250}
+{"kind": "post_inference_age", "wall_ns": 1795445451003658256, "mono_ns": 19897557311096, "stamp_ns": 1795445450789371904, "age_ms": 214.2806053161621, "line": 251}
+{"kind": "pair", "wall_ns": 1795445451005159684, "mono_ns": 19897558812814, "stamp_ns": 1795445450922746877, "depth_stamp_ns": 1795445450922746877}
+{"kind": "image", "wall_ns": 1795445451098788999, "mono_ns": 19897652442690, "topic": "/zed/zed_node/rgb/color/rect/image", "stamp_ns": 1795445450955861877, "publish_ns": 1795445451095245177, "receive_ns": 1795445451096202785}
+{"kind": "image", "wall_ns": 1795445451100084690, "mono_ns": 19897653738041, "topic": "/zed/zed_node/depth/depth_registered", "stamp_ns": 1795445450955861877, "publish_ns": 1795445451097160833, "receive_ns": 1795445451098197348}
+{"kind": "pair", "wall_ns": 1795445451107262111, "mono_ns": 19897660915792, "stamp_ns": 1795445450955861877, "depth_stamp_ns": 1795445450955861877}
+{"kind": "tick_snapshot", "wall_ns": 1795445451138894409, "mono_ns": 19897692547600, "stamp_ns": 1795445450955861877}
+{"kind": "post_inference_age", "wall_ns": 1795445451193653602, "mono_ns": 19897747306883, "stamp_ns": 1795445450955861760, "age_ms": 237.77294158935547, "line": 250}
+{"kind": "post_inference_age", "wall_ns": 1795445451193662889, "mono_ns": 19897747315729, "stamp_ns": 1795445450955861760, "age_ms": 237.79559135437012, "line": 251}
+{"kind": "image", "wall_ns": 1795445451214625793, "mono_ns": 19897768279915, "topic": "/zed/zed_node/rgb/color/rect/image", "stamp_ns": 1795445451089368877, "publish_ns": 1795445451212028418, "receive_ns": 1795445451212779998}
+{"kind": "image", "wall_ns": 1795445451217314769, "mono_ns": 19897770968691, "topic": "/zed/zed_node/depth/depth_registered", "stamp_ns": 1795445451089368877, "publish_ns": 1795445451213948261, "receive_ns": 1795445451214890079}
+{"kind": "pair", "wall_ns": 1795445451225360149, "mono_ns": 19897779013811, "stamp_ns": 1795445451089368877, "depth_stamp_ns": 1795445451089368877}
+{"kind": "image", "wall_ns": 1795445451227246880, "mono_ns": 19897780900662, "topic": "/zed/zed_node/rgb/color/rect/image", "stamp_ns": 1795445451155876877, "publish_ns": 1795445451217628197, "receive_ns": 1795445451218765432}
+{"kind": "image", "wall_ns": 1795445451228116001, "mono_ns": 19897781769092, "topic": "/zed/zed_node/depth/depth_registered", "stamp_ns": 1795445451155876877, "publish_ns": 1795445451219772833, "receive_ns": 1795445451220398196}
+{"kind": "pair", "wall_ns": 1795445451234608727, "mono_ns": 19897788262258, "stamp_ns": 1795445451155876877, "depth_stamp_ns": 1795445451155876877}
+{"kind": "image", "wall_ns": 1795445451334167149, "mono_ns": 19897887820711, "topic": "/zed/zed_node/rgb/color/rect/image", "stamp_ns": 1795445451189370877, "publish_ns": 1795445451330996299, "receive_ns": 1795445451331783596}
+{"kind": "image", "wall_ns": 1795445451335633011, "mono_ns": 19897889286472, "topic": "/zed/zed_node/depth/depth_registered", "stamp_ns": 1795445451189370877, "publish_ns": 1795445451332925179, "receive_ns": 1795445451334048036}
+{"kind": "tick_snapshot", "wall_ns": 1795445451339013054, "mono_ns": 19897892666456, "stamp_ns": 1795445451155876877}
+{"kind": "pair", "wall_ns": 1795445451343105956, "mono_ns": 19897896759898, "stamp_ns": 1795445451189370877, "depth_stamp_ns": 1795445451189370877}
+{"kind": "post_inference_age", "wall_ns": 1795445451396672210, "mono_ns": 19897950325471, "stamp_ns": 1795445451155876864, "age_ms": 240.77606201171875, "line": 250}
+{"kind": "post_inference_age", "wall_ns": 1795445451396682269, "mono_ns": 19897950335139, "stamp_ns": 1795445451155876864, "age_ms": 240.7999038696289, "line": 251}
+{"kind": "image", "wall_ns": 1795445451470153260, "mono_ns": 19898023807293, "topic": "/zed/zed_node/rgb/color/rect/image", "stamp_ns": 1795445451322747877, "publish_ns": 1795445451467686821, "receive_ns": 1795445451468531437}
+{"kind": "image", "wall_ns": 1795445451472211223, "mono_ns": 19898025864834, "topic": "/zed/zed_node/depth/depth_registered", "stamp_ns": 1795445451322747877, "publish_ns": 1795445451469731358, "receive_ns": 1795445451470541970}
+{"kind": "pair", "wall_ns": 1795445451478996127, "mono_ns": 19898032649738, "stamp_ns": 1795445451322747877, "depth_stamp_ns": 1795445451322747877}
+{"kind": "tick_snapshot", "wall_ns": 1795445451539055236, "mono_ns": 19898092708517, "stamp_ns": 1795445451322747877}
+{"kind": "post_inference_age", "wall_ns": 1795445451591722553, "mono_ns": 19898145375694, "stamp_ns": 1795445451322747904, "age_ms": 268.96095275878906, "line": 250}
+{"kind": "post_inference_age", "wall_ns": 1795445451591732231, "mono_ns": 19898145385062, "stamp_ns": 1795445451322747904, "age_ms": 268.9783573150635, "line": 251}
+{"kind": "image", "wall_ns": 1795445451601618015, "mono_ns": 19898155271667, "topic": "/zed/zed_node/rgb/color/rect/image", "stamp_ns": 1795445451455869877, "publish_ns": 1795445451598533696, "receive_ns": 1795445451599302900}
+{"kind": "image", "wall_ns": 1795445451603551474, "mono_ns": 19898157205366, "topic": "/zed/zed_node/depth/depth_registered", "stamp_ns": 1795445451455869877, "publish_ns": 1795445451600303168, "receive_ns": 1795445451601244154}
+{"kind": "pair", "wall_ns": 1795445451611553302, "mono_ns": 19898165206914, "stamp_ns": 1795445451455869877, "depth_stamp_ns": 1795445451455869877}
+{"kind": "image", "wall_ns": 1795445451613088764, "mono_ns": 19898166742085, "topic": "/zed/zed_node/rgb/color/rect/image", "stamp_ns": 1795445451555996877, "publish_ns": 1795445451604225910, "receive_ns": 1795445451604751406}
+{"kind": "image", "wall_ns": 1795445451614053925, "mono_ns": 19898167706915, "topic": "/zed/zed_node/depth/depth_registered", "stamp_ns": 1795445451555996877, "publish_ns": 1795445451605789344, "receive_ns": 1795445451606358262}
+{"kind": "pair", "wall_ns": 1795445451620837797, "mono_ns": 19898174491349, "stamp_ns": 1795445451555996877, "depth_stamp_ns": 1795445451555996877}
+{"kind": "image", "wall_ns": 1795445451733450681, "mono_ns": 19898287104553, "topic": "/zed/zed_node/rgb/color/rect/image", "stamp_ns": 1795445451589249877, "publish_ns": 1795445451730894483, "receive_ns": 1795445451731617861}
+{"kind": "image", "wall_ns": 1795445451735148778, "mono_ns": 19898288802409, "topic": "/zed/zed_node/depth/depth_registered", "stamp_ns": 1795445451589249877, "publish_ns": 1795445451732780202, "receive_ns": 1795445451733644534}
+{"kind": "tick_snapshot", "wall_ns": 1795445451739092569, "mono_ns": 19898292745590, "stamp_ns": 1795445451555996877}
+{"kind": "pair", "wall_ns": 1795445451742822530, "mono_ns": 19898296476332, "stamp_ns": 1795445451589249877, "depth_stamp_ns": 1795445451589249877}
+{"kind": "post_inference_age", "wall_ns": 1795445451800092485, "mono_ns": 19898353745926, "stamp_ns": 1795445451555996928, "age_ms": 244.0636157989502, "line": 250}
+{"kind": "post_inference_age", "wall_ns": 1795445451800106111, "mono_ns": 19898353758951, "stamp_ns": 1795445451555996928, "age_ms": 244.10152435302734, "line": 251}
+{"kind": "image", "wall_ns": 1795445451854422532, "mono_ns": 19898408076485, "topic": "/zed/zed_node/rgb/color/rect/image", "stamp_ns": 1795445451722741877, "publish_ns": 1795445451852040071, "receive_ns": 1795445451852717051}
+{"kind": "image", "wall_ns": 1795445451856596763, "mono_ns": 19898410250996, "topic": "/zed/zed_node/depth/depth_registered", "stamp_ns": 1795445451722741877, "publish_ns": 1795445451853783623, "receive_ns": 1795445451854658976}
+{"kind": "pair", "wall_ns": 1795445451863973237, "mono_ns": 19898417626759, "stamp_ns": 1795445451722741877, "depth_stamp_ns": 1795445451722741877}
+{"kind": "image", "wall_ns": 1795445451865536682, "mono_ns": 19898419190313, "topic": "/zed/zed_node/rgb/color/rect/image", "stamp_ns": 1795445451822745877, "publish_ns": 1795445451857714781, "receive_ns": 1795445451858456013}
+{"kind": "image", "wall_ns": 1795445451866722988, "mono_ns": 19898420376029, "topic": "/zed/zed_node/depth/depth_registered", "stamp_ns": 1795445451822745877, "publish_ns": 1795445451859422005, "receive_ns": 1795445451860051076}
+{"kind": "pair", "wall_ns": 1795445451873141444, "mono_ns": 19898426794876, "stamp_ns": 1795445451822745877, "depth_stamp_ns": 1795445451822745877}
+{"kind": "tick_snapshot", "wall_ns": 1795445451939239268, "mono_ns": 19898492892599, "stamp_ns": 1795445451822745877}
+{"kind": "image", "wall_ns": 1795445451974086650, "mono_ns": 19898527740742, "topic": "/zed/zed_node/rgb/color/rect/image", "stamp_ns": 1795445451856138877, "publish_ns": 1795445451971211353, "receive_ns": 1795445451972036592}
+{"kind": "image", "wall_ns": 1795445451975906185, "mono_ns": 19898529559706, "topic": "/zed/zed_node/depth/depth_registered", "stamp_ns": 1795445451856138877, "publish_ns": 1795445451973115687, "receive_ns": 1795445451973920528}
+{"kind": "pair", "wall_ns": 1795445451994180232, "mono_ns": 19898547833793, "stamp_ns": 1795445451856138877, "depth_stamp_ns": 1795445451856138877}
+{"kind": "post_inference_age", "wall_ns": 1795445452001873791, "mono_ns": 19898555527022, "stamp_ns": 1795445451822745856, "age_ms": 179.10385131835938, "line": 250}
+{"kind": "post_inference_age", "wall_ns": 1795445452001884651, "mono_ns": 19898555537522, "stamp_ns": 1795445451822745856, "age_ms": 179.13222312927246, "line": 251}
+{"kind": "image", "wall_ns": 1795445452097762206, "mono_ns": 19898651416509, "topic": "/zed/zed_node/rgb/color/rect/image", "stamp_ns": 1795445451956121877, "publish_ns": 1795445452095016072, "receive_ns": 1795445452095697230}
+{"kind": "image", "wall_ns": 1795445452100410126, "mono_ns": 19898654063837, "topic": "/zed/zed_node/depth/depth_registered", "stamp_ns": 1795445451956121877, "publish_ns": 1795445452096708007, "receive_ns": 1795445452097450601}
+{"kind": "pair", "wall_ns": 1795445452108023084, "mono_ns": 19898661676786, "stamp_ns": 1795445451956121877, "depth_stamp_ns": 1795445451956121877}
+{"kind": "image", "wall_ns": 1795445452110098499, "mono_ns": 19898663751980, "topic": "/zed/zed_node/rgb/color/rect/image", "stamp_ns": 1795445452056121877, "publish_ns": 1795445452100852726, "receive_ns": 1795445452101686201}
+{"kind": "image", "wall_ns": 1795445452114289845, "mono_ns": 19898667943457, "topic": "/zed/zed_node/depth/depth_registered", "stamp_ns": 1795445452056121877, "publish_ns": 1795445452102673914, "receive_ns": 1795445452103251268}
+{"kind": "pair", "wall_ns": 1795445452122317462, "mono_ns": 19898675971294, "stamp_ns": 1795445452056121877, "depth_stamp_ns": 1795445452056121877}
+{"kind": "tick_snapshot", "wall_ns": 1795445452139361340, "mono_ns": 19898693014851, "stamp_ns": 1795445452056121877}
+{"kind": "post_inference_age", "wall_ns": 1795445452190059040, "mono_ns": 19898743712211, "stamp_ns": 1795445452056121856, "age_ms": 133.92138481140137, "line": 250}
+{"kind": "post_inference_age", "wall_ns": 1795445452190068959, "mono_ns": 19898743721819, "stamp_ns": 1795445452056121856, "age_ms": 133.9414119720459, "line": 251}
+{"kind": "image", "wall_ns": 1795445452244836838, "mono_ns": 19898798490660, "topic": "/zed/zed_node/rgb/color/rect/image", "stamp_ns": 1795445452089242877, "publish_ns": 1795445452242278967, "receive_ns": 1795445452243177935}
+{"kind": "image", "wall_ns": 1795445452247427711, "mono_ns": 19898801081523, "topic": "/zed/zed_node/depth/depth_registered", "stamp_ns": 1795445452089242877, "publish_ns": 1795445452244227074, "receive_ns": 1795445452245079644}
+{"kind": "pair", "wall_ns": 1795445452255367121, "mono_ns": 19898809020733, "stamp_ns": 1795445452089242877, "depth_stamp_ns": 1795445452089242877}
+{"kind": "image", "wall_ns": 1795445452256950633, "mono_ns": 19898810604115, "topic": "/zed/zed_node/rgb/color/rect/image", "stamp_ns": 1795445452189244877, "publish_ns": 1795445452248054467, "receive_ns": 1795445452248669892}
+{"kind": "image", "wall_ns": 1795445452257850031, "mono_ns": 19898811503673, "topic": "/zed/zed_node/depth/depth_registered", "stamp_ns": 1795445452189244877, "publish_ns": 1795445452249705035, "receive_ns": 1795445452250265727}
+{"kind": "pair", "wall_ns": 1795445452264444318, "mono_ns": 19898818098180, "stamp_ns": 1795445452189244877, "depth_stamp_ns": 1795445452189244877}
+{"kind": "tick_snapshot", "wall_ns": 1795445452339419833, "mono_ns": 19898893073114, "stamp_ns": 1795445452189244877}
+{"kind": "image", "wall_ns": 1795445452368129335, "mono_ns": 19898921783167, "topic": "/zed/zed_node/rgb/color/rect/image", "stamp_ns": 1795445452222735877, "publish_ns": 1795445452365923295, "receive_ns": 1795445452366665919}
+{"kind": "image", "wall_ns": 1795445452369830729, "mono_ns": 19898923484150, "topic": "/zed/zed_node/depth/depth_registered", "stamp_ns": 1795445452222735877, "publish_ns": 1795445452367768498, "receive_ns": 1795445452368481116}
+{"kind": "pair", "wall_ns": 1795445452380804935, "mono_ns": 19898934458537, "stamp_ns": 1795445452222735877, "depth_stamp_ns": 1795445452222735877}
+{"kind": "post_inference_age", "wall_ns": 1795445452403300435, "mono_ns": 19898956953666, "stamp_ns": 1795445452189244928, "age_ms": 214.0347957611084, "line": 250}
+{"kind": "post_inference_age", "wall_ns": 1795445452403309843, "mono_ns": 19898956962703, "stamp_ns": 1795445452189244928, "age_ms": 214.05935287475586, "line": 251}
+{"kind": "image", "wall_ns": 1795445452491039946, "mono_ns": 19899044693868, "topic": "/zed/zed_node/rgb/color/rect/image", "stamp_ns": 1795445452356124877, "publish_ns": 1795445452488680588, "receive_ns": 1795445452489517789}
+{"kind": "image", "wall_ns": 1795445452492850213, "mono_ns": 19899046503785, "topic": "/zed/zed_node/depth/depth_registered", "stamp_ns": 1795445452356124877, "publish_ns": 1795445452490643231, "receive_ns": 1795445452491431000}
+{"kind": "pair", "wall_ns": 1795445452501688972, "mono_ns": 19899055342594, "stamp_ns": 1795445452356124877, "depth_stamp_ns": 1795445452356124877}
+{"kind": "image", "wall_ns": 1795445452503533053, "mono_ns": 19899057186575, "topic": "/zed/zed_node/rgb/color/rect/image", "stamp_ns": 1795445452456119877, "publish_ns": 1795445452494267133, "receive_ns": 1795445452495020086}
+{"kind": "image", "wall_ns": 1795445452504374001, "mono_ns": 19899058027052, "topic": "/zed/zed_node/depth/depth_registered", "stamp_ns": 1795445452456119877, "publish_ns": 1795445452496122926, "receive_ns": 1795445452496700249}
+{"kind": "pair", "wall_ns": 1795445452511425696, "mono_ns": 19899065079288, "stamp_ns": 1795445452456119877, "depth_stamp_ns": 1795445452456119877}
+{"kind": "tick_snapshot", "wall_ns": 1795445452539506068, "mono_ns": 19899093159499, "stamp_ns": 1795445452456119877}
+{"kind": "post_inference_age", "wall_ns": 1795445452593473595, "mono_ns": 19899147127116, "stamp_ns": 1795445452456119808, "age_ms": 137.33983039855957, "line": 250}
+{"kind": "post_inference_age", "wall_ns": 1795445452593484475, "mono_ns": 19899147137326, "stamp_ns": 1795445452456119808, "age_ms": 137.3584270477295, "line": 251}
+{"kind": "image", "wall_ns": 1795445452623467398, "mono_ns": 19899177121160, "topic": "/zed/zed_node/rgb/color/rect/image", "stamp_ns": 1795445452489504877, "publish_ns": 1795445452621006559, "receive_ns": 1795445452621899365}
+{"kind": "image", "wall_ns": 1795445452625000435, "mono_ns": 19899178654137, "topic": "/zed/zed_node/depth/depth_registered", "stamp_ns": 1795445452489504877, "publish_ns": 1795445452623007946, "receive_ns": 1795445452623882367}
+{"kind": "pair", "wall_ns": 1795445452632319241, "mono_ns": 19899185972793, "stamp_ns": 1795445452489504877, "depth_stamp_ns": 1795445452489504877}
+{"kind": "tick_snapshot", "wall_ns": 1795445452740707506, "mono_ns": 19899294360647, "stamp_ns": 1795445452489504877}
+{"kind": "image", "wall_ns": 1795445452761008137, "mono_ns": 19899314663231, "topic": "/zed/zed_node/rgb/color/rect/image", "stamp_ns": 1795445452622614877, "publish_ns": 1795445452758970963, "receive_ns": 1795445452759811310}
+{"kind": "image", "wall_ns": 1795445452763296441, "mono_ns": 19899316950243, "topic": "/zed/zed_node/depth/depth_registered", "stamp_ns": 1795445452622614877, "publish_ns": 1795445452761033123, "receive_ns": 1795445452761822695}
+{"kind": "pair", "wall_ns": 1795445452772509833, "mono_ns": 19899326163365, "stamp_ns": 1795445452622614877, "depth_stamp_ns": 1795445452622614877}
+{"kind": "image", "wall_ns": 1795445452775953516, "mono_ns": 19899329607429, "topic": "/zed/zed_node/rgb/color/rect/image", "stamp_ns": 1795445452722653877, "publish_ns": 1795445452773761773, "receive_ns": 1795445452774539683}
+{"kind": "image", "wall_ns": 1795445452777808277, "mono_ns": 19899331461929, "topic": "/zed/zed_node/depth/depth_registered", "stamp_ns": 1795445452722653877, "publish_ns": 1795445452775718716, "receive_ns": 1795445452776527784}
+{"kind": "pair", "wall_ns": 1795445452796563327, "mono_ns": 19899350216969, "stamp_ns": 1795445452722653877, "depth_stamp_ns": 1795445452722653877}
+{"kind": "post_inference_age", "wall_ns": 1795445452806995216, "mono_ns": 19899360648357, "stamp_ns": 1795445452489504768, "age_ms": 317.4729347229004, "line": 250}
+{"kind": "post_inference_age", "wall_ns": 1795445452807007459, "mono_ns": 19899360660309, "stamp_ns": 1795445452489504768, "age_ms": 317.49510765075684, "line": 251}
+{"kind": "image", "wall_ns": 1795445452881682210, "mono_ns": 19899435336042, "topic": "/zed/zed_node/rgb/color/rect/image", "stamp_ns": 1795445452756115877, "publish_ns": 1795445452879064106, "receive_ns": 1795445452879972551}
+{"kind": "image", "wall_ns": 1795445452883941650, "mono_ns": 19899437595111, "topic": "/zed/zed_node/depth/depth_registered", "stamp_ns": 1795445452756115877, "publish_ns": 1795445452881052287, "receive_ns": 1795445452881922290}
+{"kind": "pair", "wall_ns": 1795445452892868655, "mono_ns": 19899446522386, "stamp_ns": 1795445452756115877, "depth_stamp_ns": 1795445452756115877}
+{"kind": "tick_snapshot", "wall_ns": 1795445452940819720, "mono_ns": 19899494473812, "stamp_ns": 1795445452756115877}
+{"kind": "post_inference_age", "wall_ns": 1795445452994981051, "mono_ns": 19899548634502, "stamp_ns": 1795445452756115968, "age_ms": 238.84940147399902, "line": 250}
+{"kind": "post_inference_age", "wall_ns": 1795445452994991581, "mono_ns": 19899548644441, "stamp_ns": 1795445452756115968, "age_ms": 238.86942863464355, "line": 251}
+{"kind": "image", "wall_ns": 1795445453017772175, "mono_ns": 19899571426278, "topic": "/zed/zed_node/rgb/color/rect/image", "stamp_ns": 1795445452856154877, "publish_ns": 1795445453014727711, "receive_ns": 1795445453015604036}
+{"kind": "image", "wall_ns": 1795445453134021574, "mono_ns": 19899687676248, "topic": "/zed/zed_node/rgb/color/rect/image", "stamp_ns": 1795445452989491877, "publish_ns": 1795445453130959868, "receive_ns": 1795445453132026290}
+{"kind": "image", "wall_ns": 1795445453136116166, "mono_ns": 19899689770018, "topic": "/zed/zed_node/depth/depth_registered", "stamp_ns": 1795445452989491877, "publish_ns": 1795445453133244776, "receive_ns": 1795445453134166837}
+{"kind": "tick_snapshot", "wall_ns": 1795445453140866781, "mono_ns": 19899694519912, "stamp_ns": 1795445452756115877}
+{"kind": "pair", "wall_ns": 1795445453144746523, "mono_ns": 19899698400335, "stamp_ns": 1795445452989491877, "depth_stamp_ns": 1795445452989491877}
+{"kind": "run_end", "wall_ns": 1795445453161038721, "mono_ns": 19899714692483}

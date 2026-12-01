@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "/home/zoe/spot_real_navigation/src/spot_real/runner.py", line 227, in main
+    capture_pos, _ = node.capture_pose(frame['stamp'])
+  File "/home/zoe/spot_real_navigation/src/spot_real/ros_io.py", line 208, in capture_pose
+    raise ValueError('No bracketing odometry for this image yet; check clocks and frequencies.'
+ValueError: No bracketing odometry for this image yet; check clocks and frequencies.a_stamp=1795517997.2919621, b_stamp=1795517997.3159623, image_stamp=1795517997.4141645
