@@ -82,11 +82,11 @@
 \contentsline {subsection}{\numberline {4.4.1}Scena e procedura}{75}{subsection.4.4.1}%
 \contentsline {subsection}{\numberline {4.4.2}Traiettorie e misure di navigazione}{75}{subsection.4.4.2}%
 \contentsline {section}{\numberline {4.5}Confronto tra le traiettorie osservate}{77}{section.4.5}%
-\contentsline {chapter}{\numberline {5}Conclusioni}{80}{chapter.5}%
+\contentsline {chapter}{\numberline {5}Conclusioni e sviluppi futuri}{80}{chapter.5}%
 \contentsline {section}{\numberline {5.1}Sintesi del lavoro e dei contributi}{80}{section.5.1}%
-\contentsline {section}{\numberline {5.2}Limiti del metodo e della validazione}{80}{section.5.2}%
-\contentsline {section}{\numberline {5.3}Sviluppi futuri}{80}{section.5.3}%
-\contentsline {chapter}{\numberline {A}Risultati delle singole missioni sulla mappa estesa}{81}{appendix.Alph1}%
-\contentsline {section}{\numberline {A.1}Missioni a 12~m}{81}{section.Alph1.1}%
-\contentsline {section}{\numberline {A.2}Missioni a 18~m}{85}{section.Alph1.2}%
-\contentsline {chapter}{Bibliografia}{95}{appendix*.10}%
+\contentsline {section}{\numberline {5.2}Limiti del metodo e della validazione}{81}{section.5.2}%
+\contentsline {section}{\numberline {5.3}Sviluppi futuri}{82}{section.5.3}%
+\contentsline {chapter}{\numberline {A}Risultati delle singole missioni sulla mappa estesa}{83}{appendix.Alph1}%
+\contentsline {section}{\numberline {A.1}Missioni a 12~m}{83}{section.Alph1.1}%
+\contentsline {section}{\numberline {A.2}Missioni a 18~m}{87}{section.Alph1.2}%
+\contentsline {chapter}{Bibliografia}{97}{appendix*.10}%
