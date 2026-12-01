@@ -34,10 +34,6 @@ La valutazione considera due domande. La prima è se Spot raggiunga il goal entr
 
 Le due mappe speculari permettono di osservare una singola scelta. Spot parte da un angolo della mappa e deve raggiungere quello opposto. Il segmento diretto passa sul ghiaccio, mentre i due percorsi laterali attraversano rispettivamente asfalto e rocce. Scambiando i lati si può verificare se la preferenza segue la superficie anche quando cambia il verso della deviazione. La policy finale addestrata con PPO per 100\,000 transizioni viene valutata in cinque missioni per disposizione. Per ciascuna si esegue poi una prova guidata lungo il ramo roccioso, descritta nella sezione~\ref{sec:confronto-binario-asfalto-rocce}.
 
-\subsection{Missione punto--punto su sette terreni}\label{sec:protocollo-punto-punto}
-
-Nella seconda scena lo start nominale è al centro di una rampa, in $(24,3)$~m, e il goal sulle rocce, in $(0,15)$~m. La separazione è di 26,83~m e il segmento diretto passa in prossimità di ghiaccio e scale. Ripetere la missione con piccole variazioni della partenza permette di osservare quanto sia ripetibile il percorso che la policy PPO ha appreso per questa specifica destinazione.
-
 \subsection{Navigazione sulla mappa estesa}\label{sec:protocollo-big-map}
 
 La scena estesa comprende 49 celle di $6\times3$~m, disposte in sette righe e sette colonne. I sette terreni occupano sette celle ciascuno. Per la valutazione della policy SAC salvata a 650\,065 transizioni è stata cambiata la disposizione dei terreni rispetto all'addestramento, mantenendo le dimensioni e le proporzioni delle superfici (figura~\ref{fig:big-map-training-test}). La stessa mappa di test è stata poi utilizzata per tutte le prove. Una deviazione efficace richiede perciò di interpretare i terreni osservati in una disposizione nuova.
@@ -147,17 +143,6 @@ Sull'asfalto Spot completa tutte le dieci missioni; sulle rocce ne completa otto
 Questi risultati mostrano che, nei casi esaminati, il ramo asfaltato è più conveniente: richiede meno lavoro meccanico, permette di raggiungere il goal in meno tempo e presenta meno cadute. Per il gruppo A, le misure sull'asfalto sono state aggiornate con una nuova esecuzione, mentre il test sulle rocce usa le traiettorie e i comandi della registrazione precedente. Il confronto descrive quindi le due condizioni osservate, senza garantire che traiettoria e velocità effettiva siano perfettamente identiche o attribuire tutta la differenza di consumo al solo terreno.
 
 
-\subsection{Missione punto--punto}
-
-Nelle 20 esecuzioni registrate della missione punto--punto, 16 terminano entro la zona di arrivo e quattro si interrompono per perdita di stabilità. Fra i successi, Spot percorre in media 30,78~m a fronte dei 26,83~m di separazione iniziale e compie un lavoro meccanico medio di 6,30~kJ. La figura~\ref{fig:punto-punto} permette di seguire la deviazione rispetto al collegamento diretto. Le ripetizioni riguardano una sola destinazione, perciò la prova successiva varia sia gli estremi sia la disposizione delle superfici.
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=\linewidth]{figure/medium_eval_20261007_114130_routes_outcomes.pdf}
-\caption{Missione dalla rampa alle rocce. Le linee verdi indicano le esecuzioni concluse al goal e le rosse quelle interrotte.}
-\label{fig:punto-punto}
-\end{figure}
-
-
 \subsection{Missioni sulla mappa estesa}\label{sec:risultati-caso-1-3}
 
 \subsubsection{Esperimenti eseguiti su brevi distanze (12 m)}
@@ -201,9 +186,9 @@ Sulle 19 missioni riuscite con entrambi i metodi, la policy presenta un risparmi
 
 Il confronto comprende sia la scelta della traiettoria sia il diverso andamento della velocità: le medie dei comandi rendono le condizioni più simili, ma non riproducono le variazioni istante per istante della policy. I risultati descrivono le missioni selezionate e non una stima del comportamento su tutte le possibili missioni casuali.
 
-\subsubsubsection{Traiettorie di alcune missioni}
+\subsubsubsection{Analisi delle traiettorie}
 
-Per esaminare più da vicino il comportamento del robot ho scelto alcune missioni fra quelle riportate nelle tabelle. Gli esempi sono stati selezionati dopo aver osservato le esecuzioni, per mostrare scelte di percorso differenti e anche alcuni fallimenti. La figura~\ref{fig:big-map-12m-show-routes} contiene otto episodi, due per ciascuna categoria.
+La figura~\ref{fig:big-map-12m-show-routes} mostra otto missioni a 12~m, due per categoria, scelte per illustrare diversi comportamenti di navigazione. Gli identificativi degli episodi sono quelli delle tabelle~\ref{tab:big-map-12m-cat1}--\ref{tab:big-map-12m-cat4} per la policy e~\ref{tab:big-map-12m-baseline-cat1}--\ref{tab:big-map-12m-baseline-cat4} per il riferimento rettilineo. Le celle sono indicate come (riga, colonna).
 
 \begin{figure}[H]
 \centering
@@ -212,40 +197,16 @@ Per esaminare più da vicino il comportamento del robot ho scelto alcune mission
 \label{fig:big-map-12m-show-routes}
 \end{figure}
 
-Le celle citate di seguito sono indicate come (riga, colonna), secondo gli indici riportati sulla mappa. La descrizione riguarda la traiettoria osservata; il suo costo energetico può essere confrontato con quello del riferimento rettilineo quando entrambi i metodi completano la missione.
+\textbf{Terreno regolare (E1 ed E2).} In E1 Spot parte dall'asfalto, attraversa la rampa e raggiunge il goal sulle rocce. Pur potendo procedere in linea retta, curva verso il margine inferiore delle tre celle. Percorre così 12,79~m contro i 12,08~m del riferimento, ma il lavoro ai giunti scende da 2534,2 a 2409,0~J. In questa missione, quindi, ai 71~cm di percorso in più corrisponde un risparmio di 125,2~J (4,9\%). In E2 Spot procede quasi in diagonale dagli ostacoli alla rampa passando per la ghiaia. Qui il percorso con la policy è anche leggermente più corto (12,01 contro 12,25~m) e richiede 2400,8~J contro 2465,5~J, con un risparmio di 64,7~J (2,6\%).
 
-\textbf{Categoria 1: terreno regolare.}
+\textbf{Ghiaccio (E11 ed E13).} In E11 il ghiaccio separa la rampa di partenza dalle rocce di arrivo. Spot scende di una riga rispetto al segmento diretto, passa su ghiaia e rampa e risale verso il goal. Completa la missione in 12,75~m con un lavoro di 2526,4~J. In E13 Spot aggira il ghiaccio passando sull'asfalto della riga inferiore. La curva finale lo porta sul margine della cella con le scale prima dell'arrivo sulla rampa. La missione richiede 12,43~m e 2524,4~J. In entrambi gli episodi il robot cade nella prova rettilinea. Il vantaggio osservabile è quindi il raggiungimento del goal. Per calcolare un risparmio energetico servirebbe anche il costo di un percorso rettilineo completato.
 
-\textbf{Episodio 1.} Il robot parte sull'asfalto nella cella $(3,1)$ e deve raggiungere un goal sulle rocce nella cella $(3,3)$, attraversando la rampa intermedia. Non ci sono ghiaccio o scale sul segmento diretto. La traiettoria presenta però una curva verso il lato inferiore delle celle, prima di risalire verso il goal. Spot completa la missione percorrendo 12,79~m. Il caso mostra che la policy può scegliere una traiettoria curva anche quando non deve aggirare una zona scivolosa o delle scale; nel confronto con il riferimento rettilineo riuscito, il lavoro meccanico è circa 2409~J contro 2534~J, con una riduzione di circa il 4,9\%.
+\textbf{Scale (E22 ed E23).} In E22 Spot aggira le scale passando sulla ghiaia ed entra nella cella del goal, coperta da ostacoli. Cade però a 0,82~m dall'arrivo, fuori dalla soglia di 0,55~m. Anche il riferimento rettilineo termina per caduta. In E23, invece, Spot passa sulle rocce e sugli ostacoli a destra della cella con le scale, poi sale sulla rampa del goal. In questo caso la deviazione consente di completare la missione in 12,56~m e 12,8~s, con un lavoro di 2587,0~J, mentre il robot cade seguendo il riferimento rettilineo.
 
-\textbf{Episodio 2.} La partenza è nella zona con ostacoli della cella $(3,5)$ e il goal sulla rampa in $(1,6)$. Spot si muove in diagonale, passa attraverso la ghiaia e raggiunge il goal senza una grande deviazione. Il percorso misura 12,01~m. Rispetto all'episodio 1, la traiettoria rimane più vicina alla direzione complessiva del goal, pur attraversando superfici con caratteristiche diverse.
+\textbf{Scelta fra superfici diverse (E31 ed E32).} In E31 Spot lascia le rocce, passa sul margine delle scale e prosegue sulla ghiaia e sugli ostacoli fino all'asfalto del goal. Entrambi i metodi riescono. Il lavoro con la policy è di 2608,2~J contro i 2593,1~J del rettilineo. Lo scarto è di appena 15,1~J in più con la policy, circa lo 0,6\%: i costi osservati sono molto vicini. In E32 il segmento diretto attraversa la zona con ostacoli. Spot si sposta verso la ghiaia, sostituendo così parte del passaggio sugli ostacoli. Percorre 12,05~m contro 11,71~m, ma richiede 2176,6~J contro 2274,3~J. In questa prova la deviazione si accompagna a un risparmio di 97,7~J (4,3\%).
 
-\textbf{Categoria 2: ghiaccio.}
-
-\textbf{Episodio 11.} Il segmento diretto dalla rampa in $(5,0)$ alle rocce in $(5,2)$ attraversa il ghiaccio in $(5,1)$. Spot devia verso il basso, percorre la fascia di ghiaia e rampa sottostante alla cella scivolosa, quindi risale verso il goal. La missione termina con successo. La traiettoria mostra un aggiramento della zona che interrompe il collegamento diretto fra partenza e arrivo.
-
-\textbf{Episodio 13.} Il robot parte dalla cella con ostacoli $(0,4)$ e deve raggiungere la rampa in $(1,6)$. Il collegamento diretto attraversa il ghiaccio in $(1,5)$. La traiettoria resta inizialmente nella fascia inferiore della mappa, sfrutta l'asfalto in $(0,5)$ e poi risale verso il goal. La missione riesce, ma il passaggio vicino all'angolo della cella con scale $(0,6)$ è molto stretto. Il successo non deve quindi essere interpretato come prova che la traiettoria mantenga sempre un ampio margine dai terreni critici.
-
-\textbf{Categoria 3: scale.}
-
-\textbf{Episodio 22.} La partenza è sull'asfalto in $(0,1)$ e il goal nella zona con ostacoli in $(2,0)$. Spot evita la cella con scale in $(1,0)$, passando prima sulla ghiaia alla sua destra. Riesce poi a entrare nella cella del goal, ma perde stabilità sugli ostacoli e cade prima che sia soddisfatto il criterio di arrivo. La distanza residua è di circa 0,82~m, superiore alla soglia di 0,55~m. Il fallimento avviene quindi dopo l'aggiramento delle scale e mette in evidenza la difficoltà del tratto finale della missione.
-
-\textbf{Episodio 23.} Fra la partenza in $(0,4)$ e il goal sulla rampa in $(4,5)$ si trovano le scale in $(3,4)$. Spot si sposta progressivamente verso destra, attraversa le rocce della colonna 4 e si porta nella zona con ostacoli della colonna 5, quindi risale fino alla rampa. La missione termina con successo. La traiettoria evita l'interno della cella con scale, ma richiede comunque di muoversi su superfici irregolari: l'alternativa al percorso diretto non coincide necessariamente con una strada interamente asfaltata.
-
-\textbf{Categoria 4: scelta fra percorsi su superfici diverse.}
-
-\textbf{Episodio 31.} Il robot parte dalle rocce in $(0,2)$ e deve arrivare sull'asfalto in $(3,1)$. Durante la salita si sposta verso sinistra, passa sulla ghiaia e attraversa la zona con ostacoli prima di raggiungere l'asfalto. La curva interessa anche il margine della cella con scale $(1,2)$, senza impedire il successo. Il caso mostra una sequenza di passaggi fra superfici diverse, ma non permette da solo di concludere che la strada scelta abbia il costo minimo.
-
-\textbf{Episodio 32.} Start e goal si trovano rispettivamente sugli ostacoli in $(2,0)$ e sulla ghiaia in $(2,2)$. Il segmento diretto attraversa la cella con ostacoli $(2,1)$. Spot curva verso il basso e percorre per un tratto la ghiaia della cella $(1,1)$, poi risale verso il goal. La deviazione non elimina ogni passaggio sugli ostacoli, ma sostituisce parte del tratto diretto con un percorso sulla ghiaia. L'episodio si conclude con successo; il lavoro meccanico è circa 2177~J contro i 2274~J del riferimento rettilineo riuscito, con un risparmio di circa il 4,3\%.
-
-\subsubsubsection{Descrizione dei fallimenti}
-
-Nelle 40 missioni presentate si verificano quattro cadute: episodi 3 e 9 della categoria 1, episodio 12 della categoria 2 ed episodio 22 della categoria 3. Non ci sono timeout o uscite dalla mappa in questa selezione. In tutti e quattro i casi, il registro della simulazione segnala una perdita di stabilità associata all'inclinazione del robot.
-
-Gli episodi 3 e 9 mostrano che l'assenza di ghiaccio e scale sul segmento diretto non garantisce il successo: il percorso realmente seguito può avvicinarsi a zone critiche che non erano necessarie per collegare start e goal. Nell'episodio 3 il robot entra nella cella scivolosa $(3,6)$ prima della caduta; nell'episodio 9 passa sul ghiaccio in $(1,5)$ poco prima dell'interruzione vicino alla rampa adiacente. Questi casi evidenziano l'importanza di considerare il margine dai terreni vicini, oltre ai materiali che si trovano sulla direzione del goal.
-
-Nell'episodio 22, mostrato nella figura, le scale vengono aggirate, ma il robot cade sul terreno con ostacoli vicino al goal. Occorre quindi distinguere una scelta di percorso che porta vicino a una superficie critica da una difficoltà di stabilità durante l'attraversamento di un altro terreno. Traiettoria e dati registrati permettono di descrivere dove e quando si verifica la caduta; per attribuirne con certezza la causa al terreno o ai comandi della policy servirebbe un esame più dettagliato dell'esecuzione.
-
+\paragraph*{Fallimenti osservati.}
+Nelle 40 missioni a 12~m la policy registra quattro cadute (E3, E9, E12 ed E22). In E3 ed E9 il segmento diretto era classificato come regolare. In E3 la traiettoria scelta porta Spot sul ghiaccio della cella $(3,6)$, dove termina la prova. In E9 il robot passa sul ghiaccio in $(1,5)$ poco prima della caduta sulla rampa adiacente. E22 mostra una difficoltà diversa. La deviazione riesce e le scale vengono superate, ma il goal si trova nella zona con ostacoli e l'ultimo tratto richiede di entrarvi. Il registro segnala una perdita di stabilità in quella cella. La posizione della base consente di localizzare la caduta, ma non di attribuirla a un particolare appoggio del piede.
 
 \subsubsection{Esperimenti eseguiti su lunghe distanze (18 m)}
 \label{sec:risultati-big-map-18m}
@@ -284,9 +245,9 @@ Sulle 11 missioni riuscite con entrambi i metodi, la policy presenta un risparmi
 
 Il confronto comprende sia la scelta della traiettoria sia il diverso andamento della velocità: le medie dei comandi rendono le condizioni più simili, ma non riproducono le variazioni istante per istante della policy. I risultati descrivono le missioni selezionate e non una stima del comportamento su tutte le possibili missioni casuali.
 
-\subsubsubsection{Traiettorie di alcune missioni}
+\subsubsubsection{Analisi delle traiettorie}
 
-La figura~\ref{fig:big-map-18m-show-routes} mostra otto episodi scelti fra quelli riportati nelle tabelle, due per categoria. La selezione è stata fatta dopo aver osservato le esecuzioni, per discutere alcuni comportamenti della policy e un caso di caduta. Le descrizioni fanno riferimento alle celle indicate come (riga, colonna), con gli stessi indici della mappa.
+La figura~\ref{fig:big-map-18m-show-routes} mostra otto missioni a 18~m, due per categoria, scelte per illustrare diversi comportamenti di navigazione. Gli identificativi degli episodi sono quelli delle tabelle~\ref{tab:big-map-18m-cat1}--\ref{tab:big-map-18m-cat4} per la policy e~\ref{tab:big-map-18m-baseline-cat1}--\ref{tab:big-map-18m-baseline-cat4} per il riferimento rettilineo. Le celle sono indicate come (riga, colonna).
 
 \begin{figure}[H]
 \centering
@@ -295,40 +256,16 @@ La figura~\ref{fig:big-map-18m-show-routes} mostra otto episodi scelti fra quell
 \label{fig:big-map-18m-show-routes}
 \end{figure}
 
-\textbf{Categoria 1: terreno regolare.}
+\textbf{Terreno regolare (E2 ed E6).} In E2 il segmento diretto è libero da ghiaccio e scale. Partendo dagli ostacoli, Spot curva però vicino alle scale della cella $(4,4)$, ne percorre un breve tratto laterale e prosegue fino al goal sulla rampa. Con la policy completa 18,87~m impiegando 3584,4~J, mentre nella prova rettilinea cade. In E6 entrambi i metodi raggiungono il goal sulle rocce. Spot lascia la ghiaia e segue un percorso più a sud sulla mappa, passando sulla rampa e sull'asfalto. Con la policy percorre 19,62~m contro i 19,40~m del rettilineo e impiega un secondo in più. Il lavoro scende però da 4031,5 a 3896,6~J, con un risparmio di 134,9~J (3,3\%).
 
-\textbf{Episodio 2.} La partenza è sugli ostacoli nella cella $(5,4)$ e il goal sulla rampa in $(1,6)$. Il segmento diretto non attraversa ghiaccio o scale, ma la traiettoria seguita dal robot curva verso il basso e passa vicino al bordo destro delle scale in $(4,4)$, con alcune posizioni registrate all'interno della loro fascia laterale. Spot prosegue poi fra rampa e ostacoli e raggiunge il goal, percorrendo 18,87~m. Il caso evidenzia che la classificazione come terreno regolare riguarda il segmento fra gli estremi, mentre la strada realmente scelta può avvicinarsi ad altre superfici.
+\textbf{Ghiaccio (E12 ed E19).} In E12 Spot parte dalle rocce e, prima di scendere verso il goal, si sposta a sinistra della cella di ghiaccio $(3,6)$. Attraversa la rampa, gli ostacoli e un secondo tratto roccioso. Arriva al goal dopo 19,07~m, con un lavoro di 3959,3~J, mentre il riferimento rettilineo termina per caduta. Anche in E19 Spot cambia direzione per evitare il ghiaccio. Aggira la cella $(5,3)$ dall'alto passando sulla rampa e sulle rocce, ma durante la discesa torna sul margine del ghiaccio e cade a 5,26~m dal goal. In questo episodio entrambi i metodi falliscono.
 
-\textbf{Episodio 6.} Spot parte dalla ghiaia nella cella $(4,0)$ e deve raggiungere le rocce in $(3,3)$. La traiettoria si sposta verso il basso, attraversa la rampa in $(4,1)$ e passa sull'asfalto in $(3,1)$, prima di proseguire sulla rampa in $(3,2)$ e raggiungere il goal sulle rocce. La missione termina con successo, con un percorso di 19,62~m. Rispetto al segmento diretto, che attraversa anche la ghiaia in $(4,2)$, il robot segue un percorso più basso sulla mappa; il lavoro meccanico è circa 3897~J contro i 4032~J del riferimento rettilineo riuscito, con un risparmio energetico di circa il 3,3\%.
+\textbf{Scale (E23 ed E28).} In E23 il segmento diretto sfiora un angolo delle scale. Spot si sposta verso la colonna adiacente e prosegue fra ostacoli e rampa, passando sul margine del ghiaccio nell'avvicinamento finale. Entrambi i metodi arrivano al goal. Con la policy il percorso aumenta da 17,67 a 18,48~m e il tempo da 14,0 a 14,4~s. Il lavoro diminuisce da 3651,8 a 3526,7~J, con un risparmio di 125,1~J (3,4\%). In E28 il segmento diretto attraversa la cella con le scale fra due zone rocciose. Spot passa lungo il margine inferiore dei gradini, prosegue sugli ostacoli e risale verso le rocce del goal costeggiando il ghiaccio. La traiettoria interessa in parte i bordi di entrambe le superfici critiche. La policy completa 19,03~m con 3635,2~J, mentre il riferimento rettilineo termina per caduta.
 
-\textbf{Categoria 2: ghiaccio.}
+\textbf{Scelta fra superfici diverse (E32 ed E40).} In E32 Spot rimane inizialmente nella parte alta della mappa. Dalla rampa passa sulle rocce, supera la cella di ghiaccio che si trova in direzione del goal e soltanto allora scende verso l'asfalto, attraverso ghiaia e rampa. Percorre 19,68~m e impiega 4224,2~J. In E40 il segmento diretto incontra sia le scale sia il ghiaccio. Spot si porta prima sulle rocce lungo la riga inferiore, poi risale passando sulla ghiaia. Sfiora i margini delle scale e del ghiaccio e raggiunge il goal sulle rocce dopo 18,50~m, con un lavoro di 3621,3~J. In entrambe le missioni il robot cade quando segue il rettilineo. I due valori di energia quantificano il costo degli arrivi con la policy. Manca in entrambi i casi un arrivo in rettilineo con cui confrontarlo.
 
-\textbf{Episodio 12.} Il robot parte dalle rocce nella cella $(4,6)$ e deve raggiungere gli ostacoli in $(0,4)$. Il segmento diretto attraversa il ghiaccio in $(3,6)$. Spot si sposta inizialmente verso sinistra, passa nella colonna 5 e poi scende verso la colonna 4, aggirando la cella scivolosa. Il percorso attraversa rampa, ostacoli e rocce e termina con successo. L'esempio mostra che una deviazione per evitare il ghiaccio può richiedere diversi passaggi fra superfici irregolari, senza seguire un unico tipo di terreno.
-
-\textbf{Episodio 19.} La partenza è nella zona con ostacoli $(5,5)$ e il goal sulla ghiaia in $(4,2)$, con ghiaccio lungo il collegamento diretto. Spot tenta un aggiramento dal lato superiore della mappa: passa vicino all'angolo delle scale in $(6,5)$, percorre la rampa e le rocce della riga 6 e poi scende verso il goal. In questa fase entra però sul bordo del ghiaccio in $(5,3)$ e perde stabilità. L'episodio termina per caduta, a circa 5,26~m dal goal. La deviazione iniziale è quindi presente, ma non viene mantenuto un margine sufficiente durante il successivo cambio di direzione.
-
-\textbf{Categoria 3: scale.}
-
-\textbf{Episodio 23.} Il robot parte dalla rampa in $(6,4)$ e deve raggiungere la rampa in $(1,6)$. In questa missione il segmento diretto sfiora soltanto un angolo delle scale in $(4,4)$: non richiede quindi l'aggiramento di un'intera cella. La traiettoria si porta verso la colonna 5 e prosegue fra ostacoli e rampa, prima di raggiungere il goal. La missione riesce percorrendo 18,48~m, ma anche il passaggio finale è stretto e interessa il bordo del ghiaccio in $(1,5)$. Il caso va quindi letto come un esempio di movimento vicino ai margini dei terreni, non come prova di una completa separazione dalle superfici critiche.
-
-\textbf{Episodio 28.} La partenza è sulle rocce in $(3,3)$ e il goal sulle rocce in $(4,6)$. Fra i due punti si trova la cella con scale $(3,4)$, che interrompe il percorso diretto. Spot curva verso il basso e passa lungo la fascia inferiore della cella, quindi attraversa gli ostacoli e risale verso il goal. La missione si conclude con successo, con un percorso di 19,03~m. Le posizioni registrate restano però molto vicine al bordo delle scale e in parte ricadono nella fascia inferiore della loro cella; anche il tratto finale costeggia il ghiaccio in $(3,6)$. L'esempio mostra una deviazione rispetto al centro della zona con scale, ma non un aggiramento con un ampio margine di sicurezza.
-
-\textbf{Categoria 4: più superfici e scelte successive.}
-
-\textbf{Episodio 32.} Spot parte dalla rampa in $(6,4)$ e deve arrivare sull'asfalto in $(3,1)$. Il segmento diretto attraversa il ghiaccio in $(5,3)$. Il robot si muove inizialmente verso sinistra nella fascia superiore della mappa, percorre le rocce e scende soltanto dopo aver superato la zona scivolosa. Prosegue poi sulla ghiaia e sulla rampa, fino a raggiungere l'asfalto del goal. Il percorso misura 19,68~m. La traiettoria comprende più cambi di direzione e di superficie, con una prima scelta del lato da cui aggirare il ghiaccio e un successivo avvicinamento al goal.
-
-\textbf{Episodio 40.} La partenza è sull'asfalto in $(0,1)$ e il goal sulle rocce in $(2,4)$. Il segmento diretto attraversa sia le scale in $(1,2)$ sia il ghiaccio in $(2,3)$. Spot resta inizialmente nella fascia inferiore della mappa, passa sulle rocce in $(0,2)$ e poi risale attraverso la ghiaia in $(1,3)$, fino al goal. Il percorso si conclude con successo e misura 18,50~m. La traiettoria evita le parti centrali dei terreni critici, ma passa vicino ai loro angoli, con brevi posizioni registrate sul bordo delle scale e del ghiaccio. La scelta riguarda quindi una sequenza di passaggi fra superfici diverse; il riferimento rettilineo termina per caduta, quindi in questo caso il confronto riguarda il raggiungimento del goal e non un risparmio energetico fra due missioni complete.
-
-\subsubsubsection{Descrizione dei fallimenti}
-
-Le missioni selezionate a 18~m comprendono tre fallimenti: l'episodio 9 della categoria 1 termina per \textit{out of bounds}, mentre gli episodi 14 e 19 della categoria 2 terminano per caduta. Non ci sono timeout, né fallimenti nelle categorie 3 e 4 di questa selezione.
-
-Nell'episodio 9, start e goal sono vicini al lato inferiore della mappa. Il robot curva verso il bordo, invece di mantenere la direzione verso il goal, e supera il limite ammesso per il movimento. L'interruzione avviene quando la posizione del robot raggiunge il margine di sicurezza vicino al confine della scena, senza una caduta registrata. Questo caso mostra un limite nella gestione dello spazio disponibile: la scelta del percorso deve tenere conto anche dei bordi della mappa, non soltanto dei terreni.
-
-Nell'episodio 14, il robot tenta di aggirare dal basso il ghiaccio in $(1,5)$, passando sulla fascia di asfalto e ostacoli della riga 0. Risale però verso il goal prima di aver superato completamente la cella scivolosa, vi entra e cade a circa 1,07~m dall'arrivo. Nell'episodio 19, già illustrato nella figura, il ghiaccio viene invece aggirato inizialmente dall'alto, ma la successiva discesa porta il robot troppo vicino al suo bordo. Entrambe le cadute sono associate, nei registri della simulazione, a una perdita di stabilità rilevata attraverso l'inclinazione del robot.
-
-I due casi mostrano che evitare inizialmente la direzione del ghiaccio non basta se la deviazione si chiude troppo presto o si avvicina nuovamente alla superficie critica. Questo limite va distinto dall'uscita dall'area osservata nell'episodio 9. Le traiettorie permettono di individuare dove avviene l'interruzione; per stabilire con certezza il contributo del terreno, dei comandi e della dinamica del robot serve un'analisi più dettagliata dei dati e dell'esecuzione.
-
+\paragraph*{Fallimenti osservati.}
+Nelle 40 missioni a 18~m la policy registra due cadute (E14 ed E19) e un'uscita dalla mappa (E9). In E14 Spot aggira il ghiaccio dal basso, ma svolta verso il goal prima di aver superato la cella scivolosa. Vi entra e cade a 1,07~m dall'arrivo. In E19, illustrato in figura, l'aggiramento avviene dal lato opposto. In entrambi i casi il passaggio critico è il rientro verso il goal, quando la traiettoria si riavvicina al ghiaccio. E9 si interrompe invece sul bordo inferiore della mappa. Start e goal si trovano entrambi vicino al confine e la curva del robot lo porta oltre il limite ammesso, pur rimanendo sull'asfalto.
 
 \subsection{Confronto appaiato fra policy e riferimento rettilineo}\label{sec:confronto-appaiato}
 

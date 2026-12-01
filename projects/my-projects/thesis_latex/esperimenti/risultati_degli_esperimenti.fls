@@ -696,11 +696,6 @@ INPUT ./tabelle/binary_rocks_confronto.tex
 INPUT tabelle/binary_rocks_confronto.tex
 INPUT ./tabelle/binary_rocks_confronto.tex
 INPUT tabelle/binary_rocks_confronto.tex
-INPUT ./figure/medium_eval_20261007_114130_routes_outcomes.pdf
-INPUT ./figure/medium_eval_20261007_114130_routes_outcomes.pdf
-INPUT figure/medium_eval_20261007_114130_routes_outcomes.pdf
-INPUT ./figure/medium_eval_20261007_114130_routes_outcomes.pdf
-INPUT ./figure/medium_eval_20261007_114130_routes_outcomes.pdf
 INPUT ./tabelle/big_map_12m_statistiche.tex
 INPUT tabelle/big_map_12m_statistiche.tex
 INPUT ./tabelle/big_map_12m_statistiche.tex
@@ -783,8 +778,8 @@ INPUT risultati_degli_esperimenti.aux
 INPUT ./risultati_degli_esperimenti.out
 INPUT ./risultati_degli_esperimenti.out
 INPUT /usr/share/texmf/fonts/enc/dvips/lm/lm-mathsy.enc
-INPUT /usr/share/texmf/fonts/enc/dvips/lm/lm-ec.enc
 INPUT /usr/share/texmf/fonts/enc/dvips/lm/lm-rm.enc
+INPUT /usr/share/texmf/fonts/enc/dvips/lm/lm-ec.enc
 INPUT /usr/share/texmf/fonts/enc/dvips/lm/lm-ts1.enc
 INPUT /usr/share/texmf/fonts/enc/dvips/lm/lm-mathit.enc
 INPUT /usr/share/texmf/fonts/type1/public/lm/lmbx10.pfb

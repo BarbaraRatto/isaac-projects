@@ -8,7 +8,7 @@
 % train_general_big_map_test13_SAC_Re. Risultati su Spot: profilo grigio/verde.
 % Nel manoscritto descrivere il metodo, senza nomi o cronologia delle versioni.
 
-Il capitolo descrive il sistema sviluppato per apprendere la navigazione di Spot considerando il costo del movimento. Dopo aver definito il problema, presenta la piattaforma, il calcolo energetico e la costruzione delle osservazioni. Descrive quindi il compito di apprendimento, le reti e la procedura di addestramento, fino all'esecuzione della policy. Salvo dove diversamente indicato, osservazioni, memoria e azioni si riferiscono ai modelli usati nello scenario speculare, nella navigazione su mappa estesa e nelle scene di laboratorio. La prova preliminare con destinazione fissa impiega una configurazione percettiva e di controllo più semplice, descritta nella sezione~\ref{sec:metodo-scenari}.
+Il capitolo descrive il sistema sviluppato per apprendere la navigazione di Spot considerando il costo del movimento. Dopo aver definito il problema, presenta la piattaforma, il calcolo energetico e la costruzione delle osservazioni. Descrive quindi il compito di apprendimento, le reti e la procedura di addestramento, fino all'esecuzione della policy. Gli scenari di addestramento sono descritti nella sezione~\ref{sec:metodo-scenari}.
 
 \section{Formulazione del problema}
 \label{sec:metodo-problema}
@@ -697,8 +697,6 @@ L'addestramento alterna l'esecuzione di missioni simulate e l'aggiornamento dell
 
 Nello \textbf{scenario speculare} Spot viene addestrato con PPO su due mappe $3\times3$ con celle quadrate di lato 2~m. I due rami laterali scambiano asfalto e rocce, mentre il ghiaccio rimane al centro. All'inizio di ogni episodio il robot è rivolto a $45^\circ$ verso il goal fisso $(4,4)$~m. Alla posizione di partenza nominale $(0,0)$~m si aggiungono fino a 5~cm per coordinata. La rete impara da entrambe le disposizioni, così che andare sempre dallo stesso lato porterebbe alternativamente su asfalto e su rocce. Nelle prove finali si perturbano anche le coordinate del goal.
 
-La \textbf{prova preliminare punto--punto} usa PPO su una mappa di 49 celle con tutti e sette i terreni. Lo start nominale sulla rampa è $(24,3)$~m e il goal sulle rocce è $(0,15)$~m. Il goal resta fisso durante tutto l'addestramento, con la sola partenza perturbata di $\pm5$~cm per coordinata. La rete riceve le feature della vista corrente, ridotte a 32 componenti per cella visiva, e undici valori relativi allo stato e al compito. In questa configurazione può comandare anche la velocità laterale. Le decisioni avvengono ogni 0,2~s e l'episodio dura al massimo 120~s. PPO aggiorna una policy condivisa su 32 ambienti, con raccolte di 64 passi per ambiente e cinque epoche per raccolta. L'esperimento verifica l'apprendimento di una singola missione su più superfici.
-
 Nello \textbf{scenario esteso} SAC utilizza una mappa fissa di $42\times21$~m. I sette materiali occupano sette celle ciascuno, ma start e goal cambiano tra gli episodi. La progressione delle distanze è descritta nella sezione seguente sul curriculum. La policy è valutata periodicamente su punti riservati. Il modello utilizzato nelle prove del capitolo~\ref{chap:experiments} è stato salvato a 650\,065 transizioni, nella fase con distanze di 6--12~m. L'ultima valutazione registrata prima dell'interruzione è a 720\,008 transizioni, ancora nella stessa fase. Le missioni finali a 18~m estendono quindi anche la distanza rispetto alla fascia raggiunta nel curriculum.
 
 Per il \textbf{trasferimento in laboratorio} sono state addestrate due policy SAC indipendenti. Entrambe usano una griglia piana di $5\times5$ celle da $3\times3$~m, con 17 celle grigie e otto celle del secondo materiale. Nel primo ambiente il secondo materiale è il verde resistente, nel secondo è il nero scivoloso. Ciascun training usa una PCA calibrata sulle proprie superfici, missioni a difficoltà crescente e 1\,500\,000 transizioni. Per il modello grigio--verde è stato esportato il checkpoint a 912\,178 transizioni, utilizzato nelle prove indoor. Per il modello grigio--nero è stato esportato il checkpoint a 1\,142\,939 transizioni. I risultati sul robot riportati in questa tesi riguardano la scena grigio--verde.
@@ -792,7 +790,6 @@ Per SAC il replay contiene al massimo 100000 transizioni e l'aggiornamento delle
 \begin{tabular}{@{}llrr@{}}\toprule
 Scenario & Algoritmo & Ambienti & Transizioni \\\midrule
 Rami speculari & PPO & 32 & 100\,000 \\
-Destinazione fissa su sette terreni & PPO & 32 & 450\,560 \\
 Mappa estesa, goal variabili & SAC & 128 & 720\,008 \\
 Laboratorio, grigio e verde & SAC & 128 & 1\,500\,000 \\
 Laboratorio, grigio e nero & SAC & 128 & 1\,500\,000 \\

@@ -1,5 +1,5 @@
 # Fdb version 3
-["pdflatex"] 1796052878 "risultati_degli_esperimenti.tex" "risultati_degli_esperimenti.pdf" "risultati_degli_esperimenti" 1796052878
+["pdflatex"] 1796139195 "risultati_degli_esperimenti.tex" "risultati_degli_esperimenti.pdf" "risultati_degli_esperimenti" 1796139196
   "/etc/texmf/web2c/texmf.cnf" 1778959877 475 c0e671620eb5563b2130f56340a5fde8 ""
   "/usr/share/texlive/texmf-dist/fonts/map/fontname/texfonts.map" 1577235249 3524 cb3e574dea2d1052e39280babc910dc8 ""
   "/usr/share/texlive/texmf-dist/fonts/tfm/jknappen/ec/ecrm1095.tfm" 1136768653 3584 929cdff2b7a8c11bd4d49fd68cb0ae70 ""
@@ -134,10 +134,9 @@
   "figure/exp_traiettorie_sx.pdf" 1796052437 19820 71ff02edb24c5c4b1220cf276d622dbc ""
   "figure/map_a_routes.pdf" 1794513910 30988 c9b8c4f397f97315b4f6240368a17f13 ""
   "figure/map_b_routes.pdf" 1794513911 29470 60cf5a215fc9b99a3a3778629f5ad826 ""
-  "figure/medium_eval_20261007_114130_routes_outcomes.pdf" 1795279768 40846 fa59dce820a48e895b80c288dcdbeef7 ""
-  "risultati_degli_esperimenti.aux" 1796052878 22290 3b20db51bbfee44f5833a8071fedb812 "pdflatex"
-  "risultati_degli_esperimenti.out" 1796052878 4501 68becdfba6fe1564495c2e49c1f45003 "pdflatex"
-  "risultati_degli_esperimenti.tex" 1796052837 51891 e2eac9c90b917c0b43340598092cec12 ""
+  "risultati_degli_esperimenti.aux" 1796139196 21226 4c6dd7d7cfdfc63574f6a51d4690a886 "pdflatex"
+  "risultati_degli_esperimenti.out" 1796139196 4079 5fb18868ba4b6dff20e55f8ec72b6d9b "pdflatex"
+  "risultati_degli_esperimenti.tex" 1796139188 44446 31fde69e4af542bc15d5f758d88592a1 ""
   "tabelle/big_map_12m_confronto_statistiche.tex" 1795187900 793 48e2443205e6757338cb5d086fe59527 ""
   "tabelle/big_map_12m_confronto_variazioni.tex" 1795187933 918 fe8c1c1dcb3bbf5c17e04f2e4c258998 ""
   "tabelle/big_map_12m_rettilineo.tex" 1795187900 7132 6a8701fd0abb73d590b181d4eb0a9c39 ""

@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.22 (TeX Live 2022/dev/Debian) (preloaded format=pdflatex 2026.11.2)  30 NOV 2026 16:34
+This is pdfTeX, Version 3.141592653-2.6-1.40.22 (TeX Live 2022/dev/Debian) (preloaded format=pdflatex 2026.11.2)  1 DEC 2026 16:33
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -487,55 +487,56 @@ LaTeX Font Info:    External font `lmex10' loaded for size
 (Font)              <8> on input line 39.
 LaTeX Font Info:    External font `lmex10' loaded for size
 (Font)              <6> on input line 39.
-<figure/big_map_training_layout.pdf, id=82, 722.7pt x 419.166pt>
+<figure/big_map_training_layout.pdf, id=74, 722.7pt x 419.166pt>
 File: figure/big_map_training_layout.pdf Graphic file (type pdf)
 <use figure/big_map_training_layout.pdf>
 Package pdftex.def Info: figure/big_map_training_layout.pdf  used on input line
- 49.
+ 45.
 (pdftex.def)             Requested size: 239.42758pt x 138.86887pt.
-<figure/big_map_test_layout.pdf, id=83, 722.7pt x 419.166pt>
+<figure/big_map_test_layout.pdf, id=75, 722.7pt x 419.166pt>
 File: figure/big_map_test_layout.pdf Graphic file (type pdf)
 <use figure/big_map_test_layout.pdf>
-Package pdftex.def Info: figure/big_map_test_layout.pdf  used on input line 53.
+Package pdftex.def Info: figure/big_map_test_layout.pdf  used on input line 49.
 
 (pdftex.def)             Requested size: 239.42758pt x 138.86887pt.
  [1
 
-{/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map}] [2 <./figure/big_map_train
-ing_layout.pdf> <./figure/big_map_test_layout.pdf>]
-<figure/exp_schema_nocart.pdf, id=122, 390.25798pt x 592.61403pt>
+{/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map} <./figure/big_map_training_
+layout.pdf> <./figure/big_map_test_layout.pdf>]
+<figure/exp_schema_nocart.pdf, id=106, 390.25798pt x 592.61403pt>
 File: figure/exp_schema_nocart.pdf Graphic file (type pdf)
 <use figure/exp_schema_nocart.pdf>
-Package pdftex.def Info: figure/exp_schema_nocart.pdf  used on input line 78.
+Package pdftex.def Info: figure/exp_schema_nocart.pdf  used on input line 74.
 (pdftex.def)             Requested size: 175.76929pt x 266.90895pt.
-<figure/exp_schema_dx.pdf, id=123, 390.25798pt x 592.61403pt>
+<figure/exp_schema_dx.pdf, id=107, 390.25798pt x 592.61403pt>
 File: figure/exp_schema_dx.pdf Graphic file (type pdf)
 <use figure/exp_schema_dx.pdf>
-Package pdftex.def Info: figure/exp_schema_dx.pdf  used on input line 79.
+Package pdftex.def Info: figure/exp_schema_dx.pdf  used on input line 75.
 (pdftex.def)             Requested size: 175.76929pt x 266.90895pt.
-<figure/exp_schema_centro.pdf, id=124, 390.25798pt x 592.61403pt>
+<figure/exp_schema_centro.pdf, id=108, 390.25798pt x 592.61403pt>
 File: figure/exp_schema_centro.pdf Graphic file (type pdf)
 <use figure/exp_schema_centro.pdf>
-Package pdftex.def Info: figure/exp_schema_centro.pdf  used on input line 80.
+Package pdftex.def Info: figure/exp_schema_centro.pdf  used on input line 76.
 (pdftex.def)             Requested size: 175.76929pt x 266.90895pt.
-<figure/exp_schema_sx.pdf, id=125, 390.25798pt x 592.61403pt>
+<figure/exp_schema_sx.pdf, id=109, 390.25798pt x 592.61403pt>
 File: figure/exp_schema_sx.pdf Graphic file (type pdf)
 <use figure/exp_schema_sx.pdf>
-Package pdftex.def Info: figure/exp_schema_sx.pdf  used on input line 81.
+Package pdftex.def Info: figure/exp_schema_sx.pdf  used on input line 77.
 (pdftex.def)             Requested size: 175.76929pt x 266.90895pt.
-<figure/map_a_routes.pdf, id=127, 650.43pt x 722.7pt>
+ [2] [3 <./figure/exp_schema_nocart.pdf> <./figure/exp_schema_dx.pdf> <./figure
+/exp_schema_centro.pdf> <./figure/exp_schema_sx.pdf>]
+<figure/map_a_routes.pdf, id=273, 650.43pt x 722.7pt>
 File: figure/map_a_routes.pdf Graphic file (type pdf)
 <use figure/map_a_routes.pdf>
-Package pdftex.def Info: figure/map_a_routes.pdf  used on input line 108.
+Package pdftex.def Info: figure/map_a_routes.pdf  used on input line 104.
 (pdftex.def)             Requested size: 237.01411pt x 263.34772pt.
-<figure/map_b_routes.pdf, id=128, 650.43pt x 722.7pt>
+<figure/map_b_routes.pdf, id=274, 650.43pt x 722.7pt>
 File: figure/map_b_routes.pdf Graphic file (type pdf)
 <use figure/map_b_routes.pdf>
-Package pdftex.def Info: figure/map_b_routes.pdf  used on input line 112.
+Package pdftex.def Info: figure/map_b_routes.pdf  used on input line 108.
 (pdftex.def)             Requested size: 237.01411pt x 263.34772pt.
- [3 <./figure/map_a_routes.pdf> <./figure/map_b_routes.pdf>]
-[4 <./figure/exp_schema_nocart.pdf> <./figure/exp_schema_dx.pdf> <./figure/exp_
-schema_centro.pdf> <./figure/exp_schema_sx.pdf>] (./tabelle/tabels_exp1_1.tex
+
+(./tabelle/tabels_exp1_1.tex
 LaTeX Font Info:    Calculating math sizes for size <9.5> on input line 12.
 LaTeX Font Info:    External font `lmex10' loaded for size
 (Font)              <9.5> on input line 12.
@@ -547,96 +548,88 @@ LaTeX Font Info:    External font `lmex10' loaded for size
 (Font)              <9> on input line 34.
 LaTeX Font Info:    External font `lmex10' loaded for size
 (Font)              <5> on input line 34.
-)
-(./tabelle/binary_statistiche.tex
+ [4 <./figure/map_a_routes.pdf> <./figure/map_b_routes.pdf>]) (./tabelle/binary
+_statistiche.tex
 LaTeX Font Info:    External font `lmex10' loaded for size
 (Font)              <10> on input line 7.
 LaTeX Font Info:    External font `lmex10' loaded for size
 (Font)              <7> on input line 7.
-) [5] (./tabelle/binary_rocks_risultati.tex)
+)
+(./tabelle/binary_rocks_risultati.tex [5])
 (./tabelle/binary_rocks_confronto.tex) [6]
-<figure/medium_eval_20261007_114130_routes_outcomes.pdf, id=344, 1309.10822pt x
- 647.73407pt>
-File: figure/medium_eval_20261007_114130_routes_outcomes.pdf Graphic file (type
- pdf)
-<use figure/medium_eval_20261007_114130_routes_outcomes.pdf>
-Package pdftex.def Info: figure/medium_eval_20261007_114130_routes_outcomes.pdf
-  used on input line 155.
-(pdftex.def)             Requested size: 483.69687pt x 239.32181pt.
- [7 <./figure/medium_eval_20261007_114130_routes_outcomes.pdf>] (./tabelle/big_
-map_12m_statistiche.tex)
-(./tabelle/big_map_12m_confronto_statistiche.tex) [8]
+(./tabelle/big_map_12m_statistiche.tex) [7]
+(./tabelle/big_map_12m_confronto_statistiche.tex)
 LaTeX Font Info:    Trying to load font information for TS1+lmr on input line 1
-94.
+79.
 
 (/usr/share/texmf/tex/latex/lm/ts1lmr.fd
 File: ts1lmr.fd 2009/10/30 v1.6 Font defs for Latin Modern
 )
-(./tabelle/big_map_12m_confronto_variazioni.tex)
-<figure/big_map_12m_show_routes_8_episodes.pdf, id=381, 1300.86pt x 650.43pt>
+(./tabelle/big_map_12m_confronto_variazioni.tex) [8]
+<figure/big_map_12m_show_routes_8_episodes.pdf, id=369, 1300.86pt x 650.43pt>
 File: figure/big_map_12m_show_routes_8_episodes.pdf Graphic file (type pdf)
 <use figure/big_map_12m_show_routes_8_episodes.pdf>
 Package pdftex.def Info: figure/big_map_12m_show_routes_8_episodes.pdf  used on
- input line 210.
+ input line 195.
 (pdftex.def)             Requested size: 483.69687pt x 241.8463pt.
- [9] [10 <./figure/big_map_12m_show_routes_8_episodes.pdf>] (./tabelle/big_map_
-18m_statistiche.tex) [11]
-(./tabelle/big_map_18m_confronto_statistiche.tex) [12]
-(./tabelle/big_map_18m_confronto_variazioni.tex)
-<figure/big_map_18m_show_routes.pdf, id=438, 1300.86pt x 650.43pt>
+ [9 <./figure/big_map_12m_show_routes_8_episodes.pdf>] (./tabelle/big_map_18m_s
+tatistiche.tex) [10]
+(./tabelle/big_map_18m_confronto_statistiche.tex)
+(./tabelle/big_map_18m_confronto_variazioni.tex) [11]
+<figure/big_map_18m_show_routes.pdf, id=423, 1300.86pt x 650.43pt>
 File: figure/big_map_18m_show_routes.pdf Graphic file (type pdf)
 <use figure/big_map_18m_show_routes.pdf>
 Package pdftex.def Info: figure/big_map_18m_show_routes.pdf  used on input line
- 293.
+ 254.
 (pdftex.def)             Requested size: 483.69687pt x 241.8463pt.
- [13] [14 <./figure/big_map_18m_show_routes.pdf>] [15]
-<figure/exp_traiettorie_nocart.pdf, id=476, 390.25798pt x 592.61403pt>
+ [12 <./figure/big_map_18m_show_routes.pdf>] [13]
+<figure/exp_traiettorie_nocart.pdf, id=463, 390.25798pt x 592.61403pt>
 File: figure/exp_traiettorie_nocart.pdf Graphic file (type pdf)
 <use figure/exp_traiettorie_nocart.pdf>
 Package pdftex.def Info: figure/exp_traiettorie_nocart.pdf  used on input line 
-362.
+299.
 (pdftex.def)             Requested size: 175.76929pt x 266.90895pt.
-<figure/exp_traiettorie_dx.pdf, id=477, 390.25798pt x 592.61403pt>
+<figure/exp_traiettorie_dx.pdf, id=464, 390.25798pt x 592.61403pt>
 File: figure/exp_traiettorie_dx.pdf Graphic file (type pdf)
 <use figure/exp_traiettorie_dx.pdf>
-Package pdftex.def Info: figure/exp_traiettorie_dx.pdf  used on input line 363.
+Package pdftex.def Info: figure/exp_traiettorie_dx.pdf  used on input line 300.
 
 (pdftex.def)             Requested size: 175.76929pt x 266.90895pt.
-<figure/exp_traiettorie_centro.pdf, id=478, 390.25798pt x 592.61403pt>
+<figure/exp_traiettorie_centro.pdf, id=465, 390.25798pt x 592.61403pt>
 File: figure/exp_traiettorie_centro.pdf Graphic file (type pdf)
 <use figure/exp_traiettorie_centro.pdf>
 Package pdftex.def Info: figure/exp_traiettorie_centro.pdf  used on input line 
-364.
+301.
 (pdftex.def)             Requested size: 175.76929pt x 266.90895pt.
-<figure/exp_traiettorie_sx.pdf, id=479, 390.25798pt x 592.61403pt>
+<figure/exp_traiettorie_sx.pdf, id=466, 390.25798pt x 592.61403pt>
 File: figure/exp_traiettorie_sx.pdf Graphic file (type pdf)
 <use figure/exp_traiettorie_sx.pdf>
-Package pdftex.def Info: figure/exp_traiettorie_sx.pdf  used on input line 365.
+Package pdftex.def Info: figure/exp_traiettorie_sx.pdf  used on input line 302.
 
 (pdftex.def)             Requested size: 175.76929pt x 266.90895pt.
- [16] [17 <./figure/exp_traiettorie_nocart.pdf> <./figure/exp_traiettorie_dx.pd
-f> <./figure/exp_traiettorie_centro.pdf> <./figure/exp_traiettorie_sx.pdf>] [18
-] (./tabelle/big_map_12m_risultati.tex [19
+ [14] [15 <./figure/exp_traiettorie_nocart.pdf> <./figure/exp_traiettorie_dx.pd
+f> <./figure/exp_traiettorie_centro.pdf> <./figure/exp_traiettorie_sx.pdf>] (./
+tabelle/big_map_12m_risultati.tex [16
 
 ])
-(./tabelle/big_map_12m_rettilineo.tex [20])
-(./tabelle/big_map_18m_risultati.tex [21]) [22]
-(./tabelle/big_map_18m_rettilineo.tex [23]) [24]
+(./tabelle/big_map_12m_rettilineo.tex [17])
+(./tabelle/big_map_18m_risultati.tex [18]) [19]
+(./tabelle/big_map_18m_rettilineo.tex [20]) [21]
 (./risultati_degli_esperimenti.aux)
 Package rerunfilecheck Info: File `risultati_degli_esperimenti.out' has not cha
 nged.
-(rerunfilecheck)             Checksum: 68BECDFBA6FE1564495C2E49C1F45003;4501.
+(rerunfilecheck)             Checksum: 5FB18868BA4B6DFF20E55F8EC72B6D9B;4079.
  ) 
 Here is how much of TeX's memory you used:
- 13126 strings out of 480163
- 215977 string characters out of 5894093
- 591286 words of memory out of 5000000
- 30506 multiletter control sequences out of 15000+600000
- 554952 words of font info for 196 fonts, out of 8000000 for 9000
+ 13079 strings out of 480163
+ 215093 string characters out of 5894093
+ 591079 words of memory out of 5000000
+ 30496 multiletter control sequences out of 15000+600000
+ 553660 words of font info for 181 fonts, out of 8000000 for 9000
  59 hyphenation exceptions out of 8191
- 60i,13n,63p,1236b,348s stack positions out of 5000i,500n,10000p,200000b,80000s
+ 60i,13n,63p,1236b,474s stack positions out of 5000i,500n,10000p,200000b,80000s
 {/usr/share/texmf/fonts/enc/dvips/lm/lm-mathsy.enc}{/usr/share/texmf/fonts/en
-c/dvips/lm/lm-ec.enc}{/usr/share/texmf/fonts/enc/dvips/lm/lm-rm.enc}{/usr/share
+c/dvips/lm/lm-rm.enc}{/usr/share/texmf/fonts/enc/dvips/lm/lm-ec.enc}{/usr/share
 /texmf/fonts/enc/dvips/lm/lm-ts1.enc}{/usr/share/texmf/fonts/enc/dvips/lm/lm-ma
 thit.enc}</usr/share/texmf/fonts/type1/public/lm/lmbx10.pfb></usr/share/texmf/f
 onts/type1/public/lm/lmbx12.pfb></usr/share/texmf/fonts/type1/public/lm/lmmi10.
@@ -647,10 +640,10 @@ c/lm/lmr8.pfb></usr/share/texmf/fonts/type1/public/lm/lmr9.pfb></usr/share/texm
 f/fonts/type1/public/lm/lmri10.pfb></usr/share/texmf/fonts/type1/public/lm/lmsy
 10.pfb></usr/share/texmf/fonts/type1/public/lm/lmsy7.pfb></usr/share/texmf/font
 s/type1/public/lm/lmsy8.pfb></usr/share/texmf/fonts/type1/public/lm/lmsy9.pfb>
-Output written on risultati_degli_esperimenti.pdf (24 pages, 605546 bytes).
+Output written on risultati_degli_esperimenti.pdf (21 pages, 557357 bytes).
 PDF statistics:
- 809 PDF objects out of 1000 (max. 8388607)
- 419 compressed objects within 5 object streams
- 98 named destinations out of 1000 (max. 500000)
- 49380 words of extra memory for PDF output out of 51595 (max. 10000000)
+ 785 PDF objects out of 1000 (max. 8388607)
+ 402 compressed objects within 5 object streams
+ 92 named destinations out of 1000 (max. 500000)
+ 49359 words of extra memory for PDF output out of 51595 (max. 10000000)
 

@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.22 (TeX Live 2022/dev/Debian) (preloaded format=pdflatex 2026.11.2)  30 NOV 2026 16:34
+This is pdfTeX, Version 3.141592653-2.6-1.40.22 (TeX Live 2022/dev/Debian) (preloaded format=pdflatex 2026.11.2)  1 DEC 2026 17:06
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -697,7 +697,7 @@ Package epstopdf Info: Output file is already uptodate.
 
 pdfTeX warning: pdflatex (file ./Figures//logo_unige-eps-converted-to.pdf): PDF
  inclusion: found PDF version <1.7>, but at most version <1.5> allowed
-<Figures//logo_unige-eps-converted-to.pdf, id=369, 191.71625pt x 163.61125pt>
+<Figures//logo_unige-eps-converted-to.pdf, id=365, 191.71625pt x 163.61125pt>
 File: Figures//logo_unige-eps-converted-to.pdf Graphic file (type pdf)
 <use Figures//logo_unige-eps-converted-to.pdf>
 Package pdftex.def Info: Figures//logo_unige-eps-converted-to.pdf  used on inpu
@@ -886,36 +886,36 @@ LaTeX Font Info:    Trying to load font information for T1+lmtt on input line 7
 3.
  (/usr/share/texmf/tex/latex/lm/t1lmtt.fd
 File: t1lmtt.fd 2009/10/30 v1.6 Font defs for Latin Modern
-) [27] [28] [29]
+) [27] [28]
 LaTeX Font Info:    External font `lmex10' loaded for size
 (Font)              <10.95> on input line 125.
- [30]
+ [29] [30]
 [31] [32] [33] [34] [35] [36] [37] [38] [39] [40] [41] [42] [43] [44] [45]
-[46] [47] [48] [49] [50] [51] [52] [53] [54] [55] [56] [57] [58]) [59] [60]
+[46] [47] [48] [49] [50] [51] [52] [53] [54] [55] [56] [57] [58]) [59]
 \openout2 = `Chapter4/chapter4.aux'.
 
 
 (./Chapter4/chapter4.tex
 Capitolo 4.
-[61
+[60
 
 
 
 
 ]
-<Figures/Esperimenti/map_a_routes.pdf, id=1214, 650.43pt x 722.7pt>
+<Figures/Esperimenti/map_a_routes.pdf, id=1203, 650.43pt x 722.7pt>
 File: Figures/Esperimenti/map_a_routes.pdf Graphic file (type pdf)
 <use Figures/Esperimenti/map_a_routes.pdf>
 Package pdftex.def Info: Figures/Esperimenti/map_a_routes.pdf  used on input li
 ne 34.
 (pdftex.def)             Requested size: 202.15909pt x 224.61914pt.
-<Figures/Esperimenti/map_b_routes.pdf, id=1215, 650.43pt x 722.7pt>
+<Figures/Esperimenti/map_b_routes.pdf, id=1204, 650.43pt x 722.7pt>
 File: Figures/Esperimenti/map_b_routes.pdf Graphic file (type pdf)
 <use Figures/Esperimenti/map_b_routes.pdf>
 Package pdftex.def Info: Figures/Esperimenti/map_b_routes.pdf  used on input li
 ne 38.
 (pdftex.def)             Requested size: 202.15909pt x 224.61914pt.
- [62] (./Chapter4/tabelle/tabels_exp1_1.tex
+ [61] (./Chapter4/tabelle/tabels_exp1_1.tex
 LaTeX Font Info:    Calculating math sizes for size <9.5> on input line 13.
 LaTeX Font Info:    External font `lmex10' loaded for size
 (Font)              <9.5> on input line 13.
@@ -936,36 +936,27 @@ LaTeX Font Warning: Font shape `OML/cmm/b/it' in size <9.5> not available
 LaTeX Font Warning: Font shape `OMS/cmsy/b/n' in size <9.5> not available
 (Font)              size <9> substituted on input line 13.
 
-[63 <./Figures/Esperimenti/map_a_routes.pdf> <./Figures/Esperimenti/map_b_route
-s.pdf>]) (./Chapter4/tabelle/binary_statistiche.tex) [64]
+[62 <./Figures/Esperimenti/map_a_routes.pdf> <./Figures/Esperimenti/map_b_route
+s.pdf>]) (./Chapter4/tabelle/binary_statistiche.tex) [63]
 (./Chapter4/tabelle/binary_rocks_risultati.tex)
-(./Chapter4/tabelle/binary_rocks_confronto.tex) [65]
-<Figures/Esperimenti/medium_eval_20261007_114130_routes_outcomes.pdf, id=1271, 
-1309.10822pt x 647.73407pt>
-File: Figures/Esperimenti/medium_eval_20261007_114130_routes_outcomes.pdf Graph
-ic file (type pdf)
-<use Figures/Esperimenti/medium_eval_20261007_114130_routes_outcomes.pdf>
-Package pdftex.def Info: Figures/Esperimenti/medium_eval_20261007_114130_routes
-_outcomes.pdf  used on input line 82.
-(pdftex.def)             Requested size: 412.56496pt x 204.12627pt.
- [66]
-<Figures/Esperimenti/big_map_training_layout.pdf, id=1277, 722.7pt x 419.166pt>
+(./Chapter4/tabelle/binary_rocks_confronto.tex) [64]
+<Figures/Esperimenti/big_map_training_layout.pdf, id=1259, 722.7pt x 419.166pt>
 
 File: Figures/Esperimenti/big_map_training_layout.pdf Graphic file (type pdf)
 <use Figures/Esperimenti/big_map_training_layout.pdf>
 Package pdftex.def Info: Figures/Esperimenti/big_map_training_layout.pdf  used 
-on input line 96.
+on input line 83.
 (pdftex.def)             Requested size: 204.21764pt x 118.4466pt.
-<Figures/Esperimenti/big_map_test_layout.pdf, id=1278, 722.7pt x 419.166pt>
+<Figures/Esperimenti/big_map_test_layout.pdf, id=1260, 722.7pt x 419.166pt>
 File: Figures/Esperimenti/big_map_test_layout.pdf Graphic file (type pdf)
 <use Figures/Esperimenti/big_map_test_layout.pdf>
 Package pdftex.def Info: Figures/Esperimenti/big_map_test_layout.pdf  used on i
-nput line 100.
+nput line 87.
 (pdftex.def)             Requested size: 204.21764pt x 118.4466pt.
- [67 <./Figures/Esperimenti/medium_eval_20261007_114130_routes_outcomes.pdf>] [
-68 <./Figures/Esperimenti/big_map_training_layout.pdf> <./Figures/Esperimenti/b
-ig_map_test_layout.pdf>] (./Chapter4/tabelle/big_map_12m_statistiche.tex)
-(./Chapter4/tabelle/big_map_12m_confronto_statistiche.tex) [69]
+ [65] [66 <./Figures/Esperimenti/big_map_training_layout.pdf> <./Figures/Esperi
+menti/big_map_test_layout.pdf>] (./Chapter4/tabelle/big_map_12m_statistiche.tex
+)
+(./Chapter4/tabelle/big_map_12m_confronto_statistiche.tex) [67]
 (./Chapter4/tabelle/big_map_12m_confronto_variazioni.tex
 LaTeX Font Info:    Trying to load font information for TS1+lmr on input line 1
 0.
@@ -973,92 +964,93 @@ LaTeX Font Info:    Trying to load font information for TS1+lmr on input line 1
 (/usr/share/texmf/tex/latex/lm/ts1lmr.fd
 File: ts1lmr.fd 2009/10/30 v1.6 Font defs for Latin Modern
 ))
-<Figures/Esperimenti/big_map_12m_show_routes_8_episodes.pdf, id=1327, 1300.86pt
+<Figures/Esperimenti/big_map_12m_show_routes_8_episodes.pdf, id=1306, 1300.86pt
  x 650.43pt>
 File: Figures/Esperimenti/big_map_12m_show_routes_8_episodes.pdf Graphic file (
 type pdf)
 <use Figures/Esperimenti/big_map_12m_show_routes_8_episodes.pdf>
 Package pdftex.def Info: Figures/Esperimenti/big_map_12m_show_routes_8_episodes
-.pdf  used on input line 145.
+.pdf  used on input line 132.
 (pdftex.def)             Requested size: 412.56496pt x 206.27599pt.
- [70] [71 <./Figures/Esperimenti/big_map_12m_show_routes_8_episodes.pdf>]
-(./Chapter4/tabelle/big_map_18m_statistiche.tex)
-(./Chapter4/tabelle/big_map_18m_confronto_statistiche.tex [72])
-(./Chapter4/tabelle/big_map_18m_confronto_variazioni.tex) [73]
-<Figures/Esperimenti/big_map_18m_show_routes.pdf, id=1369, 1300.86pt x 650.43pt
+ [68] [69 <./Figures/Esperimenti/big_map_12m_show_routes_8_episodes.pdf>]
+(./Chapter4/tabelle/big_map_18m_statistiche.tex) [70]
+(./Chapter4/tabelle/big_map_18m_confronto_statistiche.tex)
+(./Chapter4/tabelle/big_map_18m_confronto_variazioni.tex) [71]
+<Figures/Esperimenti/big_map_18m_show_routes.pdf, id=1353, 1300.86pt x 650.43pt
 >
 File: Figures/Esperimenti/big_map_18m_show_routes.pdf Graphic file (type pdf)
 <use Figures/Esperimenti/big_map_18m_show_routes.pdf>
 Package pdftex.def Info: Figures/Esperimenti/big_map_18m_show_routes.pdf  used 
-on input line 190.
+on input line 175.
 (pdftex.def)             Requested size: 412.56496pt x 206.27599pt.
- [74 <./Figures/Esperimenti/big_map_18m_show_routes.pdf>] [75] [76]
-<Figures/Esperimenti/exp_schema_nocart.pdf, id=1403, 390.25798pt x 592.61403pt>
+ [72 <./Figures/Esperimenti/big_map_18m_show_routes.pdf>] [73] [74]
+<Figures/Esperimenti/exp_schema_nocart.pdf, id=1388, 390.25798pt x 592.61403pt>
 
 File: Figures/Esperimenti/exp_schema_nocart.pdf Graphic file (type pdf)
 <use Figures/Esperimenti/exp_schema_nocart.pdf>
 Package pdftex.def Info: Figures/Esperimenti/exp_schema_nocart.pdf  used on inp
-ut line 247.
+ut line 228.
 (pdftex.def)             Requested size: 142.52336pt x 216.4244pt.
-<Figures/Esperimenti/exp_schema_dx.pdf, id=1404, 390.25798pt x 592.61403pt>
+<Figures/Esperimenti/exp_schema_dx.pdf, id=1389, 390.25798pt x 592.61403pt>
 File: Figures/Esperimenti/exp_schema_dx.pdf Graphic file (type pdf)
 <use Figures/Esperimenti/exp_schema_dx.pdf>
 Package pdftex.def Info: Figures/Esperimenti/exp_schema_dx.pdf  used on input l
-ine 248.
+ine 229.
 (pdftex.def)             Requested size: 142.52336pt x 216.4244pt.
-<Figures/Esperimenti/exp_schema_centro.pdf, id=1405, 390.25798pt x 592.61403pt>
+<Figures/Esperimenti/exp_schema_centro.pdf, id=1390, 390.25798pt x 592.61403pt>
 
 File: Figures/Esperimenti/exp_schema_centro.pdf Graphic file (type pdf)
 <use Figures/Esperimenti/exp_schema_centro.pdf>
 Package pdftex.def Info: Figures/Esperimenti/exp_schema_centro.pdf  used on inp
-ut line 249.
+ut line 230.
 (pdftex.def)             Requested size: 142.52336pt x 216.4244pt.
-<Figures/Esperimenti/exp_schema_sx.pdf, id=1406, 390.25798pt x 592.61403pt>
+<Figures/Esperimenti/exp_schema_sx.pdf, id=1391, 390.25798pt x 592.61403pt>
 File: Figures/Esperimenti/exp_schema_sx.pdf Graphic file (type pdf)
 <use Figures/Esperimenti/exp_schema_sx.pdf>
 Package pdftex.def Info: Figures/Esperimenti/exp_schema_sx.pdf  used on input l
-ine 250.
+ine 231.
 (pdftex.def)             Requested size: 142.52336pt x 216.4244pt.
-<Figures/Esperimenti/exp_traiettorie_nocart.pdf, id=1408, 390.25798pt x 592.614
+ [75] [76 <./Figures/Esperimenti/exp_schema_nocart.pdf> <./Figures/Esperimenti/
+exp_schema_dx.pdf> <./Figures/Esperimenti/exp_schema_centro.pdf> <./Figures/Esp
+erimenti/exp_schema_sx.pdf>]
+<Figures/Esperimenti/exp_traiettorie_nocart.pdf, id=1549, 390.25798pt x 592.614
 03pt>
 File: Figures/Esperimenti/exp_traiettorie_nocart.pdf Graphic file (type pdf)
 <use Figures/Esperimenti/exp_traiettorie_nocart.pdf>
 Package pdftex.def Info: Figures/Esperimenti/exp_traiettorie_nocart.pdf  used o
-n input line 261.
+n input line 242.
 (pdftex.def)             Requested size: 142.52336pt x 216.4244pt.
-<Figures/Esperimenti/exp_traiettorie_dx.pdf, id=1409, 390.25798pt x 592.61403pt
+<Figures/Esperimenti/exp_traiettorie_dx.pdf, id=1550, 390.25798pt x 592.61403pt
 >
 File: Figures/Esperimenti/exp_traiettorie_dx.pdf Graphic file (type pdf)
 <use Figures/Esperimenti/exp_traiettorie_dx.pdf>
 Package pdftex.def Info: Figures/Esperimenti/exp_traiettorie_dx.pdf  used on in
-put line 262.
+put line 243.
 (pdftex.def)             Requested size: 142.52336pt x 216.4244pt.
-<Figures/Esperimenti/exp_traiettorie_centro.pdf, id=1410, 390.25798pt x 592.614
+<Figures/Esperimenti/exp_traiettorie_centro.pdf, id=1551, 390.25798pt x 592.614
 03pt>
 File: Figures/Esperimenti/exp_traiettorie_centro.pdf Graphic file (type pdf)
 <use Figures/Esperimenti/exp_traiettorie_centro.pdf>
 Package pdftex.def Info: Figures/Esperimenti/exp_traiettorie_centro.pdf  used o
-n input line 263.
+n input line 244.
 (pdftex.def)             Requested size: 142.52336pt x 216.4244pt.
-<Figures/Esperimenti/exp_traiettorie_sx.pdf, id=1411, 390.25798pt x 592.61403pt
+<Figures/Esperimenti/exp_traiettorie_sx.pdf, id=1552, 390.25798pt x 592.61403pt
 >
 File: Figures/Esperimenti/exp_traiettorie_sx.pdf Graphic file (type pdf)
 <use Figures/Esperimenti/exp_traiettorie_sx.pdf>
 Package pdftex.def Info: Figures/Esperimenti/exp_traiettorie_sx.pdf  used on in
-put line 264.
+put line 245.
 (pdftex.def)             Requested size: 142.52336pt x 216.4244pt.
- [77] [78 <./Figures/Esperimenti/exp_schema_nocart.pdf> <./Figures/Esperimenti/
-exp_schema_dx.pdf> <./Figures/Esperimenti/exp_schema_centro.pdf> <./Figures/Esp
-erimenti/exp_schema_sx.pdf>]
-[79 <./Figures/Esperimenti/exp_traiettorie_nocart.pdf> <./Figures/Esperimenti/e
-xp_traiettorie_dx.pdf> <./Figures/Esperimenti/exp_traiettorie_centro.pdf> <./Fi
-gures/Esperimenti/exp_traiettorie_sx.pdf>]) [80] [81]
+
+[77] [78 <./Figures/Esperimenti/exp_traiettorie_nocart.pdf> <./Figures/Esperime
+nti/exp_traiettorie_dx.pdf> <./Figures/Esperimenti/exp_traiettorie_centro.pdf> 
+<./Figures/Esperimenti/exp_traiettorie_sx.pdf>]) [79]
 \openout2 = `Chapter5/conclusions.aux'.
 
 
 (./Chapter5/conclusions.tex
 Capitolo 5.
-) [82
+) [80
 
 
 
@@ -1071,20 +1063,20 @@ Appendice A.
 (./Appendix1/tabelle/big_map_12m_risultati.tex
 LaTeX Font Info:    External font `lmex10' loaded for size
 (Font)              <9> on input line 11.
- [83
+ [81
 
 
 
 
-]) [84]
-(./Appendix1/tabelle/big_map_12m_rettilineo.tex [85]) [86]
-(./Appendix1/tabelle/big_map_18m_risultati.tex [87]) [88]
-(./Appendix1/tabelle/big_map_18m_rettilineo.tex [89])) [90] [91]
+]) [82]
+(./Appendix1/tabelle/big_map_12m_rettilineo.tex [83]) [84]
+(./Appendix1/tabelle/big_map_18m_risultati.tex [85]) [86]
+(./Appendix1/tabelle/big_map_18m_rettilineo.tex [87])) [88] [89]
 (./RobEngThesisTemplate.bbl (./RobEngThesisTemplate.brf)
 \tf@brf=\write8
 \openout8 = `RobEngThesisTemplate.brf'.
 
- [92
+ [90
 
 
 \FN@pp@footnotehinttrue 
@@ -1096,7 +1088,7 @@ Underfull \hbox (badness 1292) in paragraph at lines 68--68
 
  []
 
-[93] [94] [95] [96]) [97] (./RobEngThesisTemplate.aux
+[91] [92] [93] [94]) [95] (./RobEngThesisTemplate.aux
 (./Originality/originality.aux) (./Acknowledgement/acknowledgement.aux)
 (./Dedication/dedication.aux) (./Abstract/abstract.aux)
 (./Chapter1/introduction.aux) (./Chapter2/chapter2.aux)
@@ -1107,15 +1099,15 @@ LaTeX Font Warning: Size substitutions with differences
 (Font)              up to 0.5pt have occurred.
 
 Package rerunfilecheck Info: File `RobEngThesisTemplate.out' has not changed.
-(rerunfilecheck)             Checksum: B476F053025CE95083367FFAFBCFBECA;25783.
+(rerunfilecheck)             Checksum: 2A09610E882D3D10EECD1F25FE2D526E;25654.
 Package rerunfilecheck Info: File `RobEngThesisTemplate.brf' has not changed.
-(rerunfilecheck)             Checksum: ECCF9B11CA1D54B7EF884541F16E0362;3854.
+(rerunfilecheck)             Checksum: EF268A43196C82250BB3DDAB20EC1AE9;3854.
  ) 
 Here is how much of TeX's memory you used:
- 19595 strings out of 480163
- 377197 string characters out of 5894093
- 700412 words of memory out of 5000000
- 36676 multiletter control sequences out of 15000+600000
+ 19583 strings out of 480163
+ 376622 string characters out of 5894093
+ 700230 words of memory out of 5000000
+ 36667 multiletter control sequences out of 15000+600000
  620817 words of font info for 167 fonts, out of 8000000 for 9000
  62 hyphenation exceptions out of 8191
  125i,16n,120p,1251b,957s stack positions out of 5000i,500n,10000p,200000b,80000s
@@ -1148,10 +1140,10 @@ m/lmsy10.pfb></usr/share/texmf/fonts/type1/public/lm/lmsy8.pfb></usr/share/texm
 f/fonts/type1/public/lm/lmsy9.pfb></usr/share/texmf/fonts/type1/public/lm/lmtt1
 0.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/symbols/msbm10
 .pfb>
-Output written on RobEngThesisTemplate.pdf (111 pages, 988577 bytes).
+Output written on RobEngThesisTemplate.pdf (109 pages, 946629 bytes).
 PDF statistics:
- 2088 PDF objects out of 2487 (max. 8388607)
- 1580 compressed objects within 16 object streams
- 359 named destinations out of 1000 (max. 500000)
- 809 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 2077 PDF objects out of 2487 (max. 8388607)
+ 1575 compressed objects within 16 object streams
+ 357 named destinations out of 1000 (max. 500000)
+ 796 words of extra memory for PDF output out of 10000 (max. 10000000)
 
