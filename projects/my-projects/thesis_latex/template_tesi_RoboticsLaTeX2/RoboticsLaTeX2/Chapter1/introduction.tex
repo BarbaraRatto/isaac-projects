@@ -97,6 +97,9 @@ Il lavoro sviluppa un sistema per studiare l'impiego congiunto di percezione vis
 
     \item \textbf{Ambiente di simulazione e strumenti per l'analisi delle decisioni.}
     Vengono predisposti scenari con percorsi alternativi, comprendenti configurazioni speculari e un ambiente più esteso, insieme a strumenti per registrare traiettorie, esiti ed energia. Questa impostazione permette di esaminare le scelte della policy e confrontarle con il costo effettivamente osservato, distinguendo la preferenza per un percorso dal conseguimento di un risparmio energetico.
+
+    \item \textbf{Integrazione e verifica sul robot reale.}
+    La policy addestrata in simulazione è stata integrata su Spot collegando le immagini e la profondità della ZED~2 alle misure odometriche e articolari del robot. Le prove in laboratorio hanno permesso di verificare il raggiungimento del goal e di confrontare le traiettorie sul pavimento libero e in presenza di un cartoncino verde disposto in tre posizioni diverse.
 \end{enumerate}
 
 Questi contributi riguardano la progettazione e l'integrazione del sistema e degli strumenti necessari a valutarlo. L'entità dell'eventuale riduzione energetica, il mantenimento del tasso di successo e la capacità di operare in condizioni diverse da quelle di addestramento sono oggetto della valutazione sperimentale. Le conclusioni sul comportamento della policy devono quindi essere ricavate dai confronti presentati, tenendo conto delle assunzioni appena discusse.
@@ -112,6 +115,6 @@ Il manoscritto è organizzato in cinque capitoli. Dopo questa introduzione, il C
 
 Il Capitolo~\ref{chap:methodology} descrive il metodo sviluppato. A partire dalla formulazione del problema e dalla piattaforma robotica, illustra l'architettura complessiva, la stima del costo energetico, l'elaborazione dei dati RGB-D e la memoria dell'ambiente. Presenta quindi osservazioni, azioni, ricompensa, architetture delle reti e procedura di addestramento, chiarendo il rapporto fra training ed esecuzione della policy.
 
-Il Capitolo~\ref{chap:experiments} è dedicato alla valutazione sperimentale. Definisce le condizioni dei confronti e affronta la caratterizzazione del costo dei terreni, l'analisi della rappresentazione visiva e il comportamento della navigazione negli scenari considerati. La discussione collega traiettorie, energia ed esiti delle missioni, includendo l'analisi dei casi di fallimento. Le eventuali prove sulla piattaforma reale vengono trattate distinguendo le misure disponibili e le condizioni di esecuzione da quelle simulate.
+Il Capitolo~\ref{chap:experiments} presenta gli esperimenti e i risultati. Nelle due mappe speculari si verifica quale ramo sceglie Spot quando asfalto e rocce si scambiano di posizione e si confronta il lavoro articolare richiesto dai due percorsi. Sulla mappa a sette terreni, le missioni a 12 e 18~m permettono di confrontare la policy con la navigazione rettilinea in termini di raggiungimento del goal e di lavoro meccanico. Le traiettorie di alcuni episodi illustrano le deviazioni riuscite e le circostanze delle cadute. Il capitolo si conclude con le prove su Spot in laboratorio e con il confronto tra le traiettorie osservate nelle diverse scene.
 
 Il Capitolo~\ref{chap:conclusions} riprende infine la domanda di ricerca e sintetizza i contributi alla luce delle evidenze sperimentali. Discute i limiti del metodo e della validazione e individua gli sviluppi futuri motivati dai risultati.

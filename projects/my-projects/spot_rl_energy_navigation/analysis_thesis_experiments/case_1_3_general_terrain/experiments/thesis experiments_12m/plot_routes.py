@@ -78,7 +78,7 @@ def main(show_only=False):
             handles.append(Line2D([],[],color='#454B50',marker=marker,linestyle='none',markersize=10,label=label))
         axis.legend(handles=handles,loc='upper left',bbox_to_anchor=(1.02,1),frameon=False,
                     title=None if category_colors else 'Episode ID (original try1 ID)',
-                    title_fontsize=14,fontsize=14 if category_colors else 12,labelspacing=1.0)
+                    title_fontsize=14,fontsize=19 if category_colors else 12,labelspacing=.65 if category_colors else 1.0)
         axis.set(xlim=(-3,39),ylim=(-1.5,19.5),aspect='equal',xlabel='X [m]',ylabel='Y [m]')
         axis.set_xticks(range(0,40,6));axis.set_yticks(range(0,20,3));axis.tick_params(labelsize=14)
         axis.xaxis.label.set_size(16);axis.yaxis.label.set_size(16)
@@ -118,7 +118,7 @@ def main(show_only=False):
     show_slots.sort(key=lambda s:s['thesis_episode'])
     figure,axis=plt.subplots(figsize=(18,9),constrained_layout=True)
     draw(axis,show_slots,category_colors=True)
-    axis.set_title(f'Show routes · 12 m · {len(show_slots)} episodes',fontsize=21,pad=18)
+    axis.set_title(f'12 m · {len(show_slots)} episodes',fontsize=21,pad=18)
     save(figure,'show_routes')
     show_document['label_note']='Thesis episode IDs and categories in the legend; original IDs retained only as provenance.'
     (HERE/'show_routes.json').write_text(json.dumps(show_document,indent=2)+'\n')

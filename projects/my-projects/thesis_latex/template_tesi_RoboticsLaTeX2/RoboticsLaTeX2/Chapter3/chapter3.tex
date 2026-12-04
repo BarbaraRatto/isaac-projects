@@ -4,8 +4,7 @@
 % Riferimenti di implementazione per la stesura:
 % scenario esteso: train_general_big_map_test7_SAC, indicato dall'autrice;
 % scenario speculare: multi_terrain_test13, confermato dall'autrice;
-% modelli per prove reali: train_general_big_map_test12_SAC_Re e
-% train_general_big_map_test13_SAC_Re. Risultati su Spot: profilo grigio/verde.
+% modello per le prove reali: train_general_big_map_test12_SAC_Re.
 % Nel manoscritto descrivere il metodo, senza nomi o cronologia delle versioni.
 
 Il capitolo descrive il sistema sviluppato per apprendere la navigazione di Spot considerando il costo del movimento. Dopo aver definito il problema, presenta la piattaforma, il calcolo energetico e la costruzione delle osservazioni. Descrive quindi il compito di apprendimento, le reti e la procedura di addestramento, fino all'esecuzione della policy. Gli scenari di addestramento sono descritti nella sezione~\ref{sec:metodo-scenari}.
@@ -136,7 +135,7 @@ Scale & Gradini con alzata di 7~cm e pedata di 30~cm & 0,90 & 0,70 & Marmo \\
 
 La texture determina ciò che vede la telecamera. La mesh di collisione determina invece la quota alla quale il piede trova appoggio. Questa distinzione è particolarmente evidente per asfalto, rampa e ostacoli. Tutti e tre condividono la texture dell'asfalto e i coefficienti di attrito, mentre la forma della superficie cambia. In questi casi la profondità può fornire informazioni che il solo colore non distingue. Per la ghiaia e le rocce il generatore distribuisce rilievi sulla mesh, mentre le scale hanno discontinuità regolari. Questi parametri sono scelte di modellazione delle superfici.
 
-Per il laboratorio sono state costruite tre superfici piane con colori uniformi. Il grigio riproduce il pavimento e ha coefficienti di attrito 1,00 e 0,80. Il verde ha gli stessi coefficienti. Quando il centro della base si trova sul verde viene applicata una forza orizzontale opposta alla velocità effettiva, con coefficiente viscoso di $90\,\mathrm{N\,s/m}$. Il lavoro si calcola comunque dalle coppie e dalle velocità dei giunti. Il nero, usato in un addestramento separato, conserva la geometria piana con attrito statico 0,10 e dinamico 0,08 e senza resistenza viscosa aggiuntiva. Verde e nero riproducono così due difficoltà diverse, rispettivamente il costo di avanzamento e la perdita di aderenza.
+Per simulare il laboratorio sono state costruite due superfici piane con colori uniformi. Il grigio riproduce il pavimento e ha coefficienti di attrito 1,00 e 0,80. Il verde ha gli stessi coefficienti. Quando il centro della base si trova sul verde viene applicata una forza orizzontale opposta alla velocità effettiva, con coefficiente viscoso di $90\,\mathrm{N\,s/m}$. Il lavoro si calcola comunque dalle coppie e dalle velocità dei giunti.
 
 \subsection{Flusso delle informazioni e moduli principali}
 
@@ -508,7 +507,7 @@ Il progresso $d_k-d_{k+1}$ premia l'avvicinamento e penalizza l'allontanamento. 
 
 La penalità temporale è $c_t=0{,}02$ per intervallo. Alla frequenza adottata corrisponde a $0{,}1$ punti di ricompensa per secondo simulato. Il termine energetico usa il lavoro non filtrato, con $E_{\mathrm{ref}}=100\,\mathrm{J}$ e $w_E=1$, come descritto nella Sezione~\ref{sec:metodo-energia}. Il bonus di successo incentiva il completamento, mentre la penalità di fallimento riguarda anche il raggiungimento della scadenza senza arrivare al goal.
 
-Nello scenario speculare si adottano $w_p=3$, $R_s=150$ e $R_f=300$, con $r_k^{\psi}=0$. Nello scenario esteso e negli ambienti di addestramento destinati alle prove reali si usano $w_p=30$, $R_s=1000$ e $R_f=1000$. In questi ultimi è presente anche una penalità di orientamento. La Tabella~\ref{tab:metodo-ricompensa} raccoglierà termini e coefficienti per scenario. I valori definiscono il compromesso adottato, senza implicare che le ricompense numeriche di scenari diversi siano direttamente confrontabili.
+Nello scenario speculare si adottano $w_p=3$, $R_s=150$ e $R_f=300$, con $r_k^{\psi}=0$. Nello scenario esteso e nell’ambiente di addestramento destinato alle prove reali si usano $w_p=30$, $R_s=1000$ e $R_f=1000$. In entrambi gli scenari SAC è presente anche una penalità di orientamento. La Tabella~\ref{tab:metodo-ricompensa} raccoglierà termini e coefficienti per scenario. I valori definiscono il compromesso adottato, senza implicare che le ricompense numeriche di scenari diversi siano direttamente confrontabili.
 
 La penalità di orientamento riguarda soltanto errori ampi rispetto alla direzione corrente del goal. Indicando con $e_{\psi,k+1}\in[-\pi,\pi]$ l'errore angolare dopo il movimento,
 \begin{equation}
@@ -530,7 +529,7 @@ Il contributo è nullo fino a $110^\circ$ e cresce in modulo linearmente fino a 
         successo e fallimento.\par\smallskip
         Colonne: formula, significato, unità del segnale\newline
         e coefficienti per scenario speculare, scenario esteso\newline
-        e ambienti di addestramento per le prove reali.
+        e ambiente di addestramento per le prove reali.
     \end{minipage}}
     \caption[Termini e coefficienti della ricompensa]{Componenti della ricompensa e parametri adottati nei diversi scenari. Il costo dipende dal lavoro articolare misurato, senza una penalità assegnata direttamente all'identità o al colore del terreno.}
     \label{tab:metodo-ricompensa}
@@ -542,7 +541,7 @@ La ricompensa non contiene un costo fisso per attraversare una classe di terreno
 
 All'inizio di una missione vengono impostati posizione, orientamento e goal, ripristinando la postura articolare preparata nella fase iniziale della simulazione. Si azzerano tempo trascorso, lavoro accumulato, potenza filtrata, azione precedente e memoria percettiva dell'ambiente interessato. Le prime osservazioni vengono poi acquisite nella posa ripristinata. Il reset di un robot non deve modificare lo stato degli altri episodi in corso.
 
-Nello scenario speculare, partenza e goal sono quelli assegnati alla mappa. La posizione iniziale riceve una perturbazione uniforme fino a $0{,}05\,\mathrm{m}$ per asse e lo yaw viene impostato nella direzione nominale del goal. Nello scenario esteso e negli ambienti destinati alle prove reali, le missioni sono invece campionate da insiemi di punti candidati. La selezione di partenza e arrivo e il curriculum saranno descritti nella sezione sull'addestramento.
+Nello scenario speculare, partenza e goal sono quelli assegnati alla mappa. La posizione iniziale riceve una perturbazione uniforme fino a $0{,}05\,\mathrm{m}$ per asse e lo yaw viene impostato nella direzione nominale del goal. Nello scenario esteso e nell’ambiente destinato alle prove reali, le missioni sono invece campionate da insiemi di punti candidati. La selezione di partenza e arrivo e il curriculum saranno descritti nella sezione sull'addestramento.
 
 In questi ultimi ambienti, prima di cedere il controllo alla policy viene eseguito un allineamento al goal. Il modulo imposta velocità longitudinale nulla e una velocità angolare proporzionale all'errore, con guadagno $1{,}5\,\mathrm{s}^{-1}$ e saturazione a $\pm0{,}8\,\mathrm{rad/s}$. L'allineamento termina quando l'errore è al massimo $10^\circ$ per tre controlli consecutivi; se non riesce entro 12 s, l'episodio fallisce. La fase è eseguita dal modulo dedicato, mentre le transizioni usate per aggiornare la policy sono quelle effettivamente controllate dall'actor. Il tempo e il lavoro dell'allineamento rimangono inclusi nel bilancio della missione.
 
@@ -559,7 +558,7 @@ Il tempo viene convertito in un numero intero di intervalli, arrotondando per ec
 
 I criteri di caduta dipendono dallo scenario. Nella mappa speculare si termina quando l'altezza della base rispetto alla superficie sottostante scende sotto $0{,}25\,\mathrm{m}$, l'inclinazione supera $60^\circ$ oppure manca una quota di terreno valida mentre il robot è entro i confini. La quota è ricavata mediante un'interrogazione geometrica del simulatore, distinta dalla mappa percettiva fornita all'actor.
 
-Nello scenario esteso e negli ambienti destinati alle prove reali, la caduta viene invece confermata se l'inclinazione raggiunge almeno $90^\circ$ per un secondo continuo, oppure se l'intensità complessiva dei contatti fra tronco e terreno supera 1 N per un secondo continuo. I controlli avvengono ai passi della fisica. Un evento confermato rimane segnalato fino al reset, anche se termina prima della successiva decisione di navigazione. In questi ambienti l'altezza della base è conservata per la diagnostica e non provoca da sola la terminazione.
+Nello scenario esteso e nell’ambiente destinato alle prove reali, la caduta viene invece confermata se l'inclinazione raggiunge almeno $90^\circ$ per un secondo continuo, oppure se l'intensità complessiva dei contatti fra tronco e terreno supera 1 N per un secondo continuo. I controlli avvengono ai passi della fisica. Un evento confermato rimane segnalato fino al reset, anche se termina prima della successiva decisione di navigazione. In questi ambienti l'altezza della base è conservata per la diagnostica e non provoca da sola la terminazione.
 
 L'uscita dai confini, la caduta e il superamento dei limiti temporali producono un esito terminale di fallimento. La scadenza è parte del compito: durante l'aggiornamento del valore non viene quindi aggiunto un ritorno futuro oltre tale limite. Anche l'osservazione acquisita dopo il reset appartiene a una nuova missione e non deve essere interpretata come continuazione di quella conclusa.
 
@@ -583,7 +582,7 @@ La Figura~\ref{fig:metodo-ciclo-episodio} rappresenterà il ciclo operativo. Pri
 \section[Architettura delle reti e fusione delle informazioni]{Architettura delle reti\\e fusione delle informazioni}
 \label{sec:metodo-reti}
 
-Le reti trasformano l'osservazione della Sezione~\ref{sec:metodo-compito-rl} in una decisione di movimento. L'actor sceglie l'azione, mentre i critic forniscono stime del ritorno utili durante l'addestramento. Lo scenario speculare usa PPO; lo scenario esteso e gli ambienti di addestramento destinati alle prove reali usano SAC. Le differenze fra le architetture riguardano la fusione degli ingressi, la distribuzione delle azioni e la struttura dei critic.
+Le reti trasformano l'osservazione della Sezione~\ref{sec:metodo-compito-rl} in una decisione di movimento. L'actor sceglie l'azione, mentre i critic forniscono stime del ritorno utili durante l'addestramento. Lo scenario speculare usa PPO; lo scenario esteso e l’ambiente di addestramento destinato alle prove reali usano SAC. Le differenze fra le architetture riguardano la fusione degli ingressi, la distribuzione delle azioni e la struttura dei critic.
 
 \subsection{Organizzazione e normalizzazione degli ingressi}
 
@@ -699,7 +698,7 @@ Nello \textbf{scenario speculare} Spot viene addestrato con PPO su due mappe $3\
 
 Nello \textbf{scenario esteso} SAC utilizza una mappa fissa di $42\times21$~m. I sette materiali occupano sette celle ciascuno, ma start e goal cambiano tra gli episodi. La progressione delle distanze è descritta nella sezione seguente sul curriculum. La policy è valutata periodicamente su punti riservati. Il modello utilizzato nelle prove del capitolo~\ref{chap:experiments} è stato salvato a 650\,065 transizioni, nella fase con distanze di 6--12~m. L'ultima valutazione registrata prima dell'interruzione è a 720\,008 transizioni, ancora nella stessa fase. Le missioni finali a 18~m estendono quindi anche la distanza rispetto alla fascia raggiunta nel curriculum.
 
-Per il \textbf{trasferimento in laboratorio} sono state addestrate due policy SAC indipendenti. Entrambe usano una griglia piana di $5\times5$ celle da $3\times3$~m, con 17 celle grigie e otto celle del secondo materiale. Nel primo ambiente il secondo materiale è il verde resistente, nel secondo è il nero scivoloso. Ciascun training usa una PCA calibrata sulle proprie superfici, missioni a difficoltà crescente e 1\,500\,000 transizioni. Per il modello grigio--verde è stato esportato il checkpoint a 912\,178 transizioni, utilizzato nelle prove indoor. Per il modello grigio--nero è stato esportato il checkpoint a 1\,142\,939 transizioni. I risultati sul robot riportati in questa tesi riguardano la scena grigio--verde.
+Per il \textbf{trasferimento in laboratorio} è stata addestrata una policy SAC su una griglia piana di $5\times5$ celle da $3\times3$~m, con 17 celle grigie e otto verdi. La PCA è calibrata sulle due superfici. Il training comprende missioni di difficoltà crescente per un totale di 1\,500\,000 transizioni. Per le prove indoor è stato utilizzato il checkpoint salvato a 912\,178 transizioni.
 
 \subsection[Calibrazione dei componenti e preparazione dell'addestramento]{Calibrazione dei componenti\\e preparazione dell'addestramento}
 
@@ -713,7 +712,7 @@ Le patch vengono associate alle superfici usando la profondità e la disposizion
 
 Le viste separate permettono di controllare quanta variabilità dei descrittori viene conservata dalla proiezione. Questo controllo riguarda la rappresentazione visiva nella stessa mappa. Le identità dei materiali servono a organizzare la raccolta e il bilanciamento, ma la PCA viene calcolata sui descrittori senza un obiettivo di classificazione. I relativi codici non diventano ingressi dell'actor.
 
-Negli ambienti preparati per le prove reali si segue la stessa procedura di acquisizione e separazione delle viste, adattata alle due superfici presenti in ciascuna scena. Prima di avviare il training si controlla la compatibilità fra PCA, modello visivo e preparazione delle immagini. Durante le missioni la trasformazione viene soltanto applicata: non si ricalcola la PCA usando le esperienze della policy.
+Nell’ambiente preparato per le prove reali si segue la stessa procedura di acquisizione e separazione delle viste, adattata alle due superfici grigia e verde. Prima di avviare il training si controlla la compatibilità fra PCA, modello visivo e preparazione delle immagini. Durante le missioni la trasformazione viene soltanto applicata: non si ricalcola la PCA usando le esperienze della policy.
 
 \subsection{Aggiornamento delle reti}
 
@@ -754,7 +753,7 @@ L'orientamento iniziale è campionato sull'intero giro; il successivo allineamen
 
 L'avanzamento avviene soltanto dopo due valutazioni consecutive con almeno l'80\% di successi nella fase corrente. Una valutazione sotto soglia azzera il conteggio consecutivo; non provoca una retrocessione di fase. Dalla seconda fase, ogni nuova missione ha inoltre una probabilità del 25\% di essere estratta da una delle fasi precedenti, scelte con uguale probabilità. Il restante 75\% appartiene alla fase corrente. La riproposizione delle missioni più semplici mantiene nel training esperienze già affrontate mentre aumenta la difficoltà.
 
-Negli ambienti preparati per le prove reali si adotta una progressione a quattro fasi, con distanze di 1,5--3, 3--6, 6--10 e 10--14 m. Nell'ambiente con resistenza al moto, la prima fase usa punti sulla superficie grigia; dalle successive si ammettono anche quelli sulla superficie verde. Nell'ambiente con superficie scivolosa, gli estremi restano sulla superficie grigia in tutte le fasi e la regione scivolosa può essere incontrata durante il tragitto. In questi ambienti la prima fase non impone che i due punti siano nella stessa cella. Restano il criterio dell'80\% in due valutazioni e la riproposizione delle fasi precedenti al 25\%.
+Nell’ambiente preparato per le prove reali si adotta una progressione a quattro fasi, con distanze di 1,5--3, 3--6, 6--10 e 10--14 m. La prima fase usa punti sulla superficie grigia; dalle successive si ammettono anche quelli sulla superficie verde. La prima fase non impone che i due punti siano nella stessa cella. Restano il criterio dell'80\% in due valutazioni e la riproposizione delle fasi precedenti al 25\%.
 
 La figura~\ref{fig:metodo-curriculum} si riferisce alla progressione prevista. Per la mappa estesa il modello sperimentale si ferma alla quarta delle cinque fasi. La durata del training, da sola, non indica il completamento del curriculum.
 
@@ -765,7 +764,7 @@ La figura~\ref{fig:metodo-curriculum} si riferisce alla progressione prevista. P
         \textbf{Segnaposto: progressione del curriculum}\par\medskip
         Pannello A: cinque fasi della mappa estesa,\newline
         con distanze e regole per partenza e goal.\par\smallskip
-        Pannello B: quattro fasi degli ambienti preparati\newline
+        Pannello B: quattro fasi dell’ambiente preparato\newline
         per le prove reali e differenze fra le superfici.\par\smallskip
         Frecce di avanzamento: due valutazioni con successo\newline
         almeno all'80\%. Mostrare il 25\% di missioni\newline
@@ -781,7 +780,7 @@ Le configurazioni di riferimento usano Adam con tasso di apprendimento $3\times1
 
 Per PPO nello scenario speculare si usano al massimo dieci epoche sui dati raccolti, parametro GAE $\lambda=0{,}95$, clipping pari a $0{,}2$ e soglia KL $0{,}02$. Il contributo dell'entropia ha peso $0{,}005$; ciascuna delle due perdite del critic ha peso $0{,}5$. La norma del gradiente è limitata a $0{,}5$. L'ultima raccolta può essere più corta delle 4096 transizioni ordinarie per rispettare il budget totale.
 
-Per SAC il replay contiene al massimo 100000 transizioni e l'aggiornamento delle reti obiettivo usa $\tau=0{,}005$. Il coefficiente di entropia parte da uno e viene appreso con valore obiettivo dell'entropia pari a $-2$. Nella configurazione effettivamente utilizzata per la mappa estesa e nei due ambienti di laboratorio si eseguono sedici aggiornamenti per passo parallelo con transizioni valide, dopo la raccolta iniziale. La tabella~\ref{tab:metodo-training} riunisce le configurazioni per facilitare il confronto.
+Per SAC il replay contiene al massimo 100000 transizioni e l'aggiornamento delle reti obiettivo usa $\tau=0{,}005$. Il coefficiente di entropia parte da uno e viene appreso con valore obiettivo dell'entropia pari a $-2$. Nella configurazione effettivamente utilizzata per la mappa estesa e nell’ambiente di laboratorio si eseguono sedici aggiornamenti per passo parallelo con transizioni valide, dopo la raccolta iniziale. La tabella~\ref{tab:metodo-training} riunisce le configurazioni per facilitare il confronto.
 
 \begin{table}[htbp]
 \centering\small
@@ -792,11 +791,10 @@ Scenario & Algoritmo & Ambienti & Transizioni \\\midrule
 Rami speculari & PPO & 32 & 100\,000 \\
 Mappa estesa, goal variabili & SAC & 128 & 720\,008 \\
 Laboratorio, grigio e verde & SAC & 128 & 1\,500\,000 \\
-Laboratorio, grigio e nero & SAC & 128 & 1\,500\,000 \\
 \bottomrule\end{tabular}
 \end{table}
 
-La valutazione periodica usa azioni deterministiche e statistiche di normalizzazione fisse. I suoi dati non entrano nei gruppi di PPO o nel replay di SAC. Nello scenario speculare viene svolta ogni 100000 transizioni, sulle due disposizioni di training. Nello scenario esteso viene svolta ogni 10000 transizioni, su missioni della fase corrente estratte dai punti riservati alla valutazione. Negli ambienti destinati alle prove reali l'intervallo previsto è di 10000 transizioni nelle prime due fasi e 30000 nelle ultime due. Si registra un episodio per ambiente, con semi fissati per rendere ripetibili le missioni.
+La valutazione periodica usa azioni deterministiche e statistiche di normalizzazione fisse. I suoi dati non entrano nei gruppi di PPO o nel replay di SAC. Nello scenario speculare viene svolta ogni 100000 transizioni, sulle due disposizioni di training. Nello scenario esteso viene svolta ogni 10000 transizioni, su missioni della fase corrente estratte dai punti riservati alla valutazione. Nell’ambiente destinato alle prove reali l'intervallo previsto è di 10000 transizioni nelle prime due fasi e 30000 nelle ultime due. Si registra un episodio per ambiente, con semi fissati per rendere ripetibili le missioni.
 
 Il criterio di selezione privilegia prima il tasso di successo e, a parità di questo, il lavoro medio delle sole missioni completate. In presenza di curriculum si conservano modelli migliori per ciascuna fase; per il modello migliore complessivo ha precedenza la fase di valutazione più avanzata, seguita da successo e lavoro. Il confronto tiene così conto del cambiamento di difficoltà. Le valutazioni usate per scegliere il modello appartengono alla procedura di sviluppo; le missioni sperimentali sono descritte nel capitolo~\ref{chap:experiments}.
 

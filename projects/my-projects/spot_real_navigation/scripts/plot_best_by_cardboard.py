@@ -74,7 +74,7 @@ def lateral_at_first_crossing(path, forward_positions):
 
 
 def plot_selected_overlay(runs, show_mean=False, show_deviation=True):
-    fig, ax = plt.subplots(figsize=(5.4, 8.2), layout="constrained")
+    fig, ax = plt.subplots(figsize=(5.4, 8.2), constrained_layout=True)
     ax.plot([0, 0], [0, 3], color="#A1A7AF", linestyle=":", linewidth=1, zorder=1)
     ax.add_patch(Circle((0, 3), .55, fill=False, linestyle="--",
                         edgecolor="#A1A7AF", linewidth=1, zorder=2))
@@ -114,7 +114,7 @@ def plot_selected_overlay(runs, show_mean=False, show_deviation=True):
     ax.grid(color="#DCE1E6", linewidth=.65)
     ax.set_axisbelow(True)
     title = "Traiettorie medie per categoria" if show_mean else "Traiettorie delle 20 prove selezionate"
-    ax.set_title(title, fontsize=14, pad=11)
+    ax.set_title(title, fontsize=19, pad=8)
     ax.legend(loc="upper center", bbox_to_anchor=(.5, -.12), ncol=2, frameon=False,
               fontsize=9, handlelength=2.8)
     if show_mean and show_deviation:
@@ -131,16 +131,19 @@ def plot_selected_overlay(runs, show_mean=False, show_deviation=True):
 
 
 def draw_scene_axes(ax, start_label):
+    marker_fontsize = 14
     ax.scatter(0, 0, color="#273343", s=36, zorder=5)
     ax.scatter(0, 3, color="#273343", marker="*", s=115, zorder=5)
     ax.annotate(start_label, (0, 0), xytext=(-7, -9), textcoords="offset points",
-                ha="right", va="top", fontsize=9)
-    ax.annotate("Goal", (0, 3), xytext=(8, 3), textcoords="offset points", fontsize=9)
+                ha="right", va="top", fontsize=marker_fontsize)
+    ax.annotate("Goal", (0, 3), xytext=(8, 3), textcoords="offset points", fontsize=marker_fontsize)
     ax.set(xlim=(-1, 1), ylim=(-.2, 3.65), aspect="equal",
            xlabel="X [m] · destra positiva", ylabel="Y [m] · verso il goal")
-    ax.set_xticks(np.arange(-1, 1.01, .25))
+    ax.set_xticks(np.arange(-1, 1.01, .5))
     ax.set_yticks(np.arange(0, 3.51, .5))
-    ax.tick_params(labelsize=9)
+    ax.tick_params(labelsize=14)
+    ax.xaxis.label.set_size(15)
+    ax.yaxis.label.set_size(15)
     ax.grid(color="#DCE1E6", linewidth=.65)
     ax.set_axisbelow(True)
 
@@ -177,13 +180,18 @@ def main():
         else:
             suffix = "_sfumature" if use_shades else ""
             output = RESULTS / f"traiettorie_{filename}{suffix}.png"
-        fig, ax = plt.subplots(figsize=(5.4, 8.2), layout="constrained")
+        thesis_panel = args.layout_only or args.selected
+        if thesis_panel:
+            fig = plt.figure(figsize=(5.4, 7.3))
+            ax = fig.add_axes((.16, .155, .82, .765))
+        else:
+            fig, ax = plt.subplots(figsize=(5.4, 8.2), constrained_layout=True)
         if cardboard_x is not None:
             ax.add_patch(Rectangle((cardboard_x, CARDBOARD_NEAR_EDGE_M), .70, 1.0,
                                    facecolor="#D8EFD2", edgecolor="#9ABF8E", linewidth=1, zorder=0))
         draw_scene_axes(ax, "Start" if args.layout_only else "Partenza")
         if args.layout_only:
-            ax.set_title(title, fontsize=14, pad=11)
+            ax.set_title(title, fontsize=19, pad=8)
             short_name = THESIS_SELECTION[filename][0]
             layout_path = RESULTS / f"exp_schema_{short_name}.pdf"
             fig.savefig(layout_path, facecolor="white")
@@ -210,10 +218,16 @@ def main():
             if outcome != "goal":
                 ax.scatter(*path[-1], marker="x", color=line_color, s=29, zorder=4)
 
-        ax.set_title(f"{title} · {len(episodes)} episodi", fontsize=14, pad=11)
-        ax.legend(loc="upper center", bbox_to_anchor=(.5, -.12), ncol=2, frameon=False,
-                  fontsize=9, handlelength=2.8)
-        fig.supxlabel("Prove raggruppate senza distinguere l’illuminazione", fontsize=9, color="#535D69")
+        ax.set_title(f"{title} · {len(episodes)} episodi", fontsize=18 if thesis_panel else 14, pad=8)
+        if args.selected:
+            fig.legend(loc="lower center", bbox_to_anchor=(.54, .002), ncol=3, frameon=False,
+                       fontsize=15, columnspacing=.7, handlelength=1, handletextpad=.3,
+                       labelspacing=.12, borderaxespad=0)
+        else:
+            ax.legend(loc="upper center", bbox_to_anchor=(.5, -.12), ncol=2, frameon=False,
+                      fontsize=9, handlelength=2.0)
+        if not args.selected:
+            fig.supxlabel("Prove raggruppate senza distinguere l’illuminazione", fontsize=9, color="#535D69")
         fig.savefig(output, dpi=200, facecolor="white")
         if args.selected:
             fig.savefig(output.with_suffix(".pdf"), facecolor="white")

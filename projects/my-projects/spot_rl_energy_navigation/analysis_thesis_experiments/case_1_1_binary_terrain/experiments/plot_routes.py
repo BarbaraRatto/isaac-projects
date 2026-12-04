@@ -23,6 +23,7 @@ from multi_terrain_test13.layouts import ROCKS, MIRRORED
 BACKGROUND = '#F8FAFC'
 INK = '#263142'
 EPISODE_COLORS = ('#166CA6', '#D47716', '#20815A', '#95469F', '#C34B59')
+MAP_B_COLORS = ('#24306E', '#008B94', '#9B7900', '#80452C', '#C63191')
 
 
 def configure_style(font_file=None):
@@ -63,7 +64,7 @@ def draw_world_axes(axis, scale=1):
     axis.set_ylabel('Y [m]', fontsize=16 * scale, color=INK)
 
 
-def draw_map_panel(axis, missions, samples, layout, palette, scale=1):
+def draw_map_panel(axis, missions, samples, layout, palette, scale=1, colors=EPISODE_COLORS):
     if len(missions) != 5:
         raise ValueError('Expected five missions per map')
     axis.set_facecolor(BACKGROUND)
@@ -83,7 +84,7 @@ def draw_map_panel(axis, missions, samples, layout, palette, scale=1):
                       fontsize=27.5 * scale, fontweight='normal', color='#465262',
                       alpha=.73, ha='center', va='center', zorder=2)
     episode_handles = []
-    for index, (color, mission) in enumerate(zip(EPISODE_COLORS, missions), 1):
+    for index, (color, mission) in enumerate(zip(colors, missions), 1):
         rows = [row for row in samples if row['mission_id'] == mission['mission_id']]
         if not rows or int(rows[-1]['terminal']) != 1:
             raise ValueError(f"Missing final sample: {mission['mission_id']}")
@@ -117,25 +118,25 @@ def marker_handles():
 def draw_map(run, map_name, layout, palette, output, preview):
     missions = read_csv(run / map_name / 'missions.csv')
     samples = read_csv(run / map_name / 'trajectories.csv')
-    figure, axis = plt.subplots(figsize=(9, 10), facecolor=BACKGROUND)
-    episode_handles = draw_map_panel(axis, missions, samples, layout, palette)
-    suffix = 'A — rocks on the right' if map_name == 'rocks_right' else 'B — rocks on the left'
-    figure.text(.5, .955, f'Binary terrain · Map {suffix}', ha='center',
-                fontsize=21, fontweight='bold', color='#1B2735')
-    figure.text(.5, .920, 'Five recorded episodes · 2 × 2 m cells', ha='center',
-                fontsize=14, color='#536276')
+    figure, axis = plt.subplots(figsize=(9, 10), facecolor="white")
+    colors = MAP_B_COLORS if map_name == 'rocks_left' else EPISODE_COLORS
+    episode_handles = draw_map_panel(axis, missions, samples, layout, palette, colors=colors)
+    axis.set_facecolor('white')
     figure.legend(handles=episode_handles, loc='lower center', bbox_to_anchor=(.5, .099),
-                  ncol=5, frameon=False, fontsize=13, handlelength=1.8, columnspacing=1.1)
+                  ncol=5, frameon=False, fontsize=17, handlelength=1.3, columnspacing=.8)
     figure.legend(handles=marker_handles(), loc='lower center', bbox_to_anchor=(.5, .059),
-                  ncol=3, frameon=False, fontsize=12)
-    figure.text(.5, .031, 'Cell labels: row,column · dashed circle: 0.55 m goal radius',
-                ha='center', fontsize=11, color='#536276')
+                  ncol=3, frameon=False, fontsize=16)
     figure.subplots_adjust(left=.105, right=.965, top=.88, bottom=.21)
     enlarge_text(figure)
+    map_letter = 'A' if map_name == 'rocks_right' else 'B'
+    # Match the 23 pt title on the 10-inch map after both panels are scaled in LaTeX.
+    title_size = 23 * figure.get_figwidth() / 10 * (.495 / .49)
+    figure.text(.5, .955, f'Binary terrain · Map {map_letter}', ha='center',
+                fontfamily='Liberation Serif', fontweight='normal', fontsize=title_size, color='black')
     for suffix in ('.svg', '.pdf', '.png'):
-        figure.savefig(output.with_suffix(suffix), dpi=200, facecolor=BACKGROUND)
+        figure.savefig(output.with_suffix(suffix), dpi=200, facecolor='white')
     if preview is not None:
-        figure.savefig(preview, dpi=150, facecolor=BACKGROUND)
+        figure.savefig(preview, dpi=150, facecolor="white")
     plt.close(figure)
 
 
@@ -170,7 +171,7 @@ def draw_mission_plots(output, layout, missions, palette=None, font_file=None):
                  ha='right', va='bottom', fontsize=10, color='#536276')
     name = 'A' if layout == ROCKS else 'B'
     figure.suptitle(f'Binary terrain · Map {name} · Mission diagnostics',
-                   fontsize=21, fontweight='bold', color=INK, y=.96)
+                   fontsize=21, fontweight='normal', color=INK, y=.96)
     figure.legend(handles=handles + marker_handles(), loc='lower center',
                   bbox_to_anchor=(.5, .075), ncol=8, frameon=False, fontsize=11)
     figure.text(.5, .028, 'Recorded data · simulated time · energy is absolute joint mechanical work',

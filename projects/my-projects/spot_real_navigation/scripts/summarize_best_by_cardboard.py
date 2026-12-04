@@ -7,13 +7,9 @@ from statistics import mean
 
 import numpy as np
 
-from plot_best_by_cardboard import (
-    CARDBOARD_NEAR_EDGE_M, GROUPS, RESULTS, THESIS_SELECTION,
-    lateral_at_first_crossing, load_path,
-)
+from plot_best_by_cardboard import GROUPS, RESULTS, THESIS_SELECTION, load_path
 
-CHECKPOINT_M = CARDBOARD_NEAR_EDGE_M + 0.50
-FIELDS = ("time_s", "speed_m_s", "distance_m", "max_heading_deviation_deg", "lateral_cm")
+FIELDS = ("time_s", "speed_m_s", "distance_m", "max_heading_deviation_deg", "max_abs_lateral_cm")
 
 
 def episode_metrics(run):
@@ -29,7 +25,7 @@ def episode_metrics(run):
     heading = np.rad2deg(np.abs(np.arctan2(np.sin(yaw_delta), np.cos(yaw_delta))))
     time = summary["elapsed_s"]
     distance = summary["path_m"]
-    lateral = lateral_at_first_crossing(path, np.array([CHECKPOINT_M]))[0]
+    lateral = np.abs(path[:, 0]).max()
     return time, distance / time, distance, heading.max(), 100 * lateral
 
 
@@ -38,11 +34,11 @@ def main():
     output = RESULTS / "exp_riepilogo_categorie.csv"
     with output.open("w", newline="") as stream:
         writer = csv.writer(stream)
-        writer.writerow(("category", "episodes", "lateral_checkpoint_m", *FIELDS))
+        writer.writerow(("category", "episodes", *FIELDS))
         for name, _, _, _, _ in GROUPS:
             _, episodes = THESIS_SELECTION[name]
             values = [mean(column) for column in zip(*(episode_metrics(runs[e]) for e in episodes))]
-            writer.writerow((name, " ".join(episodes), CHECKPOINT_M, *(f"{v:.4f}" for v in values)))
+            writer.writerow((name, " ".join(episodes), *(f"{v:.4f}" for v in values)))
     print(output.read_text(), end="")
 
 

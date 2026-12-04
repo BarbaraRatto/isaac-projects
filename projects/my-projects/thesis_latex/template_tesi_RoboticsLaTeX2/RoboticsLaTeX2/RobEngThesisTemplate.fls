@@ -3,7 +3,7 @@ INPUT /etc/texmf/web2c/texmf.cnf
 INPUT /usr/share/texmf/web2c/texmf.cnf
 INPUT /usr/share/texlive/texmf-dist/web2c/texmf.cnf
 INPUT /var/lib/texmf/web2c/pdftex/pdflatex.fmt
-INPUT /home/students/work/barbara/isaac-projects/projects/my-projects/thesis_latex/template_tesi_RoboticsLaTeX2/RoboticsLaTeX2/RobEngThesisTemplate.tex
+INPUT RobEngThesisTemplate.tex
 OUTPUT RobEngThesisTemplate.log
 INPUT /usr/share/texlive/texmf-dist/tex/generic/babel/babel.sty
 INPUT /usr/share/texlive/texmf-dist/tex/generic/babel/babel.sty
@@ -1314,6 +1314,11 @@ INPUT ./Figures/Esperimenti/big_map_test_layout.pdf
 INPUT Figures/Esperimenti/big_map_test_layout.pdf
 INPUT ./Figures/Esperimenti/big_map_test_layout.pdf
 INPUT ./Figures/Esperimenti/big_map_test_layout.pdf
+INPUT /usr/share/texmf/tex/latex/lm/ts1lmr.fd
+INPUT /usr/share/texmf/tex/latex/lm/ts1lmr.fd
+INPUT /usr/share/texmf/tex/latex/lm/ts1lmr.fd
+INPUT /usr/share/texmf/tex/latex/lm/ts1lmr.fd
+INPUT /usr/share/texmf/fonts/tfm/public/lm/ts1-lmr12.tfm
 INPUT ./Chapter4/tabelle/big_map_12m_statistiche.tex
 INPUT Chapter4/tabelle/big_map_12m_statistiche.tex
 INPUT ./Chapter4/tabelle/big_map_12m_statistiche.tex
@@ -1326,10 +1331,6 @@ INPUT ./Chapter4/tabelle/big_map_12m_confronto_variazioni.tex
 INPUT Chapter4/tabelle/big_map_12m_confronto_variazioni.tex
 INPUT ./Chapter4/tabelle/big_map_12m_confronto_variazioni.tex
 INPUT Chapter4/tabelle/big_map_12m_confronto_variazioni.tex
-INPUT /usr/share/texmf/tex/latex/lm/ts1lmr.fd
-INPUT /usr/share/texmf/tex/latex/lm/ts1lmr.fd
-INPUT /usr/share/texmf/tex/latex/lm/ts1lmr.fd
-INPUT /usr/share/texmf/tex/latex/lm/ts1lmr.fd
 INPUT /usr/share/texmf/fonts/tfm/public/lm/ts1-lmr10.tfm
 INPUT ./Figures/Esperimenti/big_map_12m_show_routes_8_episodes.pdf
 INPUT ./Figures/Esperimenti/big_map_12m_show_routes_8_episodes.pdf
@@ -1353,6 +1354,12 @@ INPUT ./Figures/Esperimenti/big_map_18m_show_routes.pdf
 INPUT Figures/Esperimenti/big_map_18m_show_routes.pdf
 INPUT ./Figures/Esperimenti/big_map_18m_show_routes.pdf
 INPUT ./Figures/Esperimenti/big_map_18m_show_routes.pdf
+INPUT /usr/share/texmf/fonts/tfm/public/lm/ec-lmr6.tfm
+INPUT ./Figures/Esperimenti/spot_laboratorio.jpg
+INPUT ./Figures/Esperimenti/spot_laboratorio.jpg
+INPUT Figures/Esperimenti/spot_laboratorio.jpg
+INPUT ./Figures/Esperimenti/spot_laboratorio.jpg
+INPUT ./Figures/Esperimenti/spot_laboratorio.jpg
 INPUT ./Figures/Esperimenti/exp_schema_nocart.pdf
 INPUT ./Figures/Esperimenti/exp_schema_nocart.pdf
 INPUT Figures/Esperimenti/exp_schema_nocart.pdf
