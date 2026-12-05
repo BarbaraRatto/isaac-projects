@@ -8,24 +8,32 @@
 \addvspace {10\p@ }
 \contentsline {figure}{\numberline {3.1}{\ignorespaces Schema del problema di navigazione energetica}}{26}{figure.3.1}%
 \contentsline {figure}{\numberline {3.2}{\ignorespaces Configurazione della camera sul robot simulato}}{29}{figure.3.2}%
-\contentsline {figure}{\numberline {3.3}{\ignorespaces Architettura del sistema di navigazione}}{31}{figure.3.3}%
-\contentsline {figure}{\numberline {3.4}{\ignorespaces Calcolo e impiego del segnale energetico}}{34}{figure.3.4}%
-\contentsline {figure}{\numberline {3.5}{\ignorespaces Associazione fra patch visiva e punto nello spazio}}{38}{figure.3.5}%
-\contentsline {figure}{\numberline {3.6}{\ignorespaces Memoria persistente e lettura locale}}{42}{figure.3.6}%
-\contentsline {figure}{\numberline {3.7}{\ignorespaces Ciclo degli episodi di navigazione}}{47}{figure.3.7}%
-\contentsline {figure}{\numberline {3.8}{\ignorespaces Architetture della policy di navigazione}}{50}{figure.3.8}%
-\contentsline {figure}{\numberline {3.9}{\ignorespaces Curriculum delle missioni di navigazione}}{57}{figure.3.9}%
-\contentsline {figure}{\numberline {3.10}{\ignorespaces Curva di apprendimento nello scenario binario con mappe speculari.}}{59}{figure.3.10}%
-\contentsline {figure}{\numberline {3.11}{\ignorespaces Curva di apprendimento sulla mappa estesa.}}{59}{figure.3.11}%
-\contentsline {figure}{\numberline {3.12}{\ignorespaces Curva di apprendimento in simulazione della policy usata sul robot reale.}}{59}{figure.3.12}%
-\contentsline {figure}{\numberline {3.13}{\ignorespaces Configurazione di Spot per le prove in laboratorio, con la ZED~2 fissata al corpo e il robot inclinato in avanti.}}{63}{figure.3.13}%
+\contentsline {figure}{\numberline {3.3}{\ignorespaces Superfici piane in Isaac Sim. A sinistra l’asfalto, a destra il ghiaccio.}}{31}{figure.3.3}%
+\contentsline {figure}{\numberline {3.4}{\ignorespaces Superfici irregolari in Isaac Sim. A sinistra la ghiaia fine, a destra le rocce.}}{31}{figure.3.4}%
+\contentsline {figure}{\numberline {3.5}{\ignorespaces A sinistra la rampa con ripiano, a destra gli ostacoli rettangolari. Entrambe le superfici usano la texture dell'asfalto.}}{32}{figure.3.5}%
+\contentsline {figure}{\numberline {3.6}{\ignorespaces Dettaglio delle scale simulate con rivestimento in marmo.}}{32}{figure.3.6}%
+\contentsline {figure}{\numberline {3.7}{\ignorespaces Materiali visivi della scena indoor simulata. A sinistra il pavimento grigio, a destra la superficie verde corrispondente al cartoncino.}}{33}{figure.3.7}%
+\contentsline {figure}{\numberline {3.8}{\ignorespaces Architettura del sistema di navigazione}}{34}{figure.3.8}%
+\contentsline {figure}{\numberline {3.9}{\ignorespaces Calcolo e impiego del segnale energetico}}{37}{figure.3.9}%
+\contentsline {figure}{\numberline {3.10}{\ignorespaces Associazione fra patch visiva e punto nello spazio}}{41}{figure.3.10}%
+\contentsline {figure}{\numberline {3.11}{\ignorespaces Memoria persistente e lettura locale}}{45}{figure.3.11}%
+\contentsline {figure}{\numberline {3.12}{\ignorespaces Ciclo degli episodi di navigazione}}{51}{figure.3.12}%
+\contentsline {figure}{\numberline {3.13}{\ignorespaces Architetture della policy di navigazione}}{54}{figure.3.13}%
+\contentsline {figure}{\numberline {3.14}{\ignorespaces Mappe speculari usate per addestrare la policy dello scenario binario. In alto, mappa A con il ramo roccioso a destra. In basso, mappa B con il ramo roccioso a sinistra. Per ogni mappa, lo schema è a sinistra e la vista di Isaac Sim a destra.}}{56}{figure.3.14}%
+\contentsline {figure}{\numberline {3.15}{\ignorespaces Mappa dell’addestramento nello scenario esteso. A sinistra lo schema a sette terreni, a destra la vista di Isaac Sim con le texture delle superfici.}}{57}{figure.3.15}%
+\contentsline {figure}{\numberline {3.16}{\ignorespaces Mappa simulata per addestrare la policy impiegata nelle prove sul robot reale. A sinistra lo schema delle celle grigie e verdi, a destra la vista di Isaac Sim.}}{58}{figure.3.16}%
+\contentsline {figure}{\numberline {3.17}{\ignorespaces Curriculum delle missioni di navigazione}}{62}{figure.3.17}%
+\contentsline {figure}{\numberline {3.18}{\ignorespaces Andamento dell'addestramento PPO nello scenario binario}}{64}{figure.3.18}%
+\contentsline {figure}{\numberline {3.19}{\ignorespaces Curva di apprendimento sulla mappa estesa.}}{65}{figure.3.19}%
+\contentsline {figure}{\numberline {3.20}{\ignorespaces Curva di apprendimento in simulazione della policy usata sul robot reale.}}{65}{figure.3.20}%
+\contentsline {figure}{\numberline {3.21}{\ignorespaces Configurazione di Spot per le prove in laboratorio, con la ZED~2 fissata al corpo e il robot inclinato in avanti.}}{68}{figure.3.21}%
 \addvspace {10\p@ }
-\contentsline {figure}{\numberline {4.1}{\ignorespaces Traiettorie del caso~\ref {sec:protocollo-binario}: mappa A a sinistra e mappa B a destra. Gli indici nelle celle indicano riga e colonna.}}{67}{figure.4.1}%
-\contentsline {figure}{\numberline {4.2}{\ignorespaces Mappa utilizzata per l'addestramento (a sinistra) e mappa utilizzata per i test (a destra). Gli indici indicano riga e colonna.}}{71}{figure.4.2}%
-\contentsline {figure}{\numberline {4.3}{\ignorespaces Traiettorie di 8 missioni selezionate a 12~m, due per categoria.}}{74}{figure.4.3}%
-\contentsline {figure}{\numberline {4.4}{\ignorespaces Traiettorie di 8 missioni selezionate a 18~m, due per categoria.}}{78}{figure.4.4}%
-\contentsline {figure}{\numberline {4.5}{\ignorespaces Spot nel corridoio del laboratorio. Davanti al robot è visibile il cartoncino verde utilizzato nelle prove di navigazione.}}{81}{figure.4.5}%
-\contentsline {figure}{\numberline {4.6}{\ignorespaces Le quattro configurazioni del laboratorio, in ordine di lettura. Pavimento libero, cartoncino a destra, al centro e a sinistra. Il rettangolo verde indica la posizione del cartoncino rispetto allo start e al goal.}}{82}{figure.4.6}%
-\contentsline {figure}{\numberline {4.7}{\ignorespaces Traiettorie odometriche di Spot nelle quattro configurazioni, nello stesso ordine della figura~\ref {fig:indoor-scene}. Ogni linea rappresenta un'esecuzione. Il cerchio tratteggiato indica la zona di arrivo.}}{84}{figure.4.7}%
+\contentsline {figure}{\numberline {4.1}{\ignorespaces Traiettorie del caso~\ref {sec:protocollo-binario}: mappa A a sinistra e mappa B a destra. Gli indici nelle celle indicano riga e colonna.}}{73}{figure.4.1}%
+\contentsline {figure}{\numberline {4.2}{\ignorespaces Mappa utilizzata per l'addestramento (a sinistra) e mappa utilizzata per i test (a destra). Gli indici indicano riga e colonna.}}{77}{figure.4.2}%
+\contentsline {figure}{\numberline {4.3}{\ignorespaces Traiettorie di 8 missioni selezionate a 12~m, due per categoria.}}{80}{figure.4.3}%
+\contentsline {figure}{\numberline {4.4}{\ignorespaces Traiettorie di 8 missioni selezionate a 18~m, due per categoria.}}{84}{figure.4.4}%
+\contentsline {figure}{\numberline {4.5}{\ignorespaces Spot nel corridoio del laboratorio. Davanti al robot è visibile il cartoncino verde utilizzato nelle prove di navigazione.}}{87}{figure.4.5}%
+\contentsline {figure}{\numberline {4.6}{\ignorespaces Le quattro configurazioni del laboratorio, in ordine di lettura. Pavimento libero, cartoncino a destra, al centro e a sinistra. Il rettangolo verde indica la posizione del cartoncino rispetto allo start e al goal.}}{88}{figure.4.6}%
+\contentsline {figure}{\numberline {4.7}{\ignorespaces Traiettorie odometriche di Spot nelle quattro configurazioni, nello stesso ordine della figura~\ref {fig:indoor-scene}. Ogni linea rappresenta un'esecuzione. Il cerchio tratteggiato indica la zona di arrivo.}}{90}{figure.4.7}%
 \addvspace {10\p@ }
 \addvspace {10\p@ }

@@ -4,45 +4,45 @@
 \addvspace {10\p@ }
 \contentsline {table}{\numberline {2.1}{\ignorespaces Criteri di confronto fra i metodi di navigazione}}{24}{table.2.1}%
 \addvspace {10\p@ }
-\contentsline {table}{\numberline {3.1}{\ignorespaces Geometria, attrito statico e dinamico e aspetto dei sette terreni simulati. Le dimensioni descrivono i parametri impiegati per generare la superficie.}}{30}{table.3.1}%
-\contentsline {table}{\numberline {3.2}{\ignorespaces Lavoro meccanico medio per metro nelle prove di avanzamento su 2~m in simulazione. Tra parentesi è riportato il numero di prove completate su dieci tentativi.}}{35}{table.3.2}%
-\contentsline {table}{\numberline {3.3}{\ignorespaces Variazione del lavoro meccanico medio per metro rispetto all'asfalto alla velocità comandata di 0,9~m/s.}}{35}{table.3.3}%
-\contentsline {table}{\numberline {3.4}{\ignorespaces Contenuto della cella percettiva}}{40}{table.3.4}%
-\contentsline {table}{\numberline {3.5}{\ignorespaces Componenti dell'osservazione dell'actor}}{44}{table.3.5}%
-\contentsline {table}{\numberline {3.6}{\ignorespaces Termini e coefficienti della ricompensa}}{45}{table.3.6}%
-\contentsline {table}{\numberline {3.7}{\ignorespaces Dimensioni delle reti di navigazione}}{52}{table.3.7}%
-\contentsline {table}{\numberline {3.8}{\ignorespaces Addestramenti delle policy di navigazione. Per la mappa estesa si riporta l'ultima valutazione registrata prima dell'interruzione. Per gli altri casi si riporta il conteggio finale di training.}}{58}{table.3.8}%
-\contentsline {table}{\numberline {3.9}{\ignorespaces Dati e comandi utilizzati nelle prove di navigazione indoor.}}{64}{table.3.9}%
+\contentsline {table}{\numberline {3.1}{\ignorespaces Geometria, attrito statico e dinamico e aspetto delle superfici simulate. Per rampa, ostacoli e scale sono riportate le altezze nella mappa estesa.}}{30}{table.3.1}%
+\contentsline {table}{\numberline {3.2}{\ignorespaces Lavoro meccanico medio per metro nelle prove di avanzamento su 2~m in simulazione. Tra parentesi è riportato il numero di prove completate su dieci tentativi.}}{38}{table.3.2}%
+\contentsline {table}{\numberline {3.3}{\ignorespaces Variazione del lavoro meccanico medio per metro rispetto all'asfalto alla velocità comandata di 0,9~m/s.}}{39}{table.3.3}%
+\contentsline {table}{\numberline {3.4}{\ignorespaces Contenuto della cella percettiva}}{44}{table.3.4}%
+\contentsline {table}{\numberline {3.5}{\ignorespaces Componenti dell'osservazione dell'actor}}{47}{table.3.5}%
+\contentsline {table}{\numberline {3.6}{\ignorespaces Termini e coefficienti della ricompensa}}{49}{table.3.6}%
+\contentsline {table}{\numberline {3.7}{\ignorespaces Dimensioni delle reti di navigazione}}{55}{table.3.7}%
+\contentsline {table}{\numberline {3.8}{\ignorespaces Addestramenti delle policy di navigazione. Per la mappa estesa si riporta l'ultima valutazione registrata prima dell'interruzione. Per gli altri casi si riporta il conteggio finale di training.}}{63}{table.3.8}%
+\contentsline {table}{\numberline {3.9}{\ignorespaces Dati e comandi utilizzati nelle prove di navigazione indoor.}}{69}{table.3.9}%
 \addvspace {10\p@ }
-\contentsline {table}{\numberline {4.1}{\ignorespaces Risultati dei cinque episodi sulla mappa A, con le rocce a destra.}}{67}{table.4.1}%
-\contentsline {table}{\numberline {4.2}{\ignorespaces Risultati dei cinque episodi sulla mappa B, con le rocce a sinistra.}}{68}{table.4.2}%
-\contentsline {table}{\numberline {4.3}{\ignorespaces Riepilogo delle missioni sulle due mappe binarie con la policy.}}{68}{table.4.3}%
-\contentsline {table}{\numberline {4.4}{\ignorespaces Risultati dei percorsi A1--A5 riprodotti sulla mappa B, lungo il ramo con le rocce.}}{69}{table.4.4}%
-\contentsline {table}{\numberline {4.5}{\ignorespaces Risultati dei percorsi B1--B5 riprodotti sulla mappa A, lungo il ramo con le rocce.}}{69}{table.4.5}%
-\contentsline {table}{\numberline {4.6}{\ignorespaces Confronto tra asfalto e rocce per le stesse missioni.}}{70}{table.4.6}%
-\contentsline {table}{\numberline {4.7}{\ignorespaces Riepilogo delle 40 missioni eseguite a 12~m.}}{72}{table.4.7}%
-\contentsline {table}{\numberline {4.8}{\ignorespaces Riepilogo delle 40 missioni eseguite senza la policy di navigazione a 12~m. }}{73}{table.4.8}%
-\contentsline {table}{\numberline {4.9}{\ignorespaces Confronto esecuzioni con la policy rispetto a quelle senza la policy.}}{73}{table.4.9}%
-\contentsline {table}{\numberline {4.10}{\ignorespaces Riepilogo delle 40 missioni eseguite a 18~m.}}{76}{table.4.10}%
-\contentsline {table}{\numberline {4.11}{\ignorespaces Riepilogo delle 40 missioni eseguite senza la policy di navigazione a 18~m.}}{76}{table.4.11}%
-\contentsline {table}{\numberline {4.12}{\ignorespaces Confronto esecuzioni con la policy rispetto a quello senza la policy.}}{77}{table.4.12}%
-\contentsline {table}{\numberline {4.13}{\ignorespaces Risparmio di lavoro meccanico con la policy sui successi comuni. Intervalli al 95\% e valori di $p$ bilaterali per ciascuna distanza.}}{80}{table.4.13}%
-\contentsline {table}{\numberline {4.14}{\ignorespaces Risultati medi delle prove sul robot reale, con 5 esecuzioni per categoria.}}{83}{table.4.14}%
+\contentsline {table}{\numberline {4.1}{\ignorespaces Risultati dei cinque episodi sulla mappa A, con le rocce a destra.}}{73}{table.4.1}%
+\contentsline {table}{\numberline {4.2}{\ignorespaces Risultati dei cinque episodi sulla mappa B, con le rocce a sinistra.}}{74}{table.4.2}%
+\contentsline {table}{\numberline {4.3}{\ignorespaces Riepilogo delle missioni sulle due mappe binarie con la policy.}}{74}{table.4.3}%
+\contentsline {table}{\numberline {4.4}{\ignorespaces Risultati dei percorsi A1--A5 riprodotti sulla mappa B, lungo il ramo con le rocce.}}{75}{table.4.4}%
+\contentsline {table}{\numberline {4.5}{\ignorespaces Risultati dei percorsi B1--B5 riprodotti sulla mappa A, lungo il ramo con le rocce.}}{75}{table.4.5}%
+\contentsline {table}{\numberline {4.6}{\ignorespaces Confronto tra asfalto e rocce per le stesse missioni.}}{76}{table.4.6}%
+\contentsline {table}{\numberline {4.7}{\ignorespaces Riepilogo delle 40 missioni eseguite a 12~m.}}{78}{table.4.7}%
+\contentsline {table}{\numberline {4.8}{\ignorespaces Riepilogo delle 40 missioni eseguite senza la policy di navigazione a 12~m. }}{79}{table.4.8}%
+\contentsline {table}{\numberline {4.9}{\ignorespaces Confronto esecuzioni con la policy rispetto a quelle senza la policy.}}{79}{table.4.9}%
+\contentsline {table}{\numberline {4.10}{\ignorespaces Riepilogo delle 40 missioni eseguite a 18~m.}}{82}{table.4.10}%
+\contentsline {table}{\numberline {4.11}{\ignorespaces Riepilogo delle 40 missioni eseguite senza la policy di navigazione a 18~m.}}{82}{table.4.11}%
+\contentsline {table}{\numberline {4.12}{\ignorespaces Confronto esecuzioni con la policy rispetto a quello senza la policy.}}{83}{table.4.12}%
+\contentsline {table}{\numberline {4.13}{\ignorespaces Risparmio di lavoro meccanico con la policy sui successi comuni. Intervalli al 95\% e valori di $p$ bilaterali per ciascuna distanza.}}{86}{table.4.13}%
+\contentsline {table}{\numberline {4.14}{\ignorespaces Risultati medi delle prove sul robot reale, con 5 esecuzioni per categoria.}}{89}{table.4.14}%
 \addvspace {10\p@ }
 \addvspace {10\p@ }
-\contentsline {table}{\numberline {A.1}{\ignorespaces Missioni a 12~m, categoria 1: risultati con la policy.}}{89}{table.Alph1.1}%
-\contentsline {table}{\numberline {A.2}{\ignorespaces Missioni a 12~m, categoria 2: risultati con la policy.}}{90}{table.Alph1.2}%
-\contentsline {table}{\numberline {A.3}{\ignorespaces Missioni a 12~m, categoria 3: risultati con la policy.}}{90}{table.Alph1.3}%
-\contentsline {table}{\numberline {A.4}{\ignorespaces Missioni a 12~m, categoria 4: risultati con la policy.}}{91}{table.Alph1.4}%
-\contentsline {table}{\numberline {A.5}{\ignorespaces Missioni a 12~m, categoria 1: risultati senza la policy.}}{91}{table.Alph1.5}%
-\contentsline {table}{\numberline {A.6}{\ignorespaces Missioni a 12~m, categoria 2: risultati senza la policy.}}{92}{table.Alph1.6}%
-\contentsline {table}{\numberline {A.7}{\ignorespaces Missioni a 12~m, categoria 3: risultati senza la policy.}}{92}{table.Alph1.7}%
-\contentsline {table}{\numberline {A.8}{\ignorespaces Missioni a 12~m, categoria 4: risultati senza la policy.}}{93}{table.Alph1.8}%
-\contentsline {table}{\numberline {A.9}{\ignorespaces Missioni a 18~m, categoria 1: risultati con la policy.}}{93}{table.Alph1.9}%
-\contentsline {table}{\numberline {A.10}{\ignorespaces Missioni a 18~m, categoria 2: risultati con la policy.}}{94}{table.Alph1.10}%
-\contentsline {table}{\numberline {A.11}{\ignorespaces Missioni a 18~m, categoria 3: risultati con la policy.}}{94}{table.Alph1.11}%
-\contentsline {table}{\numberline {A.12}{\ignorespaces Missioni a 18~m, categoria 4: risultati con la policy.}}{95}{table.Alph1.12}%
-\contentsline {table}{\numberline {A.13}{\ignorespaces Missioni a 18~m, categoria 1: risultati senza la policy.}}{95}{table.Alph1.13}%
-\contentsline {table}{\numberline {A.14}{\ignorespaces Missioni a 18~m, categoria 2: risultati senza la policy.}}{96}{table.Alph1.14}%
-\contentsline {table}{\numberline {A.15}{\ignorespaces Missioni a 18~m, categoria 3: risultati senza la policy.}}{96}{table.Alph1.15}%
-\contentsline {table}{\numberline {A.16}{\ignorespaces Missioni a 18~m, categoria 4: risultati senza la policy.}}{96}{table.Alph1.16}%
+\contentsline {table}{\numberline {A.1}{\ignorespaces Missioni a 12~m, categoria 1: risultati con la policy.}}{95}{table.Alph1.1}%
+\contentsline {table}{\numberline {A.2}{\ignorespaces Missioni a 12~m, categoria 2: risultati con la policy.}}{96}{table.Alph1.2}%
+\contentsline {table}{\numberline {A.3}{\ignorespaces Missioni a 12~m, categoria 3: risultati con la policy.}}{96}{table.Alph1.3}%
+\contentsline {table}{\numberline {A.4}{\ignorespaces Missioni a 12~m, categoria 4: risultati con la policy.}}{97}{table.Alph1.4}%
+\contentsline {table}{\numberline {A.5}{\ignorespaces Missioni a 12~m, categoria 1: risultati senza la policy.}}{97}{table.Alph1.5}%
+\contentsline {table}{\numberline {A.6}{\ignorespaces Missioni a 12~m, categoria 2: risultati senza la policy.}}{98}{table.Alph1.6}%
+\contentsline {table}{\numberline {A.7}{\ignorespaces Missioni a 12~m, categoria 3: risultati senza la policy.}}{98}{table.Alph1.7}%
+\contentsline {table}{\numberline {A.8}{\ignorespaces Missioni a 12~m, categoria 4: risultati senza la policy.}}{99}{table.Alph1.8}%
+\contentsline {table}{\numberline {A.9}{\ignorespaces Missioni a 18~m, categoria 1: risultati con la policy.}}{99}{table.Alph1.9}%
+\contentsline {table}{\numberline {A.10}{\ignorespaces Missioni a 18~m, categoria 2: risultati con la policy.}}{100}{table.Alph1.10}%
+\contentsline {table}{\numberline {A.11}{\ignorespaces Missioni a 18~m, categoria 3: risultati con la policy.}}{100}{table.Alph1.11}%
+\contentsline {table}{\numberline {A.12}{\ignorespaces Missioni a 18~m, categoria 4: risultati con la policy.}}{101}{table.Alph1.12}%
+\contentsline {table}{\numberline {A.13}{\ignorespaces Missioni a 18~m, categoria 1: risultati senza la policy.}}{101}{table.Alph1.13}%
+\contentsline {table}{\numberline {A.14}{\ignorespaces Missioni a 18~m, categoria 2: risultati senza la policy.}}{102}{table.Alph1.14}%
+\contentsline {table}{\numberline {A.15}{\ignorespaces Missioni a 18~m, categoria 3: risultati senza la policy.}}{102}{table.Alph1.15}%
+\contentsline {table}{\numberline {A.16}{\ignorespaces Missioni a 18~m, categoria 4: risultati senza la policy.}}{102}{table.Alph1.16}%

@@ -58,10 +58,10 @@
 \backcite {Elnoor2024ProNav}{{23}{2.6}{section.2.6}}
 \backcite {Anderson2018Evaluation}{{23}{2.6}{table.2.1}}
 \backcite {Mittal2025IsaacLab}{{29}{3.2.3}{subsection.3.2.3}}
-\backcite {Oquab2023DINOv2}{{30}{3.2.4}{subsection.3.2.4}}
-\backcite {Oquab2023DINOv2}{{37}{3.4.2}{subsection.3.4.2}}
-\backcite {Jolliffe2016PCA}{{37}{3.4.2}{subsection.3.4.2}}
-\backcite {Pinto2018Asymmetric}{{50}{3.6.3}{subsection.3.6.3}}
-\backcite {Schulman2017PPO}{{54}{3.7.3}{subsection.3.7.3}}
-\backcite {Haarnoja2018SAC}{{54}{3.7.3}{subsection.3.7.3}}
-\backcite {Henderson2018DeepRL}{{60}{3.7.7}{subsection.3.7.7}}
+\backcite {Oquab2023DINOv2}{{33}{3.2.4}{subsection.3.2.4}}
+\backcite {Oquab2023DINOv2}{{40}{3.4.2}{subsection.3.4.2}}
+\backcite {Jolliffe2016PCA}{{40}{3.4.2}{subsection.3.4.2}}
+\backcite {Pinto2018Asymmetric}{{53}{3.6.3}{subsection.3.6.3}}
+\backcite {Schulman2017PPO}{{59}{3.7.3}{subsection.3.7.3}}
+\backcite {Haarnoja2018SAC}{{59}{3.7.3}{subsection.3.7.3}}
+\backcite {Henderson2018DeepRL}{{65}{3.7.7}{subsection.3.7.7}}

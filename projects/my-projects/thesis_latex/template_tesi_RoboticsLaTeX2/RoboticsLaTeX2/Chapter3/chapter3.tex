@@ -112,30 +112,90 @@ L'ambiente è realizzato con Isaac Sim 5.1.0 e Isaac Lab 2.3.0. Isaac Sim gestis
 
 Per raccogliere esperienze in parallelo vengono create copie separate del robot e della mappa. Ogni istanza possiede la propria missione e la propria memoria. Le collisioni fra istanze sono filtrate, così che l'interazione di interesse avvenga fra ciascun robot e il suo ambiente. Il numero di istanze è un parametro dell'addestramento e verrà riportato insieme alla relativa configurazione.
 
-Le superfici comprendono asfalto, terreno scivoloso, rampa, ghiaia fine, rocce, ostacoli e scale. Le differenze sono introdotte attraverso forma della mesh, attrito statico, attrito dinamico e aspetto visivo. Nel modello adottato le superfici sono rigide e statiche: ghiaia e rocce sono descritte da geometrie irregolari, senza simulare granuli mobili o deformazione del suolo. L'aspetto suggerisce il tipo di superficie, mentre il contatto dipende dalla geometria e dai materiali fisici assegnati.
+Le superfici dei primi due esperimenti sono rigide e statiche. Per ciascuna cella, la mesh di collisione determina la forma del terreno su cui poggiano le zampe, mentre il materiale visivo determina l'aspetto della superficie nelle immagini. I coefficienti della Tabella~\ref{tab:metodo-terreni} si riferiscono al materiale del terreno. L'attrito effettivo al contatto dipende anche dal piede e dalla regola con cui il simulatore combina i due materiali. Il coefficiente di restituzione dei terreni è nullo.
 
-La tabella~\ref{tab:metodo-terreni} riporta i parametri nominali del generatore per le sette superfici. I coefficienti di attrito statico e dinamico si riferiscono al materiale del terreno. L'attrito effettivo al contatto dipende anche dal piede e dalla regola con cui il simulatore combina i due materiali. Per tutti i terreni il coefficiente di restituzione è nullo.
-
-\begin{table}[htbp]
+\begin{table}[H]
 \centering
-\caption{Geometria, attrito statico e dinamico e aspetto dei sette terreni simulati. Le dimensioni descrivono i parametri impiegati per generare la superficie.}
+\caption{Geometria, attrito statico e dinamico e aspetto delle superfici simulate. Per rampa, ostacoli e scale sono riportate le altezze nella mappa estesa.}
 \label{tab:metodo-terreni}
 \small
 \begin{tabular}{@{}lp{4.7cm}ccl@{}}\toprule
 Terreno & Geometria & $\mu_s$ & $\mu_d$ & Texture visiva \\\midrule
 Asfalto & Piano & 1,00 & 0,80 & Asfalto da pista \\
 Ghiaccio & Piano & 0,10 & 0,08 & Ghiaccio \\
-Rampa & Pendio di $7^\circ$ con ripiano & 1,00 & 0,80 & Asfalto da pista \\
+Rampa & Pendio con ripiano a 16,4~cm & 1,00 & 0,80 & Asfalto da pista \\
 Ghiaia fine & Rilievi da 0,5 a 1,5~cm & 0,40 & 0,30 & Ghiaia \\
 Rocce & Rilievi da 2 a 5~cm & 0,50 & 0,40 & Rocce grigie \\
-Ostacoli & 25 blocchi per cella, larghi 15--40~cm, altezza configurata 2--8~cm & 1,00 & 0,80 & Asfalto da pista \\
-Scale & Gradini con alzata di 7~cm e pedata di 30~cm & 0,90 & 0,70 & Marmo \\
+Ostacoli & Blocchi di larghezza nominale 15--40~cm e altezza 2,3--7~cm & 1,00 & 0,80 & Asfalto da pista \\
+Scale & Alzata di 7~cm, pedata di 30~cm. Ripiano a 28~cm & 0,90 & 0,70 & Marmo \\
+Grigio (indoor) & Piano & 1,00 & 0,80 & Grigio opaco \\
+Verde (indoor) & Piano & 1,00 & 0,80 & Verde opaco \\
 \bottomrule\end{tabular}
 \end{table}
 
-La texture determina ciò che vede la telecamera. La mesh di collisione determina invece la quota alla quale il piede trova appoggio. Questa distinzione è particolarmente evidente per asfalto, rampa e ostacoli. Tutti e tre condividono la texture dell'asfalto e i coefficienti di attrito, mentre la forma della superficie cambia. In questi casi la profondità può fornire informazioni che il solo colore non distingue. Per la ghiaia e le rocce il generatore distribuisce rilievi sulla mesh, mentre le scale hanno discontinuità regolari. Questi parametri sono scelte di modellazione delle superfici.
+Per gli esperimenti binario ed esteso, le texture sono state selezionate e assegnate manualmente ai materiali delle mesh in Isaac Sim. Tra le risorse utilizzate figurano i materiali di Poly Haven per asfalto, ghiaia, rocce e marmo.\footnote{\href{https://polyhaven.com/textures/stone?s=floor}{Catalogo delle texture di Poly Haven}.} Le mappe di colore e delle normali riproducono l'aspetto e le piccole variazioni visive della superficie. I dislivelli percepiti dalle zampe sono invece quelli della mesh di collisione. Asfalto, rampa e ostacoli condividono la stessa texture di asfalto da pista. Le immagini mostrano come cambia la geometria a parità di texture.
 
-Per simulare il laboratorio sono state costruite due superfici piane con colori uniformi. Il grigio riproduce il pavimento e ha coefficienti di attrito 1,00 e 0,80. Il verde ha gli stessi coefficienti. Quando il centro della base si trova sul verde viene applicata una forza orizzontale opposta alla velocità effettiva, con coefficiente viscoso di $90\,\mathrm{N\,s/m}$. Il lavoro si calcola comunque dalle coppie e dalle velocità dei giunti.
+\paragraph{Asfalto e ghiaccio.}
+Entrambi sono stati generati come piani. L'asfalto riproduce l'aspetto granuloso del manto di una pista, mentre al ghiaccio è stata assegnata una texture azzurra con venature chiare. Il disegno visibile nelle due immagini non genera rilievi fisici. Sul ghiaccio i coefficienti di attrito sono particolarmente bassi, come indicato nella Tabella~\ref{tab:metodo-terreni}. Con il controllore locomotorio adottato, Spot non riesce a completare l'attraversamento su questa superficie. Le zampe scivolano durante l'appoggio e il robot perde stabilità fino a cadere.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=.48\linewidth]{Chapter3/Figures/terreno-asfalto.png}\hfill
+    \includegraphics[width=.48\linewidth]{Chapter3/Figures/terreno-ghiaccio.png}
+    \caption{Superfici piane in Isaac Sim. A sinistra l’asfalto, a destra il ghiaccio.}
+    \label{fig:metodo-terreni-piani}
+\end{figure}
+
+\paragraph{Ghiaia fine e rocce.}
+Per entrambe le superfici il generatore campiona altezze casuali su una griglia e converte la superficie risultante in una mesh triangolata. La ghiaia fine presenta rilievi da 0,5 a 1,5~cm, con una texture chiara a grana fine. Sulle rocce le altezze campionate vanno da 2 a 5~cm e la texture mostra pietre grigie più grandi. In entrambi i casi le altezze vengono discretizzate a passi di 1~mm. I rilievi fanno parte della superficie rigida e i singoli granuli o le pietre non si spostano sotto le zampe.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=.48\linewidth]{Chapter3/Figures/terreno-ghiaia.png}\hfill
+    \includegraphics[width=.48\linewidth]{Chapter3/Figures/terreno-rocce.png}
+    \caption{Superfici irregolari in Isaac Sim. A sinistra la ghiaia fine, a destra le rocce.}
+    \label{fig:metodo-terreni-irregolari}
+\end{figure}
+
+\paragraph{Rampa e ostacoli.}
+La rampa è generata alzando il terreno verso il centro fino a ottenere un ripiano largo 1~m. Il parametro nominale di pendenza è $7^\circ$ e il ripiano della mappa estesa si trova a 16,4~cm sopra la base della cella.
+
+Per gli ostacoli il generatore parte da un piano e ne rialza porzioni rettangolari, formando piccoli blocchi rigidi. Per ogni cella sono configurati 25 posizionamenti casuali, con larghezze e lunghezze nominali tra 15 e 40~cm. La configurazione prevede altezze tra 2 e 8~cm. Nelle celle della mappa estesa i blocchi raggiungono altezze comprese tra 2,3 e 7~cm, con un'altezza comune ai blocchi di una stessa cella.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=.48\linewidth]{Chapter3/Figures/terreno-rampa.png}\hfill
+    \includegraphics[width=.48\linewidth]{Chapter3/Figures/terreno-ostacoli.png}
+    \caption{A sinistra la rampa con ripiano, a destra gli ostacoli rettangolari. Entrambe le superfici usano la texture dell'asfalto.}
+    \label{fig:metodo-terreni-rilievi}
+\end{figure}
+
+\paragraph{Scale.}
+Le scale sono modellate mediante solidi sovrapposti che formano anelli di gradini attorno a un ripiano centrale. I gradini hanno un'alzata di 7~cm e una pedata di 30~cm. Il ripiano più alto si trova a 28~cm dalla base. La superficie dei gradini ha una texture di marmo chiaro.
+
+Con il controllore adottato, Spot ha in genere difficoltà a salire. Durante la fase in cui una zampa è sollevata da terra, il piede tende a passare troppo in basso per superare lo spigolo del gradino successivo. Il contatto con l'alzata può interrompere il passo e sbilanciare il corpo. In discesa il piede deve raggiungere un appoggio più basso e può superare il gradino se Spot procede quasi perpendicolarmente al bordo dei gradini e si tiene lontano dagli angoli. Un attraversamento obliquo può portare le zampe ad appoggiarsi a quote diverse e causare una perdita di stabilità anche in discesa.
+
+Nella mappa estesa, tra il bordo della cella e il primo gradino c'è una fascia piana larga 25~cm. Nei passaggi rasenti al bordo della cella, come quelli discussi nella Sezione~\ref{sec:esperimenti-esteso}, Spot può quindi passare parzialmente sulla cella senza impegnare i gradini.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=.60\linewidth]{Chapter3/Figures/terreno-scale.png}
+    \caption{Dettaglio delle scale simulate con rivestimento in marmo.}
+    \label{fig:metodo-terreni-scale}
+\end{figure}
+
+\paragraph{Superfici grigia e verde per le prove indoor.}
+Per l'addestramento in vista delle prove in laboratorio sono state realizzate due superfici piane. Le texture disponibili non riproducevano abbastanza fedelmente i materiali reali, quindi l'aspetto è stato definito direttamente con un colore uniforme e una finitura opaca. Per il grigio è stata scelta una tonalità vicina a quella del pavimento. Per il verde è stato riprodotto il colore del cartoncino. Colore e rugosità ottica sono dunque parametri del materiale visivo e forniscono il contrasto fra le due superfici nelle immagini della camera.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=.48\linewidth]{Chapter3/Figures/terreno-grigio.png}\hfill
+    \includegraphics[width=.48\linewidth]{Chapter3/Figures/terreno-verde.png}
+    \caption{Materiali visivi della scena indoor simulata. A sinistra il pavimento grigio, a destra la superficie verde corrispondente al cartoncino.}
+    \label{fig:metodo-terreni-indoor}
+\end{figure}
+
+Le due superfici condividono i coefficienti di attrito. La differenza fisica è introdotta in simulazione da una forza orizzontale applicata al corpo quando il centro della base si trova in una cella verde. La forza ha verso opposto alla velocità orizzontale effettiva del robot e cresce in proporzione ad essa, con un coefficiente di $90\,\mathrm{N\,s/m}$. Per esempio, a $1\,\mathrm{m/s}$ la forza è di $90\,\mathrm{N}$ e si oppone all'avanzamento. Se Spot mantiene la velocità, le zampe devono fornire più lavoro per vincere questa resistenza. Se invece rallenta a parità di comando, impiega più tempo per coprire lo stesso tratto. L'effetto sul tempo dipende quindi dalla velocità effettiva e dal percorso. Il lavoro viene misurato dalle coppie e dalle velocità articolari, secondo la Sezione~\ref{sec:metodo-energia}. Nel laboratorio, il cartoncino riproduce l'aspetto visivo del verde simulato.
 
 \subsection{Flusso delle informazioni e moduli principali}
 
@@ -755,11 +815,61 @@ L'addestramento alterna l'esecuzione di missioni simulate e l'aggiornamento dell
 \subsection{Scene e configurazioni di addestramento}
 \label{sec:metodo-scenari}
 
-Nello \textbf{scenario speculare} Spot viene addestrato con PPO su due mappe $3\times3$ con celle quadrate di lato 2~m. I due rami laterali scambiano asfalto e rocce, mentre il ghiaccio rimane al centro. All'inizio di ogni episodio il robot è rivolto a $45^\circ$ verso il goal fisso $(4,4)$~m. Alla posizione di partenza nominale $(0,0)$~m si aggiungono fino a 5~cm per coordinata. La rete impara da entrambe le disposizioni, così che andare sempre dallo stesso lato porterebbe alternativamente su asfalto e su rocce. Nelle prove finali si perturbano anche le coordinate del goal.
+Nel \textbf{primo esperimento (scenario speculare)} Spot viene addestrato con PPO su due mappe $3\times3$ con celle quadrate di lato 2~m. I due rami laterali scambiano asfalto e rocce, mentre il ghiaccio rimane al centro. All'inizio di ogni episodio il robot è rivolto a $45^\circ$ verso il goal fisso $(4,4)$~m. Alla posizione di partenza nominale $(0,0)$~m si aggiungono fino a 5~cm per coordinata. La rete impara da entrambe le disposizioni, così che andare sempre dallo stesso lato porterebbe alternativamente su asfalto e su rocce. Nelle prove finali si usano le stesse due mappe di addestramento, mostrate nella Figura~\ref{fig:metodo-map-training-binario}, e si perturbano anche le coordinate del goal.
 
-Nello \textbf{scenario esteso} SAC utilizza una mappa fissa di $42\times21$~m. I sette materiali occupano sette celle ciascuno, ma start e goal cambiano tra gli episodi. La progressione delle distanze è descritta nella sezione seguente sul curriculum. La policy è valutata periodicamente su punti riservati. Il modello utilizzato nelle prove del capitolo~\ref{chap:experiments} è stato salvato a 650\,065 transizioni, nella fase con distanze di 6--12~m. L'ultima valutazione registrata prima dell'interruzione è a 720\,008 transizioni, ancora nella stessa fase. Le missioni finali a 18~m estendono quindi anche la distanza rispetto alla fascia raggiunta nel curriculum.
+\begin{figure}[H]
+    \centering
+    \begin{minipage}[c]{.48\linewidth}
+        \centering
+        \includegraphics[width=\linewidth,height=.26\textheight,keepaspectratio]{Chapter3/Figures/training-binaria-a-schema.pdf}
+    \end{minipage}\hfill
+    \begin{minipage}[c]{.48\linewidth}
+        \centering
+        \includegraphics[width=\linewidth,height=.26\textheight,keepaspectratio]{Chapter3/Figures/training-binaria-a-isaac.png}
+    \end{minipage}\par\medskip
+    \begin{minipage}[c]{.48\linewidth}
+        \centering
+        \includegraphics[width=\linewidth,height=.26\textheight,keepaspectratio]{Chapter3/Figures/training-binaria-b-schema.pdf}
+    \end{minipage}\hfill
+    \begin{minipage}[c]{.48\linewidth}
+        \centering
+        \includegraphics[width=\linewidth,height=.26\textheight,keepaspectratio]{Chapter3/Figures/training-binaria-b-isaac.png}
+    \end{minipage}
+    \caption{Mappe speculari usate per addestrare la policy dello scenario binario. In alto, mappa A con il ramo roccioso a destra. In basso, mappa B con il ramo roccioso a sinistra. Per ogni mappa, lo schema è a sinistra e la vista di Isaac Sim a destra.}
+    \label{fig:metodo-map-training-binario}
+\end{figure}
 
-Per il \textbf{trasferimento in laboratorio} è stata addestrata una policy SAC su una griglia piana di $5\times5$ celle da $3\times3$~m, con 17 celle grigie e otto verdi. La PCA è calibrata sulle due superfici. Il training comprende missioni di difficoltà crescente per un totale di 1\,500\,000 transizioni. Per le prove indoor è stato utilizzato il checkpoint salvato a 912\,178 transizioni.
+Nel \textbf{secondo esperimento (scenario esteso)} SAC utilizza una mappa fissa di $42\times21$~m. I sette materiali occupano sette celle ciascuno, ma start e goal cambiano tra gli episodi. La progressione delle distanze è descritta nella sezione seguente sul curriculum. La policy è valutata periodicamente su punti riservati. Il modello utilizzato nelle prove del capitolo~\ref{chap:experiments} è stato salvato a 650\,065 transizioni, nella fase con distanze di 6--12~m. L'ultima valutazione registrata prima dell'interruzione è a 720\,008 transizioni, ancora nella stessa fase. Le missioni finali a 18~m estendono quindi anche la distanza rispetto alla fascia raggiunta nel curriculum. La Figura~\ref{fig:metodo-map-training-esteso} mostra la mappa di addestramento. Nelle prove si usa una disposizione diversa delle celle, descritta nella Sezione~\ref{sec:esperimenti-esteso}.
+
+\begin{figure}[H]
+    \centering
+    \begin{minipage}[c]{.48\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{Chapter3/Figures/training-estesa-schema.pdf}
+    \end{minipage}\hfill
+    \begin{minipage}[c]{.48\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{Chapter3/Figures/training-estesa-isaac.png}
+    \end{minipage}
+    \caption{Mappa dell’addestramento nello scenario esteso. A sinistra lo schema a sette terreni, a destra la vista di Isaac Sim con le texture delle superfici.}
+    \label{fig:metodo-map-training-esteso}
+\end{figure}
+
+Per il \textbf{terzo esperimento (trasferimento sul robot reale)} è stata addestrata una policy SAC su una griglia piana di $5\times5$ celle da $3\times3$~m, con 17 celle grigie e otto verdi. La PCA è calibrata sulle due superfici. Il training comprende missioni di difficoltà crescente per un totale di 1\,500\,000 transizioni. Per le prove indoor è stato utilizzato il checkpoint salvato a 912\,178 transizioni. La Figura~\ref{fig:metodo-map-training-indoor} mostra la mappa simulata usata per l’addestramento. Le prove sul robot si svolgono in laboratorio, nella scena descritta nella Sezione~\ref{sec:esperimenti-reale}.
+
+\begin{figure}[H]
+    \centering
+    \begin{minipage}[c]{.48\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{Chapter3/Figures/training-indoor-schema.pdf}
+    \end{minipage}\hfill
+    \begin{minipage}[c]{.48\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{Chapter3/Figures/training-indoor-isaac.png}
+    \end{minipage}
+    \caption{Mappa simulata per addestrare la policy impiegata nelle prove sul robot reale. A sinistra lo schema delle celle grigie e verdi, a destra la vista di Isaac Sim.}
+    \label{fig:metodo-map-training-indoor}
+\end{figure}
 
 \subsection[Calibrazione dei componenti e preparazione dell'addestramento]{Calibrazione dei componenti\\e preparazione dell'addestramento}
 
@@ -866,19 +976,19 @@ Un checkpoint conserva reti, statistiche di normalizzazione, PCA e stato necessa
 
 Le curve di apprendimento mostrano come varia la reward cumulata media per episodio al crescere del numero di transizioni. Per ogni episodio si sommano le reward ottenute durante la missione e si fa la media di queste somme sugli episodi considerati. Negli addestramenti con curriculum, i cambi di fase aiutano a interpretare la curva, poiché possono variare la distanza o la difficoltà delle missioni.
 
-\begin{figure}[htbp]
+\paragraph{Scenario binario.}
+La Figura~\ref{fig:metodo-curve-apprendimento} riassume i 2610 episodi completati o interrotti durante l'addestramento PPO sulle due mappe speculari. A partire dal cinquantesimo episodio, ogni punto riassume gli ultimi 50 episodi terminati. La finestra avanza di un episodio alla volta. Il tasso di successo è la percentuale di arrivi al goal nella finestra. Per la reward si sommano le ricompense di ciascun episodio senza sconto e si calcola la media su tutti i 50 episodi, inclusi i fallimenti. Dalla prima all'ultima finestra, il tasso di successo passa dallo 0\% al 98\% e la reward cumulata media da $-304{,}2$ a $143{,}0$. Il checkpoint finale a 100\,000 transizioni è quello usato nell'esperimento descritto nella Sezione~\ref{sec:esperimenti-speculari}.
+
+\begin{figure}[H]
     \centering
-    \fbox{\begin{minipage}[c][0.18\textheight][c]{0.88\linewidth}
-        \centering
-        \textbf{Segnaposto: Scenario binario}\par\medskip
-        Reward cumulata media per episodio in funzione delle transizioni.\par\smallskip
-        Indicare il checkpoint usato nei test.
-    \end{minipage}}
-    \caption{Curva di apprendimento nello scenario binario con mappe speculari.}
+    \includegraphics[width=.94\linewidth,height=.39\textheight,keepaspectratio]{Chapter3/Figures/andamento-ppo-binario.pdf}
+    \caption[Andamento dell'addestramento PPO nello scenario binario]{Tasso di successo (in alto) e reward cumulata media per episodio (in basso) durante l'addestramento PPO sulle due mappe speculari. Entrambe le curve usano una media mobile sugli ultimi 50 episodi, aggiornata al termine di ogni episodio a partire dal cinquantesimo. La linea tratteggiata indica il checkpoint finale usato nei test.}
     \label{fig:metodo-curve-apprendimento}
 \end{figure}
 
-\begin{figure}[htbp]
+\paragraph{Mappa estesa.}
+La Figura~\ref{fig:metodo-curve-apprendimento-mappa-estesa} è dedicata all’addestramento SAC sulla mappa a sette terreni.
+\begin{figure}[H]
     \centering
     \fbox{\begin{minipage}[c][0.18\textheight][c]{0.88\linewidth}
         \centering
@@ -890,7 +1000,9 @@ Le curve di apprendimento mostrano come varia la reward cumulata media per episo
     \label{fig:metodo-curve-apprendimento-mappa-estesa}
 \end{figure}
 
-\begin{figure}[htbp]
+\paragraph{Addestramento per le prove sul robot reale.}
+La Figura~\ref{fig:metodo-curve-apprendimento-indoor} è dedicata all’addestramento in simulazione sulle superfici grigia e verde.
+\begin{figure}[H]
     \centering
     \fbox{\begin{minipage}[c][0.18\textheight][c]{0.88\linewidth}
         \centering
@@ -979,7 +1091,7 @@ Durante l'esecuzione vengono registrati traiettoria, comandi ed esito. Quando la
 La stessa policy è stata addestrata su entrambe le mappe, con asfalto e rocce scambiati di lato. La prova verifica se Spot sceglie il ramo asfaltato anche quando cambia il lato su cui si trova. Il confronto con il ramo roccioso quantifica quanto lavoro meccanico si risparmia scegliendo l'asfalto. Le traiettorie registrate sull'asfalto vengono usate come riferimento per guidare Spot sulle rocce nella mappa speculare, riproducendo i comandi di avanzamento ogni 0,2~s. Il risparmio è calcolato sulle missioni completate su entrambi i terreni. La procedura è descritta nella Sezione~\ref{sec:confronto-binario-asfalto-rocce}.
 
 \paragraph{Navigazione sulla mappa estesa.}
-Qui il riferimento è il segmento diretto verso il goal. Si ripetono le stesse missioni con i due metodi sulla medesima mappa di test, la cui disposizione dei terreni è diversa da quella di addestramento. Nel riferimento rettilineo si usa il comando medio di avanzamento della corrispondente prova con policy. Questo mantiene una velocità comandata rappresentativa della singola prova, mentre l'andamento delle velocità effettive può differire. Il confronto misura quante missioni vengono completate e, sugli arrivi comuni, quanto lavoro richiedono le due esecuzioni. Il protocollo e il confronto statistico sono descritti nelle Sezioni~\ref{sec:esperimenti-esteso} e~\ref{sec:confronto-appaiato}.
+Qui il riferimento per valutare la policy è il segmento diretto verso il goal. Si ripetono le stesse missioni con i due metodi sulla medesima mappa di test, la cui disposizione dei terreni è diversa da quella di addestramento. Nel riferimento rettilineo si usa il comando medio di avanzamento della corrispondente prova con policy. Questo mantiene una velocità comandata rappresentativa della singola prova, mentre l'andamento delle velocità effettive può differire. Il confronto misura quante missioni vengono completate e, sugli arrivi comuni, quanto lavoro richiedono le due esecuzioni. Il protocollo e il confronto statistico sono descritti nelle Sezioni~\ref{sec:esperimenti-esteso} e~\ref{sec:confronto-appaiato}.
 
 \paragraph{Prove indoor sul robot reale.}
 L'obiettivo è verificare la fattibilità del trasferimento su Spot di una policy addestrata in simulazione. La policy viene eseguita sul pavimento libero e con un cartoncino verde in tre posizioni, mantenendo lo stesso compito di navigazione. Il pavimento libero offre un riferimento per leggere le traiettorie nelle diverse configurazioni della scena. Le prove documentano il raggiungimento del goal e il movimento osservato sul robot. In laboratorio il cartoncino riproduce il contrasto visivo della simulazione e il confronto riguarda quindi il comportamento di navigazione nelle quattro scene. La procedura è descritta nella Sezione~\ref{sec:esperimenti-reale}.
