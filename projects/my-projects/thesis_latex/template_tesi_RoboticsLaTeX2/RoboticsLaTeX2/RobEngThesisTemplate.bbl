@@ -1,4 +1,4 @@
-\begin{thebibliography}{43}
+\begin{thebibliography}{45}
 \expandafter\ifx\csname natexlab\endcsname\relax\def\natexlab#1{#1}\fi
 
 \bibitem[{{\AE}gidius {\em et~al.\/}(2025){\AE}gidius, Hadjivelichkov, Jiao,
@@ -122,6 +122,12 @@
   Kumar, V., Zhu, H., Gupta, A., Abbeel, P. \& Levine, S.}
   (2018{\natexlab{b}}). {Soft Actor-Critic Algorithms and Applications}. arXiv
   preprint.
+
+\bibitem[{Henderson {\em et~al.\/}(2018)Henderson, Islam, Bachman, Pineau,
+  Precup \& Meger}]{Henderson2018DeepRL}
+{\sc Henderson, P., Islam, R., Bachman, P., Pineau, J., Precup, D. \& Meger,
+  D.} (2018). Deep reinforcement learning that matters. In {\em Proceedings of
+  the AAAI Conference on Artificial Intelligence\/}, vol.~32, 3207--3214.
 
 \bibitem[{Jolliffe \& Cadima(2016)}]{Jolliffe2016PCA}
 {\sc Jolliffe, I.T. \& Cadima, J.} (2016). {Principal component analysis: a
@@ -294,6 +300,10 @@
 {\sc Sevastopoulos, C. \& Konstantopoulos, S.} (2022). {A Survey of
   Traversability Estimation for Mobile Robots}. {\em IEEE Access\/}, {\bf 10},
   96331--96347.
+
+\bibitem[{Silver(2015)}]{Silver2015RL}
+{\sc Silver, D.} (2015). Reinforcement learning. Dispense del corso Advanced
+  Topics, University College London, lezioni 1--4.
 
 \bibitem[{Tobin {\em et~al.\/}(2017)Tobin, Fong, Ray, Schneider, Zaremba \&
   Abbeel}]{Tobin2017Randomization}

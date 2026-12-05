@@ -5,12 +5,14 @@ Uses the existing Spot controller. This is not RL training and does not use DINO
 
 import argparse
 import csv
+import json
 import math
 import os
 import re
 import sys
 import traceback
 from datetime import datetime
+from itertools import product
 from pathlib import Path
 from statistics import mean, pstdev
 
@@ -20,10 +22,12 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 
 parser = argparse.ArgumentParser(description="Compare measured Spot energy at multiple speeds on the complete terrain USD.")
-parser.add_argument("--speeds", nargs="+", type=float, default=(1.1, 1.3, 1.6), help="Commanded forward speeds in m/s; default tests only new speeds above 0.9.")
-parser.add_argument("--terrains", nargs="+", default=None, help="Subset of terrain names (default: all seven).")
-parser.add_argument("--repeats", type=int, default=3, help="Trials per terrain and speed.")
-parser.add_argument("--distance", type=float, default=2.0, help="Measured walking distance per trial in meters.")
+parser.add_argument("--speeds", nargs="+", type=float, default=(0.5, 0.7, 0.9, 1.1, 1.3, 1.6), help="Commanded forward speeds in m/s.")
+parser.add_argument("--terrains", nargs="+", default=None, help="Subset of terrain names (default: all nine).")
+parser.add_argument("--repeats", type=int, default=20, help="Trials per terrain and speed.")
+parser.add_argument("--order", choices=("repeat-first", "speed-first"), default="repeat-first",
+                    help="Group execution by repeat or by commanded speed.")
+parser.add_argument("--distance", type=float, default=3.0, help="Required forward advance per trial in meters.")
 parser.add_argument("--output", type=Path, default=None, help="Trial CSV path; default is timestamped in results/.")
 AppLauncher.add_app_launcher_args(parser)
 args = parser.parse_args()
@@ -36,6 +40,7 @@ import torch  # noqa: E402
 from pxr import Usd, UsdGeom  # noqa: E402
 
 import isaaclab.sim as sim_utils  # noqa: E402
+from isaacsim.core.utils.prims import create_prim  # noqa: E402
 
 from locomotion import SpotVelocityController, create_spot, reset_spot  # noqa: E402
 from rl_config import (  # noqa: E402
@@ -46,20 +51,31 @@ from rl_config import (  # noqa: E402
     BENCHMARK_SPAWN_HEIGHT_M,
     BENCHMARK_START_BACK_M,
     PHYSICS_DT,
+    POLICY_PARAMS,
+    POLICY_WEIGHTS,
+    PROJECT_ROOT,
+    ROBOT_USD,
     STOP_SECONDS,
-    validate_assets,
 )
-from scene import build_scene  # noqa: E402
+LAB_DIR = PROJECT_ROOT / "terrain_generator" / "real lab terrains"
+sys.path.insert(0, str(LAB_DIR))
+from surface_drag import SurfaceDrag  # noqa: E402
+
+GENERAL_USD = (PROJECT_ROOT / "spot_rl_energy_navigation" /
+               "train_general_big_map_test7_SAC" / "maps" / "real_terrains_v2.usd")
+LAB_TERRAIN_Y = {"grey": 30.0, "green": 39.0}
+ASPHALT = "t1_asphalt"
+MAX_LATERAL_OFFSET_M = 0.55
 
 
 VIEW_CAMERA_PATH = "/World/BenchmarkCamera"
-ALL_TERRAINS = ("t1_asphalt", "t2_slippery", "t3_ramp", "t4_fine_gravel",
-                "t5_large_rocks", "t6_obstacles", "t7_stairs")
+ALL_TERRAINS = (ASPHALT, "t2_slippery", "t3_ramp", "t4_fine_gravel",
+                "t5_large_rocks", "t6_obstacles", "t7_stairs", *LAB_TERRAIN_Y)
 
 FIELDS = (
     "terrain", "cell_prim", "trial", "status", "command_vx_m_s", "settle_s",
     "walk_s", "target_distance_m", "lateral_offset_m", "settle_speed_m_s",
-    "distance_m", "displacement_m", "estimated_energy_j", "estimated_energy_j_per_m",
+    "distance_m", "forward_advance_m", "displacement_m", "estimated_energy_j", "estimated_energy_j_per_m",
     "measured_energy_j", "measured_energy_j_per_m", "mean_speed_m_s",
     "estimated_mean_power_w", "measured_mean_power_w",
     "estimated_mean_abs_torque_nm", "measured_mean_abs_torque_nm",
@@ -92,7 +108,43 @@ def find_terrain_cells(terrains: tuple[str, ...]) -> dict[str, dict]:
     return result
 
 
-def step_robot(sim, robot, controller, command: torch.Tensor) -> None:
+def build_benchmark_scene(terrains: tuple[str, ...]) -> dict:
+    general = tuple(name for name in terrains if name not in LAB_TERRAIN_Y)
+    lab = [name for name in terrains if name in LAB_TERRAIN_Y]
+    lab_maps = {name: LAB_DIR / "maps" / f"{name}_flat.usda" for name in lab}
+    manifest_path = LAB_DIR / "maps" / "manifest.json"
+    assets = [ROBOT_USD, POLICY_WEIGHTS, POLICY_PARAMS, *lab_maps.values()]
+    if general:
+        assets.append(GENERAL_USD)
+    if lab:
+        assets.append(manifest_path)
+    missing = [str(path) for path in assets if not path.is_file()]
+    if missing:
+        raise FileNotFoundError("Missing benchmark assets: " + ", ".join(missing))
+
+    cells = {}
+    if general:
+        create_prim("/World/Warehouse", "Xform", usd_path=str(GENERAL_USD))
+        cells.update(find_terrain_cells(general))
+    if lab:
+        manifest = json.loads(manifest_path.read_text())
+        for name, terrain_path in lab_maps.items():
+            y = LAB_TERRAIN_Y[name]
+            path = f"/World/Lab/{name}"
+            create_prim(path, "Xform", usd_path=str(terrain_path), translation=(0.0, y, 0.0))
+            region, = manifest["surface_regions"][terrain_path.name]
+            x0, y0, x1, y1 = region["bounds_xy_m"]
+            z = manifest["surface_top_z_m"]
+            cells[name] = dict(path=path, low=(x0, y0 + y, z), high=(x1, y1 + y, z),
+                               drag=SurfaceDrag(manifest_path, terrain_path, offset_xy=(0.0, y)))
+    light = sim_utils.DistantLightCfg(intensity=3000.0, angle=1.0)
+    light.func("/World/defaultLight", light)
+    return cells
+
+
+def step_robot(sim, robot, controller, command: torch.Tensor, drag=None) -> None:
+    if drag is not None:
+        drag.apply(robot)
     controller.forward(command)
     sim.step(render=not args.headless)
     robot.update(PHYSICS_DT)
@@ -118,9 +170,10 @@ def instantaneous_metrics(robot) -> tuple[float, float, float, float]:
 def run_trial(sim, robot, controller, terrain: str, cell: dict, trial: int, target_m: float,
               lateral_offset_m: float, command_vx: float) -> dict:
     low, high = cell["low"], cell["high"]
+    drag = cell.get("drag")
     center_x = (low[0] + high[0]) / 2.0
     center_y = (low[1] + high[1]) / 2.0
-    start_position = (center_x - BENCHMARK_START_BACK_M, center_y + lateral_offset_m,
+    start_position = (center_x - target_m / 2, center_y + lateral_offset_m,
                       high[2] + BENCHMARK_SPAWN_HEIGHT_M)
     reset_spot(robot, start_position)
     controller.reset()
@@ -134,10 +187,11 @@ def run_trial(sim, robot, controller, terrain: str, cell: dict, trial: int, targ
     for _ in range(round(BENCHMARK_SETTLE_SECONDS / PHYSICS_DT)):
         if not simulation_app.is_running():
             raise RuntimeError("Simulation closed during the settling period")
-        step_robot(sim, robot, controller, zero)
+        step_robot(sim, robot, controller, zero, drag)
 
     start_xy = robot.data.root_pos_w[0, :2].clone()
     settle_speed = float(torch.linalg.vector_norm(robot.data.root_lin_vel_b[0, :2]).item())
+    start_x = float(start_xy[0])
     previous_xy = start_xy.clone()
     previous_estimated_power, previous_measured_power, _, _ = instantaneous_metrics(robot)
     foot_ids = [index for index, name in enumerate(robot.body_names) if name.endswith("_foot")]
@@ -148,13 +202,14 @@ def run_trial(sim, robot, controller, terrain: str, cell: dict, trial: int, targ
     measured_energy_j = 0.0
     estimated_abs_torque_sum = 0.0
     measured_abs_torque_sum = 0.0
+    forward_advance_m = 0.0
     status = "timeout"
     steps = 0
     max_walk_s = max(10.0, 3.0 * target_m / command_vx)
     for steps in range(1, round(max_walk_s / PHYSICS_DT) + 1):
         if not simulation_app.is_running():
             raise RuntimeError("Simulation closed during walking")
-        step_robot(sim, robot, controller, forward)
+        step_robot(sim, robot, controller, forward, drag)
         position = robot.data.root_pos_w[0].clone()
         walked_m += float(torch.linalg.vector_norm(position[:2] - previous_xy).item())
         previous_xy = position[:2].clone()
@@ -167,6 +222,7 @@ def run_trial(sim, robot, controller, terrain: str, cell: dict, trial: int, targ
         previous_measured_power = measured_power
 
         x, y, z = (float(value) for value in position[:3])
+        forward_advance_m = x - start_x
         if z < high[2] + BENCHMARK_MIN_BODY_HEIGHT_M or float(robot.data.projected_gravity_b[0, 2]) > -0.5:
             status = "fall"
             break
@@ -180,7 +236,7 @@ def run_trial(sim, robot, controller, terrain: str, cell: dict, trial: int, targ
                  | (feet_xy[:, 1] < low[1] + foot_margin) | (feet_xy[:, 1] > high[1] - foot_margin)).any()):
             status = "foot_left_cell"
             break
-        if walked_m >= target_m:
+        if forward_advance_m >= target_m:
             status = "ok"
             break
 
@@ -199,6 +255,7 @@ def run_trial(sim, robot, controller, terrain: str, cell: dict, trial: int, targ
         "lateral_offset_m": round(lateral_offset_m, 4),
         "settle_speed_m_s": round(settle_speed, 4),
         "distance_m": round(walked_m, 4),
+        "forward_advance_m": round(forward_advance_m, 4),
         "displacement_m": round(net_m, 4),
         "estimated_energy_j": round(estimated_energy_j, 4),
         "estimated_energy_j_per_m": round(estimated_energy_j / walked_m, 4) if walked_m > 0 else "",
@@ -220,7 +277,7 @@ def run_trial(sim, robot, controller, terrain: str, cell: dict, trial: int, targ
     for _ in range(round(STOP_SECONDS / PHYSICS_DT)):
         if not simulation_app.is_running():
             break
-        step_robot(sim, robot, controller, zero)
+        step_robot(sim, robot, controller, zero, drag)
     return row
 
 
@@ -229,7 +286,8 @@ def summarize(rows: list[dict], terrains: tuple[str, ...], speeds: tuple[float, 
     """Only completed walks qualify for a J/m comparison."""
     summary_path = output.with_name(output.stem + "_summary.csv")
     fields = ("terrain", "cell_prim", "command_vx_m_s", "completed", "attempted",
-              "measured_j_per_m_mean", "measured_j_per_m_std",
+              "measured_energy_j_mean", "measured_j_per_m_mean", "measured_j_per_m_std",
+              "asphalt_j_per_m_mean", "measured_j_per_m_vs_asphalt_pct",
               "estimated_j_per_m_mean", "actual_speed_m_s_mean", "walk_s_mean",
               "rankable")
     summaries = []
@@ -244,6 +302,7 @@ def summarize(rows: list[dict], terrains: tuple[str, ...], speeds: tuple[float, 
                 "command_vx_m_s": speed,
                 "completed": len(valid),
                 "attempted": len(subset),
+                "measured_energy_j_mean": round(mean(float(r["measured_energy_j"]) for r in valid), 4) if valid else "",
                 "measured_j_per_m_mean": round(mean(measured), 4) if measured else "",
                 "measured_j_per_m_std": round(pstdev(measured), 4) if measured else "",
                 "estimated_j_per_m_mean": round(mean(float(r["estimated_energy_j_per_m"]) for r in valid), 4) if valid else "",
@@ -252,6 +311,16 @@ def summarize(rows: list[dict], terrains: tuple[str, ...], speeds: tuple[float, 
                 "rankable": int(len(valid) == repeats),
             }
             summaries.append(summary)
+    asphalt_by_speed = {r["command_vx_m_s"]: r["measured_j_per_m_mean"]
+                        for r in summaries if r["terrain"] == ASPHALT}
+    for row in summaries:
+        asphalt = asphalt_by_speed.get(row["command_vx_m_s"], "")
+        measured = row["measured_j_per_m_mean"]
+        row["asphalt_j_per_m_mean"] = asphalt
+        row["measured_j_per_m_vs_asphalt_pct"] = (
+            round(100 * (measured / asphalt - 1), 4)
+            if measured != "" and asphalt != "" and asphalt > 0 else ""
+        )
     with summary_path.open("w", newline="", encoding="utf-8") as handle:
         writer = csv.DictWriter(handle, fieldnames=fields)
         writer.writeheader()
@@ -273,6 +342,15 @@ def summarize(rows: list[dict], terrains: tuple[str, ...], speeds: tuple[float, 
                   "no reliable minimum assigned", flush=True)
 
 
+def trial_schedule(terrains, speeds, repeats, order):
+    trials = range(1, repeats + 1)
+    if order == "speed-first":
+        for speed, terrain, trial in product(speeds, terrains, trials):
+            yield trial, terrain, speed
+    else:
+        yield from product(trials, terrains, speeds)
+
+
 def main() -> None:
     terrains = tuple(args.terrains or ALL_TERRAINS)
     speeds = tuple(args.speeds)
@@ -285,19 +363,20 @@ def main() -> None:
         raise ValueError(f"--terrains must contain unique names from {ALL_TERRAINS}")
     if len(set(speeds)) != len(speeds):
         raise ValueError("--speeds must not contain duplicates")
-    if target_m > 2.5:
-        raise ValueError("Distance > 2.5 m may leave a 6 m terrain cell from the standard start")
+    if ASPHALT not in terrains:
+        terrains = (ASPHALT, *terrains)
     output = args.output or (Path(__file__).resolve().parent.parent / "results" /
-                              f"terrain_speeds_{datetime.now().strftime('%Y%m%d_%H%M%S')}.csv")
+                              f"terrain_energy_{target_m:g}m_{datetime.now().strftime('%Y%m%d_%H%M%S_%f')}.csv")
     if output.exists() or output.with_name(output.stem + "_summary.csv").exists():
         raise FileExistsError(f"Output already exists: {output}")
-    validate_assets()
     sim = sim_utils.SimulationContext(sim_utils.SimulationCfg(dt=PHYSICS_DT, device=args.device))
-    build_scene()
+    cells = build_benchmark_scene(terrains)
     if not args.headless:
         UsdGeom.Camera.Define(omni.usd.get_context().get_stage(), VIEW_CAMERA_PATH)
-    cells = find_terrain_cells(terrains)
     for name, cell in cells.items():
+        cell_length = cell["high"][0] - cell["low"][0]
+        if target_m + 2 * BENCHMARK_START_BACK_M > cell_length:
+            raise ValueError(f"{target_m:g} m does not fit in {name} with the end margins")
         print(f"[SPEEDS] {name}: {cell['path']} bounds={cell['low']}..{cell['high']}", flush=True)
     robot = create_spot()
     controller = SpotVelocityController(robot, sim.device)
@@ -316,20 +395,19 @@ def main() -> None:
             writer = csv.DictWriter(handle, fieldnames=FIELDS)
             writer.writeheader()
             handle.flush()
-            for trial in range(1, repeats + 1):
-                offset = 0.15 * (trial - (repeats + 1) / 2.0)
-                for terrain in terrains:
-                    for speed in speeds:
-                        row = run_trial(sim, robot, controller, terrain, cells[terrain],
-                                        trial, target_m, offset, speed)
-                        writer.writerow(row)
-                        handle.flush()
-                        rows.append(row)
-                        print(f"[SPEEDS] {terrain} command={speed:.2f}m/s "
-                              f"trial={trial}/{repeats} status={row['status']} "
-                              f"distance={row['distance_m']:.3f}m "
-                              f"measured={row['measured_energy_j_per_m']}J/m",
-                              flush=True)
+            for trial, terrain, speed in trial_schedule(terrains, speeds, repeats, args.order):
+                offset = (MAX_LATERAL_OFFSET_M * (2 * (trial - 1) / (repeats - 1) - 1)
+                          if repeats > 1 else 0.0)
+                row = run_trial(sim, robot, controller, terrain, cells[terrain],
+                                trial, target_m, offset, speed)
+                writer.writerow(row)
+                handle.flush()
+                rows.append(row)
+                print(f"[SPEEDS] {terrain} command={speed:.2f}m/s "
+                      f"trial={trial}/{repeats} status={row['status']} "
+                      f"distance={row['distance_m']:.3f}m "
+                      f"measured={row['measured_energy_j_per_m']}J/m",
+                      flush=True)
     finally:
         print(f"[SPEEDS] trials={output} completed_rows={len(rows)}", flush=True)
         if rows:

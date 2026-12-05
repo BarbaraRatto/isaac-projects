@@ -99,12 +99,8 @@ I percorsi non sono quindi perfettamente speculari.
 
 % DA RIVEDERE 
 
-Per poter valutare il comportamento del robot guidato dalla policy creata, bisognerebbe effettuare un confronto utilizzando un altro metodo. 
-In questo caso però, il segmento diretto che unisce start e goal attraversa la cella di ghiaccio centrale. 
-Questa farebbe cadere a terra il robot, facendo terminare gli episodi senza poter fare un confronto.
-Le uniche due vie percorribili, che non includono il ghiaccio, sono infatti il passaggio sull'asfalto e il passaggio sulle rocce.
+La prima parte dell'esperimento mostra quale ramo sceglie Spot nelle due mappe speculari. In entrambe le disposizioni la policy porta il robot a scegliere l'asfalto. Per quantificare il vantaggio energetico di questa scelta sono state eseguite altre dieci prove guidando Spot sul ramo roccioso. Il confronto misura quanto lavoro meccanico si risparmia percorrendo il ramo asfaltato nelle missioni completate su entrambi i terreni.
 
-Questo è il motivo per il quale, per poter valutare il costo energetico dell'esperimento svolto, è stato scelto di eseguire dieci prove guidando Spot sulle rocce. 
 Il robot è stato guidato per seguire le stesse traiettorie percorse nell'esperimento precedente, riproducendo a ogni passo di 0,2~s i comandi di velocità di avanzamento delle esecuzioni originali.
 Per cambiare il terreno sotto le zampe senza ribaltare il percorso, ho scambiato le mappe: le missioni A1--A5 sono state ripetute sulla mappa B e le missioni B1--B5 sulla mappa A.
 In questo modo il ramo asfaltato delle prove di riferimento diventa il ramo roccioso, mentre start e goal rimangono nelle stesse posizioni.

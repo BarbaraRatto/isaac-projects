@@ -14,44 +14,46 @@ A level-1 auxiliary file: Appendix1/appendix1.aux
 The style file: Classes/RoboticsBiblio.bst
 Database file #1: references.bib
 Reallocated wiz_functions (elt_size=4) to 6000 items from 3000.
-You've used 43 entries,
+Warning--can't use both volume and number fields in Henderson2018DeepRL
+You've used 45 entries,
             3018 wiz_defined-function locations,
-            909 strings with 18165 characters,
-and the built_in function-call counts, 42360 in all, are:
-= -- 3247
-> -- 3211
-< -- 8
-+ -- 1103
-- -- 1056
-* -- 3774
-:= -- 6205
-add.period$ -- 129
-call.type$ -- 43
-change.case$ -- 614
-chr.to.int$ -- 39
-cite$ -- 43
-duplicate$ -- 2572
-empty$ -- 2397
-format.name$ -- 1191
-if$ -- 8436
+            922 strings with 18563 characters,
+and the built_in function-call counts, 43717 in all, are:
+= -- 3366
+> -- 3276
+< -- 10
++ -- 1126
+- -- 1077
+* -- 3877
+:= -- 6405
+add.period$ -- 135
+call.type$ -- 45
+change.case$ -- 633
+chr.to.int$ -- 41
+cite$ -- 46
+duplicate$ -- 2666
+empty$ -- 2488
+format.name$ -- 1216
+if$ -- 8715
 int.to.chr$ -- 5
 int.to.str$ -- 1
-missing$ -- 603
-newline$ -- 133
-num.names$ -- 172
-pop$ -- 1543
+missing$ -- 621
+newline$ -- 139
+num.names$ -- 180
+pop$ -- 1585
 preamble$ -- 1
-purify$ -- 524
+purify$ -- 539
 quote$ -- 0
-skip$ -- 1151
+skip$ -- 1199
 stack$ -- 0
-substring$ -- 1471
-swap$ -- 1615
-text.length$ -- 5
+substring$ -- 1533
+swap$ -- 1668
+text.length$ -- 6
 text.prefix$ -- 0
 top$ -- 0
-type$ -- 387
-warning$ -- 0
-while$ -- 204
+type$ -- 405
+warning$ -- 1
+while$ -- 213
 width$ -- 0
-write$ -- 477
+write$ -- 499
+(There was 1 warning)

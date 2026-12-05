@@ -2,7 +2,7 @@
 \babel@toc {italian}{}\relax 
 \contentsline {chapter}{\numberline {1}Introduzione}{1}{chapter.1}%
 \contentsline {section}{\numberline {1.1}Definizione del problema e domanda di ricerca}{2}{section.1.1}%
-\contentsline {section}{\numberline {1.2}Motivazioni}{4}{section.1.2}%
+\contentsline {section}{\numberline {1.2}Motivazioni}{3}{section.1.2}%
 \contentsline {section}{\numberline {1.3}Assunzioni e vincoli}{5}{section.1.3}%
 \contentsline {section}{\numberline {1.4}Contributi della tesi}{7}{section.1.4}%
 \contentsline {section}{\numberline {1.5}Organizzazione del manoscritto}{8}{section.1.5}%
@@ -42,50 +42,57 @@
 \contentsline {subsection}{\numberline {3.3.1}Potenza meccanica articolare}{32}{subsection.3.3.1}%
 \contentsline {subsection}{\numberline {3.3.2}Integrazione temporale del lavoro meccanico}{32}{subsection.3.3.2}%
 \contentsline {subsection}{\numberline {3.3.3}Utilizzo del segnale energetico e limiti della misura}{33}{subsection.3.3.3}%
-\contentsline {section}{\numberline {3.4}Rappresentazione percettiva e memoria dell'ambiente}{34}{section.3.4}%
-\contentsline {subsection}{\numberline {3.4.1}Acquisizione e preparazione dei dati RGB-D}{35}{subsection.3.4.1}%
-\contentsline {subsection}{\numberline {3.4.2}Feature visive mediante DINOv2 e riduzione mediante PCA}{36}{subsection.3.4.2}%
-\contentsline {subsection}{\numberline {3.4.3}Proiezione spaziale e descrittori geometrici}{36}{subsection.3.4.3}%
-\contentsline {subsection}{\numberline {3.4.4}Costruzione della gridmap locale}{38}{subsection.3.4.4}%
-\contentsline {subsection}{\numberline {3.4.5}Memoria delle osservazioni, validit\`a ed et\`a dei dati}{39}{subsection.3.4.5}%
-\contentsline {section}{\numberline {3.5}Definizione del compito di reinforcement learning}{41}{section.3.5}%
-\contentsline {subsection}{\numberline {3.5.1}Spazio delle osservazioni}{41}{subsection.3.5.1}%
-\contentsline {subsection}{\numberline {3.5.2}Spazio delle azioni e conversione in comandi}{42}{subsection.3.5.2}%
-\contentsline {subsection}{\numberline {3.5.3}Funzione di ricompensa}{43}{subsection.3.5.3}%
-\contentsline {subsection}{\numberline {3.5.4}Inizializzazione e condizioni di terminazione degli episodi}{44}{subsection.3.5.4}%
-\contentsline {section}{\numberline {3.6}Architettura delle reti e fusione delle informazioni}{46}{section.3.6}%
-\contentsline {subsection}{\numberline {3.6.1}Organizzazione e normalizzazione degli ingressi}{46}{subsection.3.6.1}%
-\contentsline {subsection}{\numberline {3.6.2}Rete della policy e fusione delle modalità}{47}{subsection.3.6.2}%
-\contentsline {subsection}{\numberline {3.6.3}Critic e informazioni privilegiate}{49}{subsection.3.6.3}%
-\contentsline {section}{\numberline {3.7}Procedura di addestramento}{50}{section.3.7}%
-\contentsline {subsection}{\numberline {3.7.1}Scene e configurazioni di addestramento}{51}{subsection.3.7.1}%
-\contentsline {subsection}{\numberline {3.7.2}Calibrazione dei componenti e preparazione dell'addestramento}{52}{subsection.3.7.2}%
-\contentsline {subsection}{\numberline {3.7.3}Aggiornamento delle reti}{52}{subsection.3.7.3}%
-\contentsline {subsection}{\numberline {3.7.4}Generazione delle missioni e curriculum}{53}{subsection.3.7.4}%
-\contentsline {subsection}{\numberline {3.7.5}Iperparametri e selezione del checkpoint}{56}{subsection.3.7.5}%
-\contentsline {section}{\numberline {3.8}Esecuzione della policy e integrazione sul robot}{57}{section.3.8}%
-\contentsline {subsection}{\numberline {3.8.1}Pipeline di inferenza e gestione dei comandi}{57}{subsection.3.8.1}%
-\contentsline {subsection}{\numberline {3.8.2}Integrazione con la piattaforma reale}{58}{subsection.3.8.2}%
-\contentsline {chapter}{\numberline {4}Esperimenti e risultati}{60}{chapter.4}%
-\contentsline {section}{\numberline {4.1}Criteri di valutazione}{60}{section.4.1}%
-\contentsline {section}{\numberline {4.2}Scelta fra due percorsi speculari}{61}{section.4.2}%
-\contentsline {subsection}{\numberline {4.2.1}Scelta delle coordinate}{61}{subsection.4.2.1}%
-\contentsline {subsection}{\numberline {4.2.2}Traiettorie e dati delle esecuzioni}{61}{subsection.4.2.2}%
-\contentsline {subsection}{\numberline {4.2.3}Confronto energetico tra asfalto e rocce}{63}{subsection.4.2.3}%
-\contentsline {section}{\numberline {4.3}Navigazione sulla mappa estesa}{65}{section.4.3}%
-\contentsline {subsection}{\numberline {4.3.1}Missioni a 12~m}{67}{subsection.4.3.1}%
-\contentsline {subsubsection}{\numberline {4.3.1.1}Analisi delle traiettorie}{68}{subsubsection.4.3.1.1}%
-\contentsline {subsection}{\numberline {4.3.2}Missioni a 18~m}{71}{subsection.4.3.2}%
-\contentsline {subsubsection}{\numberline {4.3.2.1}Analisi delle traiettorie}{72}{subsubsection.4.3.2.1}%
-\contentsline {subsection}{\numberline {4.3.3}Confronto statistico fra i due metodi}{74}{subsection.4.3.3}%
-\contentsline {section}{\numberline {4.4}Esperimenti indoor con il robot reale}{75}{section.4.4}%
-\contentsline {subsection}{\numberline {4.4.1}Scena e procedura}{75}{subsection.4.4.1}%
-\contentsline {subsection}{\numberline {4.4.2}Traiettorie e misure di navigazione}{78}{subsection.4.4.2}%
-\contentsline {chapter}{\numberline {5}Conclusioni e sviluppi futuri}{81}{chapter.5}%
-\contentsline {section}{\numberline {5.1}Sintesi del lavoro e dei contributi}{81}{section.5.1}%
-\contentsline {section}{\numberline {5.2}Limiti del metodo e della validazione}{82}{section.5.2}%
-\contentsline {section}{\numberline {5.3}Sviluppi futuri}{83}{section.5.3}%
-\contentsline {chapter}{\numberline {A}Risultati delle singole missioni sulla mappa estesa}{84}{appendix.Alph1}%
-\contentsline {section}{\numberline {A.1}Missioni a 12~m}{84}{section.Alph1.1}%
-\contentsline {section}{\numberline {A.2}Missioni a 18~m}{88}{section.Alph1.2}%
-\contentsline {chapter}{Bibliografia}{97}{appendix*.8}%
+\contentsline {subsection}{\numberline {3.3.4}Lavoro meccanico sui terreni a diverse velocità}{34}{subsection.3.3.4}%
+\contentsline {section}{\numberline {3.4}Rappresentazione percettiva e memoria dell'ambiente}{36}{section.3.4}%
+\contentsline {subsection}{\numberline {3.4.1}Acquisizione e preparazione dei dati RGB-D}{36}{subsection.3.4.1}%
+\contentsline {subsection}{\numberline {3.4.2}Feature visive mediante DINOv2 e riduzione mediante PCA}{37}{subsection.3.4.2}%
+\contentsline {subsection}{\numberline {3.4.3}Proiezione spaziale e descrittori geometrici}{38}{subsection.3.4.3}%
+\contentsline {subsection}{\numberline {3.4.4}Costruzione della gridmap locale}{40}{subsection.3.4.4}%
+\contentsline {subsection}{\numberline {3.4.5}Memoria delle osservazioni, validit\`a ed et\`a dei dati}{41}{subsection.3.4.5}%
+\contentsline {section}{\numberline {3.5}Definizione del compito di reinforcement learning}{42}{section.3.5}%
+\contentsline {subsection}{\numberline {3.5.1}Spazio delle osservazioni}{43}{subsection.3.5.1}%
+\contentsline {subsection}{\numberline {3.5.2}Spazio delle azioni e conversione in comandi}{43}{subsection.3.5.2}%
+\contentsline {subsection}{\numberline {3.5.3}Funzione di ricompensa}{44}{subsection.3.5.3}%
+\contentsline {subsection}{\numberline {3.5.4}Inizializzazione e condizioni di terminazione degli episodi}{46}{subsection.3.5.4}%
+\contentsline {section}{\numberline {3.6}Architettura delle reti e fusione delle informazioni}{48}{section.3.6}%
+\contentsline {subsection}{\numberline {3.6.1}Organizzazione e normalizzazione degli ingressi}{48}{subsection.3.6.1}%
+\contentsline {subsection}{\numberline {3.6.2}Rete della policy e fusione delle modalità}{49}{subsection.3.6.2}%
+\contentsline {subsection}{\numberline {3.6.3}Critic e informazioni privilegiate}{50}{subsection.3.6.3}%
+\contentsline {section}{\numberline {3.7}Procedura di addestramento}{52}{section.3.7}%
+\contentsline {subsection}{\numberline {3.7.1}Scene e configurazioni di addestramento}{52}{subsection.3.7.1}%
+\contentsline {subsection}{\numberline {3.7.2}Calibrazione dei componenti e preparazione dell'addestramento}{53}{subsection.3.7.2}%
+\contentsline {subsection}{\numberline {3.7.3}Aggiornamento delle reti}{54}{subsection.3.7.3}%
+\contentsline {subsection}{\numberline {3.7.4}Generazione delle missioni e curriculum}{55}{subsection.3.7.4}%
+\contentsline {subsection}{\numberline {3.7.5}Iperparametri e selezione del checkpoint}{57}{subsection.3.7.5}%
+\contentsline {subsection}{\numberline {3.7.6}Andamento dell'addestramento}{58}{subsection.3.7.6}%
+\contentsline {subsection}{\numberline {3.7.7}Metodo di valutazione della policy}{58}{subsection.3.7.7}%
+\contentsline {section}{\numberline {3.8}Esecuzione della policy e integrazione sul robot}{60}{section.3.8}%
+\contentsline {subsection}{\numberline {3.8.1}Pipeline di inferenza e gestione dei comandi}{61}{subsection.3.8.1}%
+\contentsline {subsection}{\numberline {3.8.2}Integrazione con la piattaforma reale}{62}{subsection.3.8.2}%
+\contentsline {subsection}{\numberline {3.8.3}Confronti nei tre esperimenti}{63}{subsection.3.8.3}%
+\contentsline {paragraph}{Scelta fra due percorsi speculari.}{63}{section*.4}%
+\contentsline {paragraph}{Navigazione sulla mappa estesa.}{64}{section*.5}%
+\contentsline {paragraph}{Prove indoor sul robot reale.}{64}{section*.6}%
+\contentsline {chapter}{\numberline {4}Esperimenti e risultati}{65}{chapter.4}%
+\contentsline {section}{\numberline {4.1}Criteri di valutazione}{65}{section.4.1}%
+\contentsline {section}{\numberline {4.2}Scelta fra due percorsi speculari}{66}{section.4.2}%
+\contentsline {subsection}{\numberline {4.2.1}Scelta delle coordinate}{66}{subsection.4.2.1}%
+\contentsline {subsection}{\numberline {4.2.2}Traiettorie e dati delle esecuzioni}{66}{subsection.4.2.2}%
+\contentsline {subsection}{\numberline {4.2.3}Confronto energetico tra asfalto e rocce}{68}{subsection.4.2.3}%
+\contentsline {section}{\numberline {4.3}Navigazione sulla mappa estesa}{70}{section.4.3}%
+\contentsline {subsection}{\numberline {4.3.1}Missioni a 12~m}{72}{subsection.4.3.1}%
+\contentsline {subsubsection}{\numberline {4.3.1.1}Analisi delle traiettorie}{73}{subsubsection.4.3.1.1}%
+\contentsline {subsection}{\numberline {4.3.2}Missioni a 18~m}{76}{subsection.4.3.2}%
+\contentsline {subsubsection}{\numberline {4.3.2.1}Analisi delle traiettorie}{77}{subsubsection.4.3.2.1}%
+\contentsline {subsection}{\numberline {4.3.3}Confronto statistico fra i due metodi}{79}{subsection.4.3.3}%
+\contentsline {section}{\numberline {4.4}Esperimenti indoor con il robot reale}{80}{section.4.4}%
+\contentsline {subsection}{\numberline {4.4.1}Scena e procedura}{80}{subsection.4.4.1}%
+\contentsline {subsection}{\numberline {4.4.2}Traiettorie e misure di navigazione}{83}{subsection.4.4.2}%
+\contentsline {chapter}{\numberline {5}Conclusioni e sviluppi futuri}{86}{chapter.5}%
+\contentsline {section}{\numberline {5.1}Sintesi del lavoro e dei contributi}{86}{section.5.1}%
+\contentsline {section}{\numberline {5.2}Limiti del metodo e della validazione}{87}{section.5.2}%
+\contentsline {section}{\numberline {5.3}Sviluppi futuri}{88}{section.5.3}%
+\contentsline {chapter}{\numberline {A}Risultati delle singole missioni sulla mappa estesa}{89}{appendix.Alph1}%
+\contentsline {section}{\numberline {A.1}Missioni a 12~m}{89}{section.Alph1.1}%
+\contentsline {section}{\numberline {A.2}Missioni a 18~m}{93}{section.Alph1.2}%
+\contentsline {chapter}{Bibliografia}{102}{appendix*.11}%

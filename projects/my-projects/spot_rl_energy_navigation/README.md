@@ -74,28 +74,39 @@ Per una prova rapida con una sola ripetizione per terreno:
 /home/isaac/isaaclab/2.3.0/isaaclab.sh -p spot_rl_energy_navigation/terrain_speed_study/compare_terrains.py --headless --repeats 1
 ```
 
-### Scansione energetica con i nuovi limiti di velocità
+### Misura del lavoro meccanico per terreno e velocità
 
-La tabella precedente a 0,5 / 0,7 / 0,9 m/s è conservata in
-`results/terrain_speeds_20261006_163528_summary.csv`. Per completarla,
-`compare_terrain_speeds.py` prova ora, per impostazione predefinita, **1,1 / 1,3 /
-1,6 m/s comandati**. Mantiene gli stessi sette terreni, una cella fissa per
-terreno, tre prove laterali, 2 m di cammino misurato e 2 s di assestamento.
-Usa la coppia misurata dal solver PhysX e scrive file nuovi con timestamp,
-lasciando intatti quelli precedenti. Da `my-projects`:
+Lo script usa i sette terreni della mappa estesa e due superfici piane di
+laboratorio, grigia e verde. I due materiali indoor sono applicati su superfici
+di 12 × 6 m, sufficienti per misurare 3 m di avanzamento con margine per le
+zampe. Sul verde si applica alla base la resistenza orizzontale di 90 N·s/m
+usata in addestramento. Da `my-projects`, avviare manualmente:
 
 ```bash
 /home/isaac/isaaclab/2.3.0/isaaclab.sh -p spot_rl_energy_navigation/terrain_speed_study/compare_terrain_speeds.py --headless
-python3 spot_rl_energy_navigation/terrain_speed_study/format_terrain_speed_table.py
 ```
 
-Il secondo comando legge i CSV esistenti e stampa una tabella Markdown con
-le sei velocità; salva anche `results/terrain_speeds_<data>_combined.md`.
-La velocità nella tabella è il **comando**, mentre il CSV contiene la velocità
-fisica media raggiunta. La cella più economica viene evidenziata solo se
-completa tutte e tre le prove. Se Spot cade o lascia la cella a una velocità,
-il risultato resta documentato ma non viene trattato come velocità ottima.
-Non è un training RL e non usa camera o DINO.
+Per impostazione predefinita si eseguono 20 prove per ogni combinazione di
+terreno e velocità comandata (0,5 / 0,7 / 0,9 / 1,1 / 1,3 / 1,6 m/s).
+Si varia leggermente la posizione laterale, usando gli stessi spostamenti per
+tutte le velocità. Dopo 2 s di assestamento si comanda il solo avanzamento.
+La prova riesce quando la base avanza di almeno 3 m lungo la direzione iniziale
+senza cadere o lasciare la superficie.
+
+In `spot_rl_energy_navigation/results/` vengono salvati i CSV
+`terrain_energy_3m_<data>.csv` (prove singole) e
+`terrain_energy_3m_<data>_summary.csv` (riepilogo). Il riepilogo riporta
+il conteggio dei successi, i valori medi in J e J/m e la velocità media
+effettiva. La colonna `measured_j_per_m_vs_asphalt_pct` indica la differenza
+percentuale rispetto ai J/m dell'asfalto alla stessa velocità comandata.
+I valori positivi indicano un costo maggiore e quelli negativi un costo minore.
+Le medie includono solo le prove completate. Una cella vuota indica che manca
+una misura confrontabile. Se si specifica un sottoinsieme con `--terrains`, lo
+script include anche l'asfalto come riferimento.
+
+I risultati storici da 2 m si trovano nei file `terrain_speeds_*`
+e sono riepilogati nella tabella
+`results/terrain_speeds_20261007_005839_combined.md`.
 
 ## Step 3: prima policy RL di navigazione
 

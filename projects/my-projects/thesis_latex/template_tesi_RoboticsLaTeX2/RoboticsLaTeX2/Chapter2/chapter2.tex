@@ -186,28 +186,28 @@ Quando il goal è assegnato, la scelta deve bilanciare lunghezza del percorso e 
 
 \citet{Zhang2026Traversability} apprendono la navigazione da dati RGB-D e interazioni reali, combinando dimostrazioni offline e apprendimento online. La traversabilità viene ricavata dalla funzione di valore del controllore locomotorio. Questo collega la valutazione del terreno alle capacità del robot. Il valore può però comprendere obiettivi diversi, come stabilità e inseguimento dei comandi, e non coincide necessariamente con il lavoro meccanico richiesto dal percorso.
 
-Si possono quindi seguire due strade: prevedere un costo e usarlo in un pianificatore, oppure addestrare una policy con una ricompensa che includa il costo del movimento. Nel primo caso si può verificare separatamente la previsione. Nel secondo occorre osservare le decisioni per capire come la rete usa la percezione. In entrambi, un costo previsto inferiore o un ritorno RL maggiore devono essere confrontati con l'energia effettivamente misurata nelle missioni completate.
+Si possono quindi seguire due strade: prevedere un costo e usarlo in un pianificatore, oppure addestrare una policy con una ricompensa che includa il costo del movimento. Nel primo caso si può verificare separatamente la previsione. Nel secondo occorre osservare le decisioni per capire come la rete usa la percezione. In entrambi, un costo previsto inferiore o una reward cumulata maggiore devono essere confrontati con l'energia effettivamente misurata nelle missioni completate.
 
 \section{Reinforcement learning per la navigazione}
 \label{sec:sota-rl}
 
-Nel reinforcement learning un agente impara interagendo con un ambiente. A ogni passo sceglie un'azione, osserva le conseguenze e riceve una ricompensa. L'obiettivo è migliorare il risultato dell'intera sequenza di decisioni. Per la navigazione questo è importante perché una scelta conveniente nell'immediato può portare, poco dopo, a una deviazione o a un terreno più costoso.
+Nel reinforcement learning un agente impara dalle conseguenze delle proprie azioni. A ogni passo riceve un'osservazione, sceglie un'azione secondo la propria policy e ottiene una ricompensa, detta \emph{reward}. Nel caso di Spot, l'azione corrisponde a un comando di avanzamento e rotazione. Dopo averlo eseguito, il robot si trova in una nuova situazione e può aver compiuto un progresso verso il goal, sostenuto un costo meccanico o concluso la missione. La funzione di reward traduce questi esiti in un punteggio a ogni passo. Le decisioni vengono apprese tenendo conto dei punteggi che ci si attende di ottenere lungo l'intera sequenza di azioni~\citep{Silver2015RL}.
 
 \subsection{Formulazione del problema decisionale e osservabilità parziale}
 
-Un processo decisionale di Markov (MDP) descrive il problema attraverso uno stato $s_t$, un'azione $a_t$, le transizioni dell'ambiente e una ricompensa $r_t$. La proprietà di Markov richiede che lo stato contenga l'informazione necessaria a descrivere la transizione successiva, senza dover aggiungere il passato. La policy $\pi$ stabilisce come scegliere l'azione. Per un episodio che termina al passo $T$, si definisce il ritorno
+Un processo decisionale di Markov (MDP) descrive il problema attraverso uno stato $s_t$, un'azione $a_t$, le transizioni dell'ambiente e una ricompensa $r_t$. Lo stato è detto markoviano se contiene, insieme all'azione, le informazioni necessarie per determinare la distribuzione del prossimo stato e della prossima reward. Per valutare una sequenza di azioni in un episodio che termina al passo $T$, si definisce la reward cumulata con sconto
 \begin{equation}
     G_t=\sum_{k=0}^{T-t-1}\gamma^k r_{t+k},
     \qquad 0<\gamma\leq 1.
     \label{eq:sota-ritorno}
 \end{equation}
-Il fattore di sconto $\gamma$ controlla il peso delle ricompense future. Valori più bassi danno maggiore importanza agli effetti vicini nel tempo. L'addestramento cerca una policy che massimizzi il ritorno atteso, cioè il risultato medio previsto dalle interazioni.
+Il fattore di sconto $\gamma$ stabilisce quanto pesano le reward future. Con $\gamma=1$ tutti i passi hanno lo stesso peso. Con $\gamma<1$ il peso diminuisce quanto più la reward è lontana nel tempo. L'addestramento cerca una policy che massimizzi in media questa somma, tenendo conto anche delle conseguenze che seguono l'azione immediata.
 
 Per una navigazione energetica la ricompensa può premiare il raggiungimento del goal e penalizzare lavoro, tempo o comportamenti indesiderati. I pesi definiscono il compromesso che la rete cerca di realizzare. La sola presenza di un termine energetico non rende l'obiettivo equivalente alla minima energia totale: intervengono anche gli altri termini e lo sconto temporale.
 
-Sul robot, lo stato completo non è direttamente disponibile. La policy riceve osservazioni $o_t$, per esempio immagini e misure articolari. Una superficie può sembrare uguale a un'altra e rispondere diversamente al contatto; una regione fuori dal campo visivo può modificare il percorso migliore. I processi decisionali parzialmente osservabili (POMDP) descrivono questa distinzione fra stato e osservazione~\citep{Kaelbling1998POMDP}. Una mappa o una rete ricorrente aiutano a conservare informazioni passate, ma non garantiscono di ricostruire tutto lo stato nascosto.
+Durante la navigazione, la policy riceve osservazioni $o_t$ che descrivono soltanto una parte dello stato. Per esempio, Spot può conoscere la posizione del goal mentre la camera inquadra solo la porzione di terreno vicina. I processi decisionali parzialmente osservabili (POMDP) descrivono questa distinzione fra stato e osservazione~\citep{Kaelbling1998POMDP}. La memoria può integrare l'osservazione attuale con informazioni raccolte durante il movimento. Le regioni mai osservate restano fuori dalla rappresentazione che guida la decisione.
 
-Le funzioni di valore stimano quanto una situazione sia favorevole per la policy. In un MDP, $V^\pi(s)$ è il ritorno atteso partendo dallo stato $s$, mentre $Q^\pi(s,a)$ considera anche una prima azione assegnata. La differenza $A^\pi(s,a)=Q^\pi(s,a)-V^\pi(s)$ è detta vantaggio: indica se quell'azione è migliore o peggiore del comportamento medio previsto nello stato. Queste quantità vengono approssimate da reti e usate per guidare gli aggiornamenti.
+Le funzioni di valore stimano quanto una situazione sia favorevole per la policy. In un MDP, $V^\pi(s)$ è la reward cumulata attesa partendo dallo stato $s$, mentre $Q^\pi(s,a)$ considera anche una prima azione assegnata. La differenza $A^\pi(s,a)=Q^\pi(s,a)-V^\pi(s)$ è detta vantaggio: indica se quell'azione è migliore o peggiore del comportamento medio previsto nello stato. Queste quantità vengono approssimate da reti e usate per guidare gli aggiornamenti.
 
 Per facilitare l'apprendimento si possono aggiungere ricompense di progresso, una tecnica detta \emph{reward shaping}. \citet{Ng1999Shaping} mostrano come preservare la policy ottima con un termine basato su una funzione potenziale $\Phi$:
 \begin{equation}
@@ -218,7 +218,7 @@ Il risultato richiede le condizioni del modello e un trattamento coerente degli 
 
 \subsection{Apprendimento actor-critic: principi di PPO e SAC}
 
-Nei metodi actor-critic, l'actor rappresenta la policy e produce le azioni. Il critic stima il valore e aiuta a valutare gli esiti delle scelte. La separazione è adatta anche ad azioni continue, come velocità di avanzamento e velocità angolare. PPO e SAC appartengono a questa famiglia, ma utilizzano i dati e aggiornano la policy in modi diversi.
+Nei metodi actor-critic, l'actor rappresenta la policy e produce le azioni. Il critic stima il valore delle decisioni a partire dalle esperienze e aiuta ad aggiornare l'actor. PPO e SAC sono metodi \emph{model-free}: imparano dai campioni di interazione raccolti nel simulatore, senza usare un modello esplicito delle transizioni per pianificare il tragitto. Entrambi possono produrre comandi continui, come la velocità di avanzamento e quella angolare, e differiscono nel modo in cui usano i dati e aggiornano la policy.
 
 PPO raccoglie un insieme di esperienze con una versione recente della policy e lo usa per alcune epoche di addestramento~\citep{Schulman2017PPO}. L'idea è aumentare la probabilità delle azioni vantaggiose senza incoraggiare cambiamenti eccessivi in un solo aggiornamento. Nella variante con clipping si usa il rapporto
 $\rho_t(\theta)=\pi_\theta(a_t\mid s_t)/\pi_{\theta_{\mathrm{old}}}(a_t\mid s_t)$
