@@ -69,7 +69,7 @@ Il sistema collega la percezione del terreno al controllo del movimento attraver
 
 \subsection{Spot e controllore di locomozione}
 
-La piattaforma simulata è un modello di Spot con quattro zampe e dodici giunti attuati, tre per zampa. Il sistema riutilizza il modello USD e la policy locomotoria preaddestrata presenti nel progetto IsaacRobotics\footnote{Repository del progetto: \url{https://github.com/mschweig/IsaacRobotics}.}. La descrizione USD contiene la struttura articolata e le proprietà fisiche del robot. Il controllore viene caricato con pesi già definiti e mantenuto fisso durante l'apprendimento della navigazione.
+La piattaforma simulata è un modello di Spot con quattro zampe e dodici giunti attuati, tre per zampa~\citep{BostonDynamicsAboutSpot}. Il sistema riutilizza il modello USD e la policy locomotoria preaddestrata presenti nel progetto IsaacRobotics\footnote{Repository del progetto: \url{https://github.com/mschweig/IsaacRobotics}.}. La descrizione USD contiene la struttura articolata e le proprietà fisiche del robot. Il controllore viene caricato con pesi già definiti e mantenuto fisso durante l'apprendimento della navigazione.
 
 Il comando ricevuto dal controllore comprende velocità longitudinale, laterale e angolare. Nel compito adottato, la policy può modificare la velocità longitudinale e quella angolare, mentre il comando laterale è posto a zero. Il controllore usa anche lo stato del corpo, le posizioni e le velocità dei giunti e la propria azione precedente. Può quindi regolare il movimento delle zampe mentre esegue il comando del livello superiore.
 
@@ -107,12 +107,13 @@ Le informazioni sul robot vengono lette dallo stato simulato: velocità lineare 
 I sensori di contatto delle zampe forniscono inoltre dati usati dai critic durante l'addestramento, insieme a proprietà dei materiali accessibili nel simulatore. Dove previsto dal criterio di caduta, un sensore sul tronco rileva inoltre i contatti con il terreno. Questi segnali hanno ruoli diversi dagli ingressi dell'actor: le informazioni privilegiate non vengono inserite nella sua mappa percettiva.
 
 \subsection{Ambiente di simulazione e modellazione dei terreni}
+\label{sec:metodo-modellazione-terreni}
 
-L'ambiente è realizzato con Isaac Sim 5.1.0 e Isaac Lab 2.3.0. Isaac Sim gestisce la scena, la fisica dei corpi e dei contatti tramite PhysX e la generazione delle immagini. Isaac Lab fornisce le strutture per organizzare robot, sensori e interazione con l'agente RL~\citep{Mittal2025IsaacLab}. Il codice del compito specifica direttamente la sequenza di simulazione, il calcolo della ricompensa e le condizioni di fine episodio.
+L'ambiente è realizzato con Isaac Sim 5.1.0~\citep{NVIDIAIsaacSimDocs510} e Isaac Lab 2.3.0. Isaac Sim gestisce la scena, la fisica dei corpi e dei contatti tramite PhysX e la generazione delle immagini. Isaac Lab fornisce le strutture per organizzare robot, sensori e interazione con l'agente RL~\citep{Mittal2025IsaacLab}. Il codice del compito specifica direttamente la sequenza di simulazione, il calcolo della ricompensa e le condizioni di fine episodio.
 
 Per raccogliere esperienze in parallelo vengono create copie separate del robot e della mappa. Ogni istanza possiede la propria missione e la propria memoria. Le collisioni fra istanze sono filtrate, così che l'interazione di interesse avvenga fra ciascun robot e il suo ambiente. Il numero di istanze è un parametro dell'addestramento e verrà riportato insieme alla relativa configurazione.
 
-Le superfici dei primi due esperimenti sono rigide e statiche. Per ciascuna cella, la mesh di collisione determina la forma del terreno su cui poggiano le zampe, mentre il materiale visivo determina l'aspetto della superficie nelle immagini. I coefficienti della Tabella~\ref{tab:metodo-terreni} si riferiscono al materiale del terreno. L'attrito effettivo al contatto dipende anche dal piede e dalla regola con cui il simulatore combina i due materiali. Il coefficiente di restituzione dei terreni è nullo.
+Le superfici dei primi due esperimenti sono rigide e statiche. Per ciascuna cella, la mesh di collisione determina la forma del terreno su cui poggiano le zampe, mentre il materiale visivo determina l'aspetto della superficie nelle immagini. I coefficienti impostati in simulazione e riportati nella Tabella~\ref{tab:metodo-terreni} si riferiscono al materiale del terreno. L'attrito effettivo al contatto dipende anche dal piede e dalla regola con cui il simulatore combina i coefficienti dei due materiali~\citep{NVIDIAIsaacSimPhysicsMaterials510}. Il coefficiente di restituzione dei terreni è nullo.
 
 \begin{table}[H]
 \centering
@@ -136,7 +137,7 @@ Verde (indoor) & Piano & 1,00 & 0,80 & Verde opaco \\
 Per gli esperimenti binario ed esteso, le texture sono state selezionate e assegnate manualmente ai materiali delle mesh in Isaac Sim. Tra le risorse utilizzate figurano i materiali di Poly Haven per asfalto, ghiaia, rocce e marmo.\footnote{\href{https://polyhaven.com/textures/stone?s=floor}{Catalogo delle texture di Poly Haven}.} Le mappe di colore e delle normali riproducono l'aspetto e le piccole variazioni visive della superficie. I dislivelli percepiti dalle zampe sono invece quelli della mesh di collisione. Asfalto, rampa e ostacoli condividono la stessa texture di asfalto da pista. Le immagini mostrano come cambia la geometria a parità di texture.
 
 \paragraph{Asfalto e ghiaccio.}
-Entrambi sono stati generati come piani. L'asfalto riproduce l'aspetto granuloso del manto di una pista, mentre al ghiaccio è stata assegnata una texture azzurra con venature chiare. Il disegno visibile nelle due immagini non genera rilievi fisici. Sul ghiaccio i coefficienti di attrito sono particolarmente bassi, come indicato nella Tabella~\ref{tab:metodo-terreni}. Con il controllore locomotorio adottato, Spot non riesce a completare l'attraversamento su questa superficie. Le zampe scivolano durante l'appoggio e il robot perde stabilità fino a cadere.
+Entrambi sono stati generati come piani. L'asfalto riproduce l'aspetto granuloso del manto di una pista, mentre al ghiaccio è stata assegnata una texture azzurra con venature chiare. Il disegno visibile nelle due immagini non genera rilievi fisici. Sul ghiaccio i coefficienti di attrito sono particolarmente bassi, come indicato nella Tabella~\ref{tab:metodo-terreni}. Con il controllore locomotorio adottato, Spot non riesce a completare l'attraversamento su questa superficie. Le zampe scivolano durante l'appoggio e il robot perde stabilità fino a cadere. Nelle prove sperimentali su gomma e ghiaccio, il coefficiente di attrito varia con la temperatura e la pressione di contatto~\citep{Lahayne2016RubberIce}.
 
 \begin{figure}[H]
     \centering
@@ -147,7 +148,7 @@ Entrambi sono stati generati come piani. L'asfalto riproduce l'aspetto granuloso
 \end{figure}
 
 \paragraph{Ghiaia fine e rocce.}
-Per entrambe le superfici il generatore campiona altezze casuali su una griglia e converte la superficie risultante in una mesh triangolata. La ghiaia fine presenta rilievi da 0,5 a 1,5~cm, con una texture chiara a grana fine. Sulle rocce le altezze campionate vanno da 2 a 5~cm e la texture mostra pietre grigie più grandi. In entrambi i casi le altezze vengono discretizzate a passi di 1~mm. I rilievi fanno parte della superficie rigida e i singoli granuli o le pietre non si spostano sotto le zampe.
+Per entrambe le superfici il generatore campiona altezze casuali su una griglia e converte la superficie risultante in una mesh triangolata. La ghiaia fine presenta rilievi da 0,5 a 1,5~cm, con una texture chiara a grana fine. Sulle rocce le altezze campionate vanno da 2 a 5~cm e la texture mostra pietre grigie più grandi. In entrambi i casi le altezze vengono discretizzate a passi di 1~mm. I rilievi fanno parte della superficie rigida e i singoli granuli o le pietre non si spostano sotto le zampe. Su un letto di ghiaia reale, il movimento dei granuli può influire sulla trazione del piede~\citep{Williams2012GranularTraction}.
 
 \begin{figure}[H]
     \centering
@@ -765,6 +766,7 @@ Per l'esecuzione deterministica si usa $\mathbf a_k=\tanh(\boldsymbol\mu_\theta(
 \end{figure}
 
 \subsection{Critic e informazioni privilegiate}
+\label{sec:metodo-critic}
 
 L'addestramento usa un'impostazione asimmetrica: i critic ricevono alcuni dati del simulatore che non vengono forniti all'actor, secondo il principio discusso nel Capitolo~\ref{chap:state-of-the-art}~\citep{Pinto2018Asymmetric}. Questi dati aiutano a valutare le conseguenze del movimento durante l'apprendimento, mentre l'azione resta calcolata soltanto dagli ingressi previsti per la policy.
 
@@ -974,43 +976,40 @@ Un checkpoint conserva reti, statistiche di normalizzazione, PCA e stato necessa
 \subsection{Andamento dell'addestramento}
 \label{sec:metodo-andamento-addestramento}
 
-Le curve di apprendimento mostrano come varia la reward cumulata media per episodio al crescere del numero di transizioni. Per ogni episodio si sommano le reward ottenute durante la missione e si fa la media di queste somme sugli episodi considerati. Negli addestramenti con curriculum, i cambi di fase aiutano a interpretare la curva, poiché possono variare la distanza o la difficoltà delle missioni.
+Le curve di apprendimento mostrano come varia la reward cumulata media per episodio al crescere del numero di transizioni. Il fattore di sconto viene usato per gli aggiornamenti durante l'addestramento. Per tracciare queste curve, le reward di ogni episodio vengono invece sommate con lo stesso peso. Ogni punto rappresenta la media degli ultimi 50 episodi terminati, inclusi quelli in cui il robot non ha raggiunto il goal. La finestra avanza di un episodio alla volta.
 
 \paragraph{Scenario binario.}
-La Figura~\ref{fig:metodo-curve-apprendimento} riassume i 2610 episodi completati o interrotti durante l'addestramento PPO sulle due mappe speculari. A partire dal cinquantesimo episodio, ogni punto riassume gli ultimi 50 episodi terminati. La finestra avanza di un episodio alla volta. Il tasso di successo è la percentuale di arrivi al goal nella finestra. Per la reward si sommano le ricompense di ciascun episodio senza sconto e si calcola la media su tutti i 50 episodi, inclusi i fallimenti. Dalla prima all'ultima finestra, il tasso di successo passa dallo 0\% al 98\% e la reward cumulata media da $-304{,}2$ a $143{,}0$. Il checkpoint finale a 100\,000 transizioni è quello usato nell'esperimento descritto nella Sezione~\ref{sec:esperimenti-speculari}.
+La Figura~\ref{fig:metodo-curve-apprendimento} riassume i 2610 episodi registrati durante l'addestramento PPO sulle due mappe speculari. Dalla prima all'ultima finestra la reward cumulata media sale da $-304{,}2$ a $143{,}0$. Nella parte iniziale prevalgono le cadute e le uscite dalla mappa. L'aumento più marcato si osserva tra circa 25\,000 e 45\,000 transizioni, quando gli arrivi al goal diventano più frequenti. In seguito la curva oscilla attorno a valori positivi. Per esempio, nel calo attorno a 64\,000 transizioni, sei dei 50 episodi della finestra si concludono con una caduta o con un'uscita dalla mappa. Questi esiti riducono la media perché all'episodio viene assegnata una penalità. Il checkpoint finale a 100\,000 transizioni è quello usato nell'esperimento descritto nella Sezione~\ref{sec:esperimenti-speculari}.
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=.94\linewidth,height=.39\textheight,keepaspectratio]{Chapter3/Figures/andamento-ppo-binario.pdf}
-    \caption[Andamento dell'addestramento PPO nello scenario binario]{Tasso di successo (in alto) e reward cumulata media per episodio (in basso) durante l'addestramento PPO sulle due mappe speculari. Entrambe le curve usano una media mobile sugli ultimi 50 episodi, aggiornata al termine di ogni episodio a partire dal cinquantesimo. La linea tratteggiata indica il checkpoint finale usato nei test.}
+    \includegraphics[width=\linewidth]{Chapter3/Figures/andamento-ppo-binario.pdf}
+    \caption{Reward cumulata media per episodio durante l'addestramento PPO sulle due mappe speculari, calcolata con una media mobile di 50 episodi.}
     \label{fig:metodo-curve-apprendimento}
 \end{figure}
 
 \paragraph{Mappa estesa.}
-La Figura~\ref{fig:metodo-curve-apprendimento-mappa-estesa} è dedicata all’addestramento SAC sulla mappa a sette terreni.
+La Figura~\ref{fig:metodo-curve-apprendimento-mappa-estesa} mostra la reward cumulata media in un addestramento SAC sulla mappa a sette terreni, condotto per 1\,500\,000 transizioni. La curva riassume 63\,963 episodi. Questo addestramento documenta l'andamento della reward nello scenario esteso. Il checkpoint impiegato nelle prove del Capitolo~\ref{chap:experiments} proviene da un altro addestramento ed è indicato nella Sezione~\ref{sec:esperimenti-esteso}.
+
 \begin{figure}[H]
     \centering
-    \fbox{\begin{minipage}[c][0.18\textheight][c]{0.88\linewidth}
-        \centering
-        \textbf{Segnaposto: Mappa estesa}\par\medskip
-        Reward cumulata media per episodio in funzione delle transizioni.\par\smallskip
-        Indicare i passaggi del curriculum e il checkpoint usato nei test.
-    \end{minipage}}
-    \caption{Curva di apprendimento sulla mappa estesa.}
+    \includegraphics[width=\linewidth]{Chapter3/Figures/andamento-sac-mappa-estesa.pdf}
+    \caption{Reward cumulata media per episodio durante l'addestramento SAC sulla mappa a sette terreni, calcolata con una media mobile di 50 episodi.}
     \label{fig:metodo-curve-apprendimento-mappa-estesa}
 \end{figure}
 
+La reward media raggiunge un minimo intorno a 27\,500 transizioni, in una finestra con 39 cadute e otto uscite dalla mappa. La curva poi risale fino a un massimo di circa $1007$ intorno a 423\,000 transizioni. In quella finestra Spot raggiunge il goal in 49 episodi su 50, tutti della prima fase del curriculum. Il calo successivo coincide con il passaggio alla seconda fase, dopo la valutazione a 472\,511 transizioni. Intorno a 486\,000 transizioni tutti i 50 episodi della finestra appartengono alla nuova fase e 29 terminano con una caduta. La reward media dell'ultima finestra è pari a $411{,}7$.
+
+Con il passaggio di fase cambiano anche le missioni delle valutazioni periodiche, che vengono selezionate dalla fase corrente del curriculum. Il tasso di successo passa dal 93{,}0\% nell'ultima valutazione della prima fase al 55{,}5\% nella prima valutazione della seconda. Queste percentuali si riferiscono a insiemi di missioni diversi. Per stabilire se la policy sia peggiorata sulle missioni della prima fase, occorrerebbe confrontare i due checkpoint sulle stesse missioni.
+
+
 \paragraph{Addestramento per le prove sul robot reale.}
-La Figura~\ref{fig:metodo-curve-apprendimento-indoor} è dedicata all’addestramento in simulazione sulle superfici grigia e verde.
+La Figura~\ref{fig:metodo-curve-apprendimento-indoor} mostra la reward cumulata media durante l'addestramento SAC in simulazione sulle superfici grigia e verde. La curva si basa su 25\,190 episodi registrati nel corso di 1\,500\,000 transizioni. La reward cumulata media passa da $316{,}3$ nella prima finestra a $1182{,}1$ nell'ultima. La curva cresce soprattutto entro le prime 320\,000 transizioni, pur con alcune discese durante l'introduzione graduale delle missioni più lunghe. Anche al termine del curriculum compaiono cali temporanei. Intorno a 1\,462\,000 transizioni, per esempio, 24 dei 50 episodi della finestra si concludono con un'uscita dalla mappa. La media può variare anche nelle finestre in cui tutte le missioni riescono, perché la reward dipende anche dall'avanzamento, dal tempo e dal lavoro meccanico. Nelle prove sul robot è stato usato il checkpoint a 912\,178 transizioni, individuato come il migliore nelle valutazioni periodiche in simulazione. Tra i checkpoint valutati nella fase più avanzata del curriculum, il criterio privilegia il tasso di successo e, a parità di successo, il minor lavoro meccanico medio nelle missioni completate. Sulle stesse 128 missioni di valutazione dell'ultima fase, il checkpoint selezionato ha raggiunto il goal 128 volte, contro le 124 del checkpoint finale a 1\,500\,000 transizioni. Nelle rispettive missioni riuscite, il lavoro meccanico medio ai giunti è stato di 2227{,}9~J per il checkpoint selezionato e di 2390{,}2~J per quello finale. Il maggior numero di arrivi al goal giustifica quindi la scelta del checkpoint intermedio per il trasferimento sul robot reale.
+
 \begin{figure}[H]
     \centering
-    \fbox{\begin{minipage}[c][0.18\textheight][c]{0.88\linewidth}
-        \centering
-        \textbf{Segnaposto: Prove sul robot reale}\par\medskip
-        Reward cumulata media per episodio in funzione delle transizioni.\par\smallskip
-        Indicare i passaggi del curriculum e il checkpoint usato sul robot.
-    \end{minipage}}
-    \caption{Curva di apprendimento in simulazione della policy usata sul robot reale.}
+    \includegraphics[width=\linewidth]{Chapter3/Figures/indoor-reward-training.pdf}
+    \caption{Reward cumulata media per episodio durante l'addestramento SAC in simulazione per le prove sul robot reale, calcolata con una media mobile di 50 episodi.}
     \label{fig:metodo-curve-apprendimento-indoor}
 \end{figure}
 
@@ -1061,7 +1060,7 @@ La Figura~\ref{fig:metodo-spot-zed2-reale} mostra la configurazione di Spot util
     \label{fig:metodo-spot-zed2-reale}
 \end{figure}
 
-In simulazione la telecamera è inclinata di $15^\circ$ verso il terreno rispetto alla base. Il supporto montato sul robot reale impone invece che la ZED~2 resti orizzontale rispetto al corpo di Spot. Per ottenere un orientamento della vista simile a quello simulato, in tutte le prove in laboratorio è stato quindi impostato un riferimento fisso di \emph{pitch} del corpo di $15^\circ$ in avanti, pari a circa $0{,}2618\,\mathrm{rad}$. Il riferimento è stato inviato tramite ROS~2 pubblicando un messaggio di tipo \texttt{geometry\_msgs/msg/Pose} sul topic \texttt{/body\_pose}. Durante la missione la policy invia sul topic \texttt{/cmd\_vel} i comandi di avanzamento e rotazione attorno all'asse verticale. Il riferimento di pitch rimane fissato separatamente.
+In simulazione la telecamera è inclinata di $15^\circ$ verso il terreno rispetto alla base. Il supporto montato sul robot reale impone invece che la ZED~2 resti orizzontale rispetto al corpo di Spot. Per ottenere un orientamento della vista simile a quello simulato, in tutte le prove in laboratorio è stato quindi impostato un riferimento fisso di \emph{pitch} del corpo di $15^\circ$ in avanti, pari a circa $0{,}2618\,\mathrm{rad}$. Il riferimento è stato inviato tramite ROS~2 pubblicando un messaggio di tipo \texttt{geometry\_msgs/msg/Pose} sul topic \texttt{/body\_pose}. Durante la missione, il programma divide per cinque sia la velocità longitudinale sia la velocità angolare ottenute dall'uscita della policy e pubblica il comando così scalato sul topic \texttt{/cmd\_vel}. Questa riduzione è stata adottata per ragioni di sicurezza e per consentire lo svolgimento delle prove nello spazio ristretto del corridoio, nettamente più piccolo delle scene utilizzate in simulazione. Il riferimento di pitch rimane fissato separatamente.
 
 La telecamera simulata si trova alcuni centimetri più in basso rispetto alla ZED~2 montata su Spot. Questo lascia una piccola differenza nel punto da cui viene osservato il terreno, anche con una simile inclinazione dell'asse ottico. Rendere comparabile l'orientamento della vista riduce una delle differenze tra simulazione e laboratorio e permette di inquadrare il pavimento davanti al robot da un angolo simile.
 

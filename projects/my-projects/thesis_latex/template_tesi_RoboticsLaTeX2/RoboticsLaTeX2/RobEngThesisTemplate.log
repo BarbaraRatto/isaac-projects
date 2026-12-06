@@ -1,20 +1,19 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.22 (TeX Live 2022/dev/Debian) (preloaded format=pdflatex 2026.11.2)  5 DEC 2026 19:01
+This is pdfTeX, Version 3.141592653-2.6-1.40.22 (TeX Live 2022/dev/Debian) (preloaded format=pdflatex 2026.11.2)  6 DEC 2026 16:07
 entering extended mode
  restricted \write18 enabled.
+ file:line:error style messages enabled.
  %&-line parsing enabled.
-**RobEngThesisTemplate.tex
-(./RobEngThesisTemplate.tex
+**/home/students/work/barbara/isaac-projects/projects/my-projects/thesis_latex/template_tesi_RoboticsLaTeX2/RoboticsLaTeX2/RobEngThesisTemplate.tex
+(/home/students/work/barbara/isaac-projects/projects/my-projects/thesis_latex/template_tesi_RoboticsLaTeX2/RoboticsLaTeX2/RobEngThesisTemplate.tex
 LaTeX2e <2021-11-15> patch level 1
-L3 programming layer <2022-01-21>
-(/usr/share/texlive/texmf-dist/tex/latex/float/float.sty
+L3 programming layer <2022-01-21> (/usr/share/texlive/texmf-dist/tex/latex/float/float.sty
 Package: float 2001/11/08 v1.3d Float enhancements (AL)
 \c@float@type=\count185
 \float@exts=\toks16
 \float@box=\box50
 \@float@everytoks=\toks17
 \@floatcapt=\box51
-)
-(./Classes/RoboticsLaTeX.cls
+) (./Classes/RoboticsLaTeX.cls
 Document Class: Classes/RoboticsLaTeX 2014/10/27 Robotics LaTeX theses class
 (/usr/share/texlive/texmf-dist/tex/latex/base/book.cls
 Document Class: book 2021/10/04 v1.4n Standard LaTeX document class
@@ -33,8 +32,7 @@ File: bk12.clo 2021/10/04 v1.4n Standard LaTeX file (size option)
 \abovecaptionskip=\skip47
 \belowcaptionskip=\skip48
 \bibindent=\dimen138
-)
-(./StyleFiles/watermark.sty
+) (./StyleFiles/watermark.sty
 
 LaTeX Warning: You have requested package `StyleFiles/watermark',
                but the package provides `watermark'.
@@ -42,8 +40,7 @@ LaTeX Warning: You have requested package `StyleFiles/watermark',
 Package: watermark 2002/01/29 v1.00 Watermarks (NCC)
 ) (/usr/share/texlive/texmf-dist/tex/latex/amsfonts/amssymb.sty
 Package: amssymb 2013/01/14 v3.01 AMS font symbols
-
-(/usr/share/texlive/texmf-dist/tex/latex/amsfonts/amsfonts.sty
+ (/usr/share/texlive/texmf-dist/tex/latex/amsfonts/amsfonts.sty
 Package: amsfonts 2013/01/14 v3.01 Basic AMSFonts support
 \@emptytoks=\toks18
 \symAMSa=\mathgroup4
@@ -51,8 +48,7 @@ Package: amsfonts 2013/01/14 v3.01 Basic AMSFonts support
 LaTeX Font Info:    Redeclaring math symbol \hbar on input line 98.
 LaTeX Font Info:    Overwriting math alphabet `\mathfrak' in version `bold'
 (Font)                  U/euf/m/n --> U/euf/b/n on input line 106.
-))
-(/usr/share/texlive/texmf-dist/tex/latex/tools/bm.sty
+)) (/usr/share/texlive/texmf-dist/tex/latex/tools/bm.sty
 Package: bm 2021/04/25 v1.2e Bold Symbol Support (DPC/FMi)
 \symboldoperators=\mathgroup6
 \symboldletters=\mathgroup7
@@ -61,26 +57,22 @@ Package bm Info: No bold for \OMX/cmex/m/n, using \pmb.
 Package bm Info: No bold for \U/msa/m/n, using \pmb.
 Package bm Info: No bold for \U/msb/m/n, using \pmb.
 LaTeX Font Info:    Redeclaring math alphabet \mathbf on input line 149.
-)
-(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsmath.sty
+) (/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsmath.sty
 Package: amsmath 2021/10/15 v2.17l AMS math features
 \@mathmargin=\skip49
 
 For additional information on amsmath, use the `?' option.
 (/usr/share/texlive/texmf-dist/tex/latex/amsmath/amstext.sty
 Package: amstext 2021/08/26 v2.01 AMS text
-
-(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsgen.sty
+ (/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsgen.sty
 File: amsgen.sty 1999/11/30 v2.0 generic functions
 \@emptytoks=\toks19
 \ex@=\dimen139
-))
-(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsbsy.sty
+)) (/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsbsy.sty
 Package: amsbsy 1999/11/29 v1.2d Bold Symbols
 LaTeX Info: Redefining \boldsymbol on input line 28.
 \pmbraise@=\dimen140
-)
-(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsopn.sty
+) (/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsopn.sty
 Package: amsopn 2021/08/26 v2.02 operator names
 )
 \inf@bad=\count195
@@ -120,53 +112,42 @@ LaTeX Font Info:    Redeclaring font encoding OMS on input line 744.
 \mathdisplay@stack=\toks23
 LaTeX Info: Redefining \[ on input line 2938.
 LaTeX Info: Redefining \] on input line 2939.
-)
-(/usr/share/texlive/texmf-dist/tex/latex/graphics/graphics.sty
+) (/usr/share/texlive/texmf-dist/tex/latex/graphics/graphics.sty
 Package: graphics 2021/03/04 v1.4d Standard LaTeX Graphics (DPC,SPQR)
-
-(/usr/share/texlive/texmf-dist/tex/latex/graphics/trig.sty
+ (/usr/share/texlive/texmf-dist/tex/latex/graphics/trig.sty
 Package: trig 2021/08/11 v1.11 sin cos tan (DPC)
-)
-(/usr/share/texlive/texmf-dist/tex/latex/graphics-cfg/graphics.cfg
+) (/usr/share/texlive/texmf-dist/tex/latex/graphics-cfg/graphics.cfg
 File: graphics.cfg 2016/06/04 v1.11 sample graphics configuration
 )
 Package graphics Info: Driver file: pdftex.def on input line 107.
-
-(/usr/share/texlive/texmf-dist/tex/latex/graphics-def/pdftex.def
+ (/usr/share/texlive/texmf-dist/tex/latex/graphics-def/pdftex.def
 File: pdftex.def 2020/10/05 v1.2a Graphics/color driver for pdftex
-))
-(./StyleFiles/fancyhdr.sty
+)) (./StyleFiles/fancyhdr.sty
 \headwidth=\dimen148
-)
-(/usr/share/texlive/texmf-dist/tex/latex/amsfonts/eucal.sty
+) (/usr/share/texlive/texmf-dist/tex/latex/amsfonts/eucal.sty
 Package: eucal 2009/06/22 v3.00 Euler Script fonts
 LaTeX Font Info:    Overwriting math alphabet `\EuScript' in version `bold'
 (Font)                  U/eus/m/n --> U/eus/b/n on input line 33.
-)
-(/usr/share/texlive/texmf-dist/tex/latex/natbib/natbib.sty
+) (/usr/share/texlive/texmf-dist/tex/latex/natbib/natbib.sty
 Package: natbib 2010/09/13 8.31b (PWD, AO)
 \bibhang=\skip52
 \bibsep=\skip53
 LaTeX Info: Redefining \cite on input line 694.
 \c@NAT@ctr=\count273
-)
-(/usr/share/texlive/texmf-dist/tex/generic/babel/babel.sty
+) (/usr/share/texlive/texmf-dist/tex/generic/babel/babel.sty
 Package: babel 2022/01/26 3.70 The Babel package
 \babel@savecnt=\count274
 \U@D=\dimen149
 \l@unhyphenated=\language8
-
-(/usr/share/texlive/texmf-dist/tex/generic/babel/txtbabel.def)
+ (/usr/share/texlive/texmf-dist/tex/generic/babel/txtbabel.def)
 \bbl@readstream=\read2
 \bbl@dirlevel=\count275
-
-(/usr/share/texlive/texmf-dist/tex/generic/babel-italian/italian.ldf
+ (/usr/share/texlive/texmf-dist/tex/generic/babel-italian/italian.ldf
 Language: italian 2020/05/21 v.1.4.04 Italian support for the babel system
 \it@lettering=\count276
 \it@doublequoteactive=\count277
 \it@ISOcompliance=\count278
-)
-(/usr/share/texlive/texmf-dist/tex/generic/babel-english/english.ldf
+) (/usr/share/texlive/texmf-dist/tex/generic/babel-english/english.ldf
 Language: english 2017/06/06 v3.3r English support from the babel system
 Package babel Info: Hyphen rules for 'british' set to \l@english
 (babel)             (\language0). Reported on input line 82.
@@ -178,23 +159,18 @@ Package babel Info: Hyphen rules for 'australian' set to \l@english
 (babel)             (\language0). Reported on input line 105.
 Package babel Info: Hyphen rules for 'newzealand' set to \l@english
 (babel)             (\language0). Reported on input line 108.
-))
-(/usr/share/texlive/texmf-dist/tex/latex/etoolbox/etoolbox.sty
+)) (/usr/share/texlive/texmf-dist/tex/latex/etoolbox/etoolbox.sty
 Package: etoolbox 2020/10/05 v2.5k e-TeX tools for LaTeX (JAW)
 \etb@tempcnta=\count279
-)
-(/usr/share/texlive/texmf-dist/tex/latex/graphics/color.sty
+) (/usr/share/texlive/texmf-dist/tex/latex/graphics/color.sty
 Package: color 2021/12/07 v1.3c Standard LaTeX Color (DPC)
-
-(/usr/share/texlive/texmf-dist/tex/latex/graphics-cfg/color.cfg
+ (/usr/share/texlive/texmf-dist/tex/latex/graphics-cfg/color.cfg
 File: color.cfg 2016/01/02 v1.6 sample color configuration
 )
 Package color Info: Driver file: pdftex.def on input line 149.
-
-(/usr/share/texlive/texmf-dist/tex/latex/graphics/dvipsnam.def
+ (/usr/share/texlive/texmf-dist/tex/latex/graphics/dvipsnam.def
 File: dvipsnam.def 2016/06/17 v3.0m Driver-dependent file (DPC,SPQR)
-))
-(/usr/share/texlive/texmf-dist/tex/latex/footmisc/footmisc.sty
+)) (/usr/share/texlive/texmf-dist/tex/latex/footmisc/footmisc.sty
 Package: footmisc 2011/06/06 v5.5b a miscellany of footnote facilities
 \FN@temptoken=\toks24
 \footnotemargin=\dimen150
@@ -204,21 +180,15 @@ Package footmisc Info: Declaring symbol style bringhurst on input line 855.
 Package footmisc Info: Declaring symbol style chicago on input line 863.
 Package footmisc Info: Declaring symbol style wiley on input line 872.
 Package footmisc Info: Declaring symbol style lamport-robust on input line 883.
-
 Package footmisc Info: Declaring symbol style lamport* on input line 903.
-Package footmisc Info: Declaring symbol style lamport*-robust on input line 924
-.
-)
-(/usr/share/texlive/texmf-dist/tex/latex/base/ifthen.sty
+Package footmisc Info: Declaring symbol style lamport*-robust on input line 924.
+) (/usr/share/texlive/texmf-dist/tex/latex/base/ifthen.sty
 Package: ifthen 2020/11/24 v1.1c Standard LaTeX ifthen package (DPC)
-)
-(/usr/share/texlive/texmf-dist/tex/generic/iftex/ifpdf.sty
+) (/usr/share/texlive/texmf-dist/tex/generic/iftex/ifpdf.sty
 Package: ifpdf 2019/10/25 v3.4 ifpdf legacy package. Use iftex instead.
-
-(/usr/share/texlive/texmf-dist/tex/generic/iftex/iftex.sty
+ (/usr/share/texlive/texmf-dist/tex/generic/iftex/iftex.sty
 Package: iftex 2020/03/06 v1.0d TeX engine tests
-))
-(/usr/share/texlive/texmf-dist/tex/latex/booktabs/booktabs.sty
+)) (/usr/share/texlive/texmf-dist/tex/latex/booktabs/booktabs.sty
 Package: booktabs 2020/01/12 v1.61803398 Publication quality tables
 \heavyrulewidth=\dimen151
 \lightrulewidth=\dimen152
@@ -237,26 +207,19 @@ Package: booktabs 2020/01/12 v1.61803398 Publication quality tables
 \@thisruleclass=\count284
 \@lastruleclass=\count285
 \@thisrulewidth=\dimen163
-)
-(/usr/share/texlive/texmf-dist/tex/latex/siunitx/siunitx.sty
+) (/usr/share/texlive/texmf-dist/tex/latex/siunitx/siunitx.sty
 Package: siunitx 2022-02-02 v3.0.46 A comprehensive (SI) units package
 \l__siunitx_angle_tmp_dim=\dimen164
 \l__siunitx_angle_marker_box=\box54
 \l__siunitx_angle_unit_box=\box55
 \l__siunitx_compound_count_int=\count286
-
-(/usr/share/texlive/texmf-dist/tex/latex/translations/translations.sty
-Package: translations 2022/01/04 v1.11 internationalization of LaTeX2e packages
- (CN)
-
-(/usr/share/texlive/texmf-dist/tex/generic/pdftexcmds/pdftexcmds.sty
-Package: pdftexcmds 2020-06-27 v0.33 Utility functions of pdfTeX for LuaTeX (HO
-)
-
-(/usr/share/texlive/texmf-dist/tex/generic/infwarerr/infwarerr.sty
+ (/usr/share/texlive/texmf-dist/tex/latex/translations/translations.sty
+Package: translations 2022/01/04 v1.11 internationalization of LaTeX2e packages (CN)
+ (/usr/share/texlive/texmf-dist/tex/generic/pdftexcmds/pdftexcmds.sty
+Package: pdftexcmds 2020-06-27 v0.33 Utility functions of pdfTeX for LuaTeX (HO)
+ (/usr/share/texlive/texmf-dist/tex/generic/infwarerr/infwarerr.sty
 Package: infwarerr 2019/12/03 v1.5 Providing info/warning/error messages (HO)
-)
-(/usr/share/texlive/texmf-dist/tex/generic/ltxcmds/ltxcmds.sty
+) (/usr/share/texlive/texmf-dist/tex/generic/ltxcmds/ltxcmds.sty
 Package: ltxcmds 2020-05-10 v1.25 LaTeX kernel commands for general use (HO)
 )
 Package pdftexcmds Info: \pdf@primitive is available.
@@ -280,19 +243,15 @@ Package pdftexcmds Info: \pdfdraftmode found.
 \l__siunitx_unit_tmp_int=\count292
 \l__siunitx_unit_position_int=\count293
 \l__siunitx_unit_total_int=\count294
-
-(/usr/share/texlive/texmf-dist/tex/latex/l3packages/l3keys2e/l3keys2e.sty
-(/usr/share/texlive/texmf-dist/tex/latex/l3kernel/expl3.sty
+ (/usr/share/texlive/texmf-dist/tex/latex/l3packages/l3keys2e/l3keys2e.sty (/usr/share/texlive/texmf-dist/tex/latex/l3kernel/expl3.sty
 Package: expl3 2022-01-21 L3 programming layer (loader) 
-
-(/usr/share/texlive/texmf-dist/tex/latex/l3backend/l3backend-pdftex.def
+ (/usr/share/texlive/texmf-dist/tex/latex/l3backend/l3backend-pdftex.def
 File: l3backend-pdftex.def 2022-01-12 L3 backend support: PDF output (pdfTeX)
 \l__color_backend_stack_int=\count295
 \l__pdf_internal_box=\box61
 ))
 Package: l3keys2e 2022-01-12 LaTeX2e option processing using LaTeX3 keys
-)
-(/usr/share/texlive/texmf-dist/tex/latex/tools/array.sty
+) (/usr/share/texlive/texmf-dist/tex/latex/tools/array.sty
 Package: array 2021/10/04 v2.5f Tabular extension package (FMi)
 \col@sep=\dimen169
 \ar@mcellbox=\box62
@@ -301,42 +260,29 @@ Package: array 2021/10/04 v2.5f Tabular extension package (FMi)
 \extratabsurround=\skip54
 \backup@length=\skip55
 \ar@cellbox=\box63
-))
-(/usr/share/texlive/texmf-dist/tex/latex/nomencl/nomencl.sty
+)) (/usr/share/texlive/texmf-dist/tex/latex/nomencl/nomencl.sty
 Package: nomencl 2021/11/10 v5.6 Nomenclature package
-
-(/usr/share/texlive/texmf-dist/tex/latex/xkeyval/xkeyval.sty
+ (/usr/share/texlive/texmf-dist/tex/latex/xkeyval/xkeyval.sty
 Package: xkeyval 2020/11/20 v2.8 package option processing (HA)
-
-(/usr/share/texlive/texmf-dist/tex/generic/xkeyval/xkeyval.tex
-(/usr/share/texlive/texmf-dist/tex/generic/xkeyval/xkvutils.tex
+ (/usr/share/texlive/texmf-dist/tex/generic/xkeyval/xkeyval.tex (/usr/share/texlive/texmf-dist/tex/generic/xkeyval/xkvutils.tex
 \XKV@toks=\toks26
 \XKV@tempa@toks=\toks27
-
-(/usr/share/texlive/texmf-dist/tex/generic/xkeyval/keyval.tex))
+ (/usr/share/texlive/texmf-dist/tex/generic/xkeyval/keyval.tex))
 \XKV@depth=\count296
 File: xkeyval.tex 2014/12/03 v2.7a key=value parser (HA)
-))
-(/usr/share/texlive/texmf-dist/tex/latex/koma-script/tocbasic.sty
+)) (/usr/share/texlive/texmf-dist/tex/latex/koma-script/tocbasic.sty
 Package: tocbasic 2021/11/13 v3.35 KOMA-Script package (handling toc-files)
-
-(/usr/share/texlive/texmf-dist/tex/latex/koma-script/scrbase.sty
-Package: scrbase 2021/11/13 v3.35 KOMA-Script package (KOMA-Script-independent 
-basics and keyval usage)
-
-(/usr/share/texlive/texmf-dist/tex/latex/koma-script/scrlfile.sty
+ (/usr/share/texlive/texmf-dist/tex/latex/koma-script/scrbase.sty
+Package: scrbase 2021/11/13 v3.35 KOMA-Script package (KOMA-Script-independent basics and keyval usage)
+ (/usr/share/texlive/texmf-dist/tex/latex/koma-script/scrlfile.sty
 Package: scrlfile 2021/11/13 v3.35 KOMA-Script package (file load hooks)
-
-(/usr/share/texlive/texmf-dist/tex/latex/koma-script/scrlfile-hook.sty
+ (/usr/share/texlive/texmf-dist/tex/latex/koma-script/scrlfile-hook.sty
 Package: scrlfile-hook 2021/11/13 v3.35 KOMA-Script package (using LaTeX hooks)
-
-
-(/usr/share/texlive/texmf-dist/tex/latex/koma-script/scrlogo.sty
+ (/usr/share/texlive/texmf-dist/tex/latex/koma-script/scrlogo.sty
 Package: scrlogo 2021/11/13 v3.35 KOMA-Script package (logo)
 )))
 Applying: [2021/05/01] Usage of raw or classic option list on input line 252.
-Already applied: [0000/00/00] Usage of raw or classic option list on input line
- 368.
+Already applied: [0000/00/00] Usage of raw or classic option list on input line 368.
 )
 \scr@dte@tocline@numberwidth=\skip56
 \scr@dte@tocline@numbox=\box64
@@ -354,50 +300,37 @@ Package tocbasic Info: setting babel extension for `nls' on input line 188.
 Writing glossary file RobEngThesisTemplate.glo 
 (/usr/share/texlive/texmf-dist/tex/latex/hyperref/hyperref.sty
 Package: hyperref 2021-06-07 v7.00m Hypertext links for LaTeX
-
-(/usr/share/texlive/texmf-dist/tex/generic/kvsetkeys/kvsetkeys.sty
+ (/usr/share/texlive/texmf-dist/tex/generic/kvsetkeys/kvsetkeys.sty
 Package: kvsetkeys 2019/12/15 v1.18 Key value parser (HO)
-)
-(/usr/share/texlive/texmf-dist/tex/generic/kvdefinekeys/kvdefinekeys.sty
+) (/usr/share/texlive/texmf-dist/tex/generic/kvdefinekeys/kvdefinekeys.sty
 Package: kvdefinekeys 2019-12-19 v1.6 Define keys (HO)
-)
-(/usr/share/texlive/texmf-dist/tex/generic/pdfescape/pdfescape.sty
+) (/usr/share/texlive/texmf-dist/tex/generic/pdfescape/pdfescape.sty
 Package: pdfescape 2019/12/09 v1.15 Implements pdfTeX's escape features (HO)
-)
-(/usr/share/texlive/texmf-dist/tex/latex/hycolor/hycolor.sty
+) (/usr/share/texlive/texmf-dist/tex/latex/hycolor/hycolor.sty
 Package: hycolor 2020-01-27 v1.10 Color options for hyperref/bookmark (HO)
-)
-(/usr/share/texlive/texmf-dist/tex/latex/letltxmacro/letltxmacro.sty
+) (/usr/share/texlive/texmf-dist/tex/latex/letltxmacro/letltxmacro.sty
 Package: letltxmacro 2019/12/03 v1.6 Let assignment for LaTeX macros (HO)
-)
-(/usr/share/texlive/texmf-dist/tex/latex/auxhook/auxhook.sty
+) (/usr/share/texlive/texmf-dist/tex/latex/auxhook/auxhook.sty
 Package: auxhook 2019-12-17 v1.6 Hooks for auxiliary files (HO)
-)
-(/usr/share/texlive/texmf-dist/tex/latex/kvoptions/kvoptions.sty
+) (/usr/share/texlive/texmf-dist/tex/latex/kvoptions/kvoptions.sty
 Package: kvoptions 2020-10-07 v3.14 Key value format for package options (HO)
 )
 \@linkdim=\dimen173
 \Hy@linkcounter=\count297
 \Hy@pagecounter=\count298
-
-(/usr/share/texlive/texmf-dist/tex/latex/hyperref/pd1enc.def
+ (/usr/share/texlive/texmf-dist/tex/latex/hyperref/pd1enc.def
 File: pd1enc.def 2021-06-07 v7.00m Hyperref: PDFDocEncoding definition (HO)
 Now handling font encoding PD1 ...
 ... no UTF-8 mapping file for font encoding PD1
-)
-(/usr/share/texlive/texmf-dist/tex/latex/hyperref/hyperref-langpatches.def
-File: hyperref-langpatches.def 2021-06-07 v7.00m Hyperref: patches for babel la
-nguages
-)
-(/usr/share/texlive/texmf-dist/tex/generic/intcalc/intcalc.sty
+) (/usr/share/texlive/texmf-dist/tex/latex/hyperref/hyperref-langpatches.def
+File: hyperref-langpatches.def 2021-06-07 v7.00m Hyperref: patches for babel languages
+) (/usr/share/texlive/texmf-dist/tex/generic/intcalc/intcalc.sty
 Package: intcalc 2019/12/15 v1.3 Expandable calculations with integers (HO)
-)
-(/usr/share/texlive/texmf-dist/tex/generic/etexcmds/etexcmds.sty
+) (/usr/share/texlive/texmf-dist/tex/generic/etexcmds/etexcmds.sty
 Package: etexcmds 2019/12/15 v1.7 Avoid name clashes with e-TeX commands (HO)
 )
 \Hy@SavedSpaceFactor=\count299
-
-(/usr/share/texlive/texmf-dist/tex/latex/hyperref/puenc.def
+ (/usr/share/texlive/texmf-dist/tex/latex/hyperref/puenc.def
 File: puenc.def 2021-06-07 v7.00m Hyperref: PDF Unicode definition (HO)
 Now handling font encoding PU ...
 ... no UTF-8 mapping file for font encoding PU
@@ -418,8 +351,7 @@ Package hyperref Warning: Values of option `pdfpagelayout':
 
 Package hyperref Info: Option `bookmarks' set `true' on input line 4073.
 Package hyperref Info: Option `bookmarksopen' set `true' on input line 4073.
-Package hyperref Info: Option `bookmarksnumbered' set `true' on input line 4073
-.
+Package hyperref Info: Option `bookmarksnumbered' set `true' on input line 4073.
 Package hyperref Info: Option `breaklinks' set `true' on input line 4073.
 Package hyperref Info: Option `linktocpage' set `true' on input line 4073.
 Package hyperref Info: Option `colorlinks' set `true' on input line 4073.
@@ -434,35 +366,26 @@ Package hyperref Info: Implicit mode ON; LaTeX internals redefined.
 Package hyperref Info: Bookmarks ON on input line 4445.
 (/usr/share/texlive/texmf-dist/tex/latex/hyperref/backref.sty
 Package: backref 2021/02/04 v1.41 Bibliographical back referencing
-
-(/usr/share/texlive/texmf-dist/tex/latex/rerunfilecheck/rerunfilecheck.sty
+ (/usr/share/texlive/texmf-dist/tex/latex/rerunfilecheck/rerunfilecheck.sty
 Package: rerunfilecheck 2019/12/05 v1.9 Rerun checks for auxiliary files (HO)
-
-(/usr/share/texlive/texmf-dist/tex/latex/base/atveryend-ltx.sty
-Package: atveryend-ltx 2020/08/19 v1.0a Emulation of the original atveryend pac
-kage
+ (/usr/share/texlive/texmf-dist/tex/latex/base/atveryend-ltx.sty
+Package: atveryend-ltx 2020/08/19 v1.0a Emulation of the original atveryend package
 with kernel methods
-)
-(/usr/share/texlive/texmf-dist/tex/generic/uniquecounter/uniquecounter.sty
+) (/usr/share/texlive/texmf-dist/tex/generic/uniquecounter/uniquecounter.sty
 Package: uniquecounter 2019/12/15 v1.4 Provide unlimited unique counter (HO)
-
-(/usr/share/texlive/texmf-dist/tex/generic/bigintcalc/bigintcalc.sty
-Package: bigintcalc 2019/12/15 v1.5 Expandable calculations on big integers (HO
-)
+ (/usr/share/texlive/texmf-dist/tex/generic/bigintcalc/bigintcalc.sty
+Package: bigintcalc 2019/12/15 v1.5 Expandable calculations on big integers (HO)
 ))
-Package uniquecounter Info: New unique counter `rerunfilecheck' on input line 2
-86.
+Package uniquecounter Info: New unique counter `rerunfilecheck' on input line 286.
 ))
 \c@Hy@tempcnt=\count300
-
-(/usr/share/texlive/texmf-dist/tex/latex/url/url.sty
+ (/usr/share/texlive/texmf-dist/tex/latex/url/url.sty
 \Urlmuskip=\muskip17
 Package: url 2013/09/16  ver 3.4  Verb mode for urls, etc.
 )
 LaTeX Info: Redefining \url on input line 4804.
 \XeTeXLinkMargin=\dimen174
-
-(/usr/share/texlive/texmf-dist/tex/generic/bitset/bitset.sty
+ (/usr/share/texlive/texmf-dist/tex/generic/bitset/bitset.sty
 Package: bitset 2019/12/09 v1.3 Handle bit-vector datatype (HO)
 )
 \Fld@menulength=\count301
@@ -477,8 +400,7 @@ Package hyperref Info: Link coloring with OCG OFF on input line 6101.
 Package hyperref Info: PDF/A mode OFF on input line 6106.
 LaTeX Info: Redefining \ref on input line 6146.
 LaTeX Info: Redefining \pageref on input line 6150.
-
-(/usr/share/texlive/texmf-dist/tex/latex/base/atbegshi-ltx.sty
+ (/usr/share/texlive/texmf-dist/tex/latex/base/atbegshi-ltx.sty
 Package: atbegshi-ltx 2021/01/10 v1.0c Emulation of the original atbegshi
 package with kernel methods
 )
@@ -487,22 +409,18 @@ package with kernel methods
 \c@Hfootnote=\count304
 )
 Package hyperref Info: Driver: hpdftex.
-
-(/usr/share/texlive/texmf-dist/tex/latex/hyperref/hpdftex.def
+ (/usr/share/texlive/texmf-dist/tex/latex/hyperref/hpdftex.def
 File: hpdftex.def 2021-06-07 v7.00m Hyperref driver for pdfTeX
 \Fld@listcount=\count305
 \c@bookmark@seq@number=\count306
 \Hy@SectionHShift=\skip58
-)
-(/usr/share/texlive/texmf-dist/tex/latex/graphics/graphicx.sty
+) (/usr/share/texlive/texmf-dist/tex/latex/graphics/graphicx.sty
 Package: graphicx 2021/09/16 v1.2d Enhanced LaTeX Graphics (DPC,SPQR)
 \Gin@req@height=\dimen177
 \Gin@req@width=\dimen178
-))
-(/usr/share/texlive/texmf-dist/tex/latex/base/fontenc.sty
+)) (/usr/share/texlive/texmf-dist/tex/latex/base/fontenc.sty
 Package: fontenc 2021/04/29 v2.0v Standard LaTeX package
-)
-(/usr/share/texmf/tex/latex/lm/lmodern.sty
+) (/usr/share/texmf/tex/latex/lm/lmodern.sty
 Package: lmodern 2009/10/30 v1.6 Latin Modern Fonts
 LaTeX Font Info:    Overwriting symbol font `operators' in version `normal'
 (Font)                  OT1/cmr/m/n --> OT1/lmr/m/n on input line 22.
@@ -536,14 +454,11 @@ LaTeX Font Info:    Overwriting math alphabet `\mathit' in version `bold'
 (Font)                  OT1/cmr/bx/it --> OT1/lmr/bx/it on input line 37.
 LaTeX Font Info:    Overwriting math alphabet `\mathtt' in version `bold'
 (Font)                  OT1/cmtt/m/n --> OT1/lmtt/m/n on input line 38.
-)
-(/usr/share/texlive/texmf-dist/tex/latex/algorithms/algorithm.sty
-Package: algorithm 2009/08/24 v0.1 Document Style `algorithm' - floating enviro
-nment
+) (/usr/share/texlive/texmf-dist/tex/latex/algorithms/algorithm.sty
+Package: algorithm 2009/08/24 v0.1 Document Style `algorithm' - floating environment
 \@float@every@algorithm=\toks28
 \c@algorithm=\count307
-)
-(/usr/share/texlive/texmf-dist/tex/latex/algorithms/algorithmic.sty
+) (/usr/share/texlive/texmf-dist/tex/latex/algorithms/algorithmic.sty
 Package: algorithmic 2009/08/24 v0.1 Document Style `algorithmic'
 \c@ALC@unique=\count308
 \c@ALC@line=\count309
@@ -551,18 +466,13 @@ Package: algorithmic 2009/08/24 v0.1 Document Style `algorithmic'
 \c@ALC@depth=\count311
 \ALC@tlm=\skip59
 \algorithmicindent=\skip60
-)
-(/usr/share/texlive/texmf-dist/tex/latex/adjustbox/adjustbox.sty
+) (/usr/share/texlive/texmf-dist/tex/latex/adjustbox/adjustbox.sty
 Package: adjustbox 2020/08/19 v1.3 Adjusting TeX boxes (trim, clip, ...)
-
-(/usr/share/texlive/texmf-dist/tex/latex/adjustbox/adjcalc.sty
-Package: adjcalc 2012/05/16 v1.1 Provides advanced setlength with multiple back
--ends (calc, etex, pgfmath)
-)
-(/usr/share/texlive/texmf-dist/tex/latex/adjustbox/trimclip.sty
+ (/usr/share/texlive/texmf-dist/tex/latex/adjustbox/adjcalc.sty
+Package: adjcalc 2012/05/16 v1.1 Provides advanced setlength with multiple back-ends (calc, etex, pgfmath)
+) (/usr/share/texlive/texmf-dist/tex/latex/adjustbox/trimclip.sty
 Package: trimclip 2020/08/19 v1.2 Trim and clip general TeX material
-
-(/usr/share/texlive/texmf-dist/tex/latex/collectbox/collectbox.sty
+ (/usr/share/texlive/texmf-dist/tex/latex/collectbox/collectbox.sty
 Package: collectbox 2012/05/17 v0.4b Collect macro arguments as boxes
 \collectedbox=\box65
 )
@@ -571,8 +481,7 @@ Package: collectbox 2012/05/17 v0.4b Collect macro arguments as boxes
 \tc@urx=\dimen181
 \tc@ury=\dimen182
 Package trimclip Info: Using driver 'tc-pdftex.def'.
-
-(/usr/share/texlive/texmf-dist/tex/latex/adjustbox/tc-pdftex.def
+ (/usr/share/texlive/texmf-dist/tex/latex/adjustbox/tc-pdftex.def
 File: tc-pdftex.def 2019/01/04 v2.2 Clipping driver for pdftex
 ))
 \adjbox@Width=\dimen183
@@ -583,29 +492,20 @@ File: tc-pdftex.def 2019/01/04 v2.2 Clipping driver for pdftex
 \adjbox@pheight=\dimen188
 \adjbox@pdepth=\dimen189
 \adjbox@ptotalheight=\dimen190
-
-(/usr/share/texlive/texmf-dist/tex/latex/ifoddpage/ifoddpage.sty
+ (/usr/share/texlive/texmf-dist/tex/latex/ifoddpage/ifoddpage.sty
 Package: ifoddpage 2016/04/23 v1.1 Conditionals for odd/even page detection
 \c@checkoddpage=\count312
-)
-(/usr/share/texlive/texmf-dist/tex/latex/varwidth/varwidth.sty
+) (/usr/share/texlive/texmf-dist/tex/latex/varwidth/varwidth.sty
 Package: varwidth 2009/03/30 ver 0.92;  Variable-width minipages
 \@vwid@box=\box66
 \sift@deathcycles=\count313
 \@vwid@loff=\dimen191
 \@vwid@roff=\dimen192
 ))
-LaTeX Font Info:    Trying to load font information for T1+lmr on input line 80
-.
-
-(/usr/share/texmf/tex/latex/lm/t1lmr.fd
+LaTeX Font Info:    Trying to load font information for T1+lmr on input line 80.
+ (/usr/share/texmf/tex/latex/lm/t1lmr.fd
 File: t1lmr.fd 2009/10/30 v1.6 Font defs for Latin Modern
-) (./RobEngThesisTemplate.aux
-(./Originality/originality.aux) (./Acknowledgement/acknowledgement.aux)
-(./Dedication/dedication.aux) (./Abstract/abstract.aux)
-(./Chapter1/introduction.aux) (./Chapter2/chapter2.aux)
-(./Chapter3/chapter3.aux) (./Chapter4/chapter4.aux) (./Chapter5/conclusions.aux
-) (./Appendix1/appendix1.aux))
+) (./RobEngThesisTemplate.aux (./Originality/originality.aux) (./Acknowledgement/acknowledgement.aux) (./Dedication/dedication.aux) (./Abstract/abstract.aux) (./Chapter1/introduction.aux) (./Chapter2/chapter2.aux) (./Chapter3/chapter3.aux) (./Chapter4/chapter4.aux) (./Chapter5/conclusions.aux) (./Appendix1/appendix1.aux))
 \openout1 = `RobEngThesisTemplate.aux'.
 
 LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 80.
@@ -626,8 +526,7 @@ LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 80.
 LaTeX Font Info:    ... okay on input line 80.
 LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 80.
 LaTeX Font Info:    ... okay on input line 80.
-
-(/usr/share/texlive/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
+ (/usr/share/texlive/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
 [Loading MPS to PDF converter (version 2006.09.02).]
 \scratchcounter=\count314
 \scratchdimen=\dimen193
@@ -642,34 +541,23 @@ LaTeX Font Info:    ... okay on input line 80.
 \everyMPtoPDFconversion=\toks30
 ) (/usr/share/texlive/texmf-dist/tex/latex/epstopdf-pkg/epstopdf-base.sty
 Package: epstopdf-base 2020-01-24 v2.11 Base part for package epstopdf
-Package epstopdf-base Info: Redefining graphics rule for `.eps' on input line 4
-85.
-
-(/usr/share/texlive/texmf-dist/tex/latex/latexconfig/epstopdf-sys.cfg
-File: epstopdf-sys.cfg 2010/07/13 v1.3 Configuration of (r)epstopdf for TeX Liv
-e
+Package epstopdf-base Info: Redefining graphics rule for `.eps' on input line 485.
+ (/usr/share/texlive/texmf-dist/tex/latex/latexconfig/epstopdf-sys.cfg
+File: epstopdf-sys.cfg 2010/07/13 v1.3 Configuration of (r)epstopdf for TeX Live
 ))
 LaTeX Info: Redefining \it@ocap on input line 80.
 LaTeX Info: Redefining \it@ccap on input line 80.
-
-(/usr/share/texlive/texmf-dist/tex/latex/translations/translations-basic-dictio
-nary-english.trsl
-File: translations-basic-dictionary-english.trsl (english translation file `tra
-nslations-basic-dictionary')
+ (/usr/share/texlive/texmf-dist/tex/latex/translations/translations-basic-dictionary-english.trsl
+File: translations-basic-dictionary-english.trsl (english translation file `translations-basic-dictionary')
 )
-Package translations Info: loading dictionary `translations-basic-dictionary' f
-or `english'. on input line 80.
-Package translations Info: no dictionary file `translations-basic-dictionary-it
-alian.trsl' found. on input line 80.
+Package translations Info: loading dictionary `translations-basic-dictionary' for `english'. on input line 80.
+Package translations Info: no dictionary file `translations-basic-dictionary-italian.trsl' found. on input line 80.
 Package hyperref Info: Link coloring ON on input line 80.
-
-(/usr/share/texlive/texmf-dist/tex/latex/hyperref/nameref.sty
+ (/usr/share/texlive/texmf-dist/tex/latex/hyperref/nameref.sty
 Package: nameref 2021-04-02 v2.47 Cross-referencing by name of section
-
-(/usr/share/texlive/texmf-dist/tex/latex/refcount/refcount.sty
+ (/usr/share/texlive/texmf-dist/tex/latex/refcount/refcount.sty
 Package: refcount 2019/12/15 v3.6 Data extraction from label references (HO)
-)
-(/usr/share/texlive/texmf-dist/tex/generic/gettitlestring/gettitlestring.sty
+) (/usr/share/texlive/texmf-dist/tex/generic/gettitlestring/gettitlestring.sty
 Package: gettitlestring 2019/12/15 v1.6 Cleanup title references (HO)
 )
 \c@section@level=\count320
@@ -677,8 +565,7 @@ Package: gettitlestring 2019/12/15 v1.6 Cleanup title references (HO)
 LaTeX Info: Redefining \ref on input line 80.
 LaTeX Info: Redefining \pageref on input line 80.
 LaTeX Info: Redefining \nameref on input line 80.
-
-(./RobEngThesisTemplate.out) (./RobEngThesisTemplate.out)
+ (./RobEngThesisTemplate.out) (./RobEngThesisTemplate.out)
 \@outlinefile=\write4
 \openout4 = `RobEngThesisTemplate.out'.
 
@@ -689,41 +576,31 @@ Package epstopdf Info: Source file: <Figures//logo_unige.eps>
 (epstopdf)             Output file: <Figures//logo_unige-eps-converted-to.pdf>
 (epstopdf)                    date: 2023-05-25 11:20:32
 (epstopdf)                    size: 12471 bytes
-(epstopdf)             Command: <repstopdf --outfile=Figures//logo_unige-eps-co
-nverted-to.pdf Figures//logo_unige.eps>
+(epstopdf)             Command: <repstopdf --outfile=Figures//logo_unige-eps-converted-to.pdf Figures//logo_unige.eps>
 (epstopdf)             \includegraphics on input line 89.
 Package epstopdf Info: Output file is already uptodate.
 
 
-pdfTeX warning: pdflatex (file ./Figures//logo_unige-eps-converted-to.pdf): PDF
- inclusion: found PDF version <1.7>, but at most version <1.5> allowed
-<Figures//logo_unige-eps-converted-to.pdf, id=377, 191.71625pt x 163.61125pt>
+pdfTeX warning: pdflatex (file ./Figures//logo_unige-eps-converted-to.pdf): PDF inclusion: found PDF version <1.7>, but at most version <1.5> allowed
+<Figures//logo_unige-eps-converted-to.pdf, id=381, 191.71625pt x 163.61125pt>
 File: Figures//logo_unige-eps-converted-to.pdf Graphic file (type pdf)
 <use Figures//logo_unige-eps-converted-to.pdf>
-Package pdftex.def Info: Figures//logo_unige-eps-converted-to.pdf  used on inpu
-t line 89.
+Package pdftex.def Info: Figures//logo_unige-eps-converted-to.pdf  used on input line 89.
 (pdftex.def)             Requested size: 142.26378pt x 121.41493pt.
-LaTeX Font Info:    Trying to load font information for OT1+lmr on input line 8
-9.
+LaTeX Font Info:    Trying to load font information for OT1+lmr on input line 89.
 (/usr/share/texmf/tex/latex/lm/ot1lmr.fd
 File: ot1lmr.fd 2009/10/30 v1.6 Font defs for Latin Modern
 )
-LaTeX Font Info:    Trying to load font information for OML+lmm on input line 8
-9.
-
-(/usr/share/texmf/tex/latex/lm/omllmm.fd
+LaTeX Font Info:    Trying to load font information for OML+lmm on input line 89.
+ (/usr/share/texmf/tex/latex/lm/omllmm.fd
 File: omllmm.fd 2009/10/30 v1.6 Font defs for Latin Modern
 )
-LaTeX Font Info:    Trying to load font information for OMS+lmsy on input line 
-89.
-
-(/usr/share/texmf/tex/latex/lm/omslmsy.fd
+LaTeX Font Info:    Trying to load font information for OMS+lmsy on input line 89.
+ (/usr/share/texmf/tex/latex/lm/omslmsy.fd
 File: omslmsy.fd 2009/10/30 v1.6 Font defs for Latin Modern
 )
-LaTeX Font Info:    Trying to load font information for OMX+lmex on input line 
-89.
-
-(/usr/share/texmf/tex/latex/lm/omxlmex.fd
+LaTeX Font Info:    Trying to load font information for OMX+lmex on input line 89.
+ (/usr/share/texmf/tex/latex/lm/omxlmex.fd
 File: omxlmex.fd 2009/10/30 v1.6 Font defs for Latin Modern
 )
 LaTeX Font Info:    External font `lmex10' loaded for size
@@ -733,15 +610,11 @@ LaTeX Font Info:    External font `lmex10' loaded for size
 LaTeX Font Info:    External font `lmex10' loaded for size
 (Font)              <7> on input line 89.
 LaTeX Font Info:    Trying to load font information for U+msa on input line 89.
-
-
-(/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsa.fd
+ (/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsa.fd
 File: umsa.fd 2013/01/14 v3.01 AMS symbols A
 )
 LaTeX Font Info:    Trying to load font information for U+msb on input line 89.
-
-
-(/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsb.fd
+ (/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsb.fd
 File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 )
 Underfull \hbox (badness 10000) has occurred while \output is active
@@ -750,8 +623,7 @@ Underfull \hbox (badness 10000) has occurred while \output is active
 
 [1
 
-{/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map} <./Figures//logo_unige-eps-
-converted-to.pdf>]
+{/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map} <./Figures//logo_unige-eps-converted-to.pdf>]
 Underfull \hbox (badness 10000) has occurred while \output is active
 []
  []
@@ -822,12 +694,26 @@ LaTeX Font Info:    External font `lmex10' loaded for size
 
  [7] (./RobEngThesisTemplate.lof [8
 
-])
+]
+Overfull \hbox (2.10571pt too wide) in paragraph at lines 24--24
+ [][] []\T1/lmr/m/n/12 Reward cu-mu-la-ta me-dia per epi-so-dio du-ran-te l'ad-de-stra-men-to PPO 
+ []
+
+
+Overfull \hbox (0.47325pt too wide) in paragraph at lines 25--25
+ [][] []\T1/lmr/m/n/12 Reward cu-mu-la-ta me-dia per epi-so-dio du-ran-te l'ad-de-stra-men-to SAC 
+ []
+
+
+Overfull \hbox (0.47325pt too wide) in paragraph at lines 26--26
+ [][] []\T1/lmr/m/n/12 Reward cu-mu-la-ta me-dia per epi-so-dio du-ran-te l'ad-de-stra-men-to SAC 
+ []
+
+)
 \tf@lof=\write6
 \openout6 = `RobEngThesisTemplate.lof'.
 
- [9] (./RobEngThesisTemplate.lot
-[10
+ [9] (./RobEngThesisTemplate.lot [10
 
 ])
 \tf@lot=\write7
@@ -838,8 +724,7 @@ LaTeX Font Info:    External font `lmex10' loaded for size
 
  (./Chapter1/introduction.tex
 Capitolo 1.
-pdfTeX warning (ext4): destination with the same identifier (name{page.1}) has 
-been already used, duplicate ignored
+pdfTeX warning (ext4): destination with the same identifier (name{page.1}) has been already used, duplicate ignored
 <to be read again> 
                    \relax 
 l.11 
@@ -847,8 +732,7 @@ l.11
 
 
 
-]pdfTeX warning (ext4): destination with the same identifier (name{page.2}) has
- been already used, duplicate ignored
+]pdfTeX warning (ext4): destination with the same identifier (name{page.2}) has been already used, duplicate ignored
 <to be read again> 
                    \relax 
 l.24 
@@ -862,198 +746,165 @@ Capitolo 2.
 
 
 
-] [10] [11] [12] [13] [14] [15] [16] [17] [18] [19] [20] [21]
-LaTeX Font Info:    Trying to load font information for U+eus on input line 249
-.
-
-(/usr/share/texlive/texmf-dist/tex/latex/amsfonts/ueus.fd
-File: ueus.fd 2013/01/14 v3.01 Euler Script
-) [22] [23]) [24]
+] [10] [11] [12] [13] [14] [15] [16] [17] [18]
+LaTeX Font Info:    External font `lmex10' loaded for size
+(Font)              <10.95> on input line 171.
+ [19]) [20]
 \openout2 = `Chapter3/chapter3.aux'.
 
-
-(./Chapter3/chapter3.tex
+ (./Chapter3/chapter3.tex
 Capitolo 3.
-[25
+[21
 
 
 
 
-] [26]
+] [22]
 LaTeX Font Info:    External font `lmex10' loaded for size
 (Font)              <5> on input line 72.
-LaTeX Font Info:    Trying to load font information for T1+lmtt on input line 7
-2.
+LaTeX Font Info:    Trying to load font information for T1+lmtt on input line 72.
  (/usr/share/texmf/tex/latex/lm/t1lmtt.fd
 File: t1lmtt.fd 2009/10/30 v1.6 Font defs for Latin Modern
-) [27] [28]
-LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <10.95> on input line 122.
- [29]
-<Chapter3/Figures/terreno-asfalto.png, id=1038, 1193.45876pt x 722.7pt>
+) [23] [24] [25]
+<Chapter3/Figures/terreno-asfalto.png, id=981, 1193.45876pt x 722.7pt>
 File: Chapter3/Figures/terreno-asfalto.png Graphic file (type png)
 <use Chapter3/Figures/terreno-asfalto.png>
-Package pdftex.def Info: Chapter3/Figures/terreno-asfalto.png  used on input li
-ne 143.
+Package pdftex.def Info: Chapter3/Figures/terreno-asfalto.png  used on input line 144.
 (pdftex.def)             Requested size: 198.0294pt x 119.91302pt.
-<Chapter3/Figures/terreno-ghiaccio.png, id=1040, 1193.45876pt x 722.7pt>
+<Chapter3/Figures/terreno-ghiaccio.png, id=983, 1193.45876pt x 722.7pt>
 File: Chapter3/Figures/terreno-ghiaccio.png Graphic file (type png)
 <use Chapter3/Figures/terreno-ghiaccio.png>
-Package pdftex.def Info: Chapter3/Figures/terreno-ghiaccio.png  used on input l
-ine 144.
+Package pdftex.def Info: Chapter3/Figures/terreno-ghiaccio.png  used on input line 145.
 (pdftex.def)             Requested size: 198.0294pt x 119.91302pt.
- [30]
-<Chapter3/Figures/terreno-ghiaia.png, id=1050, 1227.58624pt x 711.65875pt>
+ [26]
+<Chapter3/Figures/terreno-ghiaia.png, id=994, 1227.58624pt x 711.65875pt>
 File: Chapter3/Figures/terreno-ghiaia.png Graphic file (type png)
 <use Chapter3/Figures/terreno-ghiaia.png>
-Package pdftex.def Info: Chapter3/Figures/terreno-ghiaia.png  used on input lin
-e 154.
+Package pdftex.def Info: Chapter3/Figures/terreno-ghiaia.png  used on input line 155.
 (pdftex.def)             Requested size: 198.0294pt x 114.80159pt.
-<Chapter3/Figures/terreno-rocce.png, id=1051, 1227.58624pt x 711.65875pt>
+<Chapter3/Figures/terreno-rocce.png, id=995, 1227.58624pt x 711.65875pt>
 File: Chapter3/Figures/terreno-rocce.png Graphic file (type png)
 <use Chapter3/Figures/terreno-rocce.png>
-Package pdftex.def Info: Chapter3/Figures/terreno-rocce.png  used on input line
- 155.
+Package pdftex.def Info: Chapter3/Figures/terreno-rocce.png  used on input line 156.
 (pdftex.def)             Requested size: 198.0294pt x 114.80159pt.
-<Chapter3/Figures/terreno-rampa.png, id=1052, 1227.58624pt x 711.65875pt>
+<Chapter3/Figures/terreno-rampa.png, id=996, 1227.58624pt x 711.65875pt>
 File: Chapter3/Figures/terreno-rampa.png Graphic file (type png)
 <use Chapter3/Figures/terreno-rampa.png>
-Package pdftex.def Info: Chapter3/Figures/terreno-rampa.png  used on input line
- 167.
+Package pdftex.def Info: Chapter3/Figures/terreno-rampa.png  used on input line 168.
 (pdftex.def)             Requested size: 198.0294pt x 114.80159pt.
-<Chapter3/Figures/terreno-ostacoli.png, id=1053, 1227.58624pt x 711.65875pt>
+<Chapter3/Figures/terreno-ostacoli.png, id=997, 1227.58624pt x 711.65875pt>
 File: Chapter3/Figures/terreno-ostacoli.png Graphic file (type png)
 <use Chapter3/Figures/terreno-ostacoli.png>
-Package pdftex.def Info: Chapter3/Figures/terreno-ostacoli.png  used on input l
-ine 168.
+Package pdftex.def Info: Chapter3/Figures/terreno-ostacoli.png  used on input line 169.
 (pdftex.def)             Requested size: 198.0294pt x 114.80159pt.
-
-[31 <./Chapter3/Figures/terreno-asfalto.png> <./Chapter3/Figures/terreno-ghiacc
-io.png> <./Chapter3/Figures/terreno-ghiaia.png> <./Chapter3/Figures/terreno-roc
-ce.png>]
-<Chapter3/Figures/terreno-scale.png, id=1065, 1227.58624pt x 711.65875pt>
+ [27 <./Chapter3/Figures/terreno-asfalto.png> <./Chapter3/Figures/terreno-ghiaccio.png> <./Chapter3/Figures/terreno-ghiaia.png> <./Chapter3/Figures/terreno-rocce.png>]
+<Chapter3/Figures/terreno-scale.png, id=1010, 1227.58624pt x 711.65875pt>
 File: Chapter3/Figures/terreno-scale.png Graphic file (type png)
 <use Chapter3/Figures/terreno-scale.png>
-Package pdftex.def Info: Chapter3/Figures/terreno-scale.png  used on input line
- 182.
+Package pdftex.def Info: Chapter3/Figures/terreno-scale.png  used on input line 183.
 (pdftex.def)             Requested size: 247.54149pt x 143.502pt.
- [32 <./Chapter3/Figures/terreno-rampa.png> <./Chapter3/Figures/terreno-ostacol
-i.png> <./Chapter3/Figures/terreno-scale.png>]
-<Chapter3/Figures/terreno-grigio.png, id=1074, 1194.4625pt x 739.76375pt>
+ [28 <./Chapter3/Figures/terreno-rampa.png> <./Chapter3/Figures/terreno-ostacoli.png> <./Chapter3/Figures/terreno-scale.png>]
+<Chapter3/Figures/terreno-grigio.png, id=1019, 1194.4625pt x 739.76375pt>
 File: Chapter3/Figures/terreno-grigio.png Graphic file (type png)
 <use Chapter3/Figures/terreno-grigio.png>
-Package pdftex.def Info: Chapter3/Figures/terreno-grigio.png  used on input lin
-e 192.
+Package pdftex.def Info: Chapter3/Figures/terreno-grigio.png  used on input line 193.
 (pdftex.def)             Requested size: 198.0294pt x 122.64272pt.
-<Chapter3/Figures/terreno-verde.png, id=1075, 1194.4625pt x 739.76375pt>
+<Chapter3/Figures/terreno-verde.png, id=1020, 1194.4625pt x 739.76375pt>
 File: Chapter3/Figures/terreno-verde.png Graphic file (type png)
 <use Chapter3/Figures/terreno-verde.png>
-Package pdftex.def Info: Chapter3/Figures/terreno-verde.png  used on input line
- 193.
+Package pdftex.def Info: Chapter3/Figures/terreno-verde.png  used on input line 194.
 (pdftex.def)             Requested size: 198.0294pt x 122.64272pt.
- [33 <./Chapter3/Figures/terreno-grigio.png> <./Chapter3/Figures/terreno-verde.
-png>] [34] [35] [36]
-[37] [38] [39] [40] [41] [42] [43] [44] [45] [46] [47] [48] [49] [50] [51]
-[52] [53] [54] [55]
-<Chapter3/Figures/training-binaria-a-schema.pdf, id=1235, 296.307pt x 296.307pt
->
+ [29 <./Chapter3/Figures/terreno-grigio.png> <./Chapter3/Figures/terreno-verde.png>] [30] [31] [32] [33] [34] [35] [36] [37] [38] [39] [40] [41]
+LaTeX Font Info:    Trying to load font information for U+eus on input line 565.
+ (/usr/share/texlive/texmf-dist/tex/latex/amsfonts/ueus.fd
+File: ueus.fd 2013/01/14 v3.01 Euler Script
+) [42] [43] [44] [45] [46] [47] [48] [49] [50] [51]
+<Chapter3/Figures/training-binaria-a-schema.pdf, id=1183, 296.307pt x 296.307pt>
 File: Chapter3/Figures/training-binaria-a-schema.pdf Graphic file (type pdf)
 <use Chapter3/Figures/training-binaria-a-schema.pdf>
-Package pdftex.def Info: Chapter3/Figures/training-binaria-a-schema.pdf  used o
-n input line 824.
+Package pdftex.def Info: Chapter3/Figures/training-binaria-a-schema.pdf  used on input line 826.
 (pdftex.def)             Requested size: 154.16643pt x 154.16643pt.
-<Chapter3/Figures/training-binaria-a-isaac.png, id=1236, 916.42375pt x 692.5875
-pt>
+<Chapter3/Figures/training-binaria-a-isaac.png, id=1184, 916.42375pt x 692.5875pt>
 File: Chapter3/Figures/training-binaria-a-isaac.png Graphic file (type png)
 <use Chapter3/Figures/training-binaria-a-isaac.png>
-Package pdftex.def Info: Chapter3/Figures/training-binaria-a-isaac.png  used on
- input line 828.
+Package pdftex.def Info: Chapter3/Figures/training-binaria-a-isaac.png  used on input line 830.
 (pdftex.def)             Requested size: 198.0201pt x 149.65373pt.
-<Chapter3/Figures/training-binaria-b-schema.pdf, id=1237, 296.307pt x 296.307pt
->
+<Chapter3/Figures/training-binaria-b-schema.pdf, id=1185, 296.307pt x 296.307pt>
 File: Chapter3/Figures/training-binaria-b-schema.pdf Graphic file (type pdf)
 <use Chapter3/Figures/training-binaria-b-schema.pdf>
-Package pdftex.def Info: Chapter3/Figures/training-binaria-b-schema.pdf  used o
-n input line 832.
+Package pdftex.def Info: Chapter3/Figures/training-binaria-b-schema.pdf  used on input line 834.
 (pdftex.def)             Requested size: 154.16643pt x 154.16643pt.
-<Chapter3/Figures/training-binaria-b-isaac.png, id=1238, 914.41624pt x 735.7487
-5pt>
+<Chapter3/Figures/training-binaria-b-isaac.png, id=1186, 914.41624pt x 735.74875pt>
 File: Chapter3/Figures/training-binaria-b-isaac.png Graphic file (type png)
 <use Chapter3/Figures/training-binaria-b-isaac.png>
-Package pdftex.def Info: Chapter3/Figures/training-binaria-b-isaac.png  used on
- input line 836.
+Package pdftex.def Info: Chapter3/Figures/training-binaria-b-isaac.png  used on input line 838.
 (pdftex.def)             Requested size: 191.60054pt x 154.16377pt.
- [56 <./Chapter3/Figures/training-binaria-a-schema.pdf> <./Chapter3/Figures/tra
-ining-binaria-a-isaac.png> <./Chapter3/Figures/training-binaria-b-schema.pdf> <
-./Chapter3/Figures/training-binaria-b-isaac.png>]
-<Chapter3/Figures/training-estesa-schema.pdf, id=1266, 448.07399pt x 263.78549p
-t>
+ [52 <./Chapter3/Figures/training-binaria-a-schema.pdf> <./Chapter3/Figures/training-binaria-a-isaac.png> <./Chapter3/Figures/training-binaria-b-schema.pdf> <./Chapter3/Figures/training-binaria-b-isaac.png>]
+<Chapter3/Figures/training-estesa-schema.pdf, id=1214, 448.07399pt x 263.78549pt>
 File: Chapter3/Figures/training-estesa-schema.pdf Graphic file (type pdf)
 <use Chapter3/Figures/training-estesa-schema.pdf>
-Package pdftex.def Info: Chapter3/Figures/training-estesa-schema.pdf  used on i
-nput line 848.
+Package pdftex.def Info: Chapter3/Figures/training-estesa-schema.pdf  used on input line 850.
 (pdftex.def)             Requested size: 198.0294pt x 116.58116pt.
-<Chapter3/Figures/training-estesa-isaac.png, id=1267, 1281.78876pt x 579.16376p
-t>
+<Chapter3/Figures/training-estesa-isaac.png, id=1215, 1281.78876pt x 579.16376pt>
 File: Chapter3/Figures/training-estesa-isaac.png Graphic file (type png)
 <use Chapter3/Figures/training-estesa-isaac.png>
-Package pdftex.def Info: Chapter3/Figures/training-estesa-isaac.png  used on in
-put line 852.
+Package pdftex.def Info: Chapter3/Figures/training-estesa-isaac.png  used on input line 854.
 (pdftex.def)             Requested size: 198.0294pt x 89.47781pt.
-<Chapter3/Figures/training-indoor-schema.pdf, id=1270, 296.307pt x 296.307pt>
+<Chapter3/Figures/training-indoor-schema.pdf, id=1218, 296.307pt x 296.307pt>
 File: Chapter3/Figures/training-indoor-schema.pdf Graphic file (type pdf)
 <use Chapter3/Figures/training-indoor-schema.pdf>
-Package pdftex.def Info: Chapter3/Figures/training-indoor-schema.pdf  used on i
-nput line 864.
+Package pdftex.def Info: Chapter3/Figures/training-indoor-schema.pdf  used on input line 866.
 (pdftex.def)             Requested size: 198.0294pt x 198.03183pt.
-<Chapter3/Figures/training-indoor-isaac.png, id=1271, 758.835pt x 647.41875pt>
+<Chapter3/Figures/training-indoor-isaac.png, id=1219, 758.835pt x 647.41875pt>
 File: Chapter3/Figures/training-indoor-isaac.png Graphic file (type png)
 <use Chapter3/Figures/training-indoor-isaac.png>
-Package pdftex.def Info: Chapter3/Figures/training-indoor-isaac.png  used on in
-put line 868.
+Package pdftex.def Info: Chapter3/Figures/training-indoor-isaac.png  used on input line 870.
 (pdftex.def)             Requested size: 198.0294pt x 168.94727pt.
- [57 <./Chapter3/Figures/training-estesa-schema.pdf> <./Chapter3/Figures/traini
-ng-estesa-isaac.png>] [58 <./Chapter3/Figures/training-indoor-schema.pdf> <./Ch
-apter3/Figures/training-indoor-isaac.png>] [59] [60] [61] [62] [63]
-<Chapter3/Figures/andamento-ppo-binario.pdf, id=1342, 455.30101pt x 321.6015pt>
-
+ [53 <./Chapter3/Figures/training-estesa-schema.pdf> <./Chapter3/Figures/training-estesa-isaac.png>] [54 <./Chapter3/Figures/training-indoor-schema.pdf> <./Chapter3/Figures/training-indoor-isaac.png>] [55] [56] [57] [58] [59]
+<Chapter3/Figures/andamento-ppo-binario.pdf, id=1291, 513.11702pt x 274.626pt>
 File: Chapter3/Figures/andamento-ppo-binario.pdf Graphic file (type pdf)
 <use Chapter3/Figures/andamento-ppo-binario.pdf>
-Package pdftex.def Info: Chapter3/Figures/andamento-ppo-binario.pdf  used on in
-put line 984.
-(pdftex.def)             Requested size: 327.39268pt x 231.25356pt.
- [64 <./Chapter3/Figures/andamento-ppo-binario.pdf>] [65] [66] [67]
-<Chapter3/Figures/spot-zed2-supporto.jpg, id=1385, 2329.70375pt x 1691.31876pt>
-
+Package pdftex.def Info: Chapter3/Figures/andamento-ppo-binario.pdf  used on input line 986.
+(pdftex.def)             Requested size: 412.56496pt x 220.81575pt.
+<Chapter3/Figures/andamento-sac-mappa-estesa.pdf, id=1295, 513.11702pt x 274.626pt>
+File: Chapter3/Figures/andamento-sac-mappa-estesa.pdf Graphic file (type pdf)
+<use Chapter3/Figures/andamento-sac-mappa-estesa.pdf>
+Package pdftex.def Info: Chapter3/Figures/andamento-sac-mappa-estesa.pdf  used on input line 996.
+(pdftex.def)             Requested size: 412.56496pt x 220.81575pt.
+ [60 <./Chapter3/Figures/andamento-ppo-binario.pdf>] [61 <./Chapter3/Figures/andamento-sac-mappa-estesa.pdf>]
+<Chapter3/Figures/indoor-reward-training.pdf, id=1374, 513.11702pt x 274.626pt>
+File: Chapter3/Figures/indoor-reward-training.pdf Graphic file (type pdf)
+<use Chapter3/Figures/indoor-reward-training.pdf>
+Package pdftex.def Info: Chapter3/Figures/indoor-reward-training.pdf  used on input line 1011.
+(pdftex.def)             Requested size: 412.56496pt x 220.81575pt.
+ [62 <./Chapter3/Figures/indoor-reward-training.pdf>] [63] [64]
+<Chapter3/Figures/spot-zed2-supporto.jpg, id=1430, 2329.70375pt x 1691.31876pt>
 File: Chapter3/Figures/spot-zed2-supporto.jpg Graphic file (type jpg)
 <use Chapter3/Figures/spot-zed2-supporto.jpg>
-Package pdftex.def Info: Chapter3/Figures/spot-zed2-supporto.jpg  used on input
- line 1059.
+Package pdftex.def Info: Chapter3/Figures/spot-zed2-supporto.jpg  used on input line 1058.
 (pdftex.def)             Requested size: 318.5134pt x 231.23442pt.
- [68 <./Chapter3/Figures/spot-zed2-supporto.jpg>] [69]) [70]
+ [65] [66 <./Chapter3/Figures/spot-zed2-supporto.jpg>]) [67] [68]
 \openout2 = `Chapter4/chapter4.aux'.
 
  (./Chapter4/chapter4.tex
 Capitolo 4.
-[71
+[69
 
 
 
 
-] [72]
-<Figures/Esperimenti/map_a_routes.pdf, id=1419, 650.43pt x 722.7pt>
+]
+<Figures/Esperimenti/map_a_routes.pdf, id=1465, 650.43pt x 722.7pt>
 File: Figures/Esperimenti/map_a_routes.pdf Graphic file (type pdf)
 <use Figures/Esperimenti/map_a_routes.pdf>
-Package pdftex.def Info: Figures/Esperimenti/map_a_routes.pdf  used on input li
-ne 66.
+Package pdftex.def Info: Figures/Esperimenti/map_a_routes.pdf  used on input line 61.
 (pdftex.def)             Requested size: 202.15909pt x 224.61914pt.
-<Figures/Esperimenti/map_b_routes.pdf, id=1420, 650.43pt x 722.7pt>
+<Figures/Esperimenti/map_b_routes.pdf, id=1466, 650.43pt x 722.7pt>
 File: Figures/Esperimenti/map_b_routes.pdf Graphic file (type pdf)
 <use Figures/Esperimenti/map_b_routes.pdf>
-Package pdftex.def Info: Figures/Esperimenti/map_b_routes.pdf  used on input li
-ne 70.
+Package pdftex.def Info: Figures/Esperimenti/map_b_routes.pdf  used on input line 65.
 (pdftex.def)             Requested size: 202.15909pt x 224.61914pt.
- (./Chapter4/tabelle/tabels_exp1_1.tex
+ [70] (./Chapter4/tabelle/tabels_exp1_1.tex
 LaTeX Font Info:    Calculating math sizes for size <9.5> on input line 13.
 LaTeX Font Info:    External font `lmex10' loaded for size
 (Font)              <9.5> on input line 13.
@@ -1074,131 +925,92 @@ LaTeX Font Warning: Font shape `OML/cmm/b/it' in size <9.5> not available
 LaTeX Font Warning: Font shape `OMS/cmsy/b/n' in size <9.5> not available
 (Font)              size <9> substituted on input line 13.
 
-[73 <./Figures/Esperimenti/map_a_routes.pdf> <./Figures/Esperimenti/map_b_route
-s.pdf>]) (./Chapter4/tabelle/binary_statistiche.tex) [74]
-(./Chapter4/tabelle/binary_rocks_risultati.tex)
-(./Chapter4/tabelle/binary_rocks_confronto.tex) [75]
-<Figures/Esperimenti/big_map_training_layout.pdf, id=1476, 722.7pt x 419.166pt>
-
+[71 <./Figures/Esperimenti/map_a_routes.pdf> <./Figures/Esperimenti/map_b_routes.pdf>]) (./Chapter4/tabelle/binary_statistiche.tex) [72] (./Chapter4/tabelle/binary_rocks_risultati.tex) (./Chapter4/tabelle/binary_rocks_confronto.tex) [73]
+<Figures/Esperimenti/big_map_training_layout.pdf, id=1527, 722.7pt x 419.166pt>
 File: Figures/Esperimenti/big_map_training_layout.pdf Graphic file (type pdf)
 <use Figures/Esperimenti/big_map_training_layout.pdf>
-Package pdftex.def Info: Figures/Esperimenti/big_map_training_layout.pdf  used 
-on input line 150.
+Package pdftex.def Info: Figures/Esperimenti/big_map_training_layout.pdf  used on input line 145.
 (pdftex.def)             Requested size: 204.21764pt x 118.4466pt.
-<Figures/Esperimenti/big_map_test_layout.pdf, id=1477, 722.7pt x 419.166pt>
+<Figures/Esperimenti/big_map_test_layout.pdf, id=1528, 722.7pt x 419.166pt>
 File: Figures/Esperimenti/big_map_test_layout.pdf Graphic file (type pdf)
 <use Figures/Esperimenti/big_map_test_layout.pdf>
-Package pdftex.def Info: Figures/Esperimenti/big_map_test_layout.pdf  used on i
-nput line 154.
+Package pdftex.def Info: Figures/Esperimenti/big_map_test_layout.pdf  used on input line 149.
 (pdftex.def)             Requested size: 204.21764pt x 118.4466pt.
- [76]
-LaTeX Font Info:    Trying to load font information for TS1+lmr on input line 1
-63.
-
-(/usr/share/texmf/tex/latex/lm/ts1lmr.fd
+ [74]
+LaTeX Font Info:    Trying to load font information for TS1+lmr on input line 158.
+ (/usr/share/texmf/tex/latex/lm/ts1lmr.fd
 File: ts1lmr.fd 2009/10/30 v1.6 Font defs for Latin Modern
-) [77 <./Figures/Esperimenti/big_map_training_layout.pdf> <./Figures/Esperiment
-i/big_map_test_layout.pdf>]
-(./Chapter4/tabelle/big_map_12m_statistiche.tex)
-(./Chapter4/tabelle/big_map_12m_confronto_statistiche.tex) [78]
-(./Chapter4/tabelle/big_map_12m_confronto_variazioni.tex) [79]
-<Figures/Esperimenti/big_map_12m_show_routes_8_episodes.pdf, id=1527, 1300.86pt
- x 650.43pt>
-File: Figures/Esperimenti/big_map_12m_show_routes_8_episodes.pdf Graphic file (
-type pdf)
+) [75 <./Figures/Esperimenti/big_map_training_layout.pdf> <./Figures/Esperimenti/big_map_test_layout.pdf>] (./Chapter4/tabelle/big_map_12m_statistiche.tex) (./Chapter4/tabelle/big_map_12m_confronto_statistiche.tex) [76] (./Chapter4/tabelle/big_map_12m_confronto_variazioni.tex) [77]
+<Figures/Esperimenti/big_map_12m_show_routes_8_episodes.pdf, id=1577, 1300.86pt x 650.43pt>
+File: Figures/Esperimenti/big_map_12m_show_routes_8_episodes.pdf Graphic file (type pdf)
 <use Figures/Esperimenti/big_map_12m_show_routes_8_episodes.pdf>
-Package pdftex.def Info: Figures/Esperimenti/big_map_12m_show_routes_8_episodes
-.pdf  used on input line 235.
+Package pdftex.def Info: Figures/Esperimenti/big_map_12m_show_routes_8_episodes.pdf  used on input line 230.
 (pdftex.def)             Requested size: 412.56496pt x 206.27599pt.
- [80 <./Figures/Esperimenti/big_map_12m_show_routes_8_episodes.pdf>] [81]
-(./Chapter4/tabelle/big_map_18m_statistiche.tex)
-(./Chapter4/tabelle/big_map_18m_confronto_statistiche.tex)
-(./Chapter4/tabelle/big_map_18m_confronto_variazioni.tex) [82]
-<Figures/Esperimenti/big_map_18m_show_routes.pdf, id=1570, 1300.86pt x 650.43pt
->
+ [78 <./Figures/Esperimenti/big_map_12m_show_routes_8_episodes.pdf>] [79] (./Chapter4/tabelle/big_map_18m_statistiche.tex) (./Chapter4/tabelle/big_map_18m_confronto_statistiche.tex) [80] (./Chapter4/tabelle/big_map_18m_confronto_variazioni.tex)
+<Figures/Esperimenti/big_map_18m_show_routes.pdf, id=1622, 1300.86pt x 650.43pt>
 File: Figures/Esperimenti/big_map_18m_show_routes.pdf Graphic file (type pdf)
 <use Figures/Esperimenti/big_map_18m_show_routes.pdf>
-Package pdftex.def Info: Figures/Esperimenti/big_map_18m_show_routes.pdf  used 
-on input line 345.
+Package pdftex.def Info: Figures/Esperimenti/big_map_18m_show_routes.pdf  used on input line 340.
 (pdftex.def)             Requested size: 412.56496pt x 206.27599pt.
- [83] [84 <./Figures/Esperimenti/big_map_18m_show_routes.pdf>] [85]
-<Figures/Esperimenti/spot_laboratorio.jpg, id=1603, 1927.2pt x 1084.05pt>
+ [81] [82 <./Figures/Esperimenti/big_map_18m_show_routes.pdf>] [83]
+<Figures/Esperimenti/spot_laboratorio.jpg, id=1654, 1927.2pt x 1084.05pt>
 File: Figures/Esperimenti/spot_laboratorio.jpg Graphic file (type jpg)
 <use Figures/Esperimenti/spot_laboratorio.jpg>
-Package pdftex.def Info: Figures/Esperimenti/spot_laboratorio.jpg  used on inpu
-t line 473.
+Package pdftex.def Info: Figures/Esperimenti/spot_laboratorio.jpg  used on input line 468.
 (pdftex.def)             Requested size: 387.81206pt x 236.62257pt.
- [86]
-<Figures/Esperimenti/exp_schema_nocart.pdf, id=1610, 390.25798pt x 527.57097pt>
-
+ [84]
+<Figures/Esperimenti/exp_schema_nocart.pdf, id=1662, 390.25798pt x 527.57097pt>
 File: Figures/Esperimenti/exp_schema_nocart.pdf Graphic file (type pdf)
 <use Figures/Esperimenti/exp_schema_nocart.pdf>
-Package pdftex.def Info: Figures/Esperimenti/exp_schema_nocart.pdf  used on inp
-ut line 497.
+Package pdftex.def Info: Figures/Esperimenti/exp_schema_nocart.pdf  used on input line 494.
 (pdftex.def)             Requested size: 195.18805pt x 263.86534pt.
-<Figures/Esperimenti/exp_schema_dx.pdf, id=1611, 390.25798pt x 527.57097pt>
+<Figures/Esperimenti/exp_schema_dx.pdf, id=1663, 390.25798pt x 527.57097pt>
 File: Figures/Esperimenti/exp_schema_dx.pdf Graphic file (type pdf)
 <use Figures/Esperimenti/exp_schema_dx.pdf>
-Package pdftex.def Info: Figures/Esperimenti/exp_schema_dx.pdf  used on input l
-ine 498.
+Package pdftex.def Info: Figures/Esperimenti/exp_schema_dx.pdf  used on input line 495.
 (pdftex.def)             Requested size: 195.18805pt x 263.86534pt.
-<Figures/Esperimenti/exp_schema_centro.pdf, id=1612, 390.25798pt x 527.57097pt>
-
+<Figures/Esperimenti/exp_schema_centro.pdf, id=1664, 390.25798pt x 527.57097pt>
 File: Figures/Esperimenti/exp_schema_centro.pdf Graphic file (type pdf)
 <use Figures/Esperimenti/exp_schema_centro.pdf>
-Package pdftex.def Info: Figures/Esperimenti/exp_schema_centro.pdf  used on inp
-ut line 499.
+Package pdftex.def Info: Figures/Esperimenti/exp_schema_centro.pdf  used on input line 496.
 (pdftex.def)             Requested size: 195.18805pt x 263.86534pt.
-<Figures/Esperimenti/exp_schema_sx.pdf, id=1613, 390.25798pt x 527.57097pt>
+<Figures/Esperimenti/exp_schema_sx.pdf, id=1665, 390.25798pt x 527.57097pt>
 File: Figures/Esperimenti/exp_schema_sx.pdf Graphic file (type pdf)
 <use Figures/Esperimenti/exp_schema_sx.pdf>
-Package pdftex.def Info: Figures/Esperimenti/exp_schema_sx.pdf  used on input l
-ine 500.
+Package pdftex.def Info: Figures/Esperimenti/exp_schema_sx.pdf  used on input line 497.
 (pdftex.def)             Requested size: 195.18805pt x 263.86534pt.
- [87 <./Figures/Esperimenti/spot_laboratorio.jpg>] [88 <./Figures/Esperimenti/e
-xp_schema_nocart.pdf> <./Figures/Esperimenti/exp_schema_dx.pdf> <./Figures/Espe
-rimenti/exp_schema_centro.pdf> <./Figures/Esperimenti/exp_schema_sx.pdf>]
-<Figures/Esperimenti/exp_traiettorie_nocart.pdf, id=1769, 390.25798pt x 527.570
-97pt>
+ [85 <./Figures/Esperimenti/spot_laboratorio.jpg>] [86 <./Figures/Esperimenti/exp_schema_nocart.pdf> <./Figures/Esperimenti/exp_schema_dx.pdf> <./Figures/Esperimenti/exp_schema_centro.pdf> <./Figures/Esperimenti/exp_schema_sx.pdf>]
+<Figures/Esperimenti/exp_traiettorie_nocart.pdf, id=1821, 390.25798pt x 527.57097pt>
 File: Figures/Esperimenti/exp_traiettorie_nocart.pdf Graphic file (type pdf)
 <use Figures/Esperimenti/exp_traiettorie_nocart.pdf>
-Package pdftex.def Info: Figures/Esperimenti/exp_traiettorie_nocart.pdf  used o
-n input line 519.
+Package pdftex.def Info: Figures/Esperimenti/exp_traiettorie_nocart.pdf  used on input line 515.
 (pdftex.def)             Requested size: 195.18805pt x 263.86534pt.
-<Figures/Esperimenti/exp_traiettorie_dx.pdf, id=1770, 390.25798pt x 527.57097pt
->
+<Figures/Esperimenti/exp_traiettorie_dx.pdf, id=1822, 390.25798pt x 527.57097pt>
 File: Figures/Esperimenti/exp_traiettorie_dx.pdf Graphic file (type pdf)
 <use Figures/Esperimenti/exp_traiettorie_dx.pdf>
-Package pdftex.def Info: Figures/Esperimenti/exp_traiettorie_dx.pdf  used on in
-put line 520.
+Package pdftex.def Info: Figures/Esperimenti/exp_traiettorie_dx.pdf  used on input line 516.
 (pdftex.def)             Requested size: 195.18805pt x 263.86534pt.
-<Figures/Esperimenti/exp_traiettorie_centro.pdf, id=1771, 390.25798pt x 527.570
-97pt>
+<Figures/Esperimenti/exp_traiettorie_centro.pdf, id=1823, 390.25798pt x 527.57097pt>
 File: Figures/Esperimenti/exp_traiettorie_centro.pdf Graphic file (type pdf)
 <use Figures/Esperimenti/exp_traiettorie_centro.pdf>
-Package pdftex.def Info: Figures/Esperimenti/exp_traiettorie_centro.pdf  used o
-n input line 521.
+Package pdftex.def Info: Figures/Esperimenti/exp_traiettorie_centro.pdf  used on input line 517.
 (pdftex.def)             Requested size: 195.18805pt x 263.86534pt.
-<Figures/Esperimenti/exp_traiettorie_sx.pdf, id=1772, 390.25798pt x 527.57097pt
->
+<Figures/Esperimenti/exp_traiettorie_sx.pdf, id=1824, 390.25798pt x 527.57097pt>
 File: Figures/Esperimenti/exp_traiettorie_sx.pdf Graphic file (type pdf)
 <use Figures/Esperimenti/exp_traiettorie_sx.pdf>
-Package pdftex.def Info: Figures/Esperimenti/exp_traiettorie_sx.pdf  used on in
-put line 522.
+Package pdftex.def Info: Figures/Esperimenti/exp_traiettorie_sx.pdf  used on input line 518.
 (pdftex.def)             Requested size: 195.18805pt x 263.86534pt.
- [89] [90 <./Figures/Esperimenti/exp_traiettorie_nocart.pdf> <./Figures/Esperim
-enti/exp_traiettorie_dx.pdf> <./Figures/Esperimenti/exp_traiettorie_centro.pdf>
- <./Figures/Esperimenti/exp_traiettorie_sx.pdf>]) [91]
+ [87] [88 <./Figures/Esperimenti/exp_traiettorie_nocart.pdf> <./Figures/Esperimenti/exp_traiettorie_dx.pdf> <./Figures/Esperimenti/exp_traiettorie_centro.pdf> <./Figures/Esperimenti/exp_traiettorie_sx.pdf>]) [89]
 \openout2 = `Chapter5/conclusions.aux'.
 
  (./Chapter5/conclusions.tex
 Capitolo 5.
-[92
+[90
 
 
 
 
-] [93]) [94]
+] [91] [92] [93]) [94]
 \openout2 = `Appendix1/appendix1.aux'.
 
  (./Appendix1/appendix1.tex
@@ -1211,11 +1023,7 @@ LaTeX Font Info:    External font `lmex10' loaded for size
 
 
 
-]) [96]
-(./Appendix1/tabelle/big_map_12m_rettilineo.tex [97]) [98]
-(./Appendix1/tabelle/big_map_18m_risultati.tex [99]) [100]
-(./Appendix1/tabelle/big_map_18m_rettilineo.tex [101])) [102]
-(./RobEngThesisTemplate.bbl (./RobEngThesisTemplate.brf)
+]) [96] (./Appendix1/tabelle/big_map_12m_rettilineo.tex [97]) [98] (./Appendix1/tabelle/big_map_18m_risultati.tex [99]) [100] (./Appendix1/tabelle/big_map_18m_rettilineo.tex [101])) [102] (./RobEngThesisTemplate.bbl (./RobEngThesisTemplate.brf)
 \tf@brf=\write8
 \openout8 = `RobEngThesisTemplate.brf'.
 
@@ -1226,67 +1034,39 @@ LaTeX Font Info:    External font `lmex10' loaded for size
 
 
 ]
-Underfull \hbox (badness 1292) in paragraph at lines 68--68
+Underfull \hbox (badness 1292) in paragraph at lines 67--67
 []\T1/lmr/m/sc/12 Erni, G., Frey, J., Mi-ki, T., Mat-ta-ma-la, M. & Hut-ter, M.
-
  []
 
-[104] [105] [106] [107]) [108] (./RobEngThesisTemplate.aux
-(./Originality/originality.aux) (./Acknowledgement/acknowledgement.aux)
-(./Dedication/dedication.aux) (./Abstract/abstract.aux)
-(./Chapter1/introduction.aux) (./Chapter2/chapter2.aux)
-(./Chapter3/chapter3.aux) (./Chapter4/chapter4.aux) (./Chapter5/conclusions.aux
-) (./Appendix1/appendix1.aux))
+[104] [105] [106]) [107] (./RobEngThesisTemplate.aux (./Originality/originality.aux) (./Acknowledgement/acknowledgement.aux) (./Dedication/dedication.aux) (./Abstract/abstract.aux) (./Chapter1/introduction.aux) (./Chapter2/chapter2.aux) (./Chapter3/chapter3.aux) (./Chapter4/chapter4.aux) (./Chapter5/conclusions.aux) (./Appendix1/appendix1.aux))
 
 LaTeX Font Warning: Size substitutions with differences
 (Font)              up to 0.5pt have occurred.
 
 Package rerunfilecheck Info: File `RobEngThesisTemplate.out' has not changed.
-(rerunfilecheck)             Checksum: 0ACA58C527F2AB079C6BD3EE08712136;26641.
+(rerunfilecheck)             Checksum: 3B6D952F6D89D4CA714AB2F45B103712;26826.
 Package rerunfilecheck Info: File `RobEngThesisTemplate.brf' has not changed.
-(rerunfilecheck)             Checksum: C3542B526218F85E0ABCCC7206A3DF24;3966.
+(rerunfilecheck)             Checksum: 035CC65B9E9C3E3CB5C0752D65092D7F;3376.
  ) 
 Here is how much of TeX's memory you used:
- 19802 strings out of 480163
- 383939 string characters out of 5894093
- 701455 words of memory out of 5000000
- 36824 multiletter control sequences out of 15000+600000
- 624498 words of font info for 170 fonts, out of 8000000 for 9000
+ 19770 strings out of 480163
+ 384319 string characters out of 5894093
+ 700866 words of memory out of 5000000
+ 36801 multiletter control sequences out of 15000+600000
+ 628361 words of font info for 169 fonts, out of 8000000 for 9000
  62 hyphenation exceptions out of 8191
- 125i,16n,120p,1102b,957s stack positions out of 5000i,500n,10000p,200000b,80000s
-pdfTeX warning (dest): name{http://www.unige.it} has been referenced but does
- not exist, replaced by a fixed one
+ 125i,14n,120p,1856b,948s stack positions out of 5000i,500n,10000p,200000b,80000s
+pdfTeX warning (dest): name{http://www.unige.it} has been referenced but does not exist, replaced by a fixed one
 
-pdfTeX warning (dest): name{http://www.dibris.unige.it} has been referenced but
- does not exist, replaced by a fixed one
+pdfTeX warning (dest): name{http://www.dibris.unige.it} has been referenced but does not exist, replaced by a fixed one
 
-pdfTeX warning (dest): name{mailto:name@unige.it} has been referenced but does 
-not exist, replaced by a fixed one
+pdfTeX warning (dest): name{mailto:name@unige.it} has been referenced but does not exist, replaced by a fixed one
 
-{/usr/share/texmf/fonts/enc/dvips/lm/lm-ec.enc}{/usr/share/texmf/fonts/enc/dvip
-s/lm/lm-mathsy.enc}{/usr/share/texmf/fonts/enc/dvips/lm/lm-mathit.enc}{/usr/sha
-re/texmf/fonts/enc/dvips/lm/lm-rm.enc}{/usr/share/texmf/fonts/enc/dvips/lm/lm-t
-s1.enc}{/usr/share/texmf/fonts/enc/dvips/lm/lm-mathex.enc}</usr/share/texlive/t
-exmf-dist/fonts/type1/public/amsfonts/euler/eusm10.pfb></usr/share/texmf/fonts/
-type1/public/lm/lmbx12.pfb></usr/share/texmf/fonts/type1/public/lm/lmcsc10.pfb>
-</usr/share/texmf/fonts/type1/public/lm/lmex10.pfb></usr/share/texmf/fonts/type
-1/public/lm/lmmi10.pfb></usr/share/texmf/fonts/type1/public/lm/lmmi12.pfb></usr
-/share/texmf/fonts/type1/public/lm/lmmi6.pfb></usr/share/texmf/fonts/type1/publ
-ic/lm/lmmi8.pfb></usr/share/texmf/fonts/type1/public/lm/lmmi9.pfb></usr/share/t
-exmf/fonts/type1/public/lm/lmmib10.pfb></usr/share/texmf/fonts/type1/public/lm/
-lmr10.pfb></usr/share/texmf/fonts/type1/public/lm/lmr12.pfb></usr/share/texmf/f
-onts/type1/public/lm/lmr17.pfb></usr/share/texmf/fonts/type1/public/lm/lmr6.pfb
-></usr/share/texmf/fonts/type1/public/lm/lmr7.pfb></usr/share/texmf/fonts/type1
-/public/lm/lmr8.pfb></usr/share/texmf/fonts/type1/public/lm/lmr9.pfb></usr/shar
-e/texmf/fonts/type1/public/lm/lmri12.pfb></usr/share/texmf/fonts/type1/public/l
-m/lmsy10.pfb></usr/share/texmf/fonts/type1/public/lm/lmsy8.pfb></usr/share/texm
-f/fonts/type1/public/lm/lmsy9.pfb></usr/share/texmf/fonts/type1/public/lm/lmtt1
-0.pfb></usr/share/texmf/fonts/type1/public/lm/lmtt12.pfb></usr/share/texlive/te
-xmf-dist/fonts/type1/public/amsfonts/symbols/msbm10.pfb>
-Output written on RobEngThesisTemplate.pdf (121 pages, 15546107 bytes).
+{/usr/share/texmf/fonts/enc/dvips/lm/lm-ec.enc}{/usr/share/texmf/fonts/enc/dvips/lm/lm-mathsy.enc}{/usr/share/texmf/fonts/enc/dvips/lm/lm-mathit.enc}{/usr/share/texmf/fonts/enc/dvips/lm/lm-rm.enc}{/usr/share/texmf/fonts/enc/dvips/lm/lm-ts1.enc}{/usr/share/texmf/fonts/enc/dvips/lm/lm-mathex.enc}</usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/euler/eusm10.pfb></usr/share/texmf/fonts/type1/public/lm/lmbx12.pfb></usr/share/texmf/fonts/type1/public/lm/lmcsc10.pfb></usr/share/texmf/fonts/type1/public/lm/lmex10.pfb></usr/share/texmf/fonts/type1/public/lm/lmmi10.pfb></usr/share/texmf/fonts/type1/public/lm/lmmi12.pfb></usr/share/texmf/fonts/type1/public/lm/lmmi6.pfb></usr/share/texmf/fonts/type1/public/lm/lmmi8.pfb></usr/share/texmf/fonts/type1/public/lm/lmmi9.pfb></usr/share/texmf/fonts/type1/public/lm/lmmib10.pfb></usr/share/texmf/fonts/type1/public/lm/lmr10.pfb></usr/share/texmf/fonts/type1/public/lm/lmr12.pfb></usr/share/texmf/fonts/type1/public/lm/lmr17.pfb></usr/share/texmf/fonts/type1/public/lm/lmr7.pfb></usr/share/texmf/fonts/type1/public/lm/lmr8.pfb></usr/share/texmf/fonts/type1/public/lm/lmr9.pfb></usr/share/texmf/fonts/type1/public/lm/lmri10.pfb></usr/share/texmf/fonts/type1/public/lm/lmri12.pfb></usr/share/texmf/fonts/type1/public/lm/lmsy10.pfb></usr/share/texmf/fonts/type1/public/lm/lmsy8.pfb></usr/share/texmf/fonts/type1/public/lm/lmsy9.pfb></usr/share/texmf/fonts/type1/public/lm/lmtt10.pfb></usr/share/texmf/fonts/type1/public/lm/lmtt12.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/symbols/msbm10.pfb>
+Output written on RobEngThesisTemplate.pdf (120 pages, 15676120 bytes).
 PDF statistics:
- 2303 PDF objects out of 2487 (max. 8388607)
- 1751 compressed objects within 18 object streams
- 395 named destinations out of 1000 (max. 500000)
- 926 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 2359 PDF objects out of 2487 (max. 8388607)
+ 1726 compressed objects within 18 object streams
+ 382 named destinations out of 1000 (max. 500000)
+ 944 words of extra memory for PDF output out of 10000 (max. 10000000)
 

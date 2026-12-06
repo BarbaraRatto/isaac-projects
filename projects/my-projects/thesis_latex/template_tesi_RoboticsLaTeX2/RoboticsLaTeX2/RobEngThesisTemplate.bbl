@@ -1,4 +1,4 @@
-\begin{thebibliography}{45}
+\begin{thebibliography}{40}
 \expandafter\ifx\csname natexlab\endcsname\relax\def\natexlab#1{#1}\fi
 
 \bibitem[{{\AE}gidius {\em et~al.\/}(2025){\AE}gidius, Hadjivelichkov, Jiao,
@@ -7,6 +7,14 @@
   Kanoulas, D.} (2025). {Watch Your STEPP: Semantic Traversability Estimation
   Using Pose Projected Features}. In {\em 2025 IEEE International Conference on
   Robotics and Automation (ICRA)\/}, 2376--2382.
+
+\bibitem[{Ai {\em et~al.\/}(2025)Ai, Dai, Bohlinger, Li, Mu, Wu, Fay,
+  Christensen, Peters \& Su}]{Ai2025EmbodimentScaling}
+{\sc Ai, B., Dai, L., Bohlinger, N., Li, D., Mu, T., Wu, Z., Fay, K.,
+  Christensen, H.I., Peters, J. \& Su, H.} (2025). {Towards Embodiment Scaling
+  Laws in Robot Locomotion}. In {\em Proceedings of the 9th Conference on Robot
+  Learning\/}, vol. 305 of {\em Proceedings of Machine Learning Research\/},
+  3483--3515.
 
 \bibitem[{Anderson {\em et~al.\/}(2018)Anderson, Chang, Chaplot, Dosovitskiy,
   Gupta, Koltun, Kosecka, Malik, Mottaghi, Savva \&
@@ -21,19 +29,10 @@
   {Adaptive Motion Planning for Autonomous Rough Terrain Traversal with a
   Walking Robot}. {\em Journal of Field Robotics\/}, {\bf 33}, 337--370.
 
-\bibitem[{Caron {\em et~al.\/}(2021)Caron, Touvron, Misra, Jegou, Mairal,
-  Bojanowski \& Joulin}]{Caron2021DINO}
-{\sc Caron, M., Touvron, H., Misra, I., Jegou, H., Mairal, J., Bojanowski, P.
-  \& Joulin, A.} (2021). {Emerging Properties in Self-Supervised Vision
-  Transformers}. In {\em 2021 IEEE/CVF International Conference on Computer
-  Vision (ICCV)\/}, 9630--9640.
-
-\bibitem[{Chen {\em et~al.\/}(2024)Chen, Frey, Zhou, Miki, Martius \&
-  Hutter}]{Chen2024Physical}
-{\sc Chen, J., Frey, J., Zhou, R., Miki, T., Martius, G. \& Hutter, M.} (2024).
-  {Identifying Terrain Physical Parameters From Vision - Towards
-  Physical-Parameter-Aware Locomotion and Navigation}. {\em IEEE Robotics and
-  Automation Letters\/}, {\bf 9}, 9279--9286.
+\bibitem[{{Boston Dynamics}(s.d.)}]{BostonDynamicsAboutSpot}
+{\sc {Boston Dynamics}} (s.d.). {About Spot}.
+  \href{https://dev.bostondynamics.com/docs/concepts/about_spot.html}{Documentazione
+  ufficiale di Spot}, consultato il 6 dicembre 2026.
 
 \bibitem[{Dosovitskiy {\em et~al.\/}(2021)Dosovitskiy, Beyer, Kolesnikov,
   Weissenborn, Zhai, Unterthiner, Dehghani, Minderer, Heigold, Gelly, Uszkoreit
@@ -72,12 +71,6 @@
   In {\em Artificial Neural Networks and Machine Learning -- ICANN 2019:
   Theoretical Neural Computation\/}, 654--668, Springer International
   Publishing.
-
-\bibitem[{Fankhauser {\em et~al.\/}(2018)Fankhauser, Bloesch \&
-  Hutter}]{Fankhauser2018Mapping}
-{\sc Fankhauser, P., Bloesch, M. \& Hutter, M.} (2018). {Probabilistic Terrain
-  Mapping for Mobile Robots With Uncertain Localization}. {\em IEEE Robotics
-  and Automation Letters\/}, {\bf 3}, 3019--3026.
 
 \bibitem[{Frey {\em et~al.\/}(2022)Frey, Hoeller, Khattak \&
   Hutter}]{Frey2022PolicyGuided}
@@ -153,21 +146,13 @@
 {\sc Kumar, A., Fu, Z., Pathak, D. \& Malik, J.} (2021). {RMA: Rapid Motor
   Adaptation for Legged Robots}. In {\em Robotics: Science and Systems XVII\/}.
 
-\bibitem[{Liang {\em et~al.\/}(2025)Liang, Sun, Zhu, Zhang, Xiong, Wang, Li,
-  Sreenath \& Tomizuka}]{Liang2025AdaptiveEnergy}
-{\sc Liang, B., Sun, L., Zhu, X., Zhang, B., Xiong, Z., Wang, Y., Li, C.,
-  Sreenath, K. \& Tomizuka, M.} (2025). {Adaptive Energy Regularization for
-  Autonomous Gait Transition and Energy-Efficient Quadruped Locomotion}. In
-  {\em 2025 IEEE International Conference on Robotics and Automation (ICRA)\/},
-  5350--5356.
-
-\bibitem[{Makoviychuk {\em et~al.\/}(2021)Makoviychuk, Wawrzyniak, Guo, Lu,
-  Storey, Macklin, Hoeller, Rudin, Allshire, Handa \&
-  State}]{Makoviychuk2021IsaacGym}
-{\sc Makoviychuk, V., Wawrzyniak, L., Guo, Y., Lu, M., Storey, K., Macklin, M.,
-  Hoeller, D., Rudin, N., Allshire, A., Handa, A. \& State, G.} (2021). {Isaac
-  Gym: High Performance GPU-Based Physics Simulation For Robot Learning}. arXiv
-  preprint.
+\bibitem[{Lahayne {\em et~al.\/}(2016)Lahayne, Pichler, Reihsner,
+  Eberhardsteiner, Suh, Kim, Nam, Paek, Lorenz \&
+  Persson}]{Lahayne2016RubberIce}
+{\sc Lahayne, O., Pichler, B., Reihsner, R., Eberhardsteiner, J., Suh, J., Kim,
+  D., Nam, S., Paek, H., Lorenz, B. \& Persson, B.N.J.} (2016). {Rubber
+  Friction on Ice: Experiments and Modeling}. {\em Tribology Letters\/}, {\bf
+  62}, 17.
 
 \bibitem[{Mattamala {\em et~al.\/}(2025)Mattamala, Frey, Libera, Chebrolu,
   Martius, Cadena, Hutter \& Fallon}]{Mattamala2025Wild}
@@ -216,17 +201,15 @@
   Lab: A GPU-Accelerated Simulation Framework for Multi-Modal Robot Learning}.
   arXiv preprint.
 
-\bibitem[{Muhamad {\em et~al.\/}(2024)Muhamad, Kim \&
-  Park}]{Muhamad2024MultipleCosts}
-{\sc Muhamad, F., Kim, J.S. \& Park, J.H.} (2024). {Robust Traversability
-  Prediction Using Multiple Costs for Quadruped Robot in Random Terrains}. {\em
-  IEEE Access\/}, {\bf 12}, 32507--32517.
+\bibitem[{{NVIDIA}(s.d.{\natexlab{a}})}]{NVIDIAIsaacSimDocs510}
+{\sc {NVIDIA}} (s.d.{\natexlab{a}}). {Isaac Sim 5.1.0 Documentation}.
+  \href{https://docs.isaacsim.omniverse.nvidia.com/5.1.0/index.html}{Documentazione
+  NVIDIA}, consultato il 6 dicembre 2026.
 
-\bibitem[{Ng {\em et~al.\/}(1999)Ng, Harada \& Russell}]{Ng1999Shaping}
-{\sc Ng, A.Y., Harada, D. \& Russell, S.} (1999). {Policy Invariance Under
-  Reward Transformations: Theory and Application to Reward Shaping}. In {\em
-  Proceedings of the Sixteenth International Conference on Machine Learning
-  (ICML)\/}, 278--287, Morgan Kaufmann.
+\bibitem[{{NVIDIA}(s.d.{\natexlab{b}})}]{NVIDIAIsaacSimPhysicsMaterials510}
+{\sc {NVIDIA}} (s.d.{\natexlab{b}}). {Isaac Sim Core (Materials)}.
+  \href{https://docs.isaacsim.omniverse.nvidia.com/5.1.0/py/source/extensions/isaacsim.core.experimental.materials/docs/index.html}{Documentazione
+  di Isaac Sim 5.1.0}, consultato il 6 dicembre 2026.
 
 \bibitem[{Oquab {\em et~al.\/}(2023)Oquab, Darcet, Moutakanni, Vo, Szafraniec,
   Khalidov, Fernandez, Haziza, Massa, El-Nouby, Howes, Huang, Xu, Sharma, Li,
@@ -244,24 +227,6 @@
 {\sc Pinto, L., Andrychowicz, M., Welinder, P., Zaremba, W. \& Abbeel, P.}
   (2018). {Asymmetric Actor Critic for Image-Based Robot Learning}. In {\em
   Robotics: Science and Systems XIV\/}.
-
-\bibitem[{Pragr {\em et~al.\/}(2019)Pragr, Cizek, Bayer \&
-  Faigl}]{Pragr2019Online}
-{\sc Pragr, M., Cizek, P., Bayer, J. \& Faigl, J.} (2019). {Online Incremental
-  Learning of the Terrain Traversal Cost in Autonomous Exploration}. In {\em
-  Robotics: Science and Systems XV\/}.
-
-\bibitem[{Ren {\em et~al.\/}(2025)Ren, Liu, Dai, Long \& Wang}]{Ren2025TOPNav}
-{\sc Ren, J., Liu, Y., Dai, Y., Long, J. \& Wang, G.} (2025). {TOP-Nav: Legged
-  Navigation Integrating Terrain, Obstacle and Proprioception Estimation}. In
-  {\em Conference on Robot Learning\/}, vol. 270 of {\em Proceedings of Machine
-  Learning Research\/}, 3454--3473, PMLR.
-
-\bibitem[{Roth {\em et~al.\/}(2025)Roth, Frey, Cadena \&
-  Hutter}]{Roth2025Forward}
-{\sc Roth, P., Frey, J., Cadena, C. \& Hutter, M.} (2025). {Learned Perceptive
-  Forward Dynamics Model for Safe and Platform-aware Robotic Navigation}. In
-  {\em Robotics: Science and Systems XXI\/}.
 
 \bibitem[{Rudin {\em et~al.\/}(2022{\natexlab{a}})Rudin, Hoeller, Bjelonic \&
   Hutter}]{Rudin2022Advanced}
@@ -305,13 +270,6 @@
 {\sc Silver, D.} (2015). Reinforcement learning. Dispense del corso Advanced
   Topics, University College London, lezioni 1--4.
 
-\bibitem[{Tobin {\em et~al.\/}(2017)Tobin, Fong, Ray, Schneider, Zaremba \&
-  Abbeel}]{Tobin2017Randomization}
-{\sc Tobin, J., Fong, R., Ray, A., Schneider, J., Zaremba, W. \& Abbeel, P.}
-  (2017). {Domain Randomization for Transferring Deep Neural Networks from
-  Simulation to the Real World}. In {\em 2017 IEEE/RSJ International Conference
-  on Intelligent Robots and Systems (IROS)\/}, 23--30.
-
 \bibitem[{Wellhausen {\em et~al.\/}(2019)Wellhausen, Dosovitskiy, Ranftl,
   Walas, Cadena \& Hutter}]{Wellhausen2019Where}
 {\sc Wellhausen, L., Dosovitskiy, A., Ranftl, R., Walas, K., Cadena, C. \&
@@ -319,10 +277,19 @@
   Images Via Self-Supervised Learning}. {\em IEEE Robotics and Automation
   Letters\/}, {\bf 4}, 1509--1516.
 
-\bibitem[{Yan {\em et~al.\/}(2024)Yan, Ji \& Chang}]{Yan2024Energy}
-{\sc Yan, Z., Ji, H. \& Chang, Q.} (2024). {Energy Consumption Minimization of
-  Quadruped Robot Based on Reinforcement Learning of DDPG Algorithm}. {\em
-  Actuators\/}, {\bf 13}, 18.
+\bibitem[{Wijmans {\em et~al.\/}(2020)Wijmans, Kadian, Morcos, Lee, Essa,
+  Parikh, Savva \& Batra}]{Wijmans2020DDPPO}
+{\sc Wijmans, E., Kadian, A., Morcos, A., Lee, S., Essa, I., Parikh, D., Savva,
+  M. \& Batra, D.} (2020). {DD-PPO: Learning Near-Perfect PointGoal Navigators
+  from 2.5 Billion Frames}. In {\em International Conference on Learning
+  Representations (ICLR)\/}.
+
+\bibitem[{Williams {\em et~al.\/}(2012)Williams, Frank, Burgard \&
+  Trinkle}]{Williams2012GranularTraction}
+{\sc Williams, J., Frank, B., Burgard, W. \& Trinkle, J.C.} (2012). {Stochastic
+  Characterization of Traction on Granular Terrain}. Tech. Rep. 12-06,
+  Department of Computer Science, Rensselaer Polytechnic Institute,
+  \href{https://cs.rpi.edu/research/pdf/12-06.pdf}{Testo integrale}.
 
 \bibitem[{Zhang {\em et~al.\/}(2026)Zhang, Li, Zeng, Smith, Stachowicz, Shah,
   Yue, Song, Xia, Levine, Sreenath \& Liu}]{Zhang2026Traversability}
