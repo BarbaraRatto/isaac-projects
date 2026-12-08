@@ -41,7 +41,7 @@ La camera RGB-D fornisce immagini a colori e profondità. Da questi dati vengono
 La policy riceve inoltre informazioni sul movimento del corpo, sulla sua inclinazione e sulla potenza meccanica filtrata, insieme al goal, all'azione precedente e al tempo residuo. Le misure articolari servono al calcolo energetico e al controllore locomotorio; non vengono tutte fornite direttamente alla rete di navigazione. Nessuna classe di materiale viene assegnata alle celle come ingresso dell'actor.
 
 Queste informazioni descrivono solo una parte dello stato dell'ambiente.
-La memoria, ossia la gridmap, conserva solamente ciò che è stato osservato.
+La memoria spaziale conserva soltanto le regioni già osservate.
 Le decisioni sono quindi basate sulla percezione locale e sull'esperienza appresa durante il training.
 Durante l'esecuzione della policy, nella fase di test, i suoi pesi restano fissi: aggiornare la mappa o ricevere un nuovo segnale di potenza cambia gli ingressi, senza costituire un aggiornamento online della rete.
 
@@ -371,24 +371,18 @@ Per proiettare i descrittori nello spazio si legge un punto vicino al centro di 
 
 \subsection{Feature visive mediante DINOv2 e riduzione mediante PCA}
 
-L'estrattore adottato è DINOv2-small, mantenuto congelato durante l'apprendimento della navigazione~\citep{Oquab2023DINOv2}. La rete viene usata per descrivere l'immagine, senza addestrarla a riconoscere i nomi dei terreni. L'uscita utilizzata comprende i descrittori delle patch; il token globale dell'immagine viene escluso.
+L'estrattore adottato è DINOv2-small, mantenuto congelato durante l'apprendimento della navigazione~\citep{Oquab2023DINOv2}. La rete viene usata per descrivere l'immagine, senza addestrarla a riconoscere i nomi dei terreni. L'uscita utilizzata comprende solo i descrittori delle patch.
 
 Con un ingresso di $518\times518$ pixel e patch di lato 14 pixel si ottiene una griglia di $37\times37$ descrittori. Ogni descrittore contiene 384 componenti: una singola immagine produce quindi 1369 vettori visivi. Questi vettori possono riassumere caratteristiche dell'aspetto e del contesto della regione, ma non hanno un significato energetico assegnato in partenza.
 
-Per contenere la dimensione della rappresentazione, ogni vettore viene proiettato su 32 componenti mediante PCA~\citep{Jolliffe2016PCA}. Indicando con $\mathbf z\in\mathbb R^{384}$ la feature originale, la trasformazione è
-\begin{equation}
-    \mathbf f=W_{\mathrm{PCA}}
-                    (\mathbf z-\boldsymbol\mu_{\mathrm{PCA}}),
-    \qquad \mathbf f\in\mathbb R^{32},
-    \label{eq:metodo-feature-pca}
-\end{equation}
-dove $\boldsymbol\mu_{\mathrm{PCA}}$ è la media dei dati di calibrazione e $W_{\mathrm{PCA}}$ contiene le prime 32 direzioni principali. La trasformazione centra i dati e li proietta, senza applicare whitening, cioè senza riscalare ciascuna componente per uniformarne la varianza.
+Per contenere la dimensione della rappresentazione, ogni vettore viene proiettato su 32 componenti mediante PCA.
+La PCA viene calibrata prima dell'addestramento RL e caricata insieme agli altri componenti necessari alla percezione.
+Media e matrice di proiezione restano fisse durante il training e l'inferenza.
+In questo modo una stessa feature viene trasformata nello stesso spazio numerico durante raccolta delle esperienze ed esecuzione della policy.
 
-La PCA viene calibrata prima dell'addestramento RL e caricata insieme agli altri componenti necessari alla percezione. Media e matrice di proiezione restano fisse durante il training e l'inferenza. In questo modo una stessa feature viene trasformata nello stesso spazio numerico durante raccolta delle esperienze ed esecuzione della policy. La preparazione dei dati di calibrazione sarà descritta nella sezione sull'addestramento.
-
-La compressione viene applicata prima dell'inserimento nella memoria, che conserva quindi vettori di 32 componenti. Questa scelta riduce lo spazio richiesto per memorizzare le osservazioni e la dimensione della mappa letta dalla rete. La conservazione della varianza è però un criterio statistico: l'utilità delle feature per le decisioni energetiche deve essere valutata attraverso gli esperimenti.
-
-Non viene prodotta un'etichetta come asfalto o ghiaia da fornire all'actor. Le identità dei terreni possono essere note nella preparazione e nell'analisi dei dati, ma il descrittore visivo rimane un vettore continuo. La Figura~\ref{fig:metodo-patch-proiezione} illustrerà come questo vettore viene associato alla profondità e poi a una posizione sul terreno.
+La compressione viene applicata prima dell'inserimento nella memoria, che conserva quindi vettori di 32 componenti.
+Questa scelta riduce lo spazio richiesto per memorizzare le osservazioni e la dimensione della mappa letta dalla rete.
+La Figura~\ref{fig:metodo-patch-proiezione} illustra il funzionamento di DINOv2 e della PCA in questa lavoro.
 
 \begin{figure}[tbp]
     \centering
@@ -428,7 +422,7 @@ Per una patch di colonna $c$ e riga $r$, numerate da 0 a 36, il punto di campion
 \]
 Le coordinate vengono arrotondate al pixel più vicino e sono le stesse impiegate per leggere la profondità e per la proiezione. Se il campione non è valido, si scartano insieme il punto e la feature corrispondente. L'associazione a un solo punto è un'approssimazione, soprattutto quando una patch comprende un bordo o una discontinuità di profondità.
 
-La finestra letta dalla policy usa invece un riferimento locale $L$, centrato sulla base e allineato con la direzione orizzontale del robot. Indicando con $\mathbf b_t^W$ la posizione tridimensionale della base e con $\psi_t$ il suo yaw,
+La gridmap letta dalla policy usa invece un riferimento locale $L$, centrato sulla base e allineato con la direzione orizzontale del robot. Indicando con $\mathbf b_t^W$ la posizione tridimensionale della base e con $\psi_t$ il suo yaw,
 \begin{equation}
     \mathbf p^L=R_z(-\psi_t)
                        (\mathbf p^W-\mathbf b_t^W).
@@ -452,13 +446,15 @@ La rugosità misura quanto i punti si discostano dal piano. È calcolata come ra
                          {\sqrt{1+a^2+b^2}}.
     \label{eq:metodo-rugosita}
 \end{equation}
-Il risultato è espresso in metri. Una rampa regolare può avere pendenza elevata e rugosità bassa; una superficie irregolare può invece mostrare deviazioni dal piano anche se la pendenza media è ridotta. I descrittori mantengono quindi separate queste due caratteristiche.
+Il risultato è espresso in metri.
 
 La stima geometrica è valida solo se sono rappresentati almeno dieci punti e se la loro distribuzione sul piano $XY$ offre un supporto sufficiente in entrambe le direzioni. Il controllo richiede che il minimo autovalore della covarianza $XY$ sia almeno $10^{-4}\,\mathrm{m}^2$. Questo evita di stimare un piano da campioni quasi allineati. Quando il controllo fallisce, la cella viene segnalata come priva di geometria valida.
 
 \subsection{Costruzione della gridmap locale}
 
-La policy legge una griglia quadrata di $9\times9$ celle, con passo di $0{,}5\,\mathrm{m}$. Su ciascun asse, i centri delle celle vanno da $-2$ a $+2\,\mathrm{m}$. I bordi esterni si trovano quindi a $\pm2{,}25\,\mathrm{m}$: la finestra copre $4{,}5\times4{,}5\,\mathrm{m}$. Il robot occupa il centro della griglia. La finestra comprende anche regioni laterali e posteriori, che possono essere state osservate in precedenza.
+La policy legge una griglia quadrata di $9\times9$ celle, con passo di $0{,}5\,\mathrm{m}$.
+Su ciascun asse, i centri delle celle vanno da $-2$ a $+2\,\mathrm{m}$.
+I bordi esterni si trovano quindi a $\pm2{,}25\,\mathrm{m}$: la griglia copre $4{,}5\times4{,}5\,\mathrm{m}$. Il robot occupa il centro della griglia. La finestra comprende anche regioni laterali e posteriori, che possono essere state osservate in precedenza.
 
 Ogni cella $c$ contiene un vettore di quaranta valori:
 \begin{equation}
@@ -472,67 +468,19 @@ I primi 32 valori sono le feature PCA medie; seguono quattro valori geometrici. 
 
 La validità visiva richiede la presenza di almeno una feature proiettata rappresentata nella cella. La validità geometrica usa invece i controlli sul numero e sulla distribuzione dei punti appena descritti. Una cella può quindi avere una descrizione visiva valida e una geometria insufficiente, oppure il contrario. Usare due indicatori evita di considerare automaticamente entrambe le modalità disponibili.
 
-La Tabella~\ref{tab:metodo-contenuto-cella} riepilogherà componenti, dimensioni e unità. I valori non disponibili vengono posti a zero e accompagnati dall'indicatore di validità nullo. In questo modo, per esempio, una pendenza zero misurata su una superficie piana può essere distinta da una pendenza zero dovuta all'assenza di dati. Anche l'età di una modalità non valida è nulla e va interpretata insieme alla maschera.
-
-\begin{table}[tbp]
-    \centering
-    \fbox{\begin{minipage}[c][0.18\textheight][c]{0.88\linewidth}
-        \centering
-        \textbf{Segnaposto: contenuto di una cella della gridmap}\par\medskip
-        Righe: feature PCA (32), altezza (1), pendenze (2),\newline
-        rugosità (1), validità (2) ed età delle modalità (2).\par\smallskip
-        Colonne: significato, dimensione, unità,\newline
-        criterio di validità e trattamento dei dati mancanti.\par\smallskip
-        Totale: 40 valori per cella, 81 celle.
-    \end{minipage}}
-    \caption[Contenuto della cella percettiva]{Organizzazione dei descrittori forniti alla policy. Le maschere distinguono misure valide e dati mancanti, mentre le età indicano quanto sono recenti le osservazioni.}
-    \label{tab:metodo-contenuto-cella}
-\end{table}
+I valori non disponibili vengono posti a zero e accompagnati dall'indicatore di validità nullo. In questo modo, per esempio, una pendenza zero misurata su una superficie piana può essere distinta da una pendenza zero dovuta all'assenza di dati. Anche l'età di una modalità non valida è nulla e va interpretata insieme alla maschera.
 
 Le celle vengono ordinate facendo variare prima l'indice lungo $Y$ per ogni posizione lungo $X$. Con indici da 0 a 8, l'indice lineare è $c=9i_x+i_y$ e la cella centrale è la numero 40. Le 81 celle producono quindi 3240 valori. L'ordinamento resta identico durante training e inferenza, perché ogni posizione del vettore deve riferirsi alla stessa regione relativa al robot.
 
+
+
+
 La griglia è una descrizione delle osservazioni disponibili. Non è una mappa di costi già calcolati e non viene completata con informazioni sulla disposizione dei materiali note al simulatore. La rete deve usare i descrittori, insieme al feedback del robot, per apprendere quali azioni siano convenienti.
 
-\subsection{Memoria delle osservazioni, validit\`a ed et\`a dei dati}
+La gridmap locale viene ricostruita a partire da una memoria spaziale conservata durante l’episodio.
+La memoria spaziale usa celle da $0{,}10\,\mathrm{m}$ in un riferimento fisso per tutto l'episodio. In ogni cella, le osservazioni visive e geometriche vengono aggiornate separatamente. I dati restano disponibili fino al reset, anche quando la regione esce dal campo visivo. A ogni decisione, le osservazioni memorizzate vengono riportate nel riferimento attuale di Spot e aggregate nelle celle da $0{,}5\,\mathrm{m}$ della gridmap locale.
 
-La gridmap locale viene ricostruita a partire da una memoria spaziale conservata durante l'episodio. Questa memoria usa celle più fini, di lato $0{,}10\,\mathrm{m}$ sul piano orizzontale. È una struttura sparsa: vengono creati soltanto gli elementi per i quali sono stati ricevuti campioni. L'origine è ancorata alla posizione della base alla prima osservazione, mentre gli assi restano paralleli a quelli del mondo. La memoria non ruota a ogni movimento del robot.
-
-Per ciascuna cella fine, o bin, si conservano separatamente dati visivi e geometrici. La parte visiva contiene la media delle feature ridotte, il centro medio dei punti associati, il numero di campioni e il tempo dell'osservazione. La parte geometrica conserva numero, media e covarianza dei punti di profondità, oltre al tempo. Queste statistiche permettono di ricostruire piano e rugosità senza conservare ogni singolo punto.
-
-Le nuove osservazioni vengono raggruppate per bin. Quando una modalità viene osservata nuovamente, le sue statistiche nel bin sostituiscono quelle precedenti. Non si sommano indefinitamente i campioni delle rivisite. Se invece non arrivano dati per una modalità, la sua osservazione precedente viene mantenuta. Per esempio, un aggiornamento della geometria non elimina automaticamente una feature visiva già disponibile.
-
-Alla lettura, i centri dei bin vengono trasformati nel riferimento locale attuale e assegnati alle celle da $0{,}5\,\mathrm{m}$. Le feature vengono aggregate pesandole con il numero di campioni rappresentati. Anche media e covarianza geometriche vengono combinate con i rispettivi pesi, tenendo conto sia delle differenze fra i centri sia della dispersione interna a ciascun bin. Quest'ultima è necessaria per non perdere la rugosità riducendo ogni gruppo a una singola quota.
-
-Le covarianze vengono ruotate con lo yaw e le altezze riferite alla base attuale. L'assegnazione spaziale resta approssimata: se un bin attraversa il bordo fra due celle locali, viene attribuito interamente alla cella che contiene il suo centro medio. Il procedimento evita però di ruotare e interpolare ripetutamente una griglia già aggregata. La Figura~\ref{fig:metodo-memoria-finestra} distinguerà la memoria fissa dalla finestra mobile.
-
-\begin{figure}[tbp]
-    \centering
-    \fbox{\begin{minipage}[c][0.20\textheight][c]{0.88\linewidth}
-        \centering
-        \textbf{Segnaposto: memoria spaziale e finestra locale}\par\medskip
-        Mostrare due pose successive del robot sulla stessa\newline
-        memoria di bin da 10 cm, fissa nel riferimento dell'episodio.\par\smallskip
-        Sovrapporre per ogni posa la finestra 9$\times$9 da 50 cm.\newline
-        Evidenziare dati appena osservati, dati fuori vista\newline
-        ancora disponibili e celle senza osservazioni.\par\smallskip
-        Indicare la trasformazione e l'aggregazione alla lettura.
-    \end{minipage}}
-    \caption[Memoria persistente e lettura locale]{La memoria conserva le regioni osservate durante l'episodio. La finestra letta dalla policy viene ricostruita nella posa attuale del robot e può recuperare informazioni non più presenti nel campo visivo.}
-    \label{fig:metodo-memoria-finestra}
-\end{figure}
-
-L'età di ciascun bin viene calcolata dal tempo trascorso dall'ultima osservazione della modalità considerata. Prima dell'aggregazione è normalizzata secondo
-\begin{equation}
-    \eta_b(t)=\operatorname{clip}
-            \left(\frac{t-t_b}{T_{\mathrm{age}}},0,1\right),
-    \label{eq:metodo-eta-memoria}
-\end{equation}
-\nopagebreak[3]
-dove $t_b$ è il tempo dell'ultimo aggiornamento e $T_{\mathrm{age}}$ è una scala temporale fissata dalla configurazione. Nella finestra locale si usa la media delle età dei bin, pesata con i numeri di campioni, separatamente per visione e geometria. La scala è di 40 s nello scenario speculare e di 90 s negli altri ambienti di addestramento considerati.
-
-L'età segnala quanto l'informazione sia recente, ma non introduce una scadenza automatica: i dati restano disponibili fino al reset. Una vista priva di punti validi non cancella le regioni già osservate. Allo stesso modo, i bin esterni alla finestra locale rimangono nella memoria e possono essere letti se il robot torna vicino. La memoria può inoltre registrare punti visibili che si trovano oltre la finestra attualmente fornita all'actor.
-
-Ogni ambiente parallelo possiede una memoria indipendente. Alla fine di un episodio viene eliminata soltanto quella dell'ambiente resettato, insieme alla sua origine. Un nuovo episodio inizia quindi senza osservazioni precedenti. Durante la missione la registrazione usa la posa simulata; la sua sensibilità a errori di localizzazione non è verificata dal solo funzionamento con questa posa.
+L'età dei dati si ricava dal tempo trascorso dall'ultimo aggiornamento. Per riportarla tra 0 e 1, si divide il tempo per una scala di 40~s nello scenario speculare e di 90~s negli altri scenari di addestramento, con un massimo di 1. In ogni cella della gridmap, le età dei dati visivi e geometrici vengono mediate separatamente, usando come peso il numero di campioni.
 
 \section[Definizione del compito di reinforcement learning]{Definizione del compito di\\reinforcement learning}
 \label{sec:metodo-compito-rl}
@@ -552,8 +500,8 @@ L'osservazione dell'actor comprende un vettore compatto di quindici valori e la 
 L'operatore $\operatorname{vec}$ indica la concatenazione delle 81 celle nell'ordine già definito. La mappa contribuisce con $81\times40=3240$ valori. Le quantità qui descritte sono quelle disponibili prima della normalizzazione degli ingressi, trattata nella sezione sulle reti.
 
 I primi due valori di $\mathbf s_k$ sono le coordinate del goal rispetto al robot sul piano orizzontale, nel riferimento allineato con lo yaw. Essi indicano sia direzione sia distanza della destinazione. Seguono le tre componenti della velocità lineare e le tre della velocità angolare del corpo, espresse nel riferimento solidale alla base. Altri tre valori descrivono la direzione unitaria della gravità nello stesso riferimento e forniscono quindi informazioni sull'inclinazione.
-
 Il vettore contiene poi le due componenti dell'azione applicata nel passo precedente e la potenza filtrata disponibile al momento dell'osservazione. L'azione precedente permette di contestualizzare il movimento corrente; la potenza descrive la risposta meccanica recente. Questi segnali sono affiancati dalla frazione di tempo residuo:
+
 \begin{equation}
     \xi_k=\operatorname{clip}
           \left(1-\frac{n_k}{N_{\mathrm{lim}}},0,1\right),
@@ -561,21 +509,29 @@ Il vettore contiene poi le due componenti dell'azione applicata nel passo preced
 \end{equation}
 dove $n_k$ è il numero di intervalli trascorsi e $N_{\mathrm{lim}}$ il numero massimo ammesso per la missione. Il conteggio include l'allineamento iniziale quando presente. Il tempo residuo distingue quindi situazioni con lo stesso goal relativo ma con una diversa scadenza.
 
-La Tabella~\ref{tab:metodo-osservazioni} riepilogherà questi ingressi. La policy non riceve posizioni globali, classi di terreno o una traiettoria da seguire. I critic dispongono anche di informazioni privilegiate di contatto, descritte nella sezione sulle reti; tali informazioni sono separate dall'osservazione usata dall'actor per scegliere le azioni.
+La Tabella~\ref{tab:metodo-osservazioni} riepiloga questi ingressi. La policy non riceve posizioni globali, classi di terreno o una traiettoria da seguire. I critic dispongono anche di informazioni privilegiate di contatto, descritte nella Sezione~\ref{sec:metodo-critic}. Queste informazioni sono riservate ai critic.
 
-\begin{table}[tbp]
+\begin{table}[H]
     \centering
-    \fbox{\begin{minipage}[c][0.18\textheight][c]{0.88\linewidth}
-        \centering
-        \textbf{Segnaposto: osservazione della policy}\par\medskip
-        Righe: goal XY (2), velocità lineare (3), angolare (3),\newline
-        gravità proiettata (3), azione precedente (2),\newline
-        potenza filtrata (1), tempo residuo (1), mappa (3240).\par\smallskip
-        Colonne: significato, dimensione, riferimento, unità\newline
-        e provenienza. Totale: 3255 valori prima dello scaling.
-    \end{minipage}}
-    \caption[Componenti dell'osservazione dell'actor]{Informazioni utilizzate dalla policy di navigazione. Il riferimento e le unità delle misure sono distinti dalle trasformazioni di normalizzazione applicate prima dell'elaborazione nelle reti.}
+    \caption{Componenti dell'osservazione dell'actor prima della normalizzazione degli ingressi.}
     \label{tab:metodo-osservazioni}
+    \small
+    \begin{tabular}{@{}>{\raggedright\arraybackslash}p{.31\linewidth}rc>{\raggedright\arraybackslash}p{.43\linewidth}@{}}
+        \toprule
+        Componente & Valori & Unità & Riferimento e origine \\
+        \midrule
+        Coordinate del goal & 2 & m & Goal sul piano orizzontale, espresso rispetto alla base nel riferimento allineato con lo yaw. \\
+        Velocità lineare & 3 & m/s & Stato del robot, nel riferimento solidale alla base. \\
+        Velocità angolare & 3 & rad/s & Stato del robot, nel riferimento solidale alla base. \\
+        Direzione della gravità & 3 & adim. & Versore della gravità espresso nel riferimento della base. \\
+        Azione precedente & 2 & adim. & Azione applicata al passo precedente, prima della conversione in velocità. \\
+        Potenza filtrata & 1 & W & Ricavata dalle coppie e dalle velocità articolari. \\
+        Frazione di tempo residuo & 1 & adim. & Calcolata dagli intervalli trascorsi e dal limite della missione. \\
+        Gridmap locale & 3240 & miste & 81 celle da 40 valori, ricavate dalla memoria spaziale nel riferimento locale del robot. \\
+        \midrule
+        \textbf{Totale} & \textbf{3255} & & \\
+        \bottomrule
+    \end{tabular}
 \end{table}
 
 \subsection{Spazio delle azioni e conversione in comandi}
@@ -595,198 +551,71 @@ Il comando rimane valido per l'intervallo di navigazione, mentre il livello loco
 
 \subsection{Funzione di ricompensa}
 
-La ricompensa combina avvicinamento al goal, lavoro meccanico, durata ed esito. Per un intervallo controllato dalla policy si scrive
+Alla fine di ogni intervallo controllato dalla policy si calcola una ricompensa $r_k$ che tiene conto del progresso verso il goal, del tempo, del lavoro meccanico, dell'orientamento e dell'esito della missione.
 \begin{equation}
     r_k=w_p(d_k-d_{k+1})-c_t
         -w_E\frac{\Delta E_k}{E_{\mathrm{ref}}}
         +r_k^{\psi}+R_s I_k^s-R_f I_k^f.
     \label{eq:metodo-ricompensa-completa}
 \end{equation}
-Le distanze $d_k$ e $d_{k+1}$ sono quelle definite nell'equazione~\eqref{eq:metodo-distanza-goal}, prima e dopo l'azione. Gli indicatori $I_k^s$ e $I_k^f$ valgono uno rispettivamente in caso di successo e fallimento al termine dell'intervallo, e zero altrimenti. I due esiti sono mutuamente esclusivi.
+\begin{itemize}
+    \item \textbf{Progresso.} Si confronta la distanza dal goal sul piano orizzontale prima dell'azione ($d_k$) e dopo ($d_{k+1}$). La differenza $d_k-d_{k+1}$ è positiva se Spot si avvicina al goal e negativa se si allontana. Il peso $w_p$ vale 3 nello scenario speculare e 30 nei due scenari SAC.
+    Il progresso fornisce un segnale anche prima del completamento della missione, senza assegnare un percorso da imitare. Una deviazione utile può inizialmente ridurre questo contributo: la policy deve bilanciarlo con energia e conseguenze future. La massimizzazione della ricompensa non equivale quindi a minimizzare la distanza a ogni singolo passo.
+    \item \textbf{Tempo.} A ogni intervallo si sottraggono $c_t=0{,}02$ punti, pari a $0{,}1$ punti per secondo simulato.
+    \item \textbf{Lavoro meccanico.} La penalità è proporzionale al lavoro $\Delta E_k$ svolto nell'intervallo. Si divide il lavoro per $E_{\mathrm{ref}}=100\,\mathrm{J}$ e si usa il peso $w_E=1$ in tutti gli scenari, come nell'equazione~\eqref{eq:metodo-penalita-energetica}.
+    \item \textbf{Orientamento.} Il termine $r_k^{\psi}$ è la penalità di orientamento. Nei due scenari SAC si misura, dopo l'azione, l'angolo tra la direzione verso cui è rivolto Spot e la direzione del goal. La penalità è nulla fino a $110^\circ$ e cresce linearmente fino a $180^\circ$, dove si sottraggono $0{,}4$ punti per intervallo. Il contributo vale zero nello scenario speculare e durante l'allineamento iniziale.
+    \item \textbf{Successo.} Si aggiunge il bonus $R_s$ nell'intervallo in cui la missione si conclude con successo. In quell'intervallo $I_k^s=1$, altrimenti vale zero. Il bonus è di 150 punti nello scenario speculare e di 1000 nei due scenari SAC.
+    \item \textbf{Fallimento.} Si sottrae la penalità $R_f$ quando l'episodio termina per caduta, uscita dai confini o scadenza del tempo disponibile prima di raggiungere il goal. In quell'intervallo $I_k^f=1$, altrimenti vale zero. La penalità è di 300 punti nello scenario speculare e di 1000 nei due scenari SAC.
+\end{itemize}
 
-Il progresso $d_k-d_{k+1}$ premia l'avvicinamento e penalizza l'allontanamento. Fornisce un segnale anche prima del completamento della missione, senza assegnare un percorso da imitare. Una deviazione utile può inizialmente ridurre questo contributo: la policy deve bilanciarlo con energia e conseguenze future. La massimizzazione della ricompensa non equivale quindi a minimizzare la distanza a ogni singolo passo.
-
-La penalità temporale è $c_t=0{,}02$ per intervallo. Alla frequenza adottata corrisponde a $0{,}1$ punti di ricompensa per secondo simulato. Il termine energetico usa il lavoro non filtrato, con $E_{\mathrm{ref}}=100\,\mathrm{J}$ e $w_E=1$, come descritto nella Sezione~\ref{sec:metodo-energia}. Il bonus di successo incentiva il completamento, mentre la penalità di fallimento riguarda anche il raggiungimento della scadenza senza arrivare al goal.
-
-Nello scenario speculare si adottano $w_p=3$, $R_s=150$ e $R_f=300$, con $r_k^{\psi}=0$. Nello scenario esteso e nell’ambiente di addestramento destinato alle prove reali si usano $w_p=30$, $R_s=1000$ e $R_f=1000$. In entrambi gli scenari SAC è presente anche una penalità di orientamento. La Tabella~\ref{tab:metodo-ricompensa} raccoglierà termini e coefficienti per scenario. I valori definiscono il compromesso adottato, senza implicare che le ricompense numeriche di scenari diversi siano direttamente confrontabili.
-
-La penalità di orientamento riguarda soltanto errori ampi rispetto alla direzione corrente del goal. Indicando con $e_{\psi,k+1}\in[-\pi,\pi]$ l'errore angolare dopo il movimento,
-\begin{equation}
-    r_k^{\psi}=-c_{\psi}\Delta t\,
-        \operatorname{clip}\left(
-           \frac{|e_{\psi,k+1}|-\varepsilon_0}{\pi-\varepsilon_0},0,1
-        \right),
-    \quad \varepsilon_0=\frac{11\pi}{18},\quad c_{\psi}=2\,\mathrm{s}^{-1}.
-    \label{eq:metodo-penalita-orientamento}
-\end{equation}
-Il contributo è nullo fino a $110^\circ$ e cresce in modulo linearmente fino a $180^\circ$, dove vale $-2$ punti al secondo, cioè $-0{,}4$ per intervallo. Questa scelta lascia una zona senza penalità per le deviazioni moderate. Il termine non impone un limite alla rotazione e non viene applicato durante l'allineamento iniziale gestito dal modulo dedicato.
-
-\begin{table}[tbp]
-    \centering
-    \fbox{\begin{minipage}[c][0.18\textheight][c]{0.88\linewidth}
-        \centering
-        \textbf{Segnaposto: termini della ricompensa}\par\medskip
-        Righe: progresso, tempo, energia, orientamento,\newline
-        successo e fallimento.\par\smallskip
-        Colonne: formula, significato, unità del segnale\newline
-        e coefficienti per scenario speculare, scenario esteso\newline
-        e ambiente di addestramento per le prove reali.
-    \end{minipage}}
-    \caption[Termini e coefficienti della ricompensa]{Componenti della ricompensa e parametri adottati nei diversi scenari. Il costo dipende dal lavoro articolare misurato, senza una penalità assegnata direttamente all'identità o al colore del terreno.}
-    \label{tab:metodo-ricompensa}
-\end{table}
-
-La ricompensa non contiene un costo fisso per attraversare una classe di terreno né un premio per scegliere un determinato ramo. L'identità delle superfici può essere usata per costruire le missioni o analizzare i risultati, ma la preferenza energetica deve derivare dal costo del movimento. La reward cumulata usata nell'addestramento tiene conto di tutti i termini della funzione reward e dello sconto temporale. Il risparmio viene valutato attraverso il lavoro meccanico nelle missioni completate.
+A parità di lavoro e di tempo, i coefficienti più alti nei due scenari SAC danno più peso al progresso e all'esito della missione. L'addestramento tiene conto anche delle ricompense dei passi successivi. Una deviazione può quindi ridurre il progresso nell'immediato e risultare conveniente se permette di evitare una caduta o di raggiungere il goal con meno lavoro.
 
 \subsection{Inizializzazione e condizioni di terminazione degli episodi}
 
-All'inizio di una missione vengono impostati posizione, orientamento e goal, ripristinando la postura articolare preparata nella fase iniziale della simulazione. Si azzerano tempo trascorso, lavoro accumulato, potenza filtrata, azione precedente e memoria percettiva dell'ambiente interessato. Le prime osservazioni vengono poi acquisite nella posa ripristinata. Il reset di un robot non deve modificare lo stato degli altri episodi in corso.
+All'inizio di ogni episodio in simulazione si impostano la posa iniziale di Spot e il goal, si ripristina la postura articolare e si azzerano la memoria e i contatori della missione. Nello scenario speculare, Spot è orientato nella direzione nominale del goal e il punto di partenza varia fino a 5~cm per asse. Nello scenario esteso e nella scena simulata per le prove reali, partenza e goal vengono estratti da un insieme di punti. Prima di attivare la policy, un modulo ruota Spot sul posto verso il goal. Se l'allineamento supera i 12~s, l'episodio termina con un fallimento.
 
-Nello scenario speculare, partenza e goal sono quelli assegnati alla mappa. La posizione iniziale riceve una perturbazione uniforme fino a $0{,}05\,\mathrm{m}$ per asse e lo yaw viene impostato nella direzione nominale del goal. Nello scenario esteso e nell’ambiente destinato alle prove reali, le missioni sono invece campionate da insiemi di punti candidati. La selezione di partenza e arrivo e il curriculum saranno descritti nella sezione sull'addestramento.
+L'episodio si conclude con successo quando Spot arriva a una distanza orizzontale dal goal pari o inferiore a $0{,}55\,\mathrm{m}$ e rispetta le condizioni di sicurezza. Una caduta, l'uscita dai confini o la scadenza del tempo producono un fallimento. Nello scenario speculare, la caduta viene rilevata se la base scende sotto 25~cm rispetto al terreno, se l'inclinazione supera $60^\circ$ o se manca una quota valida del terreno entro i confini. Negli altri scenari simulati si rileva una caduta se l'inclinazione rimane pari o superiore a $90^\circ$ per almeno un secondo, oppure se la forza di contatto tra tronco e terreno supera 1~N per lo stesso tempo. Prima del reset si registrano l'esito, il tempo e il lavoro accumulato fino all'ultimo intervallo.
 
-In questi ultimi ambienti, prima di cedere il controllo alla policy viene eseguito un allineamento al goal. Il modulo imposta velocità longitudinale nulla e una velocità angolare proporzionale all'errore, con guadagno $1{,}5\,\mathrm{s}^{-1}$ e saturazione a $\pm0{,}8\,\mathrm{rad/s}$. L'allineamento termina quando l'errore è al massimo $10^\circ$ per tre controlli consecutivi; se non riesce entro 12 s, l'episodio fallisce. La fase è eseguita dal modulo dedicato, mentre le transizioni usate per aggiornare la policy sono quelle effettivamente controllate dall'actor. Il tempo e il lavoro dell'allineamento rimangono inclusi nel bilancio della missione.
-
-Il successo richiede una distanza planare dal goal non superiore a $0{,}55\,\mathrm{m}$, in assenza di caduta o uscita dai confini ammessi. Non è richiesto un orientamento finale specifico. Se una condizione di sicurezza fallisce nello stesso intervallo in cui viene raggiunta la regione del goal, l'esito viene classificato come fallimento.
-
-La durata massima nello scenario speculare è 40 s, equivalenti a 200 intervalli di navigazione. Negli ambienti SAC il tempo nominale dipende dalla distanza euclidea iniziale $d_0$:
+Nel primo esperimento la missione ha un limite fisso di 40~s. Nel secondo, sulla mappa estesa, il limite dipende dalla distanza iniziale $d_0$ tra partenza e goal sul piano orizzontale.
 \begin{equation}
     T_{\mathrm{nom}}=\operatorname{clip}
        \left(15\,\mathrm{s}+(4\,\mathrm{s/m})d_0,
                        30\,\mathrm{s},90\,\mathrm{s}\right).
     \label{eq:metodo-scadenza-missione}
 \end{equation}
-Il tempo viene convertito in un numero intero di intervalli, arrotondando per eccesso. Questo numero è $N_{\mathrm{lim}}$ nell'equazione~\eqref{eq:metodo-tempo-residuo}. La scadenza comprende anche l'allineamento iniziale, anziché assegnargli un budget aggiuntivo.
+In simulazione il tempo massimo viene convertito in un numero intero di intervalli di navigazione, arrotondato per eccesso. Il tempo di allineamento rientra nella scadenza della missione. Il lavoro svolto in questa fase contribuisce al totale.
 
-I criteri di caduta dipendono dallo scenario. Nella mappa speculare si termina quando l'altezza della base rispetto alla superficie sottostante scende sotto $0{,}25\,\mathrm{m}$, l'inclinazione supera $60^\circ$ oppure manca una quota di terreno valida mentre il robot è entro i confini. La quota è ricavata mediante un'interrogazione geometrica del simulatore, distinta dalla mappa percettiva fornita all'actor.
-
-Nello scenario esteso e nell’ambiente destinato alle prove reali, la caduta viene invece confermata se l'inclinazione raggiunge almeno $90^\circ$ per un secondo continuo, oppure se l'intensità complessiva dei contatti fra tronco e terreno supera 1 N per un secondo continuo. I controlli avvengono ai passi della fisica. Un evento confermato rimane segnalato fino al reset, anche se termina prima della successiva decisione di navigazione. In questi ambienti l'altezza della base è conservata per la diagnostica e non provoca da sola la terminazione.
-
-L'uscita dai confini, la caduta e il superamento dei limiti temporali producono un esito terminale di fallimento. La scadenza è parte del compito: durante l'aggiornamento del valore la stima della reward cumulata termina quindi a quella scadenza. Anche l'osservazione acquisita dopo il reset appartiene a una nuova missione e non deve essere interpretata come continuazione di quella conclusa.
-
-La Figura~\ref{fig:metodo-ciclo-episodio} rappresenterà il ciclo operativo. Prima di ripristinare l'ambiente vengono registrati esito e metriche dell'episodio, conservando il lavoro svolto fino all'ultimo intervallo. Per gli ambienti con allineamento restano disponibili anche i conteggi separati delle due fasi.
-
-\begin{figure}[tbp]
-    \centering
-    \fbox{\begin{minipage}[c][0.18\textheight][c]{0.88\linewidth}
-        \centering
-        \textbf{Segnaposto: ciclo di una missione}\par\medskip
-        Reset e assegnazione del goal $\rightarrow$ eventuale\newline
-        allineamento $\rightarrow$ decisioni della policy.\par\smallskip
-        Per ogni intervallo mostrare movimento, misure\newline
-        e verifica delle condizioni di successo o fallimento.\par\smallskip
-        Alla conclusione: registrazione delle metriche e reset.
-    \end{minipage}}
-    \caption[Ciclo degli episodi di navigazione]{Gestione di una missione dal reset alla conclusione. L'allineamento è presente negli ambienti che lo prevedono; le condizioni terminali vengono controllate anche durante questa fase.}
-    \label{fig:metodo-ciclo-episodio}
-\end{figure}
+Nel terzo esperimento, sul robot reale, si usa lo stesso calcolo con un limite minimo di 60~s e uno massimo di 90~s. Nelle prove in laboratorio il goal è a 3~m, perciò la durata massima è di 60~s (Sezione~\ref{sec:esperimenti-reale}).
 
 \section[Architettura delle reti e fusione delle informazioni]{Architettura delle reti\\e fusione delle informazioni}
 \label{sec:metodo-reti}
 
-Le reti trasformano l'osservazione della Sezione~\ref{sec:metodo-compito-rl} in una decisione di movimento. L'actor sceglie l'azione, mentre i critic forniscono stime della reward cumulata utili durante l'addestramento. Lo scenario speculare usa PPO; lo scenario esteso e l’ambiente di addestramento destinato alle prove reali usano SAC. Le differenze fra le architetture riguardano la fusione degli ingressi, la distribuzione delle azioni e la struttura dei critic.
+L'actor sceglie i comandi di Spot a partire dall'osservazione. I critic stimano la ricompensa cumulata attesa per guidare l'addestramento. Il primo esperimento usa PPO, mentre il secondo e il terzo usano SAC.
 
 \subsection{Organizzazione e normalizzazione degli ingressi}
 
-Le componenti dell'osservazione hanno scale differenti: la potenza è espressa in watt, le velocità nelle rispettive unità e le feature visive nelle coordinate della PCA. Prima di entrare nelle reti, una parte dei valori viene quindi centrata e riscalata. Per ogni componente interessata si mantengono una media $m$ e una varianza $v$, stimate progressivamente dai dati di addestramento. La trasformazione è
-\begin{equation}
-    \widehat x=\operatorname{clip}
-       \left(\frac{x-m}{\sqrt{v+10^{-6}}},-10,10\right).
-    \label{eq:metodo-normalizzazione-reti}
-\end{equation}
-Il termine al denominatore evita divisioni per zero; la limitazione finale contiene l'ampiezza dei valori trasformati. Le statistiche non sono pesi appresi tramite la funzione di perdita, ma quantità aggiornate dai campioni osservati.
+Prima di entrare nelle reti, le velocità lineari e angolari e la potenza filtrata vengono normalizzate. Da ogni valore si sottrae la media e si divide per la deviazione standard, stimate sui dati di addestramento. I risultati sono limitati all'intervallo $[-10,10]$. Per il goal si usa lo stesso metodo con PPO, mentre con SAC le coordinate vengono divise per $10\,\mathrm{m}$. La gravità proiettata, l'azione precedente e la frazione di tempo residuo sono già su scale adatte alla rete.
 
-Le tre velocità lineari, le tre velocità angolari e la potenza filtrata sono normalizzate in questo modo in tutti gli scenari. Per il goal si adottano due trattamenti: nello scenario speculare le due coordinate partecipano alla stessa procedura di stima di media e varianza, ciascuna con le proprie statistiche; negli scenari SAC vengono invece divise per una lunghezza fissa di $10\,\mathrm{m}$. In questo secondo caso il riferimento del goal resta quindi costante durante l'apprendimento. La gravità proiettata, le azioni precedenti e la frazione di tempo residuo conservano i valori già limitati dalla loro definizione.
+Per ogni componente visiva e geometrica della mappa le statistiche si calcolano usando le misure valide di tutte le celle. Dopo la normalizzazione si azzerano le misure e le età dei dati mancanti. Le maschere di validità indicano alla rete quali valori sono disponibili.
 
-Nella mappa si stimano statistiche separate per ciascuna delle 32 componenti visive e delle quattro componenti geometriche. Per uno stesso canale vengono raccolti insieme i campioni delle diverse celle: non si mantiene una media diversa per ciascuna posizione della finestra. Una misura contribuisce alle statistiche soltanto quando è valida per la modalità corrispondente. In questo modo le celle non osservate non vengono scambiate per misure fisiche nulle.
-
-Dopo la normalizzazione, le feature visive sono moltiplicate per la maschera di validità visiva e quelle geometriche per la maschera geometrica. È necessario applicare la maschera anche in questa fase: la centratura potrebbe altrimenti trasformare uno zero usato come riempimento in un valore non nullo. Le due maschere vengono conservate esplicitamente; le età sono limitate a $[0,1]$ e moltiplicate per le rispettive maschere. La rete può così distinguere una misura valida da un'informazione assente.
-
-Le statistiche vengono salvate insieme alla policy e restano fisse durante la valutazione e l'esecuzione. Nel caso PPO rimangono invariate anche fra la raccolta di un gruppo di transizioni e il relativo aggiornamento delle reti, per poi essere aggiornate con quei dati. Nel caso SAC, i dati nel replay buffer sono conservati prima della normalizzazione e trasformati con le statistiche correnti quando vengono usati. La procedura di addestramento definirà questi passaggi; in entrambi i casi la valutazione non modifica le statistiche.
+Con PPO le statistiche restano fisse durante la raccolta e l'uso di un gruppo di transizioni, poi vengono aggiornate con i dati raccolti. Con SAC i dati nel replay buffer vengono normalizzati con le statistiche correnti al momento dell'uso. Le statistiche salvate con la policy restano fisse durante la valutazione e l'esecuzione.
 
 \subsection{Rete della policy e fusione delle modalità}
 
-L'actor è una rete a strati completamente connessi, senza componenti ricorrenti. La memoria dell'ambiente risiede nel modulo percettivo descritto nella Sezione~\ref{sec:metodo-percezione}: a ogni decisione la rete riceve una nuova lettura di quella memoria. I suoi pesi restano fissi durante una missione. DINOv2 e la PCA preparano le feature a monte della rete di navigazione e non vengono aggiornati dalla sua funzione di perdita.
+Gli actor sono reti a strati completamente connessi. A ogni decisione ricevono una griglia locale ricavata dalla memoria percettiva descritta nella Sezione~\ref{sec:metodo-percezione}. DINOv2 e PCA preparano i descrittori visivi e restano fissi durante l'addestramento della policy.
 
-Nello scenario speculare, i quindici valori compatti e i 3240 valori della mappa vengono concatenati prima del primo strato. L'actor elabora quindi tutti i 3255 ingressi con quattro strati nascosti di 512, 256, 128 e 64 neuroni. L'ultimo strato ha due uscite, corrispondenti alle medie di una distribuzione gaussiana nello spazio delle azioni prima della trasformazione finale. Le informazioni sul goal, sul movimento, sulla potenza e sul terreno possono interagire fin dal primo strato.
+Con PPO i 15 valori compatti e i 3240 valori della mappa entrano insieme in quattro strati da 512, 256, 128 e 64 neuroni. Con SAC i valori compatti passano per due strati da 64 e 32 neuroni e la mappa per quattro strati da 1024, 512, 256 e 128. I due risultati vengono uniti e passano per altri due strati da 128 e 64 neuroni. Gli strati nascosti usano l'attivazione ELU.
 
-Negli scenari SAC si usano invece due rami. Il primo riceve i quindici valori compatti e li elabora con strati da 64 e 32 neuroni. Il secondo riceve la mappa appiattita e usa strati da 1024, 512, 256 e 128 neuroni. I due risultati vengono concatenati in un vettore di $32+128=160$ componenti, seguito da due strati da 128 e 64 neuroni. L'uscita contiene quattro valori: due medie e due logaritmi delle deviazioni standard. La mappa dispone quindi di una prima elaborazione dedicata, prima di essere unita allo stato.
-
-Tutti gli strati nascosti usano l'attivazione ELU, che introduce una trasformazione non lineare fra due strati; gli strati di uscita sono lineari. Anche nel ramo della mappa si impiegano strati completamente connessi: le celle mantengono un ordine fisso nell'ingresso, ma non sono elaborate da convoluzioni. La fusione non richiede un'etichetta del terreno. La rete riceve i descrittori continui e i segnali del robot; l'associazione utile alla scelta del movimento viene appresa attraverso la ricompensa.
-
-In entrambi i casi, indicando con $\widehat{\mathbf o}_k$ l'osservazione normalizzata, durante l'esplorazione si campiona una variabile gaussiana a due componenti e si applica la tangente iperbolica:
-\begin{equation}
-    \mathbf u_k\sim\mathcal N\!\left(
-       \boldsymbol\mu_\theta(\widehat{\mathbf o}_k),
-       \operatorname{diag}(\boldsymbol\sigma_\theta^2)\right),
-    \qquad \mathbf a_k=\tanh(\mathbf u_k).
-    \label{eq:metodo-distribuzione-azioni}
-\end{equation}
-La funzione $\tanh$ agisce separatamente sulle due componenti e limita l'azione all'intervallo ammesso. Segue la conversione nelle velocità fisiche dell'equazione~\eqref{eq:metodo-conversione-azioni}. Il calcolo delle probabilità durante l'addestramento tiene conto anche di questa trasformazione.
-
-La deviazione standard è gestita diversamente nelle due architetture. In PPO si apprendono due parametri globali, indipendenti dall'osservazione; i loro logaritmi sono inizializzati a $-0{,}5$ e limitati a $[-5,2]$. In SAC i due logaritmi sono prodotti dalla rete per ogni osservazione e limitati a $[-20,2]$: l'ampiezza dell'esplorazione può quindi dipendere dalla situazione. Nell'equazione~\eqref{eq:metodo-distribuzione-azioni}, $\boldsymbol\sigma_\theta$ dipende perciò anche da $\widehat{\mathbf o}_k$ soltanto nel secondo caso.
-
-Per l'esecuzione deterministica si usa $\mathbf a_k=\tanh(\boldsymbol\mu_\theta(\widehat{\mathbf o}_k))$, senza campionare. La Figura~\ref{fig:metodo-reti-fusione} illustrerà le due architetture e il confine fra i componenti percettivi congelati e la rete addestrata. Il modello esportato include l'actor e la trasformazione dei suoi ingressi; la costruzione dell'osservazione a partire dai sensori e dalla memoria rimane affidata alla pipeline descritta nelle sezioni precedenti.
-
-\begin{figure}[tbp]
-    \centering
-    \fbox{\begin{minipage}[c][0.23\textheight][c]{0.88\linewidth}
-        \centering
-        \textbf{Segnaposto: architetture e fusione degli ingressi}\par\medskip
-        Pannello A, scenario speculare: stato e mappa\newline
-        concatenati $\rightarrow$ MLP $\rightarrow$ due medie.\par\smallskip
-        Pannello B, scenari SAC: rami separati per stato\newline
-        e mappa $\rightarrow$ concatenazione $\rightarrow$ MLP\newline
-        $\rightarrow$ medie e deviazioni standard.\par\smallskip
-        Indicare dimensioni, normalizzazione e $\tanh$ finale;\newline
-        mostrare DINOv2, PCA e memoria a monte dell'actor.
-    \end{minipage}}
-    \caption[Architetture della policy di navigazione]{Elaborazione degli ingressi nelle due architetture adottate. L'estrazione visiva e la memoria precedono l'actor; la fusione combina la rappresentazione del terreno con goal e segnali del robot.}
-    \label{fig:metodo-reti-fusione}
-\end{figure}
+Durante l'addestramento, la policy esplora provando diverse combinazioni di avanzamento e rotazione. Nelle prove, a parità di osservazione, l'actor sceglie sempre la stessa azione. Le due componenti dell'azione vengono convertite nei comandi di velocità secondo l'equazione~\eqref{eq:metodo-conversione-azioni}.
 
 \subsection{Critic e informazioni privilegiate}
 \label{sec:metodo-critic}
 
-L'addestramento usa un'impostazione asimmetrica: i critic ricevono alcuni dati del simulatore che non vengono forniti all'actor, secondo il principio discusso nel Capitolo~\ref{chap:state-of-the-art}~\citep{Pinto2018Asymmetric}. Questi dati aiutano a valutare le conseguenze del movimento durante l'apprendimento, mentre l'azione resta calcolata soltanto dagli ingressi previsti per la policy.
+Durante l'addestramento i critic ricevono l'osservazione dell'actor e 24 valori aggiuntivi disponibili in simulazione~\citep{Pinto2018Asymmetric}. Per ciascun piede ricevono due coefficienti di attrito, un indicatore di contatto, l'intensità della forza di contatto e due componenti della velocità tangenziale. Le statistiche per normalizzare i valori continui sono stimate sui piedi in contatto. Dopo la normalizzazione si azzerano i valori dei piedi senza contatto e si mantengono gli indicatori binari.
 
-Il vettore privilegiato $\mathbf p_k\in\mathbb R^{24}$ contiene otto coefficienti di attrito, statico e dinamico per ciascun piede, quattro indicatori di contatto, quattro intensità delle forze di contatto e otto componenti di velocità tangenziale, due per piede nel riferimento allineato allo yaw. I coefficienti sono ricavati dai materiali fisici effettivamente coinvolti nei contatti; in presenza di più superfici vengono pesati in base all'intensità delle forze. Le velocità tangenziali descrivono il movimento dei punti di contatto rispetto al terreno. Si tratta di informazioni fisiche di contatto, non di etichette visive delle superfici.
+Il critic PPO riceve 3279 valori e usa gli stessi strati nascosti dell'actor. Ha due uscite, una per la ricompensa cumulata di navigazione e una per il costo energetico cumulato. Per aggiornare l'actor, si sottrae dal vantaggio di navigazione il vantaggio energetico moltiplicato per $w_E$. Il risultato viene normalizzato sul gruppo di dati usato per l'aggiornamento.
 
-I venti valori continui privilegiati sono normalizzati con statistiche proprie, aggiornate soltanto per i piedi in contatto; dopo la trasformazione sono azzerati per quelli senza contatto. I quattro indicatori binari restano espliciti. L'osservazione privilegiata prima della normalizzazione è
-\begin{equation}
-    \mathbf o_k^{\mathrm{crit}}=[\,\mathbf o_k;\mathbf p_k\,]
-       \in\mathbb R^{3279}.
-    \label{eq:metodo-osservazione-critic}
-\end{equation}
-La parte condivisa con l'actor subisce la medesima trasformazione degli ingressi, ma i pesi delle reti dell'actor e dei critic sono separati.
-
-Nel caso PPO il critic è una MLP con 3279 ingressi, strati nascosti da 512, 256, 128 e 64 neuroni e due uscite. La prima stima la reward cumulata della componente di navigazione, che comprende tutti i termini della ricompensa tranne l'energia. La seconda stima il costo cumulato del termine energetico positivo $\Delta E_k/E_{\mathrm{ref}}$. Dai due valori si calcolano vantaggi separati, poi combinati per aggiornare l'actor:
-\begin{equation}
-    A_k=A_k^{\mathrm{nav}}-w_E A_k^{\mathrm{energia}}.
-    \label{eq:metodo-vantaggio-combinato}
-\end{equation}
-Il vantaggio risultante viene successivamente normalizzato sul gruppo di dati usato per l'aggiornamento. Le due uscite permettono di stimare separatamente i contributi, mantenendo il compromesso definito dalla ricompensa complessiva.
-
-Nel caso SAC si usano due critic indipendenti, $Q_1$ e $Q_2$. Entrambi stimano la reward cumulata complessiva regolarizzata dall'entropia: non sono divisi in un critic per il goal e uno per l'energia. Ciascuno riceve l'osservazione privilegiata e l'azione corrente da valutare. Quest'ultima è distinta dall'azione precedente, già presente fra i quindici valori compatti.
-
-Ogni critic SAC riprende la struttura a due rami dell'actor. Nel ramo dello stato vengono concatenati i quindici valori compatti, i ventiquattro privilegiati e le due componenti dell'azione corrente: l'ingresso ha quindi 41 valori e attraversa strati da 64 e 32 neuroni. Il ramo della mappa conserva i 3240 ingressi e gli strati da 1024, 512, 256 e 128 neuroni. Dopo la concatenazione si usano strati da 128 e 64 neuroni e un'uscita scalare. I due critic hanno ciascuno i propri pesi, anche nei rami iniziali. Durante l'addestramento sono mantenute anche due copie obiettivo, aggiornate gradualmente per costruire i valori di riferimento dell'apprendimento.
-
-La Tabella~\ref{tab:metodo-reti} riepilogherà ingressi, strati e uscite. Le informazioni privilegiate intervengono nella stima della reward cumulata e nel segnale di addestramento, senza diventare ingressi richiesti per scegliere un'azione. Durante l'esecuzione della policy esportata è sufficiente l'actor con la propria normalizzazione; i critic e i segnali privilegiati non partecipano alla decisione.
-
-\begin{table}[tbp]
-    \centering
-    \fbox{\begin{minipage}[c][0.20\textheight][c]{0.88\linewidth}
-        \centering
-        \textbf{Segnaposto: dimensioni delle reti}\par\medskip
-        Righe: actor PPO, critic PPO, actor SAC,\newline
-        ciascun critic SAC.\par\smallskip
-        Colonne: ingressi, strati del ramo stato, strati\newline
-        del ramo mappa, strati di fusione e uscite.\par\smallskip
-        Distinguere le due stime di valore PPO dai due\newline
-        critic SAC e indicare i dati usati solo nel training.
-    \end{minipage}}
-    \caption[Dimensioni delle reti di navigazione]{Riepilogo delle architetture dell'actor e dei critic per scenario. Le dimensioni si riferiscono alle reti di navigazione, distinte dal controllore locomotorio congelato.}
-    \label{tab:metodo-reti}
-\end{table}
+SAC usa due critic indipendenti con la stessa struttura a due rami dell'actor. Il ramo dello stato riceve 41 valori, che comprendono i 15 valori compatti, i 24 valori privilegiati e le due componenti dell'azione corrente. Ogni critic produce una stima della ricompensa cumulata complessiva con il contributo dell'entropia.
 
 \section{Procedura di addestramento}
 \label{sec:metodo-addestramento}
@@ -796,7 +625,9 @@ L'addestramento alterna l'esecuzione di missioni simulate e l'aggiornamento dell
 \subsection{Scene e configurazioni di addestramento}
 \label{sec:metodo-scenari}
 
-Nel \textbf{primo esperimento (scenario speculare)} Spot viene addestrato con PPO su due mappe $3\times3$ con celle quadrate di lato 2~m. I due rami laterali scambiano asfalto e rocce, mentre il ghiaccio rimane al centro. All'inizio di ogni episodio il robot è rivolto a $45^\circ$ verso il goal fisso $(4,4)$~m. Alla posizione di partenza nominale $(0,0)$~m si aggiungono fino a 5~cm per coordinata. La rete impara da entrambe le disposizioni, così che andare sempre dallo stesso lato porterebbe alternativamente su asfalto e su rocce. Nelle prove finali si usano le stesse due mappe di addestramento, mostrate nella Figura~\ref{fig:metodo-map-training-binario}, e si perturbano anche le coordinate del goal.
+Nel \textbf{primo esperimento (scenario speculare)} Spot viene addestrato con PPO su due mappe $3\times3$ con celle quadrate di lato 2~m.
+I due rami laterali scambiano asfalto e rocce, mentre il ghiaccio rimane al centro.
+All'inizio di ogni episodio il robot è rivolto verso il goal fisso $(4,4)$~m. Alla posizione di partenza nominale $(0,0)$~m si aggiungono fino a 5~cm per coordinata. La rete impara da entrambe le disposizioni, così che andare sempre dallo stesso lato porterebbe alternativamente su asfalto e su rocce. Nelle prove finali si usano le stesse due mappe di addestramento, mostrate nella Figura~\ref{fig:metodo-map-training-binario}.
 
 \begin{figure}[H]
     \centering
@@ -820,7 +651,16 @@ Nel \textbf{primo esperimento (scenario speculare)} Spot viene addestrato con PP
     \label{fig:metodo-map-training-binario}
 \end{figure}
 
-Nel \textbf{secondo esperimento (scenario esteso)} SAC utilizza una mappa fissa di $42\times21$~m. I sette materiali occupano sette celle ciascuno, ma start e goal cambiano tra gli episodi. La progressione delle distanze è descritta nella sezione seguente sul curriculum. La policy è valutata periodicamente su punti riservati. Il modello utilizzato nelle prove del capitolo~\ref{chap:experiments} è stato salvato a 650\,065 transizioni, nella fase con distanze di 6--12~m. L'ultima valutazione registrata prima dell'interruzione è a 720\,008 transizioni, ancora nella stessa fase. Le missioni finali a 18~m estendono quindi anche la distanza rispetto alla fascia raggiunta nel curriculum. La Figura~\ref{fig:metodo-map-training-esteso} mostra la mappa di addestramento. Nelle prove si usa una disposizione diversa delle celle, descritta nella Sezione~\ref{sec:esperimenti-esteso}.
+Nel \textbf{secondo esperimento (scenario esteso)} SAC utilizza una mappa 
+fissa di $42\times21$~m. I sette materiali occupano sette celle ciascuno, 
+ma start e goal cambiano tra gli episodi. La progressione delle distanze è descritta 
+nella sezione seguente sul curriculum. 
+La policy è valutata periodicamente su punti riservati. 
+Il training comprende missioni di difficoltà crescente per un totale di 1\,500\,000 transizioni.
+Il modello utilizzato nelle prove del capitolo~\ref{chap:experiments} è stato salvato a  423\,065 transizioni, nella fase con distanze di 6--12~m.
+Le missioni finali a 18~m estendono quindi anche la distanza rispetto alla fascia raggiunta nel curriculum.
+La Figura~\ref{fig:metodo-map-training-esteso} mostra la mappa di addestramento.
+Nelle prove si usa una disposizione diversa delle celle, come descritto nella Sezione~\ref{sec:esperimenti-esteso}.
 
 \begin{figure}[H]
     \centering
@@ -836,7 +676,10 @@ Nel \textbf{secondo esperimento (scenario esteso)} SAC utilizza una mappa fissa 
     \label{fig:metodo-map-training-esteso}
 \end{figure}
 
-Per il \textbf{terzo esperimento (trasferimento sul robot reale)} è stata addestrata una policy SAC su una griglia piana di $5\times5$ celle da $3\times3$~m, con 17 celle grigie e otto verdi. La PCA è calibrata sulle due superfici. Il training comprende missioni di difficoltà crescente per un totale di 1\,500\,000 transizioni. Per le prove indoor è stato utilizzato il checkpoint salvato a 912\,178 transizioni. La Figura~\ref{fig:metodo-map-training-indoor} mostra la mappa simulata usata per l’addestramento. Le prove sul robot si svolgono in laboratorio, nella scena descritta nella Sezione~\ref{sec:esperimenti-reale}.
+Per il \textbf{terzo esperimento (trasferimento sul robot reale)} è stata addestrata una policy SAC su una griglia piana di $5\times5$ celle da $3\times3$~m, con 17 celle grigie e otto verdi.
+La PCA è calibrata sulle due superfici.
+Anche qui training comprende missioni di difficoltà crescente per un totale di 1\,500\,000 transizioni.
+Per le prove indoor è stato utilizzato il checkpoint salvato a 912\,178 transizioni. La Figura~\ref{fig:metodo-map-training-indoor} mostra la mappa simulata usata per l’addestramento. Le prove sul robot si svolgono in laboratorio, nella scena descritta nella Sezione~\ref{sec:esperimenti-reale}.
 
 \begin{figure}[H]
     \centering
@@ -854,9 +697,12 @@ Per il \textbf{terzo esperimento (trasferimento sul robot reale)} è stata addes
 
 \subsection[Calibrazione dei componenti e preparazione dell'addestramento]{Calibrazione dei componenti\\e preparazione dell'addestramento}
 
-Il controllore locomotorio e DINOv2 sono caricati da modelli preaddestrati e restano congelati. Anche la PCA viene preparata prima dell'apprendimento della navigazione, così che le feature mantengano lo stesso significato durante la raccolta e il riutilizzo delle esperienze. Le statistiche di normalizzazione degli ingressi seguono invece gli aggiornamenti descritti nella Sezione~\ref{sec:metodo-reti}. La calibrazione della PCA e la stima di tali statistiche sono quindi due operazioni distinte.
+Il controllore locomotorio e DINOv2 sono caricati da modelli preaddestrati e restano congelati.
+Anche la PCA viene preparata prima dell'apprendimento della navigazione, così che le feature mantengano lo stesso significato durante la raccolta e il riutilizzo delle esperienze.
+Le statistiche di normalizzazione degli ingressi seguono invece gli aggiornamenti descritti nella Sezione~\ref{sec:metodo-reti}.
+La calibrazione della PCA e la stima di tali statistiche sono quindi due operazioni distinte.
 
-Per lo scenario speculare si utilizza una PCA già calibrata su 40000 descrittori, con 10000 campioni per ciascuna di quattro superfici: asfalto, superficie scivolosa, ghiaia fine e rocce. L'artefatto viene caricato all'avvio e mantenuto fisso. Il suo insieme di calibrazione è distinto dalle transizioni raccolte da PPO; non si assume che coincida con quello impiegato negli altri scenari.
+Per lo scenario speculare si utilizza una PCA già calibrata su 30000 descrittori, con 10000 campioni per ciascuna delle 3 superfici: asfalto, ghiaccio e rocce. L'artefatto viene caricato all'avvio e mantenuto fisso. Il suo insieme di calibrazione è distinto dalle transizioni raccolte da PPO; non si assume che coincida con quello impiegato negli altri scenari.
 
 Per la mappa estesa si acquisiscono viste RGB-D statiche dalle posizioni ammesse per l'addestramento. Il piano di raccolta prevede 96 viste per materiale per la calibrazione e 24 per un controllo su viste separate. I due gruppi usano sottoinsiemi disgiunti di posizioni della base ed escludono i punti riservati alla valutazione delle missioni. La superficie scivolosa viene osservata da posizioni vicine sugli altri terreni, senza modificare le regole di partenza del robot.
 
@@ -868,23 +714,17 @@ Nell’ambiente preparato per le prove reali si segue la stessa procedura di acq
 
 \subsection{Aggiornamento delle reti}
 
-Nello scenario speculare l'aggiornamento segue PPO~\citep{Schulman2017PPO}. Si raccolgono fino a 128 decisioni consecutive per ciascuno dei 32 ambienti, ottenendo gruppi di 4096 transizioni. Ogni transizione contiene l'osservazione, l'azione campionata, la sua probabilità, le due stime del critic, i contributi della ricompensa e l'indicazione di fine episodio. Se una missione termina durante la raccolta, l'ambiente riparte con una nuova missione senza interrompere gli altri robot.
+Una transizione descrive un intervallo di navigazione di un singolo robot. A ogni passo in parallelo si possono quindi raccogliere più transizioni. Nel calcolo della ricompensa cumulata, anche una missione scaduta è considerata conclusa.
 
-Al termine della raccolta si calcolano i vantaggi per navigazione ed energia e si combinano come nell'equazione~\eqref{eq:metodo-vantaggio-combinato}. Per le sequenze ancora aperte si usa anche il valore stimato nell'osservazione successiva. Per quelle terminate, comprese le missioni scadute, l'aggiornamento considera le reward accumulate fino al termine dell'episodio. I dati vengono mescolati e suddivisi in gruppi più piccoli per aggiornare actor e critic. Una volta concluso l'aggiornamento, vengono sostituiti da nuove esperienze.
+Con PPO~\citep{Schulman2017PPO} si raccolgono fino a 128 transizioni per ciascuno dei 32 ambienti, per un massimo di 4096 per raccolta. Per aggiornare l'actor si combinano i vantaggi di navigazione ed energia come descritto nella Sezione~\ref{sec:metodo-critic}. Se la distribuzione delle azioni cambia troppo, si interrompono gli aggiornamenti su quel gruppo di dati. La soglia usata per questo controllo (divergenza KL) è riportata nella Tabella~\ref{tab:metodo-training}.
 
-Il numero massimo di passaggi sugli stessi dati è limitato. Si controlla inoltre la divergenza fra la distribuzione delle azioni precedente e quella aggiornata: quando la stima della divergenza KL supera la soglia adottata, l'ottimizzazione su quel gruppo viene fermata. Questo controllo affianca il clipping di PPO e limita cambiamenti troppo ampi in un singolo aggiornamento.
-
-Negli scenari SAC le esperienze vengono invece conservate nel replay buffer e possono essere utilizzate più volte~\citep{Haarnoja2018SAC}. Prima degli aggiornamenti si raccolgono almeno 4096 transizioni con azioni uniformi in $[-1,1]^2$. Poi le azioni sono campionate dall'actor. Per ogni passo parallelo che produce nuove transizioni valide si estraggono campioni dal buffer e si aggiornano i due critic, l'actor e il coefficiente che regola il contributo dell'entropia. Le reti obiettivo vengono avvicinate gradualmente ai critic correnti.
-
-Il replay contiene soltanto gli intervalli in cui il comando è stato scelto dalla policy, oppure dall'esplorazione casuale iniziale. Le rotazioni di allineamento sono gestite dal modulo dedicato e non vengono attribuite all'actor. Come precisato nella Sezione~\ref{sec:metodo-compito-rl}, il loro tempo e lavoro rimangono però nel bilancio della missione. Per una transizione terminale, l'osservazione del nuovo episodio non viene usata come prosecuzione nel calcolo della reward cumulata.
-
-Una transizione corrisponde quindi all'esperienza di un solo robot in un intervallo di navigazione. Un passo parallelo può produrne molte e, negli scenari con allineamento, un numero variabile. Questa distinzione è necessaria per interpretare sia il budget di training sia il numero di aggiornamenti per passo: aumentare gli ambienti non aumenta automaticamente il numero di ottimizzazioni svolte.
+Con SAC~\citep{Haarnoja2018SAC} si raccolgono almeno 4096 transizioni con azioni scelte a caso prima di iniziare gli aggiornamenti. Da quel momento l'actor sceglie le azioni. A ogni passo in parallelo con nuove transizioni valide si estraggono esperienze dal replay buffer per aggiornare le reti. Nel buffer entrano solo le transizioni dell'esplorazione casuale iniziale e quelle in cui la policy controlla Spot.
 
 \subsection{Generazione delle missioni e curriculum}
 
-Nello scenario speculare si usano contemporaneamente le due mappe con i rami di asfalto e rocce scambiati. I 32 ambienti sono divisi in parti uguali fra le due disposizioni. Partenza e goal nominali restano quelli della mappa, con la piccola perturbazione iniziale già descritta. Non è prevista una progressione di difficoltà: l'actor incontra entrambe le disposizioni fin dall'inizio. In questo modo una preferenza fissa per destra o sinistra non corrisponde sempre alla stessa superficie.
+Nello scenario speculare si usano contemporaneamente le due mappe con i rami di asfalto e rocce scambiati. I 32 ambienti sono divisi in parti uguali fra le due disposizioni. Partenza e goal nominali restano quelli della mappa, con la piccola perturbazione già descritta. Non è prevista una progressione di difficoltà: l'actor incontra entrambe le disposizioni fin dall'inizio. In questo modo una preferenza fissa per destra o sinistra non corrisponde sempre alla stessa superficie.
 
-Nello scenario esteso, partenza e goal sono invece campionati da un archivio di punti candidati preparato sulla geometria della mappa. Ogni punto è interno alla propria cella con un margine di $0{,}65\,\mathrm{m}$. La zona di appoggio viene controllata su un quadrato di semilato $0{,}55\,\mathrm{m}$: le quote devono essere valide e la loro escursione non deve superare $0{,}16\,\mathrm{m}$. Questi controlli riducono le inizializzazioni su bordi o dislivelli locali troppo marcati; non verificano l'esistenza di un percorso fino al goal.
+Nello scenario esteso, partenza e goal sono invece campionati da un archivio di punti candidati preparato sulla geometria della mappa. Ogni punto è interno alla propria cella con un margine di $0{,}65\,\mathrm{m}$. La zona di appoggio viene controllata su un quadrato di semilato $0{,}55\,\mathrm{m}$: le quote devono essere valide e la loro escursione non deve superare $0{,}16\,\mathrm{m}$. Questi controlli riducono le inizializzazioni su bordi o dislivelli locali troppo marcati.
 
 I candidati vengono suddivisi per cella in un insieme di addestramento e uno di valutazione, riservando a quest'ultimo circa un quinto dei punti. Durante il campionamento si sceglie prima uno dei materiali ammessi per la partenza e poi un punto su quel materiale. Fra gli arrivi ammissibili si selezionano quelli alla distanza richiesta. La distanza usata è quella euclidea sul piano, non la lunghezza di un percorso già pianificato.
 
@@ -899,58 +739,55 @@ Per la mappa estesa sono previste cinque fasi:
     \item \textbf{Missioni di 12--20 m.} Si propone la fascia di distanza maggiore mantenendo le stesse regole generali sui punti.
 \end{enumerate}
 
-In tutte le fasi la superficie scivolosa è esclusa sia dalle partenze sia dagli arrivi; le scale sono escluse dagli arrivi. Queste esclusioni restano attive anche quando viene ampliato l'insieme dei terreni. Riguardano soltanto gli estremi della missione: una superficie esclusa come partenza o goal può comunque trovarsi lungo il tragitto. Non vengono forniti punti intermedi, corridoi obbligatori o un filtro globale di raggiungibilità.
+In tutte le fasi il ghiaccio e le scale sono esclusi sia dalle partenze sia dagli arrivi. Queste esclusioni restano attive anche quando viene ampliato l'insieme dei terreni. Riguardano soltanto gli estremi della missione: una superficie esclusa come partenza o goal può comunque trovarsi lungo il tragitto. Non vengono forniti punti intermedi, corridoi obbligatori o un filtro globale di raggiungibilità.
 
 L'orientamento iniziale è campionato sull'intero giro; il successivo allineamento fisico orienta il robot verso il goal. Il curriculum controlla quindi difficoltà e distribuzione delle missioni, mentre l'allineamento prepara l'inizio della navigazione. La scadenza continua a dipendere dalla distanza iniziale attraverso l'equazione~\eqref{eq:metodo-scadenza-missione}.
 
-L'avanzamento avviene soltanto dopo due valutazioni consecutive con almeno l'80\% di successi nella fase corrente. Una valutazione sotto soglia azzera il conteggio consecutivo; non provoca una retrocessione di fase. Dalla seconda fase, ogni nuova missione ha inoltre una probabilità del 25\% di essere estratta da una delle fasi precedenti, scelte con uguale probabilità. Il restante 75\% appartiene alla fase corrente. La riproposizione delle missioni più semplici mantiene nel training esperienze già affrontate mentre aumenta la difficoltà.
+L'avanzamento alla fase successiva avviene soltanto dopo due valutazioni consecutive con almeno l'80\% di successi nella fase corrente. Una valutazione sotto soglia azzera il conteggio consecutivo; non provoca una retrocessione di fase. Dalla seconda fase, ogni nuova missione ha inoltre una probabilità del 25\% di essere estratta da una delle fasi precedenti, scelte con uguale probabilità. Il restante 75\% appartiene alla fase corrente. La riproposizione delle missioni più semplici mantiene nel training esperienze già affrontate mentre aumenta la difficoltà.
+La durata del training, da sola, non indica il completamento del curriculum.
 
-Nell’ambiente preparato per le prove reali si adotta una progressione a quattro fasi, con distanze di 1,5--3, 3--6, 6--10 e 10--14 m. La prima fase usa punti sulla superficie grigia; dalle successive si ammettono anche quelli sulla superficie verde. La prima fase non impone che i due punti siano nella stessa cella. Restano il criterio dell'80\% in due valutazioni e la riproposizione delle fasi precedenti al 25\%.
+Nell’ambiente preparato per le prove reali si adotta una progressione a quattro fasi, con distanze di 1,5--3 m, 3--6 m, 6--10 m e 10--14 m. La prima fase usa punti sulla superficie grigia; dalle successive si ammettono anche quelli sulla superficie verde. La prima fase non impone che i due punti siano nella stessa cella. Restano il criterio dell'80\% in due valutazioni e la riproposizione delle fasi precedenti al 25\%.
 
-La figura~\ref{fig:metodo-curriculum} si riferisce alla progressione prevista. Per la mappa estesa il modello sperimentale si ferma alla quarta delle cinque fasi. La durata del training, da sola, non indica il completamento del curriculum.
-
-\begin{figure}[tbp]
-    \centering
-    \fbox{\begin{minipage}[c][0.23\textheight][c]{0.88\linewidth}
-        \centering
-        \textbf{Segnaposto: progressione del curriculum}\par\medskip
-        Pannello A: cinque fasi della mappa estesa,\newline
-        con distanze e regole per partenza e goal.\par\smallskip
-        Pannello B: quattro fasi dell’ambiente preparato\newline
-        per le prove reali e differenze fra le superfici.\par\smallskip
-        Frecce di avanzamento: due valutazioni con successo\newline
-        almeno all'80\%. Mostrare il 25\% di missioni\newline
-        riproposte dalle fasi precedenti e lasciare libero il percorso.
-    \end{minipage}}
-    \caption[Curriculum delle missioni di navigazione]{Aumento progressivo della difficoltà attraverso la selezione dei punti di partenza e arrivo. Le regole di generazione delle missioni sono distinte dalle decisioni di percorso della policy.}
-    \label{fig:metodo-curriculum}
-\end{figure}
 
 \subsection{Iperparametri e selezione del checkpoint}
 
-Le configurazioni di riferimento usano Adam con tasso di apprendimento $3\times10^{-4}$, fattore di sconto $\gamma=0{,}999$ e gruppi di 256 transizioni per ciascun aggiornamento su un campione di dati. Il modello speculare usa 32 ambienti paralleli, mentre il modello SAC valutato sulla mappa estesa ne usa 128. Il conteggio riguarda le esperienze usate per il training e non comprende gli episodi di valutazione.
+La Tabella~\ref{tab:metodo-training} riassume le configurazioni delle tre policy addestrate in simulazione. Il passaggio da 32 a 128 ambienti in parallelo aumenta la memoria video necessaria per simulare le copie di Spot e conservarne i dati. Per questo i due addestramenti SAC hanno richiesto una GPU con più VRAM.
 
-Per PPO nello scenario speculare si usano al massimo dieci epoche sui dati raccolti, parametro GAE $\lambda=0{,}95$, clipping pari a $0{,}2$ e soglia KL $0{,}02$. Il contributo dell'entropia ha peso $0{,}005$; ciascuna delle due perdite del critic ha peso $0{,}5$. La norma del gradiente è limitata a $0{,}5$. L'ultima raccolta può essere più corta delle 4096 transizioni ordinarie per rispettare il budget totale.
-
-Per SAC il replay contiene al massimo 100000 transizioni e l'aggiornamento delle reti obiettivo usa $\tau=0{,}005$. Il coefficiente di entropia parte da uno e viene appreso con valore obiettivo dell'entropia pari a $-2$. Nella configurazione effettivamente utilizzata per la mappa estesa e nell’ambiente di laboratorio si eseguono sedici aggiornamenti per passo parallelo con transizioni valide, dopo la raccolta iniziale. La tabella~\ref{tab:metodo-training} riunisce le configurazioni per facilitare il confronto.
-
-\begin{table}[htbp]
-\centering\small
-\caption{Addestramenti delle policy di navigazione. Per la mappa estesa si riporta l'ultima valutazione registrata prima dell'interruzione. Per gli altri casi si riporta il conteggio finale di training.}
-\label{tab:metodo-training}
-\begin{tabular}{@{}llrr@{}}\toprule
-Scenario & Algoritmo & Ambienti & Transizioni \\\midrule
-Rami speculari & PPO & 32 & 100\,000 \\
-Mappa estesa, goal variabili & SAC & 128 & 720\,008 \\
-Laboratorio, grigio e verde & SAC & 128 & 1\,500\,000 \\
-\bottomrule\end{tabular}
+\begin{table}[H]
+    \centering
+    \small
+    \caption{Configurazioni di addestramento e checkpoint usati nelle prove.}
+    \label{tab:metodo-training}
+    \setlength{\tabcolsep}{4pt}
+    \begin{tabular}{@{}>{\raggedright\arraybackslash}p{.41\linewidth}ccc@{}}
+        \toprule
+        Voce & Rami speculari & Mappa estesa & Laboratorio \\
+        \midrule
+        Algoritmo & PPO & SAC & SAC \\
+        Ambienti in parallelo & 32 & 128 & 128 \\
+        GPU & RTX 5060 & RTX 5090 & RTX 5090 \\
+        Memoria video (VRAM) & 8~GB & 32~GB & 32~GB \\
+        Transizioni raccolte & $100\,000$ & $1\,500\,000$ & $1\,500\,000$ \\
+        Checkpoint usato (transizioni) & $100\,000$ & $423\,065$ & $912\,178$ \\
+        \midrule
+        Ottimizzatore & Adam & Adam & Adam \\
+        Tasso di apprendimento & $3\times10^{-4}$ & $3\times10^{-4}$ & $3\times10^{-4}$ \\
+        Fattore di sconto $\gamma$ & $0{,}999$ & $0{,}999$ & $0{,}999$ \\
+        Transizioni per batch & 256 & 256 & 256 \\
+        \midrule
+        Epoche PPO (massimo) & 10 & \textemdash & \textemdash \\
+        Parametro GAE $\lambda$ & $0{,}95$ & \textemdash & \textemdash \\
+        Clipping PPO & $0{,}2$ & \textemdash & \textemdash \\
+        Soglia KL & $0{,}02$ & \textemdash & \textemdash \\
+        Capacità del replay (transizioni) & \textemdash & $100\,000$ & $100\,000$ \\
+        Aggiornamento reti obiettivo $\tau$ & \textemdash & $0{,}005$ & $0{,}005$ \\
+        Aggiornamenti SAC per passo parallelo con transizioni valide & \textemdash & 16 & 16 \\
+        \bottomrule
+    \end{tabular}
 \end{table}
 
-La valutazione periodica usa azioni deterministiche e statistiche di normalizzazione fisse. I suoi dati non entrano nei gruppi di PPO o nel replay di SAC. Nello scenario speculare viene svolta ogni 100000 transizioni, sulle due disposizioni di training. Nello scenario esteso viene svolta ogni 10000 transizioni, su missioni della fase corrente estratte dai punti riservati alla valutazione. Nell’ambiente destinato alle prove reali l'intervallo previsto è di 10000 transizioni nelle prime due fasi e 30000 nelle ultime due. Si registra un episodio per ambiente, con semi fissati per rendere ripetibili le missioni.
-
-Il criterio di selezione privilegia prima il tasso di successo e, a parità di questo, il lavoro medio delle sole missioni completate. In presenza di curriculum si conservano modelli migliori per ciascuna fase; per il modello migliore complessivo ha precedenza la fase di valutazione più avanzata, seguita da successo e lavoro. Il confronto tiene così conto del cambiamento di difficoltà. Le valutazioni usate per scegliere il modello appartengono alla procedura di sviluppo; le missioni sperimentali sono descritte nel capitolo~\ref{chap:experiments}.
-
-Un checkpoint conserva reti, statistiche di normalizzazione, PCA e stato necessario a riprendere l'ottimizzazione. Nel caso SAC la ripresa richiede anche il replay corrispondente; lo stato del curriculum e i contatori sono salvati insieme al modello. Alla ripresa gli ambienti vengono reinizializzati con nuove missioni, mantenendo lo stato di apprendimento salvato. L'actor esportato per l'esecuzione è un artefatto distinto. Il modello finale, l'ultimo salvato e quello selezionato dalle valutazioni possono quindi corrispondere a momenti diversi del training: la scelta impiegata in ciascun esperimento verrà indicata nel Capitolo~\ref{chap:experiments}.
+Le valutazioni periodiche usano azioni deterministiche e statistiche di normalizzazione fisse.
+Per scegliere il checkpoint si privilegia la fase più avanzata del curriculum, quando previsto, e poi il tasso di successo più alto. A parità di tasso di successo si sceglie il modello con il minor lavoro meccanico medio nelle missioni completate. Le prove finali sono descritte nel Capitolo~\ref{chap:experiments}.
 
 \subsection{Andamento dell'addestramento}
 \label{sec:metodo-andamento-addestramento}
@@ -958,7 +795,7 @@ Un checkpoint conserva reti, statistiche di normalizzazione, PCA e stato necessa
 Le curve di apprendimento mostrano come varia la reward cumulata media per episodio al crescere del numero di transizioni. Il fattore di sconto viene usato per gli aggiornamenti durante l'addestramento. Per tracciare queste curve, le reward di ogni episodio vengono invece sommate con lo stesso peso. Ogni punto rappresenta la media degli ultimi 50 episodi terminati, inclusi quelli in cui il robot non ha raggiunto il goal. La finestra avanza di un episodio alla volta.
 
 \paragraph{Scenario binario.}
-La Figura~\ref{fig:metodo-curve-apprendimento} riassume i 2610 episodi registrati durante l'addestramento PPO sulle due mappe speculari. Dalla prima all'ultima finestra la reward cumulata media sale da $-304{,}2$ a $143{,}0$. Nella parte iniziale prevalgono le cadute e le uscite dalla mappa. L'aumento più marcato si osserva tra circa 25\,000 e 45\,000 transizioni, quando gli arrivi al goal diventano più frequenti. In seguito la curva oscilla attorno a valori positivi. Per esempio, nel calo attorno a 64\,000 transizioni, sei dei 50 episodi della finestra si concludono con una caduta o con un'uscita dalla mappa. Questi esiti riducono la media perché all'episodio viene assegnata una penalità. Il checkpoint finale a 100\,000 transizioni è quello usato nell'esperimento descritto nella Sezione~\ref{sec:esperimenti-speculari}.
+La Figura~\ref{fig:metodo-curve-apprendimento} riassume i 2610 episodi registrati durante l'addestramento PPO sulle due mappe speculari. Dalla prima all'ultima finestra la reward cumulata media sale da $-304{,}2$ a $143{,}0$. Nella parte iniziale prevalgono le cadute e le uscite dalla mappa. L'aumento più marcato si osserva tra circa 25\,000 e 45\,000 transizioni, quando gli arrivi al goal diventano più frequenti. In seguito la curva oscilla attorno a valori positivi. Per esempio, nel calo attorno a 64\,000 transizioni, 6 dei 50 episodi della finestra si concludono con una caduta o con un'uscita dalla mappa. Questi esiti riducono la media perché all'episodio viene assegnata una penalità. Il checkpoint finale a 100\,000 transizioni è quello usato nell'esperimento descritto nella Sezione~\ref{sec:esperimenti-speculari}.
 
 \begin{figure}[H]
     \centering
@@ -968,7 +805,7 @@ La Figura~\ref{fig:metodo-curve-apprendimento} riassume i 2610 episodi registrat
 \end{figure}
 
 \paragraph{Mappa estesa.}
-La Figura~\ref{fig:metodo-curve-apprendimento-mappa-estesa} mostra la reward cumulata media in un addestramento SAC sulla mappa a sette terreni, condotto per 1\,500\,000 transizioni. La curva riassume 63\,963 episodi. Questo addestramento documenta l'andamento della reward nello scenario esteso. Il checkpoint impiegato nelle prove del Capitolo~\ref{chap:experiments} proviene da un altro addestramento ed è indicato nella Sezione~\ref{sec:esperimenti-esteso}.
+La Figura~\ref{fig:metodo-curve-apprendimento-mappa-estesa} mostra la reward cumulata media in un addestramento SAC sulla mappa a sette terreni, condotto per 1\,500\,000 transizioni. La curva riassume 63\,963 episodi.
 
 \begin{figure}[H]
     \centering
@@ -995,13 +832,21 @@ La Figura~\ref{fig:metodo-curve-apprendimento-indoor} mostra la reward cumulata 
 \subsection{Metodo di valutazione della policy}
 \label{sec:metodo-valutazione-policy}
 
-Le valutazioni periodiche descritte nelle sottosezioni precedenti servono a seguire l'addestramento e a scegliere il checkpoint. Nella valutazione finale si usa il modello scelto a pesi congelati e si misura il suo comportamento sulle missioni di test. Le curve della reward descrivono l'andamento dell'apprendimento nelle condizioni in cui sono state raccolte. Per valutare l'utilità della policy per la navigazione di Spot occorre invece osservare se raggiunge il goal e quanto lavoro meccanico richiede il tragitto rispetto a una strategia di riferimento.
+Le valutazioni periodiche descritte nelle sottosezioni precedenti servono a seguire l'addestramento e a scegliere il checkpoint migliore.
+Nella valutazione finale invece si usa il modello scelto a pesi congelati e si misura il suo comportamento sulle missioni
+di test.
+Per valutare l’utilità della policy per la navigazione di Spot occorre quindi osservare se si raggiunge il goal e quanto lavoro meccanico richiede il tragitto rispetto a una strategia di riferimento.
 
-\citet{Henderson2018DeepRL} confrontano algoritmi di reinforcement learning in compiti di controllo continuo, usando gli stessi ambienti e lo stesso insieme di semi casuali per i diversi metodi. I loro esperimenti mostrano che la scelta dell'ambiente, dell'implementazione e dei semi può incidere sulle prestazioni misurate. Il principio adottato in questa tesi consiste nel rendere confrontabili le condizioni di prova e nel descrivere con precisione come viene eseguito il riferimento. Nel confronto appaiato sulla mappa estesa, questo principio si traduce nell'assegnare a entrambi i metodi la stessa coppia start--goal per ciascuna missione e nel mantenere fissi la mappa, l'orientamento iniziale, il controllore locomotorio e i criteri di conclusione. Le diverse missioni permettono di misurare il comportamento del checkpoint nelle condizioni di test. Per valutare la variabilità dell'intero addestramento servirebbero addestramenti indipendenti con semi diversi.
+Per rendere confrontabili i risultati si mantengono uguali le condizioni di prova, secondo il principio metodologico discusso da \citet{Henderson2018DeepRL}. Nel confronto appaiato sulla mappa estesa, questo vale anche per l'orientamento iniziale, il controllore locomotorio e i criteri di conclusione.
 
-La strategia di riferimento sulla mappa estesa segue il segmento che unisce lo start al goal. Rappresenta la risposta più semplice all'assegnazione di una destinazione: orientare Spot verso il goal e percorrere la linea diretta, correggendo gli scostamenti dal segmento. La policy appresa può invece cambiare direzione e modulare la velocità in base alle osservazioni. Il confronto verifica quindi se queste decisioni migliorano il completamento della missione o riducono il lavoro meccanico richiesto per arrivare. Reimpiegare un metodo di navigazione della letteratura richiederebbe adattarne gli ingressi, l'interfaccia di comando e la configurazione alla piattaforma e alle scene di questa tesi. Il riferimento rettilineo fornisce un primo termine di paragone riproducibile, direttamente legato alla domanda sperimentale.
+\paragraph{Scelta fra due percorsi speculari.}
+La stessa policy è stata addestrata e testata su entrambe le mappe, con asfalto e rocce scambiati di lato. La prova verifica se Spot sceglie il ramo asfaltato anche quando cambia il lato su cui si trova. Il confronto con il ramo roccioso quantifica quanto lavoro meccanico si risparmia scegliendo l'asfalto. Le traiettorie registrate sull'asfalto vengono usate come riferimento per guidare Spot sulle rocce nella mappa speculare, riproducendo i comandi di avanzamento ogni 0,2~s. Il risparmio è calcolato sulle missioni completate su entrambi i terreni. La procedura è descritta nella Sezione~\ref{sec:confronto-binario-asfalto-rocce}.
 
-Il successo viene valutato su tutte le missioni, distinguendo gli arrivi dai fallimenti. Il confronto energetico usa le sole coppie in cui entrambi i metodi raggiungono il goal. In caso di caduta o interruzione, il lavoro registrato copre soltanto il movimento eseguito fino a quel momento. La Sezione~\ref{sec:metodo-confronti-sperimentali} descrive come il riferimento e le misure sono stati scelti per ciascuno dei tre esperimenti. Il Capitolo~\ref{chap:experiments} presenta i protocolli completi e i risultati.
+\paragraph{Navigazione sulla mappa estesa.}
+Qui il riferimento per valutare la policy è il segmento diretto verso il goal. Si ripetono le stesse missioni con i due metodi sulla medesima mappa di test, la cui disposizione dei terreni è diversa da quella di addestramento. Nel riferimento rettilineo si usa il comando medio di avanzamento della corrispondente prova con policy. Questo mantiene una velocità comandata rappresentativa della singola prova, mentre l'andamento delle velocità effettive può differire. Il confronto misura quante missioni vengono completate e, sugli arrivi comuni, quanto lavoro richiedono le due esecuzioni. Il protocollo e il confronto statistico sono descritti nelle Sezioni~\ref{sec:esperimenti-esteso} e~\ref{sec:confronto-appaiato}.
+
+\paragraph{Prove indoor sul robot reale.}
+L'obiettivo è verificare la fattibilità del trasferimento su Spot di una policy addestrata in simulazione. La policy viene eseguita sul pavimento libero e con un cartoncino verde in tre posizioni, mantenendo lo stesso compito di navigazione. Il pavimento libero offre un riferimento per leggere le traiettorie nelle diverse configurazioni della scena. Le prove documentano il raggiungimento del goal e il movimento osservato sul robot. In laboratorio il cartoncino riproduce il contrasto visivo della simulazione e il confronto riguarda quindi il comportamento di navigazione nelle quattro scene. La procedura è descritta nella Sezione~\ref{sec:esperimenti-reale}.
 
 \section[Esecuzione della policy e integrazione sul robot]{Esecuzione della policy\\e integrazione sul robot}
 \label{sec:metodo-esecuzione}
@@ -1014,19 +859,17 @@ L'esecuzione parte dal caricamento di un modello salvato. Le procedure di riprod
 
 Per un'esecuzione separata dal programma di training è disponibile l'esportazione dell'actor in formato TorchScript. Il modello esportato riceve i 3255 valori dell'osservazione prima della normalizzazione e restituisce le due componenti dell'azione normalizzata. La normalizzazione è inclusa nel modello: applicarla nuovamente all'esterno modificherebbe gli ingressi. DINOv2, PCA e costruzione della mappa restano invece nella pipeline percettiva esterna, come descritto nella Sezione~\ref{sec:metodo-reti}.
 
-L'esportazione svolta alla fine del training usa lo stato corrente dell'actor. L'artefatto esportato va quindi associato al checkpoint da cui proviene, distinguendolo dai modelli selezionati attraverso le valutazioni. La scelta utilizzata nelle prove sarà riportata nel Capitolo~\ref{chap:experiments}.
+L'esportazione svolta alla fine del training usa lo stato corrente dell'actor. L'artefatto esportato va quindi associato al checkpoint da cui proviene, distinguendolo dai modelli selezionati attraverso le valutazioni. 
 
 All'inizio di una missione si assegnano il goal e il limite temporale e si inizializzano memoria, potenza filtrata e azione precedente. A ogni decisione si acquisiscono RGB-D e stato del robot, si aggiornano le osservazioni memorizzate e si legge la finestra locale nella posa corrente. La mappa viene poi concatenata ai quindici valori compatti nell'ordine fissato dalla definizione dell'osservazione. L'assenza di nuove misure in una regione non elimina quelle ancora presenti nella memoria; validità ed età accompagnano la lettura.
 
-L'actor opera in modo deterministico, applicando la tangente iperbolica alla media della gaussiana latente, senza campionare azioni di esplorazione. I critic e le informazioni privilegiate non sono necessari per calcolare questa uscita. Anche la ricompensa serve all'apprendimento e alla valutazione, mentre la decisione richiede soltanto gli ingressi dell'actor. La potenza filtrata continua quindi a essere aggiornata e osservata, pur in assenza di aggiornamenti dei pesi.
+Nelle prove l'actor sceglie l'azione in modo deterministico a partire dall'osservazione. I critic e le informazioni privilegiate non sono necessari per calcolare questa uscita. Anche la ricompensa serve all'apprendimento e alla valutazione, mentre la decisione richiede soltanto gli ingressi dell'actor. La potenza filtrata continua quindi a essere aggiornata e osservata, pur in assenza di aggiornamenti dei pesi.
 
 Le due componenti ottenute vengono convertite in velocità longitudinale e angolare secondo l'equazione~\eqref{eq:metodo-conversione-azioni}, con velocità laterale nulla. Il comando viene mantenuto per l'intervallo di navigazione e passato al controllore locomotorio. Nella simulazione quest'ultimo continua ad aggiornare i riferimenti articolari alla propria frequenza, mentre il movimento produce le misure utilizzate alla decisione successiva.
 
-Negli ambienti che prevedono l'allineamento iniziale, il modulo dedicato sostituisce temporaneamente l'azione dell'actor con la rotazione verso il goal. Al termine di questa fase il controllo passa alla policy. L'azione precedente contenuta nell'osservazione è quella effettivamente applicata, compresa l'eventuale sostituzione durante l'allineamento. Questo mantiene coerenti il comando ricordato dalla rete e il movimento che ha prodotto il feedback.
+Quando è previsto l'allineamento iniziale, un modulo dedicato fa ruotare Spot sul posto verso il goal. Una volta orientato il robot, la policy prende il controllo. A ogni decisione, la policy riceve anche l'azione effettivamente eseguita nel passo precedente. Alla prima decisione dopo l'allineamento, questa corrisponde quindi all'ultimo comando di rotazione dato dal modulo.
 
-La gestione della missione rimane esterna all'actor. In simulazione si controllano le condizioni di successo e fallimento definite nella Sezione~\ref{sec:metodo-compito-rl}; alla conclusione si registrano le metriche prima di reinizializzare l'ambiente. Il reset elimina anche la memoria del relativo episodio. La policy non decide autonomamente quando assegnare un nuovo goal o ripristinare lo stato del robot.
-
-Il ciclo di navigazione mantiene l'intervallo di $0{,}2\,\mathrm{s}$ simulati, con le frequenze dei livelli inferiori già definite nella Sezione~\ref{sec:metodo-piattaforma}. L'acquisizione avviene dopo l'aggiornamento della posa della camera, così da associare immagini e proiezione allo stesso stato. Questo ordinamento descrive il ciclo simulato; la frequenza effettivamente ottenuta su un computer reale dipenderà anche dai tempi di acquisizione, elaborazione e comunicazione.
+In simulazione, al termine della missione il sistema registra l'esito e le misure prima di preparare l'episodio successivo.
 
 \subsection{Integrazione con la piattaforma reale}
 
@@ -1039,37 +882,36 @@ La Figura~\ref{fig:metodo-spot-zed2-reale} mostra la configurazione di Spot util
     \label{fig:metodo-spot-zed2-reale}
 \end{figure}
 
-In simulazione la telecamera è inclinata di $15^\circ$ verso il terreno rispetto alla base. Il supporto montato sul robot reale impone invece che la ZED~2 resti orizzontale rispetto al corpo di Spot. Per ottenere un orientamento della vista simile a quello simulato, in tutte le prove in laboratorio è stato quindi impostato un riferimento fisso di \emph{pitch} del corpo di $15^\circ$ in avanti, pari a circa $0{,}2618\,\mathrm{rad}$. Il riferimento è stato inviato tramite ROS~2 pubblicando un messaggio di tipo \texttt{geometry\_msgs/msg/Pose} sul topic \texttt{/body\_pose}. Durante la missione, il programma divide per cinque sia la velocità longitudinale sia la velocità angolare ottenute dall'uscita della policy e pubblica il comando così scalato sul topic \texttt{/cmd\_vel}. Questa riduzione è stata adottata per ragioni di sicurezza e per consentire lo svolgimento delle prove nello spazio ristretto del corridoio, nettamente più piccolo delle scene utilizzate in simulazione. Il riferimento di pitch rimane fissato separatamente.
+In simulazione la telecamera è inclinata di $15^\circ$ verso il terreno rispetto alla base. Il supporto montato sul robot reale impone invece che la ZED~2 resti orizzontale rispetto al corpo di Spot. Per ottenere un orientamento della vista simile a quello simulato, in tutte le prove in laboratorio è stato quindi impostato un riferimento fisso di \emph{pitch} del corpo di $15^\circ$ in avanti, pari a circa $0{,}2618\,\mathrm{rad}$. Il riferimento è stato inviato tramite ROS~2 pubblicando un messaggio di tipo \texttt{geometry\_msgs/msg/Pose} sul topic \texttt{/body\_pose}.
 
 La telecamera simulata si trova alcuni centimetri più in basso rispetto alla ZED~2 montata su Spot. Questo lascia una piccola differenza nel punto da cui viene osservato il terreno, anche con una simile inclinazione dell'asse ottico. Rendere comparabile l'orientamento della vista riduce una delle differenze tra simulazione e laboratorio e permette di inquadrare il pavimento davanti al robot da un angolo simile.
 
-Il programma riceve tramite ROS~2 le immagini a colori rettificate, la profondità registrata e i parametri della camera. La posa odometrica e la trasformazione della camera all'istante dell'immagine consentono di riportare i punti nella memoria spaziale. A ogni nuova missione il goal, assegnato rispetto al corpo, viene convertito in un punto fisso del riferimento odometrico.
+Durante la missione, vengono divise per 5 sia la velocità longitudinale sia la velocità angolare ottenute dall'uscita della policy; il comando così scalato viene pubblicato sul topic \texttt{/cmd\_vel}.
+Questa riduzione è stata adottata per ragioni di sicurezza e per consentire lo svolgimento delle prove nello spazio ristretto a disposizione, nettamente più piccolo delle scene utilizzate in simulazione. 
+
+Tramite ROS~2, il codice riceve dalla ZED~2 le immagini RGB rettificate, le mappe di profondità allineate alle immagini e i parametri della camera. Da Spot, sempre tramite ROS~2, riceve la posa e le velocità della base, stimate dall'odometria, oltre alle coppie e alle velocità dei dodici giunti. La posa odometrica e la trasformazione della camera all'istante dell'immagine consentono di riportare i punti nella memoria spaziale. A ogni nuova missione il goal, assegnato rispetto al corpo, viene convertito in un punto fisso del riferimento odometrico.
 
 La tabella~\ref{tab:metodo-integrazione-reale} riporta i segnali utilizzati. Per i dodici giunti si acquisiscono coppia e velocità. La somma dei valori assoluti dei loro prodotti fornisce la potenza meccanica, che viene integrata usando gli istanti effettivi dei campioni. L'actor riceve il segnale filtrato e usa i parametri di normalizzazione e di riduzione visiva salvati con il modello. Le decisioni producono un comando longitudinale e uno di rotazione, eseguiti tramite il controllore di Spot. Le frequenze configurate sono 5~Hz per la decisione e 20~Hz per la pubblicazione dei comandi.
 
 \begin{table}[htbp]
-\centering\small
-\caption{Dati e comandi utilizzati nelle prove di navigazione indoor.}
-\label{tab:metodo-integrazione-reale}
-\begin{tabular}{@{}lp{8.4cm}@{}}\toprule
-Componente & Impiego nella missione \\\midrule
-Camera ZED~2 & RGB rettificato e profondità per la rappresentazione del terreno. \\
-Odometria di Spot & Posa e velocità della base per aggiornare la mappa, calcolare la distanza residua e registrare il percorso. \\
-Stato articolare & Coppie e velocità dei dodici giunti per la misura del lavoro meccanico. \\
-Interfaccia di velocità & Comandi ROS~2 di tipo \texttt{Twist} su \texttt{/cmd\_vel} per l'avanzamento e la rotazione. \\
-\bottomrule\end{tabular}
+    \centering
+    \small
+    \caption{Dati e comandi scambiati tramite ROS~2 nelle prove di navigazione indoor.}
+    \label{tab:metodo-integrazione-reale}
+    \setlength{\tabcolsep}{4pt}
+    \begin{tabular}{@{}>{\raggedright\arraybackslash}p{.20\linewidth}
+                       >{\raggedright\arraybackslash}p{.29\linewidth}
+                       >{\raggedright\arraybackslash}p{.45\linewidth}@{}}
+        \toprule
+        Componente & Flusso tramite ROS~2 & Dati e impiego \\
+        \midrule
+        Camera ZED~2 & ZED~2~$\to$ \mbox{Nodo di navigazione} & Immagini RGB rettificate, profondità allineata e parametri della camera per rappresentare il terreno. \\
+        Odometria di Spot & Spot~$\to$ \mbox{Nodo di navigazione} & Posa e velocità della base per aggiornare la mappa, calcolare la distanza dal goal e registrare il percorso. \\
+        Stato articolare & Spot~$\to$ \mbox{Nodo di navigazione} & Coppie e velocità dei dodici giunti per calcolare potenza e lavoro meccanico. \\
+        Comandi di velocità & \mbox{Nodo di navigazione}~$\to$ Spot & Velocità longitudinale e angolare inviate al controllore con messaggi \texttt{Twist} su \texttt{/cmd\_vel}. \\
+        Postura del corpo & Configurazione iniziale $\to$ Spot & Riferimento fisso per inclinare il corpo di $15^\circ$ in avanti, impostato tramite \texttt{/body\_pose}. \\
+        \bottomrule
+    \end{tabular}
 \end{table}
 
 Durante l'esecuzione vengono registrati traiettoria, comandi ed esito. Quando la base entra entro 55~cm dal goal viene richiesto l'arresto. Per le prove descritte nel capitolo~\ref{chap:experiments} la traiettoria è ricostruita dall'odometria e riferita alla direzione iniziale del goal.
-
-\subsection{Confronti nei tre esperimenti}
-\label{sec:metodo-confronti-sperimentali}
-
-\paragraph{Scelta fra due percorsi speculari.}
-La stessa policy è stata addestrata su entrambe le mappe, con asfalto e rocce scambiati di lato. La prova verifica se Spot sceglie il ramo asfaltato anche quando cambia il lato su cui si trova. Il confronto con il ramo roccioso quantifica quanto lavoro meccanico si risparmia scegliendo l'asfalto. Le traiettorie registrate sull'asfalto vengono usate come riferimento per guidare Spot sulle rocce nella mappa speculare, riproducendo i comandi di avanzamento ogni 0,2~s. Il risparmio è calcolato sulle missioni completate su entrambi i terreni. La procedura è descritta nella Sezione~\ref{sec:confronto-binario-asfalto-rocce}.
-
-\paragraph{Navigazione sulla mappa estesa.}
-Qui il riferimento per valutare la policy è il segmento diretto verso il goal. Si ripetono le stesse missioni con i due metodi sulla medesima mappa di test, la cui disposizione dei terreni è diversa da quella di addestramento. Nel riferimento rettilineo si usa il comando medio di avanzamento della corrispondente prova con policy. Questo mantiene una velocità comandata rappresentativa della singola prova, mentre l'andamento delle velocità effettive può differire. Il confronto misura quante missioni vengono completate e, sugli arrivi comuni, quanto lavoro richiedono le due esecuzioni. Il protocollo e il confronto statistico sono descritti nelle Sezioni~\ref{sec:esperimenti-esteso} e~\ref{sec:confronto-appaiato}.
-
-\paragraph{Prove indoor sul robot reale.}
-L'obiettivo è verificare la fattibilità del trasferimento su Spot di una policy addestrata in simulazione. La policy viene eseguita sul pavimento libero e con un cartoncino verde in tre posizioni, mantenendo lo stesso compito di navigazione. Il pavimento libero offre un riferimento per leggere le traiettorie nelle diverse configurazioni della scena. Le prove documentano il raggiungimento del goal e il movimento osservato sul robot. In laboratorio il cartoncino riproduce il contrasto visivo della simulazione e il confronto riguarda quindi il comportamento di navigazione nelle quattro scene. La procedura è descritta nella Sezione~\ref{sec:esperimenti-reale}.

@@ -125,7 +125,7 @@ Questi risultati mostrano che, nei casi esaminati, il ramo asfaltato è più con
 
 \section{Navigazione sulla mappa estesa}\label{sec:protocollo-big-map}\label{sec:esperimenti-esteso}
 
-Per questo secondo esperimento presentato, svolto sempre sul simulatore IsaacSim, la policy SAC valutata è quella salvata a 650\,065 transizioni.
+Per questo secondo esperimento presentato, svolto sempre sul simulatore IsaacSim, la policy SAC valutata è quella salvata a 423\,065 transizioni.
 La scena estesa comprende 49 celle di $6\times3$~m, disposte in sette righe e sette colonne.
 I sette terreni occupano sette celle ciascuno.
 
@@ -419,7 +419,7 @@ Le prove a 12 e 18~m sono state svolte sulla stessa mappa di test.
 Per tutte le esecuzioni con navigazione appresa è stata utilizzata la stessa policy.
 
 
-\begin{table}[htbp]
+\begin{table}[H]
 \centering
 \caption{Risparmio di lavoro meccanico con la policy sui successi comuni. Intervalli al 95\% e valori di $p$ bilaterali per ciascuna distanza.}
 \label{tab:big-map-test-energia}
@@ -433,7 +433,21 @@ Distanza & Coppie & Media [J] & IC 95\% [J] & $t$ (g.l.) & $p$ \\\midrule
 \end{adjustbox}
 \end{table}
 
-La tabella~\ref{tab:big-map-test-energia} riporta la riduzione del lavoro meccanico medio in joule. In percentuale la riduzione è di circa il 2,2\% a 12~m e il 2,0\% a 18~m. L'analisi riguarda 19 e 11 successi comuni su 40. In particolare, nella categoria con ghiaccio il riferimento rettilineo fallisce sempre. Per quelle missioni si può valutare il vantaggio di raggiungere il goal, ma manca un costo rettilineo di completamento con cui confrontarsi.
+Nelle missioni completate con entrambi i metodi, la policy ha richiesto in media
+meno lavoro meccanico rispetto al percorso rettilineo. Il risparmio medio è
+stato di 55,1~J (2,2\%) a 12~m e di 78,2~J (2,0\%) a 18~m.
+Per entrambe le distanze, gli intervalli di confidenza al 95\% del risparmio
+medio sono interamente sopra lo zero e i valori di $p$ sono inferiori a 0,05.
+Il test fornisce quindi evidenza di un risparmio medio statisticamente
+significativo a entrambe le distanze. In termini pratici, il risparmio
+osservato è contenuto, pari a circa il 2\% in entrambi i casi.
+
+Questa stima si riferisce alle missioni in cui entrambi i metodi hanno raggiunto
+il goal, ossia 19 su 40 a 12~m e 11 su 40 a 18~m. Nella categoria con ghiaccio,
+il riferimento rettilineo ha fallito tutte le prove a entrambe le distanze.
+In quei casi, il vantaggio osservato con la policy riguarda la possibilità di
+raggiungere il goal. Il risparmio di lavoro meccanico può essere stimato
+soltanto quando si dispone di due esecuzioni complete della stessa missione.
 
 
 

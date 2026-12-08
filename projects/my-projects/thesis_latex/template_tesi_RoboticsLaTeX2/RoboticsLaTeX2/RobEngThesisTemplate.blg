@@ -17,43 +17,43 @@ Reallocated wiz_functions (elt_size=4) to 6000 items from 3000.
 Warning--can't use both volume and number fields in Henderson2018DeepRL
 You've used 38 entries,
             3018 wiz_defined-function locations,
-            881 strings with 16773 characters,
-and the built_in function-call counts, 37127 in all, are:
-= -- 2832
-> -- 2882
+            879 strings with 16581 characters,
+and the built_in function-call counts, 36950 in all, are:
+= -- 2816
+> -- 2873
 < -- 13
-+ -- 991
-- -- 948
-* -- 3287
-:= -- 5481
++ -- 988
+- -- 945
+* -- 3283
+:= -- 5465
 add.period$ -- 114
 call.type$ -- 38
-change.case$ -- 548
+change.case$ -- 544
 chr.to.int$ -- 33
 cite$ -- 39
-duplicate$ -- 2230
-empty$ -- 2042
-format.name$ -- 1060
-if$ -- 7373
+duplicate$ -- 2214
+empty$ -- 2029
+format.name$ -- 1057
+if$ -- 7325
 int.to.chr$ -- 6
 int.to.str$ -- 1
-missing$ -- 532
+missing$ -- 530
 newline$ -- 118
 num.names$ -- 152
-pop$ -- 1359
+pop$ -- 1350
 preamble$ -- 1
-purify$ -- 468
+purify$ -- 467
 quote$ -- 0
-skip$ -- 1003
+skip$ -- 987
 stack$ -- 0
-substring$ -- 1221
-swap$ -- 1411
+substring$ -- 1218
+swap$ -- 1402
 text.length$ -- 6
 text.prefix$ -- 0
 top$ -- 0
 type$ -- 342
 warning$ -- 1
-while$ -- 173
+while$ -- 172
 width$ -- 0
-write$ -- 422
+write$ -- 421
 (There was 1 warning)

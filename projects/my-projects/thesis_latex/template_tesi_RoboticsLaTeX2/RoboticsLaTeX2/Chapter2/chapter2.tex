@@ -27,7 +27,9 @@ La distinzione tra questi compiti è importante quando si misura l'energia. Modi
 \section{Traversabilità e rappresentazione del terreno}
 \label{sec:sota-rappresentazioni}
 
-La traversabilità descrive se e con quale difficoltà un robot può attraversare una regione. Si può esprimere con una classe, una probabilità di successo o un costo, secondo l'uso che se ne vuole fare~\citep{Sevastopoulos2022Survey}. Un punteggio di traversabilità dipende sia dal terreno sia dalle capacità del robot. Per stimarlo occorre prima scegliere quali caratteristiche del terreno rappresentare.
+La traversabilità descrive se e con quale difficoltà un robot può attraversare una regione.
+Si può esprimere con una classe, una probabilità di successo o un costo, secondo l'uso che se ne vuole fare~\citep{Sevastopoulos2022Survey}.
+Un punteggio di traversabilità dipende quindi sia dal terreno sia dalle capacità del robot. Per stimarlo occorre prima scegliere quali caratteristiche del terreno rappresentare.
 
 \subsection{Rappresentazioni geometriche e mappe di elevazione}
 
@@ -76,7 +78,7 @@ STERLING usa sequenze di esperienza raccolte senza etichette assegnate a mano pe
 
 \subsection{Memoria delle osservazioni e adattamento durante la navigazione}
 
-Una mappa può conservare informazioni ottenute in momenti diversi. \citet{SanchezDelgado2025Mapping} associano alle celle misure come elevazione, scivolamento, stabilità e costo di trasporto. La mappa descrive quindi ciò che il robot ha rilevato nei punti già visitati. Per stimare il costo di una regione ancora lontana occorrono informazioni disponibili prima del contatto, come il suo aspetto o la sua geometria.
+Una mappa del terreno permette di combinare misure raccolte in momenti diversi. \citet{Fankhauser2018Mapping} aggiornano una mappa di elevazione centrata sul robot integrando le nuove misure di distanza con quelle precedenti. Il metodo tiene conto dell'incertezza sulla posa del robot, da cui dipende la corretta collocazione delle misure nella mappa.
 
 Nella tesi la memoria conserva i descrittori visivi e geometrici delle regioni osservate durante una missione. Quando cambia la posa di Spot, la policy può usare anche informazioni raccolte in precedenza. L'associazione tra queste osservazioni e i comandi convenienti viene appresa in addestramento. Durante l'esecuzione si aggiorna la mappa, mentre i pesi della policy restano fissi.
 
@@ -95,6 +97,8 @@ L'energia prelevata dalla batteria si ottiene integrando nel tempo il prodotto d
 \end{equation}
 dove $T$ è la durata del movimento e $n_j$ il numero di giunti. Il valore assoluto fa sì che contribuiscano sia le fasi in cui il giunto fornisce lavoro sia quelle in cui lo assorbe. Questo è l'indicatore usato nella tesi. Per stimare il consumo della batteria a partire da esso servirebbero anche informazioni sul rendimento degli attuatori e sugli altri carichi elettrici.
 
+\citet{Gan2022Energy} adottano una formulazione discreta dello stesso criterio per valutare le traiettorie del quadrupede Mini Cheetah. Il lavoro viene stimato, per ciascun giunto, dal prodotto in valore assoluto tra la coppia e lo spostamento angolare tra due campioni. Il lavoro totale viene poi diviso per la distanza percorsa per confrontare traiettorie di lunghezza diversa.
+
 Quando si confrontano movimenti di lunghezza diversa si può riportare anche il lavoro per metro. Un altro indicatore è il \emph{cost of transport} (CoT), che in forma adimensionale è $E/(mgd)$, dove $E$ è l'energia considerata, $m$ la massa del robot, $g$ l'accelerazione di gravità e $d$ la distanza percorsa. Un costo basso per metro può comunque accompagnarsi a un lavoro totale più alto. Per esempio, un percorso di 15~m a 15~J/m richiede 225~J, mentre uno di 10~m a 20~J/m richiede 200~J. Nel confronto tra due percorsi verso lo stesso obiettivo conviene quindi leggere insieme il lavoro totale, la distanza, il tempo e l'esito della missione.
 
 La distanza usata per normalizzare il lavoro è quella effettivamente percorsa. Nelle missioni verso uno stesso goal, la distanza percorsa può crescere quando il robot devia, anche se la distanza iniziale fra partenza e arrivo è uguale. Inoltre, un episodio interrotto per caduta può mostrare un lavoro totale basso perché il robot ha percorso solo una parte del tragitto. Per confrontare il costo di completamento, la tesi considera le missioni che entrambi i metodi riescono a terminare. Il tasso di successo, calcolato su tutte le esecuzioni, aiuta a interpretare quel confronto.
@@ -103,7 +107,7 @@ La distanza usata per normalizzare il lavoro è quella effettivamente percorsa. 
 
 Il lavoro necessario per muoversi dipende dall'andatura, dalla velocità e dall'interazione tra i piedi e il terreno. \citet{Fu2022Gaits} mostrano che la minimizzazione dell'energia meccanica può portare una policy locomotoria a scegliere andature diverse al variare della velocità. A livello di navigazione si può agire sulla sequenza di superfici attraversate, sulle svolte e sulla velocità comandata. Anche con un controllore fisso, questi comandi cambiano il movimento e di conseguenza lo sforzo articolare.
 
-L'esempio più semplice è il passaggio su una stessa superficie a due velocità diverse. Se il robot rallenta, può avere più tempo per stabilizzare gli appoggi, ma impiega più tempo per attraversare il tratto. L'effetto sul lavoro totale dipende dalla risposta del controllore e dalle coppie e velocità dei giunti durante il movimento. Per questa ragione, le prove di avanzamento a velocità costante del Capitolo~\ref{chap:methodology} caratterizzano le superfici in condizioni controllate. Il costo di una missione completa comprende anche le svolte e le transizioni fra terreni.
+L'esempio più semplice è il passaggio su una stessa superficie a due velocità diverse. Se il robot rallenta, può avere più tempo per stabilizzare gli appoggi, ma impiega più tempo per attraversare il tratto. L'effetto sul lavoro totale dipende dalla risposta del controllore e dalle coppie e velocità dei giunti durante il movimento. Per questa ragione, le prove di avanzamento a velocità comandata costante del Capitolo~\ref{chap:methodology} caratterizzano le superfici in condizioni controllate. La velocità effettiva può variare in base al terreno e alla risposta del controllore. Il costo di una missione completa comprende anche le svolte e le transizioni fra terreni.
 
 \subsection{Navigazione e pianificazione con costi energetici}
 
@@ -124,25 +128,19 @@ Nel reinforcement learning un agente impara dalle conseguenze delle proprie azio
 
 \subsection{Formulazione del problema decisionale e osservabilità parziale}
 
-Un processo decisionale di Markov (MDP) descrive un problema attraverso stati, azioni, transizioni e ricompense. La proprietà di Markov richiede che la probabilità del prossimo stato dipenda soltanto dallo stato corrente e dall'azione eseguita. In un episodio che termina al passo $T$, la reward cumulata con sconto è
-\begin{equation}
-    G_t=\sum_{k=0}^{T-t-1}\gamma^k r_{t+k},
-    \qquad 0<\gamma\leq 1.
-    \label{eq:sota-ritorno}
-\end{equation}
-Quando $\gamma<1$, le ricompense più lontane nel tempo pesano meno. L'agente può comunque imparare che un'azione poco favorevole nell'immediato conviene se migliora le possibilità di successo più avanti. Per esempio, allontanarsi temporaneamente dal goal può permettere di aggirare una superficie difficile. La policy è addestrata a massimizzare la reward cumulata attesa, che comprende progresso, lavoro meccanico ed esito della missione.
+Per raggiungere il goal, Spot sceglie una sequenza di comandi di avanzamento e rotazione. Le conseguenze di una scelta possono emergere dopo diversi passi. Per esempio, allontanarsi temporaneamente dal goal può permettere al robot di aggirare un tratto difficile e proseguire verso la destinazione.
 
-Nella navigazione, la policy riceve soltanto una parte delle informazioni sullo stato. Spot può conoscere la posizione del goal anche se la camera vede solo il terreno vicino. Questa distinzione tra stato e osservazione è descritta dai processi decisionali parzialmente osservabili~\citep{Kaelbling1998POMDP}. La memoria estende l'informazione disponibile alle regioni osservate in precedenza. Il terreno ancora fuori vista può cambiare la convenienza del percorso quando diventa visibile.
+A ogni decisione, Spot conosce la direzione del goal e dispone di informazioni sul proprio movimento e sul terreno osservato. Queste informazioni descrivono solo una parte dello stato dell'ambiente~\citep{Kaelbling1998POMDP}. La memoria permette di riutilizzare i dati delle zone già osservate, anche quando sono uscite dal campo visivo. Le caratteristiche delle zone mai osservate si scoprono man mano che il robot avanza.
 
-La funzione di reward può fornire un segnale anche quando il robot è ancora lontano dall'arrivo. Un premio per l'avvicinamento indica se un comando fa progredire la missione. Una penalità per il lavoro rende meno favorevoli i movimenti costosi. Il premio finale e la penalità in caso di fallimento aiutano a distinguere un attraversamento riuscito da un percorso interrotto. Il peso di questi contributi influenza quali compromessi la policy impara, per esempio quanto conviene allungare il tragitto per evitare una superficie difficile.
+La ricompensa premia l'avvicinamento al goal e il suo raggiungimento, e penalizza il lavoro meccanico e il fallimento della missione. Durante l'addestramento si tiene conto delle ricompense lungo l'intero episodio, dando meno peso a quelle più lontane nel tempo. La policy di navigazione è rappresentata da una rete neurale, chiamata \emph{actor}, che impara a scegliere i comandi a partire dalle osservazioni disponibili.
 
 \subsection{Apprendimento actor-critic: principi di PPO e SAC}
 
-Negli algoritmi \emph{actor-critic}, l'actor produce le azioni e il critic stima la reward cumulata attesa. La stima aiuta a capire quali decisioni hanno portato a esiti migliori e guida l'aggiornamento della policy. PPO e SAC apprendono dalle transizioni raccolte durante l'interazione e possono entrambi generare azioni continue, come le due velocità comandate a Spot.
+Negli algoritmi \emph{actor-critic}, l'actor produce le azioni e il critic stima la reward cumulata attesa. La stima aiuta a capire quali decisioni hanno portato a esiti migliori e guida l'aggiornamento della policy. PPO e SAC apprendono dalle transizioni raccolte durante l'interazione. In questa tesi, PPO è stato usato per addestrare la policy del primo esperimento (Sezione~\ref{sec:esperimenti-speculari}), mentre SAC è stato usato per addestrare le policy del secondo e del terzo esperimento (Sezioni~\ref{sec:esperimenti-esteso} e~\ref{sec:esperimenti-reale}).
 
-PPO raccoglie dati con la policy corrente, li usa per alcuni aggiornamenti e poi raccoglie nuove esperienze~\citep{Schulman2017PPO}. Il \emph{clipping} limita l'incentivo a cambiare troppo la probabilità di azioni già osservate in un singolo aggiornamento. Per stimare quanto un'azione sia stata migliore o peggiore di quanto previsto, la \emph{Generalized Advantage Estimation} combina gli errori di previsione del critic su più passi~\citep{Schulman2016GAE}. Nella tesi PPO è usato per il problema dei percorsi speculari.
+PPO raccoglie dati con la policy corrente, li usa per alcuni aggiornamenti e poi raccoglie nuove esperienze~\citep{Schulman2017PPO}. Il \emph{clipping} limita l'incentivo a cambiare troppo la probabilità di azioni già osservate in un singolo aggiornamento. Per stimare quanto un'azione sia stata migliore o peggiore di quanto previsto, la \emph{Generalized Advantage Estimation} combina gli errori di previsione del critic su più passi~\citep{Schulman2016GAE}.
 
-SAC conserva le transizioni in un \emph{replay buffer} e le riutilizza anche dopo che la policy è cambiata~\citep{Haarnoja2018Applications}. Durante l'apprendimento, un termine di entropia favorisce l'esplorazione di azioni diverse. Il suo peso è distinto da quello della penalità energetica nella reward. SAC usa due critic e il minimo delle rispettive stime per limitare la tendenza a sovrastimare il valore delle azioni. Nella tesi viene usato per l'ambiente esteso e per l'addestramento in vista delle prove sul robot reale. I tre esperimenti studiano compiti diversi, per cui i risultati caratterizzano le rispettive policy nelle condizioni previste.
+SAC conserva le transizioni in un \emph{replay buffer} e le riutilizza anche dopo che la policy è cambiata~\citep{Haarnoja2018Applications}. Durante l'apprendimento, un termine di entropia favorisce l'esplorazione di azioni diverse. Il suo peso è distinto da quello della penalità energetica nella reward. SAC usa due critic e il minimo delle rispettive stime per limitare la tendenza a sovrastimare il valore delle azioni.
 
 I due algoritmi usano quindi l'esperienza in modo diverso. Con PPO il campione rappresenta il comportamento recente della policy. Con SAC la memoria contiene anche transizioni raccolte da versioni precedenti, che possono essere riutilizzate per aggiornare le reti. Il riuso va distinto dalla memoria percettiva del robot. Il replay buffer serve durante l'addestramento, mentre la memoria delle osservazioni è parte del sistema che elabora gli ingressi durante una missione.
 
@@ -150,14 +148,14 @@ I due algoritmi usano quindi l'esperienza in modo diverso. Con PPO il campione r
 
 La simulazione permette di ripetere molte missioni e di controllare le caratteristiche delle superfici. L'esecuzione di più ambienti in parallelo facilita la raccolta delle transizioni. Un \emph{curriculum} può introdurre inizialmente compiti semplici e aumentare la difficoltà durante l'apprendimento~\citep{Rudin2022Massively}. Nella tesi questo principio viene applicato alle missioni con partenza e arrivo variabili.
 
-Con un addestramento asimmetrico il critic può usare misure aggiuntive disponibili nel simulatore, per esempio le proprietà di contatto. L'actor impara a decidere usando gli ingressi che avrà anche durante l'esecuzione~\citep{Pinto2018Asymmetric}. Questo facilita l'uso del modello fuori dall'ambiente di training. Il trasferimento sul robot reale dipende anche dalle differenze nelle immagini, nei contatti e nella risposta ai comandi. Una prova su una nuova disposizione di terreni in simulazione e una prova in laboratorio rispondono quindi a domande diverse.
+Con un addestramento asimmetrico il critic può usare misure aggiuntive disponibili nel simulatore, per esempio le proprietà di contatto. L'actor impara a decidere usando gli ingressi che avrà anche durante l'esecuzione~\citep{Pinto2018Asymmetric}. Questo facilita l'uso del modello fuori dall'ambiente di training.
 
 Le valutazioni periodiche permettono di osservare il comportamento della policy mentre l'addestramento procede. In presenza di un curriculum, il passaggio a una nuova fase può cambiare le missioni usate nella valutazione. Una variazione del tasso di successo va quindi letta insieme alla difficoltà dei compiti assegnati. La valutazione finale misura invece il comportamento di un modello scelto su missioni di test, con i pesi della rete fissi. Questa distinzione permette di interpretare sia le curve di addestramento sia i risultati degli esperimenti presentati nei capitoli successivi.
 
 \section{Confronto critico e collocazione del lavoro di tesi}
 \label{sec:sota-confronto}
 
-La Tabella~\ref{tab:sota-confronto} confronta i lavori più vicini alla tesi per l'uso congiunto di percezione e feedback, l'obiettivo della navigazione e le decisioni affidate al robot. Gan e colleghi affrontano il legame con il costo energetico, mentre Zhang e colleghi apprendono i comandi di navigazione a partire da immagini e interazioni. ProNav e WVN offrono due esempi di come integrare nel sistema, rispettivamente, le misure del robot e le feature visive.
+La Tabella~\ref{tab:sota-confronto} confronta i lavori più vicini alla tesi per l'uso congiunto di percezione e feedback, l'obiettivo della navigazione e le decisioni affidate al robot. Il costo energetico può contribuire alla stima della traversabilità~\citep{Gan2022Energy}. Immagini e interazioni con l'ambiente possono essere usate per apprendere i comandi di navigazione~\citep{Zhang2026Traversability}. ProNav~\citep{Elnoor2024ProNav} e WVN~\citep{Mattamala2025Wild} offrono due esempi di come integrare nel sistema, rispettivamente, le misure del robot e le feature visive.
 
 Le prove di questi lavori usano robot, terreni e compiti diversi. Nella tesi il confronto quantitativo è svolto nelle stesse condizioni per le esecuzioni che si vogliono confrontare. La tabella serve a collocare le scelte del progetto nella letteratura e a chiarire quale verifica è stata svolta per ciascun metodo.
 
@@ -192,7 +190,7 @@ Le prove di questi lavori usano robot, terreni e compiti diversi. Nella tesi il 
         Stima della traversabilità aggiornata sul campo e usata dal modulo di navigazione &
         ANYmal C e D, prove sul robot \\
         \addlinespace
-        Questa tesi &
+        Proposed work &
         Feature DINOv2, profondità, stato del robot e potenza meccanica filtrata &
         Comandi di velocità verso il goal con una reward che penalizza il lavoro meccanico ai giunti &
         Spot, confronto energetico in simulazione e prove indoor di trasferimento \\

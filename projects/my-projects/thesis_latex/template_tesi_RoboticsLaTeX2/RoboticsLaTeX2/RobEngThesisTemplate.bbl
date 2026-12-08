@@ -72,6 +72,12 @@
   Theoretical Neural Computation\/}, 654--668, Springer International
   Publishing.
 
+\bibitem[{Fankhauser {\em et~al.\/}(2018)Fankhauser, Bloesch \&
+  Hutter}]{Fankhauser2018Mapping}
+{\sc Fankhauser, P., Bloesch, M. \& Hutter, M.} (2018). {Probabilistic Terrain
+  Mapping for Mobile Robots With Uncertain Localization}. {\em IEEE Robotics
+  and Automation Letters\/}, {\bf 3}, 3019--3026.
+
 \bibitem[{Frey {\em et~al.\/}(2022)Frey, Hoeller, Khattak \&
   Hutter}]{Frey2022PolicyGuided}
 {\sc Frey, J., Hoeller, D., Khattak, S. \& Hutter, M.} (2022). {Locomotion
@@ -233,14 +239,6 @@
   {Learning to Walk in Minutes Using Massively Parallel Deep Reinforcement
   Learning}. In {\em Conference on Robot Learning\/}, vol. 164 of {\em
   Proceedings of Machine Learning Research\/}, 91--100, PMLR.
-
-\bibitem[{Sanchez-Delgado {\em et~al.\/}(2025)Sanchez-Delgado, Soares, Barasuol
-  \& Semini}]{SanchezDelgado2025Mapping}
-{\sc Sanchez-Delgado, A., Soares, J.C.V., Barasuol, V. \& Semini, C.} (2025).
-  {Towards Proprioceptive Terrain Mapping with Quadruped Robots for Exploration
-  in Planetary Permanently Shadowed Regions}. In {\em 2025 International
-  Conference on Space Robotics (iSpaRo)\/}, 189--196, preprint available as
-  arXiv:2510.18986.
 
 \bibitem[{Schulman {\em et~al.\/}(2016)Schulman, Moritz, Levine, Jordan \&
   Abbeel}]{Schulman2016GAE}
