@@ -1,4 +1,4 @@
-\begin{thebibliography}{40}
+\begin{thebibliography}{38}
 \expandafter\ifx\csname natexlab\endcsname\relax\def\natexlab#1{#1}\fi
 
 \bibitem[{{\AE}gidius {\em et~al.\/}(2025){\AE}gidius, Hadjivelichkov, Jiao,
@@ -146,14 +146,6 @@
 {\sc Kumar, A., Fu, Z., Pathak, D. \& Malik, J.} (2021). {RMA: Rapid Motor
   Adaptation for Legged Robots}. In {\em Robotics: Science and Systems XVII\/}.
 
-\bibitem[{Lahayne {\em et~al.\/}(2016)Lahayne, Pichler, Reihsner,
-  Eberhardsteiner, Suh, Kim, Nam, Paek, Lorenz \&
-  Persson}]{Lahayne2016RubberIce}
-{\sc Lahayne, O., Pichler, B., Reihsner, R., Eberhardsteiner, J., Suh, J., Kim,
-  D., Nam, S., Paek, H., Lorenz, B. \& Persson, B.N.J.} (2016). {Rubber
-  Friction on Ice: Experiments and Modeling}. {\em Tribology Letters\/}, {\bf
-  62}, 17.
-
 \bibitem[{Mattamala {\em et~al.\/}(2025)Mattamala, Frey, Libera, Chebrolu,
   Martius, Cadena, Hutter \& Fallon}]{Mattamala2025Wild}
 {\sc Mattamala, M., Frey, J., Libera, P., Chebrolu, N., Martius, G., Cadena,
@@ -283,13 +275,6 @@
   M. \& Batra, D.} (2020). {DD-PPO: Learning Near-Perfect PointGoal Navigators
   from 2.5 Billion Frames}. In {\em International Conference on Learning
   Representations (ICLR)\/}.
-
-\bibitem[{Williams {\em et~al.\/}(2012)Williams, Frank, Burgard \&
-  Trinkle}]{Williams2012GranularTraction}
-{\sc Williams, J., Frank, B., Burgard, W. \& Trinkle, J.C.} (2012). {Stochastic
-  Characterization of Traction on Granular Terrain}. Tech. Rep. 12-06,
-  Department of Computer Science, Rensselaer Polytechnic Institute,
-  \href{https://cs.rpi.edu/research/pdf/12-06.pdf}{Testo integrale}.
 
 \bibitem[{Zhang {\em et~al.\/}(2026)Zhang, Li, Zeng, Smith, Stachowicz, Shah,
   Yue, Song, Xia, Levine, Sreenath \& Liu}]{Zhang2026Traversability}

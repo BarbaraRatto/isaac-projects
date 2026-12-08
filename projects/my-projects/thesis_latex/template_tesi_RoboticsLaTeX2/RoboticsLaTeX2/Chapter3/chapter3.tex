@@ -16,30 +16,19 @@ Il capitolo descrive il sistema sviluppato per apprendere la navigazione di Spot
 
 Il robot deve raggiungere una posizione obiettivo, detta goal, scegliendo il tragitto e la velocità di movimento. La missione si svolge su un terreno che può presentare superfici e geometrie differenti. Il percorso più corto può richiedere più lavoro di una deviazione: la policy deve quindi imparare a usare le informazioni disponibili per raggiungere la destinazione con un costo contenuto.
 
-La Figura~\ref{fig:metodo-problema-navigazione} illustra il problema con due percorsi possibili e una zona osservabile limitata. Lo schema serve a spiegare il compito; non rappresenta un risultato sperimentale.
-
-\begin{figure}[tbp]
-    \centering
-    \fbox{\begin{minipage}[c][0.16\textheight][c]{0.88\linewidth}
-        \centering
-        \textbf{Segnaposto: problema di navigazione energetica}\par\medskip
-        Vista dall'alto con Spot, partenza, goal e due percorsi\newline
-        di lunghezza diversa su superfici con costi differenti.\par\smallskip
-        Evidenziare il campo visivo e lasciare una parte\newline
-        del tragitto fuori dalla regione osservata.
-    \end{minipage}}
-    \caption[Schema del problema di navigazione energetica]{Illustrazione del compito: scegliere il movimento verso un goal noto usando informazioni locali sul terreno. Una deviazione può risultare conveniente se evita una superficie costosa. I percorsi sono esempi concettuali.}
-    \label{fig:metodo-problema-navigazione}
-\end{figure}
-
-Indicando con $\mathbf p_t=(x_t,y_t)$ la posizione della base sul piano orizzontale e con $\mathbf p_g$ il goal, la distanza residua è
+Indicando con $\mathbf p_t=(x_t,y_t)$ la posizione della base di Spot sul piano orizzontale e con $\mathbf p_g$ il goal, la distanza residua è
 \begin{equation}
     d_t=\left\|\mathbf p_g-\mathbf p_t\right\|_2.
     \label{eq:metodo-distanza-goal}
 \end{equation}
 L'obiettivo è considerato raggiunto quando il robot entra nella regione di tolleranza attorno al goal, purché non siano presenti condizioni di fallimento. La distanza è misurata sul piano anche quando il terreno presenta dislivelli.
 
-Il costo del movimento è il lavoro meccanico assoluto ai giunti, definito nell'equazione~\eqref{eq:sota-energia-meccanica}. Durante la simulazione viene calcolato dalle coppie e dalle velocità articolari e accumulato nel tempo. Questa misura descrive l'attività meccanica e va distinta dall'energia elettrica prelevata dalla batteria.
+Il costo del movimento è il lavoro meccanico assoluto ai giunti
+\begin{equation*}
+    E_{\mathrm{abs}}=\int_0^T\sum_{j=1}^{n_j}
+    \left|\tau_j(t)\dot q_j(t)\right|\,\mathrm{d}t.
+\end{equation*}
+Durante la simulazione viene calcolato dalle coppie e dalle velocità articolari e accumulato nel tempo. Questa misura descrive l'attività meccanica e va distinta dall'energia elettrica prelevata dalla batteria.
 
 L'apprendimento considera il costo insieme al completamento della missione e al tempo disponibile. Ridurre il movimento fino a restare fermi non soddisfa il compito. La ricompensa combina perciò progresso, costo energetico, tempo ed esito dell'episodio e, dove previsto, un termine legato all'orientamento. I singoli termini sono definiti nella Sezione~\ref{sec:metodo-compito-rl}. La policy viene ottimizzata rispetto a questa ricompensa, senza una garanzia di trovare il tragitto di minima energia.
 
@@ -47,17 +36,20 @@ L'apprendimento considera il costo insieme al completamento della missione e al 
 
 Il goal è assegnato al sistema come posizione e viene espresso rispetto al robot per costruire l'osservazione della policy. Non deve quindi essere riconosciuto nell'immagine. La sua posizione può essere nota anche quando la destinazione si trova fuori dal campo visivo; le proprietà del terreno lungo il tragitto devono invece essere ricavate dalle osservazioni disponibili.
 
-La camera RGB-D fornisce immagini a colori e profondità. Da questi dati vengono estratti descrittori visivi e geometrici, conservati in una memoria spaziale. A ogni decisione viene letta una finestra locale attorno al robot, che può includere anche regioni osservate in precedenza e non più inquadrate. La memoria viene azzerata all'inizio di una nuova missione.
+La camera RGB-D fornisce immagini a colori e profondità. Da questi dati vengono estratti descrittori visivi e geometrici, conservati in una memoria spaziale. A ogni decisione viene letta una finestra locale (gridmap) attorno al robot, che può includere anche regioni osservate in precedenza e non più inquadrate. La memoria viene azzerata all'inizio di una nuova missione.
 
 La policy riceve inoltre informazioni sul movimento del corpo, sulla sua inclinazione e sulla potenza meccanica filtrata, insieme al goal, all'azione precedente e al tempo residuo. Le misure articolari servono al calcolo energetico e al controllore locomotorio; non vengono tutte fornite direttamente alla rete di navigazione. Nessuna classe di materiale viene assegnata alle celle come ingresso dell'actor.
 
-Queste informazioni descrivono solo una parte dello stato dell'ambiente. La memoria conserva ciò che è stato osservato, ma non rivela le superfici ancora inesplorate. Le decisioni sono quindi basate sulla percezione locale e sull'esperienza appresa durante il training. In esecuzione i pesi della policy restano fissi: aggiornare la mappa o ricevere un nuovo segnale di potenza cambia gli ingressi, senza costituire un aggiornamento online della rete.
+Queste informazioni descrivono solo una parte dello stato dell'ambiente.
+La memoria, ossia la gridmap, conserva solamente ciò che è stato osservato.
+Le decisioni sono quindi basate sulla percezione locale e sull'esperienza appresa durante il training.
+Durante l'esecuzione della policy, nella fase di test, i suoi pesi restano fissi: aggiornare la mappa o ricevere un nuovo segnale di potenza cambia gli ingressi, senza costituire un aggiornamento online della rete.
 
 \subsection{Assunzioni operative e vincoli}
 
 Il sistema usa una struttura gerarchica. La policy di navigazione sceglie una velocità longitudinale e una velocità angolare; un controllore locomotorio preaddestrato le trasforma in movimenti articolari. La velocità laterale comandata è nulla e l'avanzamento è limitato a velocità non negative. La rete di navigazione non sceglie direttamente coppie, appoggi o andature. Il costo ottenuto dipende quindi anche dal controllore sottostante, mantenuto fisso durante l'addestramento della navigazione.
 
-Si considera un ambiente statico e la posa fornita dal simulatore viene utilizzata per registrare le osservazioni nella memoria. Non viene introdotta una stima odometrica con deriva. Il modello assume inoltre la disponibilità dei segnali necessari a calcolare il lavoro articolare. Le sorgenti utilizzate sulla piattaforma reale sono descritte nella sezione~\ref{sec:metodo-esecuzione}.
+Il modello assume la disponibilità dei segnali necessari a calcolare il lavoro articolare. Le sorgenti utilizzate sulla piattaforma reale sono descritte nella sezione~\ref{sec:metodo-esecuzione}.
 
 Infine, la missione ha una durata massima e termina anche in presenza delle condizioni operative di fallimento. Un costo basso deve dunque essere interpretato insieme all'esito: un episodio interrotto prima del goal non equivale a una missione completata con un risparmio energetico.
 
@@ -73,47 +65,36 @@ La piattaforma simulata è un modello di Spot con quattro zampe e dodici giunti 
 
 Il comando ricevuto dal controllore comprende velocità longitudinale, laterale e angolare. Nel compito adottato, la policy può modificare la velocità longitudinale e quella angolare, mentre il comando laterale è posto a zero. Il controllore usa anche lo stato del corpo, le posizioni e le velocità dei giunti e la propria azione precedente. Può quindi regolare il movimento delle zampe mentre esegue il comando del livello superiore.
 
-L'uscita locomotoria contiene dodici valori, trasformati in posizioni articolari di riferimento secondo
-\begin{equation}
-    \mathbf q^{\mathrm{ref}}=\mathbf q^{\mathrm{nom}}
-                  +s_{\mathrm{loc}}\mathbf a^{\mathrm{loc}},
-    \qquad s_{\mathrm{loc}}=0{,}2\,\mathrm{rad}.
-    \label{eq:metodo-riferimenti-locomotori}
-\end{equation}
-Il vettore $\mathbf q^{\mathrm{nom}}$ è la postura nominale e $\mathbf a^{\mathrm{loc}}$ è l'uscita del controllore. Gli attuatori simulati inseguono queste posizioni con rigidezza pari a $60\,\mathrm{N\,m/rad}$ e smorzamento pari a $1{,}5\,\mathrm{N\,m\,s/rad}$. Nel modello, i limiti di coppia sono $45\,\mathrm{N\,m}$ per i giunti dell'anca e $115\,\mathrm{N\,m}$ per quelli del ginocchio. Si tratta dei parametri impostati nella simulazione.
-
 \subsection{Sensori e segnali disponibili}
 
 La percezione esterna utilizza una camera virtuale solidale al corpo, collocata nella parte anteriore del robot. La configurazione ottica è ricavata dalla camera destra del modello ZED X. Si acquisiscono un'immagine RGB e una mappa di profondità, entrambe con risoluzione $640\times360$ pixel. La profondità è fornita dal simulatore lungo l'asse ottico della camera: non viene calcolata confrontando due immagini stereo. Questa distinzione è utile per precisare quali dati alimentano la pipeline.
 
-Rispetto al riferimento della base, la camera è traslata di $0{,}42\,\mathrm{m}$ in avanti e di $0{,}07\,\mathrm{m}$ verso l'alto, con un'inclinazione di $15^\circ$ verso il terreno. La posa viene aggiornata usando posizione e orientamento del corpo, così che la vista segua anche le sue oscillazioni. La Figura~\ref{fig:metodo-spot-camera} mostrerà il montaggio virtuale e il campo osservato. La trasformazione dei pixel in punti nello spazio sarà descritta nella sezione sulla rappresentazione percettiva.
+Rispetto al riferimento della base, la camera è traslata di $0{,}42\,\mathrm{m}$ in avanti e di $0{,}07\,\mathrm{m}$ verso l'alto, con un'inclinazione di $15^\circ$ verso il terreno. La posa viene aggiornata usando posizione e orientamento del corpo, così che la vista segua anche le sue oscillazioni. La Figura~\ref{fig:metodo-spot-camera} mostra il modello di Spot sul simulatore IsaacSim con la camera ZEDX montatavi sopra. La trasformazione dei pixel in punti nello spazio sarà descritta nella sezione sulla rappresentazione percettiva.
 
 \begin{figure}[tbp]
     \centering
-    \fbox{\begin{minipage}[c][0.16\textheight][c]{0.88\linewidth}
-        \centering
-        \textbf{Segnaposto: Spot e camera in simulazione}\par\medskip
-        Vista laterale del modello con posizione della camera,\newline
-        inclinazione e assi del riferimento della base.\par\smallskip
-        Affiancare un esempio delle immagini RGB e depth\newline
-        ottenute nella stessa posa.
-    \end{minipage}}
-    \caption[Configurazione della camera sul robot simulato]{Posa della camera virtuale rispetto alla base di Spot e osservazioni RGB-D corrispondenti. Lo schema descrive la configurazione adottata in simulazione.}
+    \includegraphics[width=.75\linewidth]{Chapter3/Figures/spot-camera-simulazione.png}
+    \caption{Spot e camera in simulazione.}
     \label{fig:metodo-spot-camera}
 \end{figure}
 
 Le informazioni sul robot vengono lette dallo stato simulato: velocità lineare e angolare del corpo, orientamento, posizioni e velocità articolari. La direzione della gravità espressa nel riferimento del corpo permette di descriverne l'inclinazione. Le coppie articolari, ricavate dalle forze proiettate del solver fisico, vengono combinate con le velocità per il calcolo della potenza.
 
-I sensori di contatto delle zampe forniscono inoltre dati usati dai critic durante l'addestramento, insieme a proprietà dei materiali accessibili nel simulatore. Dove previsto dal criterio di caduta, un sensore sul tronco rileva inoltre i contatti con il terreno. Questi segnali hanno ruoli diversi dagli ingressi dell'actor: le informazioni privilegiate non vengono inserite nella sua mappa percettiva.
+I sensori di contatto delle zampe forniscono inoltre dati usati dai critic durante l'addestramento, insieme a proprietà dei materiali accessibili nel simulatore. Dove previsto dal criterio di caduta, un sensore sul tronco rileva inoltre i contatti con il terreno.
 
 \subsection{Ambiente di simulazione e modellazione dei terreni}
 \label{sec:metodo-modellazione-terreni}
 
 L'ambiente è realizzato con Isaac Sim 5.1.0~\citep{NVIDIAIsaacSimDocs510} e Isaac Lab 2.3.0. Isaac Sim gestisce la scena, la fisica dei corpi e dei contatti tramite PhysX e la generazione delle immagini. Isaac Lab fornisce le strutture per organizzare robot, sensori e interazione con l'agente RL~\citep{Mittal2025IsaacLab}. Il codice del compito specifica direttamente la sequenza di simulazione, il calcolo della ricompensa e le condizioni di fine episodio.
 
-Per raccogliere esperienze in parallelo vengono create copie separate del robot e della mappa. Ogni istanza possiede la propria missione e la propria memoria. Le collisioni fra istanze sono filtrate, così che l'interazione di interesse avvenga fra ciascun robot e il suo ambiente. Il numero di istanze è un parametro dell'addestramento e verrà riportato insieme alla relativa configurazione.
+Una delle peculiarità di IsaacLab è che per raccogliere esperienze in parallelo vengono create copie separate del robot e della mappa.
+Ogni istanza possiede la propria missione e la propria memoria. Le collisioni fra istanze sono filtrate, così che l'interazione di interesse avvenga fra ciascun robot e il suo ambiente. Il numero di istanze è un parametro dell'addestramento e verrà riportato insieme alla relativa configurazione.
 
-Le superfici dei primi due esperimenti sono rigide e statiche. Per ciascuna cella, la mesh di collisione determina la forma del terreno su cui poggiano le zampe, mentre il materiale visivo determina l'aspetto della superficie nelle immagini. I coefficienti impostati in simulazione e riportati nella Tabella~\ref{tab:metodo-terreni} si riferiscono al materiale del terreno. L'attrito effettivo al contatto dipende anche dal piede e dalla regola con cui il simulatore combina i coefficienti dei due materiali~\citep{NVIDIAIsaacSimPhysicsMaterials510}. Il coefficiente di restituzione dei terreni è nullo.
+Le superfici dei terreni utilizzati negli esperimenti sono rigide e statiche.
+Per ciascuna cella, la mesh di collisione determina la forma del terreno su cui poggiano le zampe, mentre il materiale visivo determina l'aspetto della superficie nelle immagini. I coefficienti impostati in simulazione e riportati nella Tabella~\ref{tab:metodo-terreni} si riferiscono al materiale del terreno. L'attrito effettivo al contatto dipende anche dal piede e dalla regola con cui il simulatore combina i coefficienti dei due materiali~\citep{NVIDIAIsaacSimPhysicsMaterials510}.
+
+Di seguito è riportata una descrizione delle caratteristiche dei terreni utilizzati per allenare e testare la policy.
+Le immagini mostrano la geometria e le texture dei terreni creati.
 
 \begin{table}[H]
 \centering
@@ -122,22 +103,24 @@ Le superfici dei primi due esperimenti sono rigide e statiche. Per ciascuna cell
 \small
 \begin{tabular}{@{}lp{4.7cm}ccl@{}}\toprule
 Terreno & Geometria & $\mu_s$ & $\mu_d$ & Texture visiva \\\midrule
-Asfalto & Piano & 1,00 & 0,80 & Asfalto da pista \\
+Asfalto & Piano & 1,00 & 0,80 & Asfalto \\
 Ghiaccio & Piano & 0,10 & 0,08 & Ghiaccio \\
-Rampa & Pendio con ripiano a 16,4~cm & 1,00 & 0,80 & Asfalto da pista \\
-Ghiaia fine & Rilievi da 0,5 a 1,5~cm & 0,40 & 0,30 & Ghiaia \\
+Rampa & Pendio con ripiano a 16,4~cm & 1,00 & 0,80 & Asfalto \\
+Ghiaia & Rilievi da 0,5 a 1,5~cm & 0,40 & 0,30 & Ghiaia \\
 Rocce & Rilievi da 2 a 5~cm & 0,50 & 0,40 & Rocce grigie \\
-Ostacoli & Blocchi di larghezza nominale 15--40~cm e altezza 2,3--7~cm & 1,00 & 0,80 & Asfalto da pista \\
-Scale & Alzata di 7~cm, pedata di 30~cm. Ripiano a 28~cm & 0,90 & 0,70 & Marmo \\
+Ostacoli & Blocchi di larghezza nominale 15--40~cm e altezza 2,3--7~cm & 1,00 & 0,80 & Asfalto \\
+Scale & Alzata di 7~cm, pedata di 30~cm. Ripiano a 28~cm (di altezza) & 0,90 & 0,70 & Marmo \\
 Grigio (indoor) & Piano & 1,00 & 0,80 & Grigio opaco \\
 Verde (indoor) & Piano & 1,00 & 0,80 & Verde opaco \\
 \bottomrule\end{tabular}
 \end{table}
 
-Per gli esperimenti binario ed esteso, le texture sono state selezionate e assegnate manualmente ai materiali delle mesh in Isaac Sim. Tra le risorse utilizzate figurano i materiali di Poly Haven per asfalto, ghiaia, rocce e marmo.\footnote{\href{https://polyhaven.com/textures/stone?s=floor}{Catalogo delle texture di Poly Haven}.} Le mappe di colore e delle normali riproducono l'aspetto e le piccole variazioni visive della superficie. I dislivelli percepiti dalle zampe sono invece quelli della mesh di collisione. Asfalto, rampa e ostacoli condividono la stessa texture di asfalto da pista. Le immagini mostrano come cambia la geometria a parità di texture.
+
 
 \paragraph{Asfalto e ghiaccio.}
-Entrambi sono stati generati come piani. L'asfalto riproduce l'aspetto granuloso del manto di una pista, mentre al ghiaccio è stata assegnata una texture azzurra con venature chiare. Il disegno visibile nelle due immagini non genera rilievi fisici. Sul ghiaccio i coefficienti di attrito sono particolarmente bassi, come indicato nella Tabella~\ref{tab:metodo-terreni}. Con il controllore locomotorio adottato, Spot non riesce a completare l'attraversamento su questa superficie. Le zampe scivolano durante l'appoggio e il robot perde stabilità fino a cadere. Nelle prove sperimentali su gomma e ghiaccio, il coefficiente di attrito varia con la temperatura e la pressione di contatto~\citep{Lahayne2016RubberIce}.
+Entrambi sono stati generati come piani. L'asfalto riproduce l'aspetto granuloso del manto di una pista, mentre al ghiaccio è stata assegnata una texture azzurra con venature chiare. Il disegno visibile nelle due immagini non genera rilievi fisici. Sul ghiaccio i coefficienti di attrito sono particolarmente bassi, come indicato nella Tabella~\ref{tab:metodo-terreni}. Con il controllore locomotorio adottato, Spot non riesce a completare l'attraversamento su questa superficie.
+Le zampe scivolano durante l'appoggio e il robot perde stabilità fino a cadere.
+Le due superfici sono mostrate nella Figura~\ref{fig:metodo-terreni-piani}.
 
 \begin{figure}[H]
     \centering
@@ -147,8 +130,13 @@ Entrambi sono stati generati come piani. L'asfalto riproduce l'aspetto granuloso
     \label{fig:metodo-terreni-piani}
 \end{figure}
 
-\paragraph{Ghiaia fine e rocce.}
-Per entrambe le superfici il generatore campiona altezze casuali su una griglia e converte la superficie risultante in una mesh triangolata. La ghiaia fine presenta rilievi da 0,5 a 1,5~cm, con una texture chiara a grana fine. Sulle rocce le altezze campionate vanno da 2 a 5~cm e la texture mostra pietre grigie più grandi. In entrambi i casi le altezze vengono discretizzate a passi di 1~mm. I rilievi fanno parte della superficie rigida e i singoli granuli o le pietre non si spostano sotto le zampe. Su un letto di ghiaia reale, il movimento dei granuli può influire sulla trazione del piede~\citep{Williams2012GranularTraction}.
+\paragraph{Ghiaia e rocce.}
+Per entrambe le superfici il generatore campiona altezze casuali su una griglia e converte la superficie risultante in una mesh triangolata.
+La ghiaia presenta rilievi da 0,5 a 1,5~cm, con una texture chiara a grana fine. Sulle rocce le altezze campionate vanno da 2 a 5~cm e la texture mostra pietre grigie più grandi.
+In entrambi i casi le altezze vengono discretizzate a passi di 1~mm.
+I rilievi fanno parte della superficie rigida e i singoli granuli o le pietre non si spostano sotto le zampe.
+La Figura~\ref{fig:metodo-terreni-irregolari} mostra l'aspetto della ghiaia e delle rocce in simulazione.
+
 
 \begin{figure}[H]
     \centering
@@ -159,9 +147,11 @@ Per entrambe le superfici il generatore campiona altezze casuali su una griglia 
 \end{figure}
 
 \paragraph{Rampa e ostacoli.}
-La rampa è generata alzando il terreno verso il centro fino a ottenere un ripiano largo 1~m. Il parametro nominale di pendenza è $7^\circ$ e il ripiano della mappa estesa si trova a 16,4~cm sopra la base della cella.
+La rampa è generata alzando il terreno verso il centro fino a ottenere un ripiano largo 1~m.
+Il parametro nominale di pendenza è $7^\circ$ e il ripiano della mappa estesa si trova a 16,4~cm sopra la base della cella.
 
 Per gli ostacoli il generatore parte da un piano e ne rialza porzioni rettangolari, formando piccoli blocchi rigidi. Per ogni cella sono configurati 25 posizionamenti casuali, con larghezze e lunghezze nominali tra 15 e 40~cm. La configurazione prevede altezze tra 2 e 8~cm. Nelle celle della mappa estesa i blocchi raggiungono altezze comprese tra 2,3 e 7~cm, con un'altezza comune ai blocchi di una stessa cella.
+La rampa e gli ostacoli sono mostrati nella Figura~\ref{fig:metodo-terreni-rilievi}.
 
 \begin{figure}[H]
     \centering
@@ -177,6 +167,7 @@ Le scale sono modellate mediante solidi sovrapposti che formano anelli di gradin
 Con il controllore adottato, Spot ha in genere difficoltà a salire. Durante la fase in cui una zampa è sollevata da terra, il piede tende a passare troppo in basso per superare lo spigolo del gradino successivo. Il contatto con l'alzata può interrompere il passo e sbilanciare il corpo. In discesa il piede deve raggiungere un appoggio più basso e può superare il gradino se Spot procede quasi perpendicolarmente al bordo dei gradini e si tiene lontano dagli angoli. Un attraversamento obliquo può portare le zampe ad appoggiarsi a quote diverse e causare una perdita di stabilità anche in discesa.
 
 Nella mappa estesa, tra il bordo della cella e il primo gradino c'è una fascia piana larga 25~cm. Nei passaggi rasenti al bordo della cella, come quelli discussi nella Sezione~\ref{sec:esperimenti-esteso}, Spot può quindi passare parzialmente sulla cella senza impegnare i gradini.
+La Figura~\ref{fig:metodo-terreni-scale} mostra le scale in simulazione.
 
 \begin{figure}[H]
     \centering
@@ -186,13 +177,15 @@ Nella mappa estesa, tra il bordo della cella e il primo gradino c'è una fascia 
 \end{figure}
 
 \paragraph{Superfici grigia e verde per le prove indoor.}
-Per l'addestramento in vista delle prove in laboratorio sono state realizzate due superfici piane. Le texture disponibili non riproducevano abbastanza fedelmente i materiali reali, quindi l'aspetto è stato definito direttamente con un colore uniforme e una finitura opaca. Per il grigio è stata scelta una tonalità vicina a quella del pavimento. Per il verde è stato riprodotto il colore del cartoncino. Colore e rugosità ottica sono dunque parametri del materiale visivo e forniscono il contrasto fra le due superfici nelle immagini della camera.
+Per l'addestramento in vista delle prove in laboratorio sono state realizzate due superfici piane. Le texture disponibili non riproducevano abbastanza fedelmente i materiali reali, quindi l'aspetto è stato definito direttamente con un colore uniforme e una finitura opaca. Per il grigio è stata scelta una tonalità vicina a quella del pavimento. Per il verde è stato riprodotto un colore del simile a quello del cartoncino utilizzato negli esperimenti.
+Colore e rugosità ottica sono dunque parametri del materiale visivo e forniscono il contrasto fra le due superfici nelle immagini della camera.
+La Figura~\ref{fig:metodo-terreni-indoor} mostra entrambe le superfici in simulazione.
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=.48\linewidth]{Chapter3/Figures/terreno-grigio.png}\hfill
     \includegraphics[width=.48\linewidth]{Chapter3/Figures/terreno-verde.png}
-    \caption{Materiali visivi della scena indoor simulata. A sinistra il pavimento grigio, a destra la superficie verde corrispondente al cartoncino.}
+    \caption{Materiali visivi della scena indoor simulata. A sinistra il pavimento grigio, a destra la superficie verde.}
     \label{fig:metodo-terreni-indoor}
 \end{figure}
 
@@ -202,7 +195,9 @@ Le due superfici condividono i coefficienti di attrito. La differenza fisica è 
 
 La Figura~\ref{fig:metodo-architettura} riassume il ciclo di navigazione. L'immagine RGB viene elaborata da DINOv2, usato come estrattore di feature preaddestrato~\citep{Oquab2023DINOv2}. Una PCA ne riduce la dimensione. La profondità permette di associare le feature a posizioni nello spazio e di ricavare descrittori geometrici del terreno. Queste informazioni vengono registrate nella memoria usando la posa del robot.
 
-La lettura della memoria produce una gridmap locale con feature, geometria e indicatori di validità ed età. Questa mappa, insieme allo stato del robot e al goal, forma l'osservazione della policy. La rete sceglie due azioni, convertite nei comandi di velocità per il controllore locomotorio. Il movimento modifica la posa, le immagini e i segnali energetici disponibili alla decisione successiva. Il sistema può quindi verificare attraverso il feedback del corpo le conseguenze delle proprie scelte.
+La lettura della memoria produce una gridmap locale con feature, geometria e indicatori di validità ed età.
+Questa mappa, insieme allo stato del robot e al goal, forma l'osservazione della policy.
+La rete sceglie due azioni, convertite nei comandi di velocità per il controllore locomotorio. Il movimento modifica la posa, le immagini e i segnali energetici disponibili alla decisione successiva. Il sistema può quindi verificare attraverso il feedback del corpo le conseguenze delle proprie scelte.
 
 Durante l'addestramento, le transizioni raccolte vengono usate per aggiornare actor e critic. DINOv2, la trasformazione PCA già calibrata e il controllore locomotorio rimangono fissi. La memoria viene invece aggiornata con le nuove osservazioni, senza modificare i pesi di questi componenti. In inferenza vengono eseguiti i moduli percettivi, la memoria, l'actor e il controllore; i critic non sono necessari per produrre i comandi.
 
@@ -224,9 +219,8 @@ Durante l'addestramento, le transizioni raccolte vengono usate per aggiornare ac
 
 \subsection{Frequenze operative e sincronizzazione}
 
-I moduli lavorano a frequenze diverse. La fisica avanza con un passo di $0{,}005\,\mathrm{s}$, pari a $200\,\mathrm{Hz}$. Il controllore locomotorio calcola nuovi riferimenti ogni dieci passi fisici, quindi a $20\,\mathrm{Hz}$. La policy di navigazione sceglie una nuova azione ogni quaranta passi, cioè ogni $0{,}2\,\mathrm{s}$, a $5\,\mathrm{Hz}$. In un intervallo di navigazione si eseguono dunque quattro aggiornamenti locomotori e quaranta passi fisici. Fra due aggiornamenti del controllore, i riferimenti articolari restano mantenuti.
-
-La potenza viene campionata ai passi della fisica e integrata sull'intero intervallo di navigazione. Questo consente di includere il lavoro svolto fra due decisioni della policy. Al termine dell'intervallo vengono calcolati ricompensa e condizioni di fine episodio. Le metriche della missione conclusa sono raccolte prima dell'eventuale reset.
+La policy di navigazione sceglie una nuova azione ogni $0{,}2\,\mathrm{s}$ ($5\,\mathrm{Hz}$).
+Il controllore locomotorio aggiorna i riferimenti articolari a $20\,\mathrm{Hz}$ e il simulatore aggiorna la fisica a $200\,\mathrm{Hz}$. Al termine di ogni intervallo, il sistema calcola la ricompensa e verifica se l'episodio è concluso.
 
 Per costruire l'osservazione successiva, la posa della camera viene sincronizzata con quella attuale del robot e vengono acquisite insieme RGB e profondità. Seguono l'estrazione delle feature e l'aggiornamento della mappa. La pipeline percettiva viene quindi richiamata al ritmo delle decisioni di navigazione, usando immagini e posa riferite allo stesso stato simulato.
 
@@ -247,68 +241,48 @@ La potenza complessiva utilizzata dal metodo è
                     \left|\tau_j(t)\dot q_j(t)\right|.
     \label{eq:metodo-potenza-assoluta}
 \end{equation}
-Le coppie sono espresse in $\mathrm{N\,m}$, le velocità in $\mathrm{rad/s}$ e la potenza risultante in watt. Il valore assoluto viene applicato a ogni prodotto prima della somma. In questo modo, un giunto che fornisce lavoro e uno che assorbe energia meccanica contribuiscono entrambi al costo, senza compensarsi.
+Le coppie sono espresse in $\mathrm{N\,m}$, le velocità in $\mathrm{rad/s}$ e la potenza risultante in watt.
+Il valore assoluto viene applicato a ogni prodotto prima della somma.
+In questo modo, un giunto che fornisce lavoro e uno che assorbe energia meccanica contribuiscono entrambi al costo, senza compensarsi.
 
 La misura descrive l'attività meccanica dei giunti secondo il modello simulato. Non assegna un consumo fisso al terreno: il valore dipende dal movimento effettivo, comprese correzioni della postura, svolte e difficoltà di avanzamento.
 
 \subsection{Integrazione temporale del lavoro meccanico}
 
-La potenza viene letta ai passi della fisica, separati dall'intervallo $h=0{,}005\,\mathrm{s}$. Ogni azione di navigazione copre $M=40$ passi, per una durata $\Delta t=Mh=0{,}2\,\mathrm{s}$. Per calcolare il lavoro si usa il metodo dei trapezi: su ciascun passo fisico si moltiplica la media delle potenze ai due estremi per la durata del passo.
-
-Indicando con $P_{k,m}$ il campione di potenza all'istante fisico $m$ dell'intervallo di navigazione $k$, il lavoro dell'intervallo è
+Ogni intervallo di navigazione dura $\Delta t=0{,}2\,\mathrm{s}$ e comprende $M=40$ passi di durata $h=0{,}005\,\mathrm{s}$. Per stimare il lavoro di un passo si moltiplica la sua durata per la media tra la potenza all'inizio e quella alla fine del passo (metodo dei trapezi). Sommando i contributi si ottiene il lavoro dell'intervallo $k$
 \begin{equation}
     \Delta E_k=\sum_{m=0}^{M-1}
-                 \frac{P_{k,m}+P_{k,m+1}}{2}\,h.
+                 \frac{P_{k,m}+P_{k,m+1}}{2}\,h,
     \label{eq:metodo-integrazione-trapezi}
 \end{equation}
-Il calcolo parte dalla lettura precedente al primo passo e comprende tutti i quaranta intervalli fisici. Si evita così di stimare il costo usando soltanto il valore misurato alla fine dell'azione, che potrebbe non rappresentare le variazioni avvenute durante il movimento.
+dove $P_{k,m}$ è il campione di potenza all'istante $m$ dell'intervallo $k$.
 
-Il lavoro dell'intero episodio, espresso in joule, si ottiene sommando i contributi:
+Il lavoro totale dell'episodio è la somma dei contributi dei suoi $N$ intervalli
 \begin{equation}
-    E_{\mathrm{episodio}}=\sum_{k=0}^{N-1}\Delta E_k,
+    E_{\mathrm{episodio}}=\sum_{k=0}^{N-1}\Delta E_k.
     \label{eq:metodo-energia-episodio}
 \end{equation}
-dove $N$ è il numero di intervalli eseguiti fino alla conclusione della missione. L'ultimo intervallo viene integrato e registrato prima del reset, anche quando l'episodio termina con un fallimento.
-
-Il conteggio comprende i movimenti eseguiti durante l'episodio. Quando è prevista una fase iniziale di allineamento al goal, il suo lavoro rientra nel totale ed è anche registrato separatamente. Questo permette di distinguere il costo dell'allineamento da quello della navigazione controllata dalla policy. Il bilancio dell'episodio comprende quindi anche questa fase, mentre l'aggiornamento dell'actor usa le sole transizioni controllate dalla policy. La preparazione della postura iniziale, svolta prima delle missioni, è invece esterna al conteggio. A ogni reset vengono azzerati gli accumulatori dell'ambiente interessato.
+Il conteggio inizia dopo la preparazione della postura e include l'eventuale allineamento iniziale al goal, il cui lavoro viene registrato anche separatamente. Il totale, espresso in joule, viene salvato prima del reset e comprende l'ultimo intervallo anche in caso di fallimento.
 
 \subsection{Utilizzo del segnale energetico e limiti della misura}
 
-La policy riceve un solo scalare energetico, ottenuto dalla potenza media dell'ultimo intervallo, $\overline P_k=\Delta E_k/\Delta t$. Per ridurre le variazioni rapide associate al ciclo degli appoggi, questa media viene filtrata:
+Per ogni intervallo di navigazione si calcola la potenza media $\overline P_k=\Delta E_k/\Delta t$. Per attenuare le oscillazioni dovute agli appoggi, si applica un filtro che combina questa media con il valore filtrato dell'intervallo precedente
 \begin{equation}
     \widetilde P_k=\beta\widetilde P_{k-1}
                          +(1-\beta)\overline P_k,
     \qquad \beta=e^{-\Delta t/T_f},\quad T_f=1\,\mathrm{s}.
     \label{eq:metodo-potenza-filtrata}
 \end{equation}
-Il nuovo valore combina quindi la misura recente con quella filtrata al passo precedente. Il filtro viene aggiornato a ogni intervallo di navigazione e inizializzato a zero al reset. Il segnale descrive lo sforzo recente del robot; non è una previsione diretta del costo del terreno ancora da attraversare.
+La policy riceve il valore filtrato $\widetilde P_k$ come parte dell'osservazione. A ogni reset il valore riparte da zero.
 
-La penalità energetica usa invece il lavoro non filtrato dell'intervallo:
+La penalità energetica si calcola direttamente dal lavoro $\Delta E_k$ dell'intervallo. La divisione per il valore di riferimento $E_{\mathrm{ref}}$ rende la penalità adimensionale
 \begin{equation}
     r_k^{E}=-w_E\frac{\Delta E_k}{E_{\mathrm{ref}}},
     \qquad E_{\mathrm{ref}}=100\,\mathrm{J},\quad w_E=1.
     \label{eq:metodo-penalita-energetica}
 \end{equation}
-La divisione per $E_{\mathrm{ref}}$ rende il costo adimensionale. Con i parametri adottati, ogni joule produce una penalità di $0{,}01$ punti di ricompensa. Questo contributo viene combinato con i termini di navigazione, descritti nella sezione dedicata alla funzione di ricompensa.
 
-Il filtro riguarda dunque soltanto l'osservazione della policy: né la penalità né il lavoro totale vengono calcolati integrando la potenza filtrata. La Figura~\ref{fig:metodo-segnali-energetici} riassume i tre percorsi del segnale.
-
-\begin{figure}[tbp]
-    \centering
-    \fbox{\begin{minipage}[c][0.18\textheight][c]{0.88\linewidth}
-        \centering
-        \textbf{Segnaposto: utilizzi della misura energetica}\par\medskip
-        Coppie e velocità $\rightarrow$ potenza a 200 Hz\newline
-        $\rightarrow$ integrazione del lavoro ogni 0,2 s.\par\smallskip
-        Mostrare tre rami: somma nel totale dell'episodio;\newline
-        divisione per 100 J nella reward; divisione per\newline
-        l'intervallo e filtro a 1 s nell'osservazione della policy.
-    \end{minipage}}
-    \caption[Calcolo e impiego del segnale energetico]{Dalla misura articolare al feedback e al costo. Il lavoro dell'intervallo alimenta sia il conteggio cumulato sia la penalità; la potenza media filtrata è utilizzata nell'osservazione della policy.}
-    \label{fig:metodo-segnali-energetici}
-\end{figure}
-
-La misura conserva i limiti discussi nel capitolo precedente: conta anche il lavoro meccanico negativo attraverso il valore assoluto e non rappresenta il consumo della batteria. Per esempio, un giunto fermo può sostenere una coppia con potenza meccanica nulla, mentre il motore reale può comunque assorbire corrente. Rendimento degli attuatori, perdite elettriche e consumi di sensori e calcolo non sono inclusi nel prodotto coppia--velocità. Il confronto con misure reali richiede quindi di precisare quali segnali vengono acquisiti e quale grandezza energetica rappresentano.
+La misura riguarda il lavoro meccanico ai giunti. Per esempio, il motore di un giunto fermo può assorbire corrente anche quando la potenza meccanica è nulla. Per stimare il consumo della batteria servirebbero anche il rendimento degli attuatori e i consumi degli altri componenti di bordo.
 
 \subsection{Lavoro meccanico sui terreni a diverse velocità}
 \label{sec:metodo-costo-terreni}
@@ -319,7 +293,7 @@ Per ciascuna prova completata, il lavoro meccanico assoluto ai giunti è stato d
 
 \begin{table}[htbp]
 \centering
-\caption{Lavoro meccanico medio per metro nelle prove di avanzamento su 2~m in simulazione. Tra parentesi è riportato il numero di prove completate su dieci tentativi.}
+\caption{Lavoro meccanico medio per metro (J/m) nelle prove di avanzamento su 2~m in simulazione. Tra parentesi è riportato il numero di prove completate su dieci tentativi.}
 \label{tab:metodo-costo-terreni}
 \small
 \setlength{\tabcolsep}{4pt}
@@ -343,7 +317,7 @@ Verde (indoor) & $248{,}4$~{(8/10)} & $204{,}8$~{(10/10)} & $201{,}4$~{(10/10)} 
 \end{adjustbox}
 \end{table}
 
-La tabella~\ref{tab:metodo-costo-terreni-rif} confronta il lavoro medio per metro con quello dell'asfalto alla stessa velocità comandata di 0,9~m/s. La variazione è ottenuta dividendo la differenza tra il valore del terreno e quello dell'asfalto per il valore dell'asfalto, ed esprimendo il rapporto in percentuale.
+La tabella~\ref{tab:metodo-costo-terreni-rif} confronta il lavoro medio per metro dei singoli terreni con quello dell'asfalto alla stessa velocità comandata di 0,9~m/s. La variazione è ottenuta dividendo la differenza tra il valore del terreno e quello dell'asfalto per il valore dell'asfalto, ed esprimendo il rapporto in percentuale.
 
 \begin{table}[htbp]
 \centering
@@ -367,11 +341,13 @@ Verde (indoor) & $201{,}4$ & $+31{,}2$ & 10/10 \\
 \end{tabular}
 \end{table}
 
-A 0,9~m/s il costo medio sul grigio è vicino a quello dell'asfalto (153,1 contro 153,5~J/m). Sulle rocce il costo aumenta del 6,4\% e sul verde, dove agisce la resistenza al moto, del 31,2\%. Su rampa, ostacoli e scale le medie si riferiscono ai soli tentativi completati. Sulle scale i successi variano da tre a cinque su dieci a seconda della velocità. A 0,9~m/s sono tre, mentre a 1,3~m/s sono quattro.
+A 0,9~m/s il costo medio sulle rocce aumenta del 6,4\% rispetto a quello sull'asfalto; sul verde invece, dove agisce la resistenza al moto, del 31,2\%. Su rampa, ostacoli e scale le medie si riferiscono ai soli tentativi completati. Sulle scale i successi variano da tre a cinque su dieci a seconda della velocità. A 0,9~m/s sono tre, mentre a 1,3~m/s sono quattro.
 
-Queste misure descrivono il movimento su tratti brevi e con comandi di avanzamento costanti. Durante una missione la policy può cambiare la velocità, far ruotare il robot e attraversare più superfici in sequenza. Queste variazioni possono modificare il lavoro per metro anche sullo stesso terreno.
+Queste misure descrivono il movimento su tratti brevi e con comandi di avanzamento costanti.
+Durante una missione la policy può cambiare la velocità, far ruotare il robot e attraversare più superfici in sequenza.
+Queste variazioni possono modificare il lavoro per metro anche sullo stesso terreno, quindi i valori riportati nelle due tabelle precedenti sono solamente indicativi.
 
-\section{Rappresentazione percettiva e memoria dell'ambiente}
+\section{Rappresentazione visiva dell'ambiente}
 \label{sec:metodo-percezione}
 
 La rappresentazione percettiva deve collegare l'aspetto del terreno alla sua posizione rispetto al robot. Un'immagine contiene informazioni visive, ma non fornisce da sola una descrizione spaziale pronta per la navigazione. Il sistema combina quindi RGB e profondità, estrae descrittori e conserva le osservazioni in una memoria. Da questa memoria viene costruita la finestra locale fornita alla policy.
@@ -382,13 +358,16 @@ La procedura usa due descrizioni complementari: le feature visive rappresentano 
 
 A ogni aggiornamento della navigazione vengono acquisiti RGB, profondità e posa della camera, come descritto nella sezione precedente. Le due immagini hanno dimensione $640\times360$ pixel e appartengono alla stessa vista. L'RGB viene usato per estrarre le feature; la profondità serve sia a collocarle nello spazio sia a ricostruire la geometria del terreno.
 
-Per l'elaborazione visiva si mantengono i tre canali nell'ordine RGB. L'immagine viene ridimensionata a $518\times518$ pixel mediante interpolazione bilineare. Il ridimensionamento interessa l'intera vista, senza ritaglio centrale, e modifica il rapporto d'aspetto originale. Il processore associato al modello porta i valori dei canali nell'intervallo $[0,1]$ e applica la normalizzazione prevista dai pesi preaddestrati. Le medie dei canali sono $(0{,}485,0{,}456,0{,}406)$ e le deviazioni standard $(0{,}229,0{,}224,0{,}225)$.
+Per l'elaborazione visiva si mantengono i tre canali nell'ordine RGB.
+L'immagine viene ridimensionata a $518\times518$ pixel mediante interpolazione bilineare.
+Il ridimensionamento interessa l'intera vista, senza ritaglio centrale, e modifica il rapporto d'aspetto originale.
 
-La profondità resta invece alla risoluzione originale. Perciò le posizioni delle patch dell'immagine ridimensionata devono essere riportate sul piano dell'immagine di partenza prima di leggere la profondità. Si usano le coordinate relative delle patch, così da mantenere la corrispondenza fra descrittore e punto osservato. La proiezione geometrica usa gli intrinseci della camera a risoluzione originale, non quelli di un'immagine quadrata ipotetica.
+La profondità resta invece alla risoluzione originale. Perciò le posizioni delle patch dell'immagine ridimensionata devono essere riportate sul piano dell'immagine di partenza prima di leggere la profondità. Si usano le coordinate relative delle patch, così da mantenere la corrispondenza fra descrittore e punto osservato.
 
 Vengono accettate solo profondità finite e comprese strettamente fra $0{,}2\,\mathrm{m}$ e $15\,\mathrm{m}$. Si eliminano inoltre i punti che distano meno o uguale a $0{,}08\,\mathrm{m}$ dalla posizione di uno dei corpi del robot. Questo filtro geometrico riduce l'inserimento nella mappa di parti delle zampe o del corpo visibili nell'immagine. È un'esclusione approssimata basata sulla posa dei corpi, non una segmentazione semantica del terreno.
 
-Il campionamento della profondità segue due percorsi. Per le feature si legge un punto vicino al centro di ciascuna patch. Per la geometria si usa una griglia più densa, con un campione ogni quattro pixel lungo entrambe le direzioni. Quest'ultima contiene fino a $160\times90$ punti prima dei filtri. I due insiemi restano separati perché servono a calcolare informazioni differenti.
+Il campionamento della profondità segue due percorsi.
+Per proiettare i descrittori nello spazio si legge un punto vicino al centro di ciascuna patch. Per la geometria si usa una griglia più densa, con un campione ogni quattro pixel lungo entrambe le direzioni. Quest'ultima contiene fino a $160\times90$ punti prima dei filtri. I due insiemi restano separati perché servono a calcolare informazioni differenti.
 
 \subsection{Feature visive mediante DINOv2 e riduzione mediante PCA}
 

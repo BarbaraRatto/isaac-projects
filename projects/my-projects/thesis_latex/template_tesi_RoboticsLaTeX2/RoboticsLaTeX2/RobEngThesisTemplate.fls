@@ -1225,6 +1225,11 @@ INPUT /usr/share/texmf/tex/latex/lm/t1lmtt.fd
 INPUT /usr/share/texmf/tex/latex/lm/t1lmtt.fd
 INPUT /usr/share/texmf/tex/latex/lm/t1lmtt.fd
 INPUT /usr/share/texmf/fonts/tfm/public/lm/ec-lmtt10.tfm
+INPUT ./Chapter3/Figures/spot-camera-simulazione.png
+INPUT ./Chapter3/Figures/spot-camera-simulazione.png
+INPUT Chapter3/Figures/spot-camera-simulazione.png
+INPUT ./Chapter3/Figures/spot-camera-simulazione.png
+INPUT ./Chapter3/Figures/spot-camera-simulazione.png
 INPUT /usr/share/texmf/fonts/tfm/public/lm/rm-lmbx10.tfm
 INPUT ./Chapter3/Figures/terreno-asfalto.png
 INPUT ./Chapter3/Figures/terreno-asfalto.png
