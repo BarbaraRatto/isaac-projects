@@ -1,0 +1,127 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%2345678901234567890123456789012345678901234567890123456789012345678901234567890
+%        1         2         3         4         5         6         7         8
+% DOCUMENT CLASS
+% La classe carica hyperref. Preparare prima i float per i rimandi alle tabelle.
+\RequirePackage{float}
+\documentclass[oneside,12pt]{Classes/RoboticsLaTeX}
+% Font encoding and vector fonts support accented characters.
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+
+% USEFUL PACKAGES
+% Commonly-used packages are included by default.
+% Refer to section "Book - Useful packages" in the class file "Classes/RoboticsLaTeX.cls" for the complete list.
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{algorithm}
+\usepackage{algorithmic}
+\usepackage{adjustbox}
+
+% SPECIAL COMMANDS
+% correct bad hyphenation
+\hyphenation{op-tical net-works semi-conduc-tor}
+%% ignore slightly overfull and underfull boxes
+%\hbadness=10000
+%\hfuzz=50pt
+% declare commonly used operators
+\DeclareMathOperator*{\argmax}{argmax}
+
+% HEADER
+\ifpdf
+    \pdfinfo {/Title (Example of M.Sc. Thesis with RoboticsLaTeX template)
+              /Creator (TeX)
+              /Producer (pdfTeX)
+              /Author (Barbara Bruno, Fulvio Mastrogiovanni, Enrico Simetti)
+              /CreationDate (D:20141024182500) %format D:YYYYMMDDhhmmss
+              /ModDate (20141024182500)
+              /Subject (Example of PhD Thesis with RoboticsLaTeX template)
+              /Keywords (PhD, Thesis, Example, RoboticsLaTeX)}
+    \pdfcatalog {/PageMode (/UseOutlines)
+                 /OpenAction (fitbh) }
+\fi
+
+
+
+
+\title{Reinforcement Learning for Energy-Aware Quadruped Robot Navigation}
+
+\ifpdf
+  \author{\myhlink{mailto:s4952202@studenti.unige.it}{Barbara Ratto}}
+  \collegeordept{\myhlink{http://www.dibris.unige.it}{DIBRIS - Department of Computer Science, Bioengineering, Robotics and System Engineering}}
+  \university{\myhlink{http://www.unige.it}{University of Genova}}
+  \supervisors{
+  	  \begin{tabular}{rl}
+  		Prof. &  \myhlink{mailto:antonio.sgorbissa@unige.it}{Antonio Sgorbissa} \\
+  		Dr. & \myhlink{mailto:S5063114@studenti.unige.it}{Zoe Betta}  \\
+      Dr. & \myhlink{S5066348@studenti.unige.it}{Omotoye Shamsudeen Adekoya}  \\
+  	\end{tabular}
+  	}
+  \crest{\includegraphics[width=50mm]{logo_unige}}
+\else
+  \author{Barbara Bruno, Fulvio Mastrogiovanni}
+  \collegeordept{DIBRIS - Department of Computer Science, Bioengineering, Robotics and System Engineering}
+  \university{University of Genova}
+  \crest{\includegraphics[width=50mm]{logo_unige}}
+\fi
+
+
+
+% DECLARATION
+% Use the following command to change the declaration text:
+%\renewcommand{\submittedtext}{INSERT NEW TEXT HERE}
+\degree{Master's degree in Robotics Engineering}
+\degreedate{December 21, 2026}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{document}
+
+% A page with the abstract and running title and author etc may be
+% required to be handed in separately. If this is not so, comment
+% the following 3 lines:
+% \begin{abstractseparate}
+%   \input{Abstract/abstract}
+% \end{abstractseparate}
+
+\maketitle
+
+% add an empty page after title page
+\null\thispagestyle{empty}\newpage
+
+% set the number of sectioning levels that get number and appear in the contents
+\setcounter{secnumdepth}{3}
+\setcounter{tocdepth}{3}
+
+\frontmatter
+\include{Originality/originality}
+\include{Acknowledgement/acknowledgement}
+\include{Dedication/dedication}
+\include{Abstract/abstract}
+
+\tableofcontents
+\listoffigures
+\listoftables
+%\printglossary  % Print the nomenclature (WAY TOO COMPLEX FOR ME NOW!)
+%\addcontentsline{toc}{chapter}{Nomenclature}
+
+\mainmatter
+
+\include{Chapter1/introduction}
+
+\include{Chapter2/chapter2}
+
+\include{Chapter3/chapter3}
+
+\include{Chapter4/chapter4}
+
+\include{Chapter5/conclusions}
+
+\appendix
+\include{Appendix1/appendix1}
+
+\bibliographystyle{Classes/RoboticsBiblio}    % bibliography style
+\bibliography{references}          % References file
+\addcontentsline{toc}{chapter}{\bibname}
+
+\end{document}

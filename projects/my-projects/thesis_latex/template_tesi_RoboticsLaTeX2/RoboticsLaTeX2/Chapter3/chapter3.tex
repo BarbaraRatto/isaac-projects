@@ -233,7 +233,7 @@ Il costo del movimento viene ricavato dai segnali articolari durante l'esecuzion
 
 \subsection{Potenza meccanica articolare}
 
-Per ciascuno dei dodici giunti, la potenza meccanica è il prodotto fra coppia e velocità angolare. Nel codice, la velocità viene letta dallo stato articolare aggiornato dopo il passo fisico. La coppia è ricavata dalle forze articolari del solver PhysX proiettate lungo il grado di libertà del giunto\footnote{La lettura usa il metodo \texttt{get\_dof\_projected\_joint\_forces}, descritto nella \href{https://docs.omniverse.nvidia.com/kit/docs/omni_physics/107.3/extensions/runtime/source/omni.physics.tensors/docs/api/python.html\#omni.physics.tensors.impl.api.ArticulationView.get_dof_projected_joint_forces}{documentazione dell'API Physics Tensors di NVIDIA}.}. Per i giunti rotativi considerati, si utilizza quindi la componente di coppia attorno all'asse di movimento. Nel seguito, $\tau_j$ indica questo segnale del simulatore, distinto dai riferimenti di posizione inviati dal controllore.
+Per ciascuno dei dodici giunti, la potenza meccanica è il prodotto fra coppia e velocità angolare. Nel codice, la velocità viene letta dallo stato articolare aggiornato dopo il passo fisico. La coppia è ricavata dalle forze articolari del solver PhysX proiettate lungo il grado di libertà del giunto. Per i giunti rotativi considerati, si utilizza quindi la componente di coppia attorno all'asse di movimento. Nel seguito, $\tau_j$ indica questo segnale del simulatore, distinto dai riferimenti di posizione inviati dal controllore.
 
 La potenza complessiva utilizzata dal metodo è
 \begin{equation}

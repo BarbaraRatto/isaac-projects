@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.22 (TeX Live 2022/dev/Debian) (preloaded format=pdflatex 2026.11.2)  8 DEC 2026 23:57
+This is pdfTeX, Version 3.141592653-2.6-1.40.22 (TeX Live 2022/dev/Debian) (preloaded format=pdflatex 2026.11.2)  9 DEC 2026 01:20
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -502,30 +502,30 @@ Package: varwidth 2009/03/30 ver 0.92;  Variable-width minipages
 \@vwid@loff=\dimen191
 \@vwid@roff=\dimen192
 ))
-LaTeX Font Info:    Trying to load font information for T1+lmr on input line 80.
+LaTeX Font Info:    Trying to load font information for T1+lmr on input line 81.
  (/usr/share/texmf/tex/latex/lm/t1lmr.fd
 File: t1lmr.fd 2009/10/30 v1.6 Font defs for Latin Modern
 ) (./RobEngThesisTemplate.aux (./Originality/originality.aux) (./Acknowledgement/acknowledgement.aux) (./Dedication/dedication.aux) (./Abstract/abstract.aux) (./Chapter1/introduction.aux) (./Chapter2/chapter2.aux) (./Chapter3/chapter3.aux) (./Chapter4/chapter4.aux) (./Chapter5/conclusions.aux) (./Appendix1/appendix1.aux))
 \openout1 = `RobEngThesisTemplate.aux'.
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 80.
-LaTeX Font Info:    ... okay on input line 80.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 80.
-LaTeX Font Info:    ... okay on input line 80.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 80.
-LaTeX Font Info:    ... okay on input line 80.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 80.
-LaTeX Font Info:    ... okay on input line 80.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 80.
-LaTeX Font Info:    ... okay on input line 80.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 80.
-LaTeX Font Info:    ... okay on input line 80.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 80.
-LaTeX Font Info:    ... okay on input line 80.
-LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 80.
-LaTeX Font Info:    ... okay on input line 80.
-LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 80.
-LaTeX Font Info:    ... okay on input line 80.
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 81.
+LaTeX Font Info:    ... okay on input line 81.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 81.
+LaTeX Font Info:    ... okay on input line 81.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 81.
+LaTeX Font Info:    ... okay on input line 81.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 81.
+LaTeX Font Info:    ... okay on input line 81.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 81.
+LaTeX Font Info:    ... okay on input line 81.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 81.
+LaTeX Font Info:    ... okay on input line 81.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 81.
+LaTeX Font Info:    ... okay on input line 81.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 81.
+LaTeX Font Info:    ... okay on input line 81.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 81.
+LaTeX Font Info:    ... okay on input line 81.
  (/usr/share/texlive/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
 [Loading MPS to PDF converter (version 2006.09.02).]
 \scratchcounter=\count314
@@ -545,14 +545,14 @@ Package epstopdf-base Info: Redefining graphics rule for `.eps' on input line 48
  (/usr/share/texlive/texmf-dist/tex/latex/latexconfig/epstopdf-sys.cfg
 File: epstopdf-sys.cfg 2010/07/13 v1.3 Configuration of (r)epstopdf for TeX Live
 ))
-LaTeX Info: Redefining \it@ocap on input line 80.
-LaTeX Info: Redefining \it@ccap on input line 80.
+LaTeX Info: Redefining \it@ocap on input line 81.
+LaTeX Info: Redefining \it@ccap on input line 81.
  (/usr/share/texlive/texmf-dist/tex/latex/translations/translations-basic-dictionary-english.trsl
 File: translations-basic-dictionary-english.trsl (english translation file `translations-basic-dictionary')
 )
-Package translations Info: loading dictionary `translations-basic-dictionary' for `english'. on input line 80.
-Package translations Info: no dictionary file `translations-basic-dictionary-italian.trsl' found. on input line 80.
-Package hyperref Info: Link coloring ON on input line 80.
+Package translations Info: loading dictionary `translations-basic-dictionary' for `english'. on input line 81.
+Package translations Info: no dictionary file `translations-basic-dictionary-italian.trsl' found. on input line 81.
+Package hyperref Info: Link coloring ON on input line 81.
  (/usr/share/texlive/texmf-dist/tex/latex/hyperref/nameref.sty
 Package: nameref 2021-04-02 v2.47 Cross-referencing by name of section
  (/usr/share/texlive/texmf-dist/tex/latex/refcount/refcount.sty
@@ -562,14 +562,14 @@ Package: gettitlestring 2019/12/15 v1.6 Cleanup title references (HO)
 )
 \c@section@level=\count320
 )
-LaTeX Info: Redefining \ref on input line 80.
-LaTeX Info: Redefining \pageref on input line 80.
-LaTeX Info: Redefining \nameref on input line 80.
+LaTeX Info: Redefining \ref on input line 81.
+LaTeX Info: Redefining \pageref on input line 81.
+LaTeX Info: Redefining \nameref on input line 81.
  (./RobEngThesisTemplate.out) (./RobEngThesisTemplate.out)
 \@outlinefile=\write4
 \openout4 = `RobEngThesisTemplate.out'.
 
-Package backref Info: ** backref set up for natbib ** on input line 80.
+Package backref Info: ** backref set up for natbib ** on input line 81.
 Package epstopdf Info: Source file: <Figures//logo_unige.eps>
 (epstopdf)                    date: 2023-05-25 11:20:04
 (epstopdf)                    size: 29329 bytes
@@ -577,7 +577,7 @@ Package epstopdf Info: Source file: <Figures//logo_unige.eps>
 (epstopdf)                    date: 2023-05-25 11:20:32
 (epstopdf)                    size: 12471 bytes
 (epstopdf)             Command: <repstopdf --outfile=Figures//logo_unige-eps-converted-to.pdf Figures//logo_unige.eps>
-(epstopdf)             \includegraphics on input line 89.
+(epstopdf)             \includegraphics on input line 90.
 Package epstopdf Info: Output file is already uptodate.
 
 
@@ -585,35 +585,35 @@ pdfTeX warning: pdflatex (file ./Figures//logo_unige-eps-converted-to.pdf): PDF 
 <Figures//logo_unige-eps-converted-to.pdf, id=373, 191.71625pt x 163.61125pt>
 File: Figures//logo_unige-eps-converted-to.pdf Graphic file (type pdf)
 <use Figures//logo_unige-eps-converted-to.pdf>
-Package pdftex.def Info: Figures//logo_unige-eps-converted-to.pdf  used on input line 89.
+Package pdftex.def Info: Figures//logo_unige-eps-converted-to.pdf  used on input line 90.
 (pdftex.def)             Requested size: 142.26378pt x 121.41493pt.
-LaTeX Font Info:    Trying to load font information for OT1+lmr on input line 89.
+LaTeX Font Info:    Trying to load font information for OT1+lmr on input line 90.
 (/usr/share/texmf/tex/latex/lm/ot1lmr.fd
 File: ot1lmr.fd 2009/10/30 v1.6 Font defs for Latin Modern
 )
-LaTeX Font Info:    Trying to load font information for OML+lmm on input line 89.
+LaTeX Font Info:    Trying to load font information for OML+lmm on input line 90.
  (/usr/share/texmf/tex/latex/lm/omllmm.fd
 File: omllmm.fd 2009/10/30 v1.6 Font defs for Latin Modern
 )
-LaTeX Font Info:    Trying to load font information for OMS+lmsy on input line 89.
+LaTeX Font Info:    Trying to load font information for OMS+lmsy on input line 90.
  (/usr/share/texmf/tex/latex/lm/omslmsy.fd
 File: omslmsy.fd 2009/10/30 v1.6 Font defs for Latin Modern
 )
-LaTeX Font Info:    Trying to load font information for OMX+lmex on input line 89.
+LaTeX Font Info:    Trying to load font information for OMX+lmex on input line 90.
  (/usr/share/texmf/tex/latex/lm/omxlmex.fd
 File: omxlmex.fd 2009/10/30 v1.6 Font defs for Latin Modern
 )
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <14.4> on input line 89.
+(Font)              <14.4> on input line 90.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <10> on input line 89.
+(Font)              <10> on input line 90.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <7> on input line 89.
-LaTeX Font Info:    Trying to load font information for U+msa on input line 89.
+(Font)              <7> on input line 90.
+LaTeX Font Info:    Trying to load font information for U+msa on input line 90.
  (/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsa.fd
 File: umsa.fd 2013/01/14 v3.01 AMS symbols A
 )
-LaTeX Font Info:    Trying to load font information for U+msb on input line 89.
+LaTeX Font Info:    Trying to load font information for U+msb on input line 90.
  (/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsb.fd
 File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 )
@@ -766,55 +766,55 @@ LaTeX Font Info:    Trying to load font information for T1+lmtt on input line 64
  (/usr/share/texmf/tex/latex/lm/t1lmtt.fd
 File: t1lmtt.fd 2009/10/30 v1.6 Font defs for Latin Modern
 ) [23]
-<Chapter3/Figures/spot-camera-simulazione.png, id=928, 757.83125pt x 511.9125pt>
+<Chapter3/Figures/spot-camera-simulazione.png, id=932, 757.83125pt x 511.9125pt>
 File: Chapter3/Figures/spot-camera-simulazione.png Graphic file (type png)
 <use Chapter3/Figures/spot-camera-simulazione.png>
 Package pdftex.def Info: Chapter3/Figures/spot-camera-simulazione.png  used on input line 76.
 (pdftex.def)             Requested size: 309.4237pt x 209.01845pt.
  [24 <./Chapter3/Figures/spot-camera-simulazione.png>] [25]
-<Chapter3/Figures/terreno-asfalto.png, id=955, 1193.45876pt x 722.7pt>
+<Chapter3/Figures/terreno-asfalto.png, id=959, 1193.45876pt x 722.7pt>
 File: Chapter3/Figures/terreno-asfalto.png Graphic file (type png)
 <use Chapter3/Figures/terreno-asfalto.png>
 Package pdftex.def Info: Chapter3/Figures/terreno-asfalto.png  used on input line 127.
 (pdftex.def)             Requested size: 198.0294pt x 119.91302pt.
-<Chapter3/Figures/terreno-ghiaccio.png, id=956, 1193.45876pt x 722.7pt>
+<Chapter3/Figures/terreno-ghiaccio.png, id=960, 1193.45876pt x 722.7pt>
 File: Chapter3/Figures/terreno-ghiaccio.png Graphic file (type png)
 <use Chapter3/Figures/terreno-ghiaccio.png>
 Package pdftex.def Info: Chapter3/Figures/terreno-ghiaccio.png  used on input line 128.
 (pdftex.def)             Requested size: 198.0294pt x 119.91302pt.
-<Chapter3/Figures/terreno-ghiaia.png, id=958, 1227.58624pt x 711.65875pt>
+<Chapter3/Figures/terreno-ghiaia.png, id=962, 1227.58624pt x 711.65875pt>
 File: Chapter3/Figures/terreno-ghiaia.png Graphic file (type png)
 <use Chapter3/Figures/terreno-ghiaia.png>
 Package pdftex.def Info: Chapter3/Figures/terreno-ghiaia.png  used on input line 143.
 (pdftex.def)             Requested size: 198.0294pt x 114.80159pt.
-<Chapter3/Figures/terreno-rocce.png, id=959, 1227.58624pt x 711.65875pt>
+<Chapter3/Figures/terreno-rocce.png, id=963, 1227.58624pt x 711.65875pt>
 File: Chapter3/Figures/terreno-rocce.png Graphic file (type png)
 <use Chapter3/Figures/terreno-rocce.png>
 Package pdftex.def Info: Chapter3/Figures/terreno-rocce.png  used on input line 144.
 (pdftex.def)             Requested size: 198.0294pt x 114.80159pt.
  [26 <./Chapter3/Figures/terreno-asfalto.png> <./Chapter3/Figures/terreno-ghiaccio.png> <./Chapter3/Figures/terreno-ghiaia.png> <./Chapter3/Figures/terreno-rocce.png>]
-<Chapter3/Figures/terreno-rampa.png, id=970, 1227.58624pt x 711.65875pt>
+<Chapter3/Figures/terreno-rampa.png, id=974, 1227.58624pt x 711.65875pt>
 File: Chapter3/Figures/terreno-rampa.png Graphic file (type png)
 <use Chapter3/Figures/terreno-rampa.png>
 Package pdftex.def Info: Chapter3/Figures/terreno-rampa.png  used on input line 158.
 (pdftex.def)             Requested size: 198.0294pt x 114.80159pt.
-<Chapter3/Figures/terreno-ostacoli.png, id=971, 1227.58624pt x 711.65875pt>
+<Chapter3/Figures/terreno-ostacoli.png, id=975, 1227.58624pt x 711.65875pt>
 File: Chapter3/Figures/terreno-ostacoli.png Graphic file (type png)
 <use Chapter3/Figures/terreno-ostacoli.png>
 Package pdftex.def Info: Chapter3/Figures/terreno-ostacoli.png  used on input line 159.
 (pdftex.def)             Requested size: 198.0294pt x 114.80159pt.
-<Chapter3/Figures/terreno-scale.png, id=974, 1227.58624pt x 711.65875pt>
+<Chapter3/Figures/terreno-scale.png, id=978, 1227.58624pt x 711.65875pt>
 File: Chapter3/Figures/terreno-scale.png Graphic file (type png)
 <use Chapter3/Figures/terreno-scale.png>
 Package pdftex.def Info: Chapter3/Figures/terreno-scale.png  used on input line 174.
 (pdftex.def)             Requested size: 247.54149pt x 143.502pt.
  [27 <./Chapter3/Figures/terreno-rampa.png> <./Chapter3/Figures/terreno-ostacoli.png>]
-<Chapter3/Figures/terreno-grigio.png, id=984, 1194.4625pt x 739.76375pt>
+<Chapter3/Figures/terreno-grigio.png, id=988, 1194.4625pt x 739.76375pt>
 File: Chapter3/Figures/terreno-grigio.png Graphic file (type png)
 <use Chapter3/Figures/terreno-grigio.png>
 Package pdftex.def Info: Chapter3/Figures/terreno-grigio.png  used on input line 186.
 (pdftex.def)             Requested size: 198.0294pt x 122.64272pt.
-<Chapter3/Figures/terreno-verde.png, id=985, 1194.4625pt x 739.76375pt>
+<Chapter3/Figures/terreno-verde.png, id=989, 1194.4625pt x 739.76375pt>
 File: Chapter3/Figures/terreno-verde.png Graphic file (type png)
 <use Chapter3/Figures/terreno-verde.png>
 Package pdftex.def Info: Chapter3/Figures/terreno-verde.png  used on input line 187.
@@ -1015,7 +1015,7 @@ Capitolo 5.
 
 
 
-] [80] [81] [82]) [83]
+] [80] [81]) [82] [83]
 \openout2 = `Appendix1/appendix1.aux'.
 
  (./Appendix1/appendix1.tex
@@ -1054,24 +1054,30 @@ Package rerunfilecheck Info: File `RobEngThesisTemplate.brf' has not changed.
 (rerunfilecheck)             Checksum: C7CE757E0A42E83CC3BE9F3C9783EE7B;3413.
  ) 
 Here is how much of TeX's memory you used:
- 19699 strings out of 480163
- 383142 string characters out of 5894093
- 698847 words of memory out of 5000000
- 36767 multiletter control sequences out of 15000+600000
+ 19700 strings out of 480163
+ 383224 string characters out of 5894093
+ 698963 words of memory out of 5000000
+ 36766 multiletter control sequences out of 15000+600000
  629382 words of font info for 164 fonts, out of 8000000 for 9000
  62 hyphenation exceptions out of 8191
  125i,14n,120p,1856b,948s stack positions out of 5000i,500n,10000p,200000b,80000s
+pdfTeX warning (dest): name{S5066348@studenti.unige.it} has been referenced but does not exist, replaced by a fixed one
+
+pdfTeX warning (dest): name{mailto:S5063114@studenti.unige.it} has been referenced but does not exist, replaced by a fixed one
+
+pdfTeX warning (dest): name{mailto:antonio.sgorbissa@unige.it} has been referenced but does not exist, replaced by a fixed one
+
 pdfTeX warning (dest): name{http://www.unige.it} has been referenced but does not exist, replaced by a fixed one
 
 pdfTeX warning (dest): name{http://www.dibris.unige.it} has been referenced but does not exist, replaced by a fixed one
 
-pdfTeX warning (dest): name{mailto:name@unige.it} has been referenced but does not exist, replaced by a fixed one
+pdfTeX warning (dest): name{mailto:s4952202@studenti.unige.it} has been referenced but does not exist, replaced by a fixed one
 
 {/usr/share/texmf/fonts/enc/dvips/lm/lm-ec.enc}{/usr/share/texmf/fonts/enc/dvips/lm/lm-mathsy.enc}{/usr/share/texmf/fonts/enc/dvips/lm/lm-mathit.enc}{/usr/share/texmf/fonts/enc/dvips/lm/lm-rm.enc}{/usr/share/texmf/fonts/enc/dvips/lm/lm-ts1.enc}{/usr/share/texmf/fonts/enc/dvips/lm/lm-mathex.enc}</usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/euler/eusm10.pfb></usr/share/texmf/fonts/type1/public/lm/lmbx10.pfb></usr/share/texmf/fonts/type1/public/lm/lmbx12.pfb></usr/share/texmf/fonts/type1/public/lm/lmcsc10.pfb></usr/share/texmf/fonts/type1/public/lm/lmex10.pfb></usr/share/texmf/fonts/type1/public/lm/lmmi10.pfb></usr/share/texmf/fonts/type1/public/lm/lmmi12.pfb></usr/share/texmf/fonts/type1/public/lm/lmmi6.pfb></usr/share/texmf/fonts/type1/public/lm/lmmi8.pfb></usr/share/texmf/fonts/type1/public/lm/lmmi9.pfb></usr/share/texmf/fonts/type1/public/lm/lmr10.pfb></usr/share/texmf/fonts/type1/public/lm/lmr12.pfb></usr/share/texmf/fonts/type1/public/lm/lmr17.pfb></usr/share/texmf/fonts/type1/public/lm/lmr7.pfb></usr/share/texmf/fonts/type1/public/lm/lmr8.pfb></usr/share/texmf/fonts/type1/public/lm/lmr9.pfb></usr/share/texmf/fonts/type1/public/lm/lmri10.pfb></usr/share/texmf/fonts/type1/public/lm/lmri12.pfb></usr/share/texmf/fonts/type1/public/lm/lmsy10.pfb></usr/share/texmf/fonts/type1/public/lm/lmsy8.pfb></usr/share/texmf/fonts/type1/public/lm/lmsy9.pfb></usr/share/texmf/fonts/type1/public/lm/lmtt10.pfb></usr/share/texmf/fonts/type1/public/lm/lmtt12.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/symbols/msbm10.pfb>
-Output written on RobEngThesisTemplate.pdf (109 pages, 16477995 bytes).
+Output written on RobEngThesisTemplate.pdf (109 pages, 16477301 bytes).
 PDF statistics:
- 2246 PDF objects out of 2487 (max. 8388607)
- 1623 compressed objects within 17 object streams
- 347 named destinations out of 1000 (max. 500000)
+ 2247 PDF objects out of 2487 (max. 8388607)
+ 1624 compressed objects within 17 object streams
+ 349 named destinations out of 1000 (max. 500000)
  933 words of extra memory for PDF output out of 10000 (max. 10000000)
 

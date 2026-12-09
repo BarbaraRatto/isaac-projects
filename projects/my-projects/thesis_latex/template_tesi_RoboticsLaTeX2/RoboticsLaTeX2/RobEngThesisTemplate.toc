@@ -97,8 +97,8 @@
 \contentsline {chapter}{\numberline {5}Conclusioni e sviluppi futuri}{79}{chapter.5}%
 \contentsline {section}{\numberline {5.1}Sintesi del lavoro e dei contributi}{79}{section.5.1}%
 \contentsline {section}{\numberline {5.2}Limiti del metodo e della validazione}{80}{section.5.2}%
-\contentsline {section}{\numberline {5.3}Sviluppi futuri}{82}{section.5.3}%
-\contentsline {section}{\numberline {5.4}Considerazioni finali}{83}{section.5.4}%
+\contentsline {section}{\numberline {5.3}Sviluppi futuri}{81}{section.5.3}%
+\contentsline {section}{\numberline {5.4}Considerazioni finali}{82}{section.5.4}%
 \contentsline {chapter}{\numberline {A}Risultati delle singole missioni sulla mappa estesa}{84}{appendix.Alph1}%
 \contentsline {section}{\numberline {A.1}Missioni a 12~m}{84}{section.Alph1.1}%
 \contentsline {section}{\numberline {A.2}Missioni a 18~m}{88}{section.Alph1.2}%
