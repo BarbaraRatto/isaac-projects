@@ -1428,7 +1428,6 @@ INPUT ./Chapter4/tabelle/big_map_12m_confronto_variazioni.tex
 INPUT Chapter4/tabelle/big_map_12m_confronto_variazioni.tex
 INPUT ./Chapter4/tabelle/big_map_12m_confronto_variazioni.tex
 INPUT Chapter4/tabelle/big_map_12m_confronto_variazioni.tex
-INPUT /usr/share/texmf/fonts/tfm/public/lm/ts1-lmr10.tfm
 INPUT ./Figures/Esperimenti/big_map_12m_show_routes_8_episodes.pdf
 INPUT ./Figures/Esperimenti/big_map_12m_show_routes_8_episodes.pdf
 INPUT Figures/Esperimenti/big_map_12m_show_routes_8_episodes.pdf

@@ -3,42 +3,42 @@
 \addvspace {10\p@ }
 \contentsline {table}{\numberline {2.1}{\ignorespaces Qualitative comparison of the studies most closely related to this thesis.}}{18}{table.2.1}%
 \addvspace {10\p@ }
-\contentsline {table}{\numberline {3.1}{\ignorespaces Geometria, attrito statico e dinamico e aspetto delle superfici simulate. Per rampa, ostacoli e scale sono riportate le altezze nella mappa estesa.}}{23}{table.3.1}%
-\contentsline {table}{\numberline {3.2}{\ignorespaces Lavoro meccanico medio per metro (J/m) nelle prove di avanzamento su 2~m in simulazione. Tra parentesi è riportato il numero di prove completate su dieci tentativi.}}{30}{table.3.2}%
-\contentsline {table}{\numberline {3.3}{\ignorespaces Variazione del lavoro meccanico medio per metro rispetto all'asfalto alla velocità comandata di 0,9~m/s.}}{31}{table.3.3}%
-\contentsline {table}{\numberline {3.4}{\ignorespaces Componenti dell'osservazione dell'actor prima della normalizzazione degli ingressi.}}{37}{table.3.4}%
-\contentsline {table}{\numberline {3.5}{\ignorespaces Configurazioni di addestramento e checkpoint usati nelle prove.}}{47}{table.3.5}%
-\contentsline {table}{\numberline {3.6}{\ignorespaces Dati e comandi scambiati tramite ROS~2 nelle prove di navigazione indoor.}}{55}{table.3.6}%
+\contentsline {table}{\numberline {3.1}{\ignorespaces Geometry, static and dynamic friction, and appearance of the simulated surfaces. The heights for the ramp, obstacles, and stairs are those in the extended map.}}{23}{table.3.1}%
+\contentsline {table}{\numberline {3.2}{\ignorespaces Average mechanical work per meter (J/m) in simulated forward motion tests over 2~m. The number of completed tests out of ten attempts is shown in parentheses.}}{30}{table.3.2}%
+\contentsline {table}{\numberline {3.3}{\ignorespaces Change in average mechanical work per meter relative to asphalt at the commanded speed of 0.9~m/s.}}{31}{table.3.3}%
+\contentsline {table}{\numberline {3.4}{\ignorespaces Components of the actor's observation before input normalization.}}{37}{table.3.4}%
+\contentsline {table}{\numberline {3.5}{\ignorespaces Training configurations and checkpoints used in the tests.}}{47}{table.3.5}%
+\contentsline {table}{\numberline {3.6}{\ignorespaces Data and commands exchanged through ROS~2 in the indoor navigation tests.}}{55}{table.3.6}%
 \addvspace {10\p@ }
-\contentsline {table}{\numberline {4.1}{\ignorespaces Risultati dei cinque episodi sulla mappa A, con le rocce a destra.}}{58}{table.4.1}%
-\contentsline {table}{\numberline {4.2}{\ignorespaces Risultati dei cinque episodi sulla mappa B, con le rocce a sinistra.}}{59}{table.4.2}%
-\contentsline {table}{\numberline {4.3}{\ignorespaces Riepilogo delle missioni sulle due mappe binarie con la policy.}}{59}{table.4.3}%
-\contentsline {table}{\numberline {4.4}{\ignorespaces Risultati dei percorsi A1--A5 riprodotti sulla mappa B, lungo il ramo con le rocce.}}{60}{table.4.4}%
-\contentsline {table}{\numberline {4.5}{\ignorespaces Risultati dei percorsi B1--B5 riprodotti sulla mappa A, lungo il ramo con le rocce.}}{60}{table.4.5}%
-\contentsline {table}{\numberline {4.6}{\ignorespaces Confronto tra asfalto e rocce per le stesse missioni.}}{61}{table.4.6}%
-\contentsline {table}{\numberline {4.7}{\ignorespaces Riepilogo delle 40 missioni eseguite a 12~m.}}{63}{table.4.7}%
-\contentsline {table}{\numberline {4.8}{\ignorespaces Riepilogo delle 40 missioni eseguite senza la policy di navigazione a 12~m. }}{64}{table.4.8}%
-\contentsline {table}{\numberline {4.9}{\ignorespaces Confronto esecuzioni con la policy rispetto a quelle senza la policy.}}{64}{table.4.9}%
-\contentsline {table}{\numberline {4.10}{\ignorespaces Riepilogo delle 40 missioni eseguite a 18~m.}}{67}{table.4.10}%
-\contentsline {table}{\numberline {4.11}{\ignorespaces Riepilogo delle 40 missioni eseguite senza la policy di navigazione a 18~m.}}{67}{table.4.11}%
-\contentsline {table}{\numberline {4.12}{\ignorespaces Confronto esecuzioni con la policy rispetto a quello senza la policy.}}{68}{table.4.12}%
-\contentsline {table}{\numberline {4.13}{\ignorespaces Risparmio di lavoro meccanico con la policy sui successi comuni. Intervalli al 95\% e valori di $p$ bilaterali per ciascuna distanza.}}{71}{table.4.13}%
-\contentsline {table}{\numberline {4.14}{\ignorespaces Risultati medi delle prove sul robot reale, con 5 esecuzioni per categoria.}}{76}{table.4.14}%
+\contentsline {table}{\numberline {4.1}{\ignorespaces Results of the five episodes on map A, with rocks on the right.}}{58}{table.4.1}%
+\contentsline {table}{\numberline {4.2}{\ignorespaces Results of the five episodes on map B, with rocks on the left.}}{59}{table.4.2}%
+\contentsline {table}{\numberline {4.3}{\ignorespaces Summary of missions on the two binary maps using the policy.}}{59}{table.4.3}%
+\contentsline {table}{\numberline {4.4}{\ignorespaces Results for routes A1--A5 replayed on map B along the rocky branch.}}{60}{table.4.4}%
+\contentsline {table}{\numberline {4.5}{\ignorespaces Results for routes B1--B5 replayed on map A along the rocky branch.}}{60}{table.4.5}%
+\contentsline {table}{\numberline {4.6}{\ignorespaces Comparison between asphalt and rocks for the same missions.}}{60}{table.4.6}%
+\contentsline {table}{\numberline {4.7}{\ignorespaces Summary of the 40 missions run at 12~m.}}{63}{table.4.7}%
+\contentsline {table}{\numberline {4.8}{\ignorespaces Summary of the 40 missions run without the navigation policy at 12~m.}}{63}{table.4.8}%
+\contentsline {table}{\numberline {4.9}{\ignorespaces Comparison of runs with and without the policy.}}{63}{table.4.9}%
+\contentsline {table}{\numberline {4.10}{\ignorespaces Summary of the 40 missions run at 18~m.}}{66}{table.4.10}%
+\contentsline {table}{\numberline {4.11}{\ignorespaces Summary of the 40 missions run without the navigation policy at 18~m.}}{67}{table.4.11}%
+\contentsline {table}{\numberline {4.12}{\ignorespaces Comparison of runs with and without the policy.}}{67}{table.4.12}%
+\contentsline {table}{\numberline {4.13}{\ignorespaces Mechanical work saved by the policy on missions completed by both methods. The 95\% confidence intervals and two-sided $p$-values are reported for each distance.}}{70}{table.4.13}%
+\contentsline {table}{\numberline {4.14}{\ignorespaces Average results of the tests on the real robot, with 5 runs per category.}}{75}{table.4.14}%
 \addvspace {10\p@ }
 \addvspace {10\p@ }
-\contentsline {table}{\numberline {A.1}{\ignorespaces Missioni a 12~m, categoria 1: risultati con la policy.}}{82}{table.A.1}%
-\contentsline {table}{\numberline {A.2}{\ignorespaces Missioni a 12~m, categoria 2: risultati con la policy.}}{83}{table.A.2}%
-\contentsline {table}{\numberline {A.3}{\ignorespaces Missioni a 12~m, categoria 3: risultati con la policy.}}{83}{table.A.3}%
-\contentsline {table}{\numberline {A.4}{\ignorespaces Missioni a 12~m, categoria 4: risultati con la policy.}}{84}{table.A.4}%
-\contentsline {table}{\numberline {A.5}{\ignorespaces Missioni a 12~m, categoria 1: risultati senza la policy.}}{84}{table.A.5}%
-\contentsline {table}{\numberline {A.6}{\ignorespaces Missioni a 12~m, categoria 2: risultati senza la policy.}}{85}{table.A.6}%
-\contentsline {table}{\numberline {A.7}{\ignorespaces Missioni a 12~m, categoria 3: risultati senza la policy.}}{85}{table.A.7}%
-\contentsline {table}{\numberline {A.8}{\ignorespaces Missioni a 12~m, categoria 4: risultati senza la policy.}}{86}{table.A.8}%
-\contentsline {table}{\numberline {A.9}{\ignorespaces Missioni a 18~m, categoria 1: risultati con la policy.}}{86}{table.A.9}%
-\contentsline {table}{\numberline {A.10}{\ignorespaces Missioni a 18~m, categoria 2: risultati con la policy.}}{87}{table.A.10}%
-\contentsline {table}{\numberline {A.11}{\ignorespaces Missioni a 18~m, categoria 3: risultati con la policy.}}{87}{table.A.11}%
-\contentsline {table}{\numberline {A.12}{\ignorespaces Missioni a 18~m, categoria 4: risultati con la policy.}}{88}{table.A.12}%
-\contentsline {table}{\numberline {A.13}{\ignorespaces Missioni a 18~m, categoria 1: risultati senza la policy.}}{88}{table.A.13}%
-\contentsline {table}{\numberline {A.14}{\ignorespaces Missioni a 18~m, categoria 2: risultati senza la policy.}}{89}{table.A.14}%
-\contentsline {table}{\numberline {A.15}{\ignorespaces Missioni a 18~m, categoria 3: risultati senza la policy.}}{89}{table.A.15}%
-\contentsline {table}{\numberline {A.16}{\ignorespaces Missioni a 18~m, categoria 4: risultati senza la policy.}}{89}{table.A.16}%
+\contentsline {table}{\numberline {A.1}{\ignorespaces Results for 12~m missions in category 1 with the policy.}}{81}{table.A.1}%
+\contentsline {table}{\numberline {A.2}{\ignorespaces Results for 12~m missions in category 2 with the policy.}}{82}{table.A.2}%
+\contentsline {table}{\numberline {A.3}{\ignorespaces Results for 12~m missions in category 3 with the policy.}}{82}{table.A.3}%
+\contentsline {table}{\numberline {A.4}{\ignorespaces Results for 12~m missions in category 4 with the policy.}}{83}{table.A.4}%
+\contentsline {table}{\numberline {A.5}{\ignorespaces Results for 12~m missions in category 1 without the policy.}}{83}{table.A.5}%
+\contentsline {table}{\numberline {A.6}{\ignorespaces Results for 12~m missions in category 2 without the policy.}}{84}{table.A.6}%
+\contentsline {table}{\numberline {A.7}{\ignorespaces Results for 12~m missions in category 3 without the policy.}}{84}{table.A.7}%
+\contentsline {table}{\numberline {A.8}{\ignorespaces Results for 12~m missions in category 4 without the policy.}}{85}{table.A.8}%
+\contentsline {table}{\numberline {A.9}{\ignorespaces Results for 18~m missions in category 1 with the policy.}}{85}{table.A.9}%
+\contentsline {table}{\numberline {A.10}{\ignorespaces Results for 18~m missions in category 2 with the policy.}}{86}{table.A.10}%
+\contentsline {table}{\numberline {A.11}{\ignorespaces Results for 18~m missions in category 3 with the policy.}}{86}{table.A.11}%
+\contentsline {table}{\numberline {A.12}{\ignorespaces Results for 18~m missions in category 4 with the policy.}}{87}{table.A.12}%
+\contentsline {table}{\numberline {A.13}{\ignorespaces Results for 18~m missions in category 1 without the policy.}}{87}{table.A.13}%
+\contentsline {table}{\numberline {A.14}{\ignorespaces Results for 18~m missions in category 2 without the policy.}}{88}{table.A.14}%
+\contentsline {table}{\numberline {A.15}{\ignorespaces Results for 18~m missions in category 3 without the policy.}}{88}{table.A.15}%
+\contentsline {table}{\numberline {A.16}{\ignorespaces Results for 18~m missions in category 4 without the policy.}}{89}{table.A.16}%

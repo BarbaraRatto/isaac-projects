@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.22 (TeX Live 2022/dev/Debian) (preloaded format=pdflatex 2026.11.2)  9 DEC 2026 01:49
+This is pdfTeX, Version 3.141592653-2.6-1.40.22 (TeX Live 2022/dev/Debian) (preloaded format=pdflatex 2026.11.2)  9 DEC 2026 02:41
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -679,57 +679,17 @@ LaTeX Font Info:    External font `lmex10' loaded for size
 \FN@pp@footnotehinttrue 
 
 
-]
-Overfull \hbox (6.84344pt too wide) in paragraph at lines 66--66
- [][] []\T1/lmr/m/n/12 Calibrazione dei com-po-nenti e preparazione dell'addestramento [][]  
- []
-
-[6])
+] [6])
 \tf@toc=\write5
 \openout5 = `main.toc'.
 
- [7] (./main.lof
-Overfull \hbox (8.6834pt too wide) in paragraph at lines 14--14
- [][] []\T1/lmr/m/n/12 Mappa dell'addestramento nello sce-nario es-teso. A sin-is-tra lo schema 
- []
+ [7] (./main.lof [8
 
-
-Overfull \hbox (2.10571pt too wide) in paragraph at lines 16--16
- [][] []\T1/lmr/m/n/12 Reward cu-mu-lata me-dia per episo-dio du-rante l'addestramento PPO 
- []
-
-
-Overfull \hbox (0.47325pt too wide) in paragraph at lines 17--17
- [][] []\T1/lmr/m/n/12 Reward cu-mu-lata me-dia per episo-dio du-rante l'addestramento SAC 
- []
-
-
-Overfull \hbox (0.47325pt too wide) in paragraph at lines 18--18
- [][] []\T1/lmr/m/n/12 Reward cu-mu-lata me-dia per episo-dio du-rante l'addestramento SAC 
- []
-
-[8
-
-]
-Overfull \hbox (0.66055pt too wide) in paragraph at lines 26--26
- [][] []\T1/lmr/m/n/12 Le quat-tro con-fig-u-razioni del lab-o-ra-to-rio, in or-dine di let-tura. Pavi- 
- []
-
-)
+])
 \tf@lof=\write6
 \openout6 = `main.lof'.
 
- [9] (./main.lot
-Overfull \hbox (0.96346pt too wide) in paragraph at lines 8--8
- [][] []\T1/lmr/m/n/12 Variazione del la-voro mec-ca-nico medio per metro rispetto all'asfalto 
- []
-
-
-Overfull \hbox (5.21227pt too wide) in paragraph at lines 9--9
- [][] []\T1/lmr/m/n/12 Componenti dell'osservazione dell'actor prima della nor-mal-iz-zazione 
- []
-
-[10
+ [9] (./main.lot [10
 
 ])
 \tf@lot=\write7
@@ -787,7 +747,12 @@ File: Chapter3/Figures/spot-camera-simulazione.png Graphic file (type png)
 <use Chapter3/Figures/spot-camera-simulazione.png>
 Package pdftex.def Info: Chapter3/Figures/spot-camera-simulazione.png  used on input line 76.
 (pdftex.def)             Requested size: 309.4237pt x 209.01845pt.
- [22 <./Chapter3/Figures/spot-camera-simulazione.png>] [23]
+ [22 <./Chapter3/Figures/spot-camera-simulazione.png>]
+Underfull \hbox (badness 3179) in paragraph at lines 112--112
+\T1/lmr/m/n/10.95 Plat-form at a height of
+ []
+
+[23]
 <Chapter3/Figures/terreno-asfalto.png, id=946, 1193.45876pt x 722.7pt>
 File: Chapter3/Figures/terreno-asfalto.png Graphic file (type png)
 <use Chapter3/Figures/terreno-asfalto.png>
@@ -835,50 +800,15 @@ File: Chapter3/Figures/terreno-verde.png Graphic file (type png)
 <use Chapter3/Figures/terreno-verde.png>
 Package pdftex.def Info: Chapter3/Figures/terreno-verde.png  used on input line 187.
 (pdftex.def)             Requested size: 198.0294pt x 122.64272pt.
- [26 <./Chapter3/Figures/terreno-scale.png> <./Chapter3/Figures/terreno-grigio.png> <./Chapter3/Figures/terreno-verde.png>] [27] [28] [29] [30] [31]
-Overfull \hbox (8.35367pt too wide) in paragraph at lines 361--364
-[]\T1/lmr/m/n/12 Per l'elaborazione vi-siva si man-ten-gono i tre canali nell'ordine RGB. L'immagine
- []
-
-
-Overfull \hbox (8.08737pt too wide) in paragraph at lines 365--366
-\T1/lmr/m/n/12 patch dell'immagine ridi-men-sion-ata de-vono es-sere ri-por-tate sul pi-ano dell'immagine
- []
-
-
-Overfull \hbox (2.85156pt too wide) in paragraph at lines 367--368
-\T1/lmr/m/n/12 nella mappa di parti delle zampe o del corpo vis-i-bili nell'immagine. È un'esclusione
- []
-
-
-Overfull \hbox (18.32146pt too wide) in paragraph at lines 374--375
-\T1/lmr/m/n/12 L'estrattore adot-tato è DINOv2-small, man-tenuto con-ge-lato du-rante l'apprendimento
- []
-
-
-Overfull \hbox (13.32318pt too wide) in paragraph at lines 374--375
-\T1/lmr/m/n/12 della nav-igazione ([][][]Oquab \T1/lmr/m/it/12 et al.[][]\T1/lmr/m/n/12 , [][]2023[][]). La rete viene us-ata per de-scri-vere l'immagine,
- []
-
-
-Overfull \hbox (31.60175pt too wide) in paragraph at lines 378--382
-\T1/lmr/m/n/12 tato su 32 com-po-nenti me-di-ante PCA. La PCA viene cal-i-brata prima dell'addestramento
- []
-
-[32] [33] [34] [35]
+ [26 <./Chapter3/Figures/terreno-scale.png> <./Chapter3/Figures/terreno-grigio.png> <./Chapter3/Figures/terreno-verde.png>] [27] [28] [29] [30] [31] [32] [33] [34]
 LaTeX Font Info:    Trying to load font information for U+eus on input line 492.
  (/usr/share/texlive/texmf-dist/tex/latex/amsfonts/ueus.fd
 File: ueus.fd 2013/01/14 v3.01 Euler Script
-) [36] [37]
+) [35] [36] [37]
 LaTeX Font Info:    Trying to load font information for TS1+lmr on input line 562.
  (/usr/share/texmf/tex/latex/lm/ts1lmr.fd
 File: ts1lmr.fd 2009/10/30 v1.6 Font defs for Latin Modern
-)
-Overfull \hbox (0.5678pt too wide) in paragraph at lines 568--569
-[]\T1/lmr/bx/n/12 Fallimento. \T1/lmr/m/n/12 Si sot-trae la pe-nal-ità $\OML/lmm/m/it/12 R[]$ \T1/lmr/m/n/12 quando l'episodio ter-mina per caduta,
- []
-
-[38] [39] [40]
+) [38] [39] [40]
 <Chapter3/Figures/training-binaria-a-schema.pdf, id=1084, 296.307pt x 296.307pt>
 File: Chapter3/Figures/training-binaria-a-schema.pdf Graphic file (type pdf)
 <use Chapter3/Figures/training-binaria-a-schema.pdf>
@@ -933,31 +863,16 @@ File: Chapter3/Figures/andamento-sac-mappa-estesa.pdf Graphic file (type pdf)
 Package pdftex.def Info: Chapter3/Figures/andamento-sac-mappa-estesa.pdf  used on input line 812.
 (pdftex.def)             Requested size: 412.56496pt x 220.81575pt.
  [48 <./Chapter3/Figures/andamento-ppo-binario.pdf>] [49 <./Chapter3/Figures/andamento-sac-mappa-estesa.pdf>]
-<Chapter3/Figures/indoor-reward-training.pdf, id=1267, 513.11702pt x 274.626pt>
+<Chapter3/Figures/indoor-reward-training.pdf, id=1275, 513.11702pt x 274.626pt>
 File: Chapter3/Figures/indoor-reward-training.pdf Graphic file (type pdf)
 <use Chapter3/Figures/indoor-reward-training.pdf>
 Package pdftex.def Info: Chapter3/Figures/indoor-reward-training.pdf  used on input line 827.
 (pdftex.def)             Requested size: 412.56496pt x 220.81575pt.
- [50 <./Chapter3/Figures/indoor-reward-training.pdf>] [51]
-Overfull \hbox (13.79533pt too wide) in paragraph at lines 860--861
-[]\T1/lmr/m/n/12 Per un'esecuzione sep-a-rata dal pro-gramma di train-ing è disponi-bile l'esportazione
- []
-
-
-Overfull \hbox (43.48224pt too wide) in paragraph at lines 860--861
-\T1/lmr/m/n/12 dell'actor in for-mato Torch-Script. Il mod-ello es-portato riceve i 3255 val-ori dell'osservazione
- []
-
-
-Overfull \hbox (27.66264pt too wide) in paragraph at lines 866--867
-[]\T1/lmr/m/n/12 Nelle prove l'actor sceglie l'azione in modo de-ter-min-is-tico a par-tire dall'osservazione.
- []
-
-[52]
-<Chapter3/Figures/spot-zed2-supporto.jpg, id=1325, 2329.70375pt x 1691.31876pt>
+ [50 <./Chapter3/Figures/indoor-reward-training.pdf>] [51] [52]
+<Chapter3/Figures/spot-zed2-supporto.jpg, id=1337, 2329.70375pt x 1691.31876pt>
 File: Chapter3/Figures/spot-zed2-supporto.jpg Graphic file (type jpg)
 <use Chapter3/Figures/spot-zed2-supporto.jpg>
-Package pdftex.def Info: Chapter3/Figures/spot-zed2-supporto.jpg  used on input line 880.
+Package pdftex.def Info: Chapter3/Figures/spot-zed2-supporto.jpg  used on input line 879.
 (pdftex.def)             Requested size: 318.5134pt x 231.23442pt.
  [53 <./Chapter3/Figures/spot-zed2-supporto.jpg>]) [54] [55]
 \openout2 = `Chapter4/chapter4.aux'.
@@ -969,18 +884,18 @@ Chapter 4.
 
 
 
-] [57]
-<Figures/Esperimenti/map_a_routes.pdf, id=1353, 650.43pt x 722.7pt>
+]
+<Figures/Esperimenti/map_a_routes.pdf, id=1361, 650.43pt x 722.7pt>
 File: Figures/Esperimenti/map_a_routes.pdf Graphic file (type pdf)
 <use Figures/Esperimenti/map_a_routes.pdf>
 Package pdftex.def Info: Figures/Esperimenti/map_a_routes.pdf  used on input line 61.
 (pdftex.def)             Requested size: 202.15909pt x 224.61914pt.
-<Figures/Esperimenti/map_b_routes.pdf, id=1354, 650.43pt x 722.7pt>
+<Figures/Esperimenti/map_b_routes.pdf, id=1362, 650.43pt x 722.7pt>
 File: Figures/Esperimenti/map_b_routes.pdf Graphic file (type pdf)
 <use Figures/Esperimenti/map_b_routes.pdf>
 Package pdftex.def Info: Figures/Esperimenti/map_b_routes.pdf  used on input line 65.
 (pdftex.def)             Requested size: 202.15909pt x 224.61914pt.
- (./Chapter4/tabelle/tabels_exp1_1.tex
+ [57] (./Chapter4/tabelle/tabels_exp1_1.tex
 LaTeX Font Info:    Calculating math sizes for size <9.5> on input line 13.
 LaTeX Font Info:    External font `lmex10' loaded for size
 (Font)              <9.5> on input line 13.
@@ -1002,106 +917,90 @@ LaTeX Font Warning: Font shape `OMS/cmsy/b/n' in size <9.5> not available
 (Font)              size <9> substituted on input line 13.
 
 [58 <./Figures/Esperimenti/map_a_routes.pdf> <./Figures/Esperimenti/map_b_routes.pdf>]) (./Chapter4/tabelle/binary_statistiche.tex) [59] (./Chapter4/tabelle/binary_rocks_risultati.tex) (./Chapter4/tabelle/binary_rocks_confronto.tex) [60]
-<Figures/Esperimenti/big_map_training_layout.pdf, id=1411, 722.7pt x 419.166pt>
+<Figures/Esperimenti/big_map_training_layout.pdf, id=1423, 722.7pt x 419.166pt>
 File: Figures/Esperimenti/big_map_training_layout.pdf Graphic file (type pdf)
 <use Figures/Esperimenti/big_map_training_layout.pdf>
 Package pdftex.def Info: Figures/Esperimenti/big_map_training_layout.pdf  used on input line 145.
 (pdftex.def)             Requested size: 204.21764pt x 118.4466pt.
-<Figures/Esperimenti/big_map_test_layout.pdf, id=1412, 722.7pt x 419.166pt>
+<Figures/Esperimenti/big_map_test_layout.pdf, id=1424, 722.7pt x 419.166pt>
 File: Figures/Esperimenti/big_map_test_layout.pdf Graphic file (type pdf)
 <use Figures/Esperimenti/big_map_test_layout.pdf>
 Package pdftex.def Info: Figures/Esperimenti/big_map_test_layout.pdf  used on input line 149.
 (pdftex.def)             Requested size: 204.21764pt x 118.4466pt.
- [61] [62 <./Figures/Esperimenti/big_map_training_layout.pdf> <./Figures/Esperimenti/big_map_test_layout.pdf>]
-Overfull \hbox (32.71994pt too wide) in paragraph at lines 186--189
-\T1/lmr/m/n/12 Le co-or-di-nate, gli es-iti e le mis-ure delle sin-gole es-e-cuzioni sono ri-por-tati nell'appendice [][]A[][],
- []
-
-(./Chapter4/tabelle/big_map_12m_statistiche.tex) (./Chapter4/tabelle/big_map_12m_confronto_statistiche.tex) [63] (./Chapter4/tabelle/big_map_12m_confronto_variazioni.tex) [64]
-<Figures/Esperimenti/big_map_12m_show_routes_8_episodes.pdf, id=1460, 1300.86pt x 650.43pt>
+ [61 <./Figures/Esperimenti/big_map_training_layout.pdf> <./Figures/Esperimenti/big_map_test_layout.pdf>] [62] (./Chapter4/tabelle/big_map_12m_statistiche.tex) (./Chapter4/tabelle/big_map_12m_confronto_statistiche.tex) (./Chapter4/tabelle/big_map_12m_confronto_variazioni.tex) [63]
+<Figures/Esperimenti/big_map_12m_show_routes_8_episodes.pdf, id=1467, 1300.86pt x 650.43pt>
 File: Figures/Esperimenti/big_map_12m_show_routes_8_episodes.pdf Graphic file (type pdf)
 <use Figures/Esperimenti/big_map_12m_show_routes_8_episodes.pdf>
 Package pdftex.def Info: Figures/Esperimenti/big_map_12m_show_routes_8_episodes.pdf  used on input line 230.
 (pdftex.def)             Requested size: 412.56496pt x 206.27599pt.
- [65 <./Figures/Esperimenti/big_map_12m_show_routes_8_episodes.pdf>] [66]
-Overfull \hbox (32.71994pt too wide) in paragraph at lines 297--300
-\T1/lmr/m/n/12 Le co-or-di-nate, gli es-iti e le mis-ure delle sin-gole es-e-cuzioni sono ri-por-tati nell'appendice [][]A[][],
- []
-
-(./Chapter4/tabelle/big_map_18m_statistiche.tex) (./Chapter4/tabelle/big_map_18m_confronto_statistiche.tex) [67] (./Chapter4/tabelle/big_map_18m_confronto_variazioni.tex)
-<Figures/Esperimenti/big_map_18m_show_routes.pdf, id=1505, 1300.86pt x 650.43pt>
+ [64 <./Figures/Esperimenti/big_map_12m_show_routes_8_episodes.pdf>] [65] (./Chapter4/tabelle/big_map_18m_statistiche.tex) (./Chapter4/tabelle/big_map_18m_confronto_statistiche.tex) [66] (./Chapter4/tabelle/big_map_18m_confronto_variazioni.tex) [67]
+<Figures/Esperimenti/big_map_18m_show_routes.pdf, id=1516, 1300.86pt x 650.43pt>
 File: Figures/Esperimenti/big_map_18m_show_routes.pdf Graphic file (type pdf)
 <use Figures/Esperimenti/big_map_18m_show_routes.pdf>
 Package pdftex.def Info: Figures/Esperimenti/big_map_18m_show_routes.pdf  used on input line 340.
 (pdftex.def)             Requested size: 412.56496pt x 206.27599pt.
- [68] [69 <./Figures/Esperimenti/big_map_18m_show_routes.pdf>] [70]
-Overfull \hbox (14.22266pt too wide) in paragraph at lines 468--473
-\T1/lmr/m/n/12 scena sim-u-lata il verde iden-ti-fica una zona in cui una forza si op-pone all'avanzamento.
- []
-
-[71]
-<Figures/Esperimenti/spot_laboratorio.jpg, id=1540, 1927.2pt x 1084.05pt>
+ [68 <./Figures/Esperimenti/big_map_18m_show_routes.pdf>] [69] [70]
+<Figures/Esperimenti/spot_laboratorio.jpg, id=1547, 1927.2pt x 1084.05pt>
 File: Figures/Esperimenti/spot_laboratorio.jpg Graphic file (type jpg)
 <use Figures/Esperimenti/spot_laboratorio.jpg>
 Package pdftex.def Info: Figures/Esperimenti/spot_laboratorio.jpg  used on input line 482.
 (pdftex.def)             Requested size: 387.81206pt x 236.62257pt.
- [72 <./Figures/Esperimenti/spot_laboratorio.jpg>]
-<Figures/Esperimenti/exp_schema_nocart.pdf, id=1549, 390.25798pt x 527.57097pt>
+ [71 <./Figures/Esperimenti/spot_laboratorio.jpg>]
+<Figures/Esperimenti/exp_schema_nocart.pdf, id=1555, 390.25798pt x 527.57097pt>
 File: Figures/Esperimenti/exp_schema_nocart.pdf Graphic file (type pdf)
 <use Figures/Esperimenti/exp_schema_nocart.pdf>
 Package pdftex.def Info: Figures/Esperimenti/exp_schema_nocart.pdf  used on input line 508.
 (pdftex.def)             Requested size: 195.18805pt x 263.86534pt.
-<Figures/Esperimenti/exp_schema_dx.pdf, id=1550, 390.25798pt x 527.57097pt>
+<Figures/Esperimenti/exp_schema_dx.pdf, id=1556, 390.25798pt x 527.57097pt>
 File: Figures/Esperimenti/exp_schema_dx.pdf Graphic file (type pdf)
 <use Figures/Esperimenti/exp_schema_dx.pdf>
 Package pdftex.def Info: Figures/Esperimenti/exp_schema_dx.pdf  used on input line 509.
 (pdftex.def)             Requested size: 195.18805pt x 263.86534pt.
-<Figures/Esperimenti/exp_schema_centro.pdf, id=1551, 390.25798pt x 527.57097pt>
+<Figures/Esperimenti/exp_schema_centro.pdf, id=1557, 390.25798pt x 527.57097pt>
 File: Figures/Esperimenti/exp_schema_centro.pdf Graphic file (type pdf)
 <use Figures/Esperimenti/exp_schema_centro.pdf>
 Package pdftex.def Info: Figures/Esperimenti/exp_schema_centro.pdf  used on input line 510.
 (pdftex.def)             Requested size: 195.18805pt x 263.86534pt.
-<Figures/Esperimenti/exp_schema_sx.pdf, id=1552, 390.25798pt x 527.57097pt>
+<Figures/Esperimenti/exp_schema_sx.pdf, id=1558, 390.25798pt x 527.57097pt>
 File: Figures/Esperimenti/exp_schema_sx.pdf Graphic file (type pdf)
 <use Figures/Esperimenti/exp_schema_sx.pdf>
 Package pdftex.def Info: Figures/Esperimenti/exp_schema_sx.pdf  used on input line 511.
 (pdftex.def)             Requested size: 195.18805pt x 263.86534pt.
-<Figures/Esperimenti/exp_traiettorie_nocart.pdf, id=1554, 390.25798pt x 527.57097pt>
+
+
+LaTeX Warning: Float too large for page by 9.10867pt on input line 514.
+
+<Figures/Esperimenti/exp_traiettorie_nocart.pdf, id=1560, 390.25798pt x 527.57097pt>
 File: Figures/Esperimenti/exp_traiettorie_nocart.pdf Graphic file (type pdf)
 <use Figures/Esperimenti/exp_traiettorie_nocart.pdf>
 Package pdftex.def Info: Figures/Esperimenti/exp_traiettorie_nocart.pdf  used on input line 529.
 (pdftex.def)             Requested size: 195.18805pt x 263.86534pt.
-<Figures/Esperimenti/exp_traiettorie_dx.pdf, id=1555, 390.25798pt x 527.57097pt>
+<Figures/Esperimenti/exp_traiettorie_dx.pdf, id=1561, 390.25798pt x 527.57097pt>
 File: Figures/Esperimenti/exp_traiettorie_dx.pdf Graphic file (type pdf)
 <use Figures/Esperimenti/exp_traiettorie_dx.pdf>
 Package pdftex.def Info: Figures/Esperimenti/exp_traiettorie_dx.pdf  used on input line 530.
 (pdftex.def)             Requested size: 195.18805pt x 263.86534pt.
-<Figures/Esperimenti/exp_traiettorie_centro.pdf, id=1556, 390.25798pt x 527.57097pt>
+<Figures/Esperimenti/exp_traiettorie_centro.pdf, id=1562, 390.25798pt x 527.57097pt>
 File: Figures/Esperimenti/exp_traiettorie_centro.pdf Graphic file (type pdf)
 <use Figures/Esperimenti/exp_traiettorie_centro.pdf>
 Package pdftex.def Info: Figures/Esperimenti/exp_traiettorie_centro.pdf  used on input line 531.
 (pdftex.def)             Requested size: 195.18805pt x 263.86534pt.
-<Figures/Esperimenti/exp_traiettorie_sx.pdf, id=1557, 390.25798pt x 527.57097pt>
+<Figures/Esperimenti/exp_traiettorie_sx.pdf, id=1563, 390.25798pt x 527.57097pt>
 File: Figures/Esperimenti/exp_traiettorie_sx.pdf Graphic file (type pdf)
 <use Figures/Esperimenti/exp_traiettorie_sx.pdf>
 Package pdftex.def Info: Figures/Esperimenti/exp_traiettorie_sx.pdf  used on input line 532.
 (pdftex.def)             Requested size: 195.18805pt x 263.86534pt.
- [73] [74 <./Figures/Esperimenti/exp_schema_nocart.pdf> <./Figures/Esperimenti/exp_schema_dx.pdf> <./Figures/Esperimenti/exp_schema_centro.pdf> <./Figures/Esperimenti/exp_schema_sx.pdf>] [75 <./Figures/Esperimenti/exp_traiettorie_nocart.pdf> <./Figures/Esperimenti/exp_traiettorie_dx.pdf> <./Figures/Esperimenti/exp_traiettorie_centro.pdf> <./Figures/Esperimenti/exp_traiettorie_sx.pdf>]) [76]
+[72] [73 <./Figures/Esperimenti/exp_schema_nocart.pdf> <./Figures/Esperimenti/exp_schema_dx.pdf> <./Figures/Esperimenti/exp_schema_centro.pdf> <./Figures/Esperimenti/exp_schema_sx.pdf>] [74 <./Figures/Esperimenti/exp_traiettorie_nocart.pdf> <./Figures/Esperimenti/exp_traiettorie_dx.pdf> <./Figures/Esperimenti/exp_traiettorie_centro.pdf> <./Figures/Esperimenti/exp_traiettorie_sx.pdf>]) [75]
 \openout2 = `Chapter5/conclusions.aux'.
 
  (./Chapter5/conclusions.tex
 Chapter 5.
-[77
+[76
 
 
 
 
-] [78]
-Overfull \hbox (19.57005pt too wide) in paragraph at lines 35--36
-\T1/lmr/m/n/12 Un primo passo è pro-l-un-gare l'addestramento e mis-urare come cam-biano le prestazioni
- []
-
-[79]) [80] [81]
+] [77] [78]) [79] [80]
 \openout2 = `Appendix1/appendix1.aux'.
 
  (./Appendix1/appendix1.tex
@@ -1109,17 +1008,17 @@ Appendix A.
 (./Appendix1/tabelle/big_map_12m_risultati.tex
 LaTeX Font Info:    External font `lmex10' loaded for size
 (Font)              <9> on input line 11.
- [82
+ [81
 
 
 
 
-]) [83] (./Appendix1/tabelle/big_map_12m_rettilineo.tex [84]) [85] (./Appendix1/tabelle/big_map_18m_risultati.tex [86]) [87] (./Appendix1/tabelle/big_map_18m_rettilineo.tex [88])) [89] (./main.bbl (./main.brf)
+]) [82] (./Appendix1/tabelle/big_map_12m_rettilineo.tex [83]) [84] (./Appendix1/tabelle/big_map_18m_risultati.tex [85]) [86] (./Appendix1/tabelle/big_map_18m_rettilineo.tex [87])) [88] [89] (./main.bbl (./main.brf)
 \tf@brf=\write8
 \openout8 = `main.brf'.
 
  [90
-\FN@pp@footnotehinttrue 
+
 
 \FN@pp@footnotehinttrue 
 
@@ -1140,18 +1039,18 @@ LaTeX Font Warning: Size substitutions with differences
 (Font)              up to 0.5pt have occurred.
 
 Package rerunfilecheck Info: File `main.out' has not changed.
-(rerunfilecheck)             Checksum: DAAD03A408D2CC5115BAFF13623D8B29;25625.
+(rerunfilecheck)             Checksum: 0FDD82D8FDD74ED4D7B5A7DA0C7A9A8E;24607.
 Package rerunfilecheck Info: File `main.brf' has not changed.
-(rerunfilecheck)             Checksum: FF03721306FD30A249A59C60E9490236;3409.
+(rerunfilecheck)             Checksum: 1EF862685691C1CB30794D77EDF9B94D;3409.
  ) 
 Here is how much of TeX's memory you used:
- 19597 strings out of 480163
- 380925 string characters out of 5894093
- 695895 words of memory out of 5000000
- 36670 multiletter control sequences out of 15000+600000
- 629382 words of font info for 164 fonts, out of 8000000 for 9000
+ 19594 strings out of 480163
+ 380886 string characters out of 5894093
+ 688690 words of memory out of 5000000
+ 36668 multiletter control sequences out of 15000+600000
+ 629017 words of font info for 163 fonts, out of 8000000 for 9000
  62 hyphenation exceptions out of 8191
- 125i,14n,120p,1822b,939s stack positions out of 5000i,500n,10000p,200000b,80000s
+ 125i,14n,120p,1752b,939s stack positions out of 5000i,500n,10000p,200000b,80000s
 pdfTeX warning (dest): name{S5066348@studenti.unige.it} has been referenced but does not exist, replaced by a fixed one
 
 pdfTeX warning (dest): name{mailto:S5063114@studenti.unige.it} has been referenced but does not exist, replaced by a fixed one
@@ -1165,10 +1064,10 @@ pdfTeX warning (dest): name{http://www.dibris.unige.it} has been referenced but 
 pdfTeX warning (dest): name{mailto:s4952202@studenti.unige.it} has been referenced but does not exist, replaced by a fixed one
 
 {/usr/share/texmf/fonts/enc/dvips/lm/lm-ec.enc}{/usr/share/texmf/fonts/enc/dvips/lm/lm-mathsy.enc}{/usr/share/texmf/fonts/enc/dvips/lm/lm-mathit.enc}{/usr/share/texmf/fonts/enc/dvips/lm/lm-rm.enc}{/usr/share/texmf/fonts/enc/dvips/lm/lm-ts1.enc}{/usr/share/texmf/fonts/enc/dvips/lm/lm-mathex.enc}</usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/euler/eusm10.pfb></usr/share/texmf/fonts/type1/public/lm/lmbx10.pfb></usr/share/texmf/fonts/type1/public/lm/lmbx12.pfb></usr/share/texmf/fonts/type1/public/lm/lmcsc10.pfb></usr/share/texmf/fonts/type1/public/lm/lmex10.pfb></usr/share/texmf/fonts/type1/public/lm/lmmi10.pfb></usr/share/texmf/fonts/type1/public/lm/lmmi12.pfb></usr/share/texmf/fonts/type1/public/lm/lmmi6.pfb></usr/share/texmf/fonts/type1/public/lm/lmmi8.pfb></usr/share/texmf/fonts/type1/public/lm/lmmi9.pfb></usr/share/texmf/fonts/type1/public/lm/lmr10.pfb></usr/share/texmf/fonts/type1/public/lm/lmr12.pfb></usr/share/texmf/fonts/type1/public/lm/lmr17.pfb></usr/share/texmf/fonts/type1/public/lm/lmr7.pfb></usr/share/texmf/fonts/type1/public/lm/lmr8.pfb></usr/share/texmf/fonts/type1/public/lm/lmr9.pfb></usr/share/texmf/fonts/type1/public/lm/lmri10.pfb></usr/share/texmf/fonts/type1/public/lm/lmri12.pfb></usr/share/texmf/fonts/type1/public/lm/lmsy10.pfb></usr/share/texmf/fonts/type1/public/lm/lmsy8.pfb></usr/share/texmf/fonts/type1/public/lm/lmsy9.pfb></usr/share/texmf/fonts/type1/public/lm/lmtt10.pfb></usr/share/texmf/fonts/type1/public/lm/lmtt12.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/symbols/msbm10.pfb>
-Output written on main.pdf (107 pages, 16475552 bytes).
+Output written on main.pdf (107 pages, 16885139 bytes).
 PDF statistics:
- 2233 PDF objects out of 2487 (max. 8388607)
- 1612 compressed objects within 17 object streams
+ 2274 PDF objects out of 2487 (max. 8388607)
+ 1632 compressed objects within 17 object streams
  347 named destinations out of 1000 (max. 500000)
  933 words of extra memory for PDF output out of 10000 (max. 10000000)
 

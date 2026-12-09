@@ -46,7 +46,7 @@
 \backcite {Mattamala2025Wild}{{18}{2.1}{table.2.1}}
 \backcite {BostonDynamicsAboutSpot}{{21}{3.2.1}{subsection.3.2.1}}
 \backcite {NVIDIAIsaacSimDocs510}{{22}{3.2.3}{subsection.3.2.3}}
-\backcite {Mittal2025IsaacLab}{{23}{3.2.3}{subsection.3.2.3}}
+\backcite {Mittal2025IsaacLab}{{22}{3.2.3}{subsection.3.2.3}}
 \backcite {NVIDIAIsaacSimPhysicsMaterials510}{{23}{3.2.3}{subsection.3.2.3}}
 \backcite {Oquab2023DINOv2}{{27}{3.2.4}{subsection.3.2.4}}
 \backcite {Oquab2023DINOv2}{{32}{3.4.2}{subsection.3.4.2}}
@@ -54,5 +54,5 @@
 \backcite {Schulman2017PPO}{{45}{3.7.3}{subsection.3.7.3}}
 \backcite {Haarnoja2018SAC}{{45}{3.7.3}{subsection.3.7.3}}
 \backcite {Henderson2018DeepRL}{{51}{3.7.7}{subsection.3.7.7}}
-\backcite {Ai2025EmbodimentScaling}{{79}{5.2}{section.5.2}}
-\backcite {Wijmans2020DDPPO}{{79}{5.2}{section.5.2}}
+\backcite {Ai2025EmbodimentScaling}{{78}{5.2}{section.5.2}}
+\backcite {Wijmans2020DDPPO}{{78}{5.2}{section.5.2}}
