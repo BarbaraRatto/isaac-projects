@@ -1,104 +1,104 @@
 \babel@toc {english}{}\relax 
 \contentsline {chapter}{\numberline {1}Introduction}{1}{chapter.1}%
-\contentsline {section}{\numberline {1.1}Problem Definition and Research Question}{1}{section.1.1}%
+\contentsline {section}{\numberline {1.1}Problem definition and research question}{1}{section.1.1}%
 \contentsline {section}{\numberline {1.2}Motivation}{3}{section.1.2}%
-\contentsline {section}{\numberline {1.3}Assumptions and Constraints}{4}{section.1.3}%
-\contentsline {section}{\numberline {1.4}Thesis Contributions}{5}{section.1.4}%
-\contentsline {section}{\numberline {1.5}Thesis Organization}{7}{section.1.5}%
-\contentsline {chapter}{\numberline {2}State of the Art and Foundations}{8}{chapter.2}%
-\contentsline {section}{\numberline {2.1}Autonomous Navigation for Legged Robots}{8}{section.2.1}%
-\contentsline {subsection}{\numberline {2.1.1}Hierarchical Architectures for Navigation and Locomotion}{8}{subsection.2.1.1}%
-\contentsline {subsection}{\numberline {2.1.2}Integrated and End-to-End Approaches}{9}{subsection.2.1.2}%
-\contentsline {section}{\numberline {2.2}Traversability and Terrain Representation}{9}{section.2.2}%
-\contentsline {subsection}{\numberline {2.2.1}Geometric Representations and Elevation Maps}{10}{subsection.2.2.1}%
-\contentsline {subsection}{\numberline {2.2.2}Semantic Representations and Terrain Classification}{10}{subsection.2.2.2}%
-\contentsline {subsection}{\numberline {2.2.3}Learned Visual Features and Representations Without Explicit Classes}{10}{subsection.2.2.3}%
-\contentsline {section}{\numberline {2.3}Learning Terrain Traversal Properties from Experience}{11}{section.2.3}%
-\contentsline {subsection}{\numberline {2.3.1}Exteroceptive and Proprioceptive Information}{11}{subsection.2.3.1}%
-\contentsline {subsection}{\numberline {2.3.2}Self-Supervised Learning from Robot--Terrain Interaction}{12}{subsection.2.3.2}%
-\contentsline {subsection}{\numberline {2.3.3}Observation Memory and Adaptation During Navigation}{13}{subsection.2.3.3}%
-\contentsline {section}{\numberline {2.4}Energy Efficiency in Legged Robots}{13}{section.2.4}%
-\contentsline {subsection}{\numberline {2.4.1}Energy Quantities and Efficiency Measures}{13}{subsection.2.4.1}%
-\contentsline {subsection}{\numberline {2.4.2}Energy Optimization in Locomotion}{14}{subsection.2.4.2}%
-\contentsline {subsection}{\numberline {2.4.3}Navigation and Planning with Energy Costs}{14}{subsection.2.4.3}%
-\contentsline {section}{\numberline {2.5}Reinforcement Learning for Navigation}{15}{section.2.5}%
-\contentsline {subsection}{\numberline {2.5.1}Decision Problem Formulation and Partial Observability}{16}{subsection.2.5.1}%
-\contentsline {subsection}{\numberline {2.5.2}Actor--Critic Learning and the Principles of PPO and SAC}{16}{subsection.2.5.2}%
-\contentsline {subsection}{\numberline {2.5.3}Simulation Training and the Use of Privileged Information}{17}{subsection.2.5.3}%
-\contentsline {section}{\numberline {2.6}Critical Comparison and Context for This Thesis}{17}{section.2.6}%
+\contentsline {section}{\numberline {1.3}Assumptions and constraints}{4}{section.1.3}%
+\contentsline {section}{\numberline {1.4}Thesis contributions}{5}{section.1.4}%
+\contentsline {section}{\numberline {1.5}Thesis organization}{7}{section.1.5}%
+\contentsline {chapter}{\numberline {2}State of the art and foundations}{8}{chapter.2}%
+\contentsline {section}{\numberline {2.1}Autonomous navigation for legged robots}{8}{section.2.1}%
+\contentsline {subsection}{\numberline {2.1.1}Hierarchical architectures for navigation and locomotion}{8}{subsection.2.1.1}%
+\contentsline {subsection}{\numberline {2.1.2}Integrated and end-to-end approaches}{9}{subsection.2.1.2}%
+\contentsline {section}{\numberline {2.2}Traversability and terrain representation}{9}{section.2.2}%
+\contentsline {subsection}{\numberline {2.2.1}Geometric representations and elevation maps}{10}{subsection.2.2.1}%
+\contentsline {subsection}{\numberline {2.2.2}Semantic representations and terrain classification}{10}{subsection.2.2.2}%
+\contentsline {subsection}{\numberline {2.2.3}Learned visual features and representations without explicit classes}{10}{subsection.2.2.3}%
+\contentsline {section}{\numberline {2.3}Learning terrain traversal properties from experience}{11}{section.2.3}%
+\contentsline {subsection}{\numberline {2.3.1}Exteroceptive and proprioceptive information}{11}{subsection.2.3.1}%
+\contentsline {subsection}{\numberline {2.3.2}Self-supervised learning from robot--terrain interaction}{12}{subsection.2.3.2}%
+\contentsline {subsection}{\numberline {2.3.3}Observation memory and adaptation during navigation}{13}{subsection.2.3.3}%
+\contentsline {section}{\numberline {2.4}Energy efficiency in legged robots}{13}{section.2.4}%
+\contentsline {subsection}{\numberline {2.4.1}Energy quantities and efficiency measures}{13}{subsection.2.4.1}%
+\contentsline {subsection}{\numberline {2.4.2}Energy optimization in locomotion}{14}{subsection.2.4.2}%
+\contentsline {subsection}{\numberline {2.4.3}Navigation and planning with energy costs}{14}{subsection.2.4.3}%
+\contentsline {section}{\numberline {2.5}Reinforcement learning for navigation}{15}{section.2.5}%
+\contentsline {subsection}{\numberline {2.5.1}Decision problem formulation and partial observability}{16}{subsection.2.5.1}%
+\contentsline {subsection}{\numberline {2.5.2}Actor--critic learning and the principles of PPO and SAC}{16}{subsection.2.5.2}%
+\contentsline {subsection}{\numberline {2.5.3}Simulation training and the use of privileged information}{17}{subsection.2.5.3}%
+\contentsline {section}{\numberline {2.6}Critical comparison and context for this thesis}{17}{section.2.6}%
 \contentsline {chapter}{\numberline {3}Methodology}{19}{chapter.3}%
-\contentsline {section}{\numberline {3.1}Problem Formulation}{19}{section.3.1}%
-\contentsline {subsection}{\numberline {3.1.1}Navigation Objective and Energy Cost}{19}{subsection.3.1.1}%
-\contentsline {subsection}{\numberline {3.1.2}Available Information and Partial Observability}{20}{subsection.3.1.2}%
-\contentsline {subsection}{\numberline {3.1.3}Operating Assumptions and Constraints}{20}{subsection.3.1.3}%
-\contentsline {section}{\numberline {3.2}Platform and System Architecture}{21}{section.3.2}%
-\contentsline {subsection}{\numberline {3.2.1}Spot and the Locomotion Controller}{21}{subsection.3.2.1}%
-\contentsline {subsection}{\numberline {3.2.2}Sensors and Available Signals}{21}{subsection.3.2.2}%
-\contentsline {subsection}{\numberline {3.2.3}Simulation Environment and Terrain Modeling}{22}{subsection.3.2.3}%
+\contentsline {section}{\numberline {3.1}Problem formulation}{19}{section.3.1}%
+\contentsline {subsection}{\numberline {3.1.1}Navigation objective and energy cost}{19}{subsection.3.1.1}%
+\contentsline {subsection}{\numberline {3.1.2}Available information and partial observability}{20}{subsection.3.1.2}%
+\contentsline {subsection}{\numberline {3.1.3}Operating assumptions and constraints}{20}{subsection.3.1.3}%
+\contentsline {section}{\numberline {3.2}Platform and system architecture}{21}{section.3.2}%
+\contentsline {subsection}{\numberline {3.2.1}Spot and the locomotion controller}{21}{subsection.3.2.1}%
+\contentsline {subsection}{\numberline {3.2.2}Sensors and available signals}{21}{subsection.3.2.2}%
+\contentsline {subsection}{\numberline {3.2.3}Simulation environment and terrain modeling}{22}{subsection.3.2.3}%
 \contentsline {paragraph}{Asphalt and ice.}{23}{section*.4}%
 \contentsline {paragraph}{Gravel and rocks.}{24}{section*.5}%
 \contentsline {paragraph}{Ramp and obstacles.}{24}{section*.6}%
 \contentsline {paragraph}{Stairs.}{25}{section*.7}%
 \contentsline {paragraph}{Gray and green surfaces for indoor tests.}{26}{section*.8}%
-\contentsline {subsection}{\numberline {3.2.4}Information Flow and Main Modules}{27}{subsection.3.2.4}%
-\contentsline {subsection}{\numberline {3.2.5}Operating Frequencies and Synchronization}{28}{subsection.3.2.5}%
-\contentsline {section}{\numberline {3.3}Energy Cost Calculation}{28}{section.3.3}%
-\contentsline {subsection}{\numberline {3.3.1}Mechanical Power at the Joints}{28}{subsection.3.3.1}%
-\contentsline {subsection}{\numberline {3.3.2}Calculating Mechanical Work by Time Integration}{29}{subsection.3.3.2}%
-\contentsline {subsection}{\numberline {3.3.3}Uses of the Energy Signal and Limits of the Measure}{29}{subsection.3.3.3}%
-\contentsline {subsection}{\numberline {3.3.4}Mechanical Work by Terrain and Speed}{30}{subsection.3.3.4}%
-\contentsline {section}{\numberline {3.4}Visual Representation of the Environment}{31}{section.3.4}%
-\contentsline {subsection}{\numberline {3.4.1}RGB-D Data Acquisition and Preparation}{31}{subsection.3.4.1}%
-\contentsline {subsection}{\numberline {3.4.2}Visual Features from DINOv2 and Dimensionality Reduction with PCA}{32}{subsection.3.4.2}%
-\contentsline {subsection}{\numberline {3.4.3}Spatial Projection and Geometric Descriptors}{33}{subsection.3.4.3}%
-\contentsline {subsection}{\numberline {3.4.4}Building the Local Grid Map}{34}{subsection.3.4.4}%
-\contentsline {section}{\numberline {3.5}Definition of the Reinforcement Learning Task}{35}{section.3.5}%
-\contentsline {subsection}{\numberline {3.5.1}Observation Space}{36}{subsection.3.5.1}%
-\contentsline {subsection}{\numberline {3.5.2}Action Space and Conversion to Commands}{37}{subsection.3.5.2}%
-\contentsline {subsection}{\numberline {3.5.3}Reward Function}{38}{subsection.3.5.3}%
-\contentsline {subsection}{\numberline {3.5.4}Episode Initialization and Termination Conditions}{39}{subsection.3.5.4}%
-\contentsline {section}{\numberline {3.6}Network Architecture and Information Fusion}{40}{section.3.6}%
-\contentsline {subsection}{\numberline {3.6.1}Input Organization and Normalization}{40}{subsection.3.6.1}%
-\contentsline {subsection}{\numberline {3.6.2}Policy Network and Fusion of Input Modalities}{40}{subsection.3.6.2}%
-\contentsline {subsection}{\numberline {3.6.3}Critics and Privileged Information}{41}{subsection.3.6.3}%
-\contentsline {section}{\numberline {3.7}Training Procedure}{41}{section.3.7}%
-\contentsline {subsection}{\numberline {3.7.1}Training Scenes and Configurations}{41}{subsection.3.7.1}%
-\contentsline {subsection}{\numberline {3.7.2}Component Calibration and Training Preparation}{44}{subsection.3.7.2}%
-\contentsline {subsection}{\numberline {3.7.3}Network Updates}{44}{subsection.3.7.3}%
-\contentsline {subsection}{\numberline {3.7.4}Mission Generation and Curriculum}{45}{subsection.3.7.4}%
-\contentsline {subsection}{\numberline {3.7.5}Hyperparameters and Checkpoint Selection}{47}{subsection.3.7.5}%
-\contentsline {subsection}{\numberline {3.7.6}Training Progress}{47}{subsection.3.7.6}%
-\contentsline {paragraph}{Binary scenario.}{48}{section*.9}%
-\contentsline {paragraph}{Extended map.}{48}{section*.10}%
-\contentsline {paragraph}{Training for the tests on the real robot.}{49}{section*.11}%
-\contentsline {subsection}{\numberline {3.7.7}Policy Evaluation Method}{50}{subsection.3.7.7}%
-\contentsline {paragraph}{Choice between two mirrored routes.}{51}{section*.12}%
-\contentsline {paragraph}{Navigation on the extended map.}{51}{section*.13}%
-\contentsline {paragraph}{Indoor tests on the real robot.}{51}{section*.14}%
-\contentsline {section}{\numberline {3.8}Policy Execution and Robot Integration}{52}{section.3.8}%
-\contentsline {subsection}{\numberline {3.8.1}Inference Pipeline and Command Handling}{52}{subsection.3.8.1}%
-\contentsline {subsection}{\numberline {3.8.2}Integration with the Real Robot}{53}{subsection.3.8.2}%
-\contentsline {chapter}{\numberline {4}Experiments and Results}{56}{chapter.4}%
-\contentsline {section}{\numberline {4.1}Evaluation Criteria}{56}{section.4.1}%
-\contentsline {section}{\numberline {4.2}Choosing Between Two Mirrored Routes}{57}{section.4.2}%
-\contentsline {subsection}{\numberline {4.2.1}Choice of Coordinates}{57}{subsection.4.2.1}%
-\contentsline {subsection}{\numberline {4.2.2}Trajectories and Run Data}{57}{subsection.4.2.2}%
-\contentsline {subsection}{\numberline {4.2.3}Energy Comparison Between Asphalt and Rocks}{59}{subsection.4.2.3}%
-\contentsline {section}{\numberline {4.3}Navigation on the Extended Map}{61}{section.4.3}%
-\contentsline {subsection}{\numberline {4.3.1}Missions at 12~m}{62}{subsection.4.3.1}%
-\contentsline {subsubsection}{\numberline {4.3.1.1}Trajectory Analysis}{64}{subsubsection.4.3.1.1}%
-\contentsline {subsection}{\numberline {4.3.2}Missions at 18~m}{66}{subsection.4.3.2}%
-\contentsline {subsubsection}{\numberline {4.3.2.1}Trajectory Analysis}{67}{subsubsection.4.3.2.1}%
-\contentsline {subsection}{\numberline {4.3.3}Statistical Comparison of the Two Methods}{69}{subsection.4.3.3}%
-\contentsline {section}{\numberline {4.4}Indoor Experiments with the Real Robot}{70}{section.4.4}%
-\contentsline {subsection}{\numberline {4.4.1}Scene and Procedure}{70}{subsection.4.4.1}%
-\contentsline {subsection}{\numberline {4.4.2}Trajectories and Navigation Measurements}{72}{subsection.4.4.2}%
-\contentsline {chapter}{\numberline {5}Conclusions and Future Work}{76}{chapter.5}%
-\contentsline {section}{\numberline {5.1}Summary of the Work and Contributions}{76}{section.5.1}%
-\contentsline {section}{\numberline {5.2}Limitations of the Method and Its Validation}{77}{section.5.2}%
-\contentsline {section}{\numberline {5.3}Future Work}{78}{section.5.3}%
-\contentsline {section}{\numberline {5.4}Final Remarks}{79}{section.5.4}%
-\contentsline {chapter}{\numberline {A}Individual Mission Results on the Extended Map}{81}{appendix.A}%
-\contentsline {section}{\numberline {A.1}Missions at 12~m}{81}{section.A.1}%
-\contentsline {section}{\numberline {A.2}Missions at 18~m}{85}{section.A.2}%
-\contentsline {chapter}{Bibliography}{94}{appendix*.19}%
+\contentsline {subsection}{\numberline {3.2.4}Information flow and main modules}{27}{subsection.3.2.4}%
+\contentsline {subsection}{\numberline {3.2.5}Operating frequencies and synchronization}{27}{subsection.3.2.5}%
+\contentsline {section}{\numberline {3.3}Energy cost calculation}{29}{section.3.3}%
+\contentsline {subsection}{\numberline {3.3.1}Mechanical power at the joints}{29}{subsection.3.3.1}%
+\contentsline {subsection}{\numberline {3.3.2}Calculating mechanical work by time integration}{29}{subsection.3.3.2}%
+\contentsline {subsection}{\numberline {3.3.3}Uses of the energy signal and limits of the measure}{30}{subsection.3.3.3}%
+\contentsline {subsection}{\numberline {3.3.4}Mechanical work by terrain and speed}{30}{subsection.3.3.4}%
+\contentsline {section}{\numberline {3.4}Visual representation of the environment}{32}{section.3.4}%
+\contentsline {subsection}{\numberline {3.4.1}RGB-D data acquisition and preparation}{32}{subsection.3.4.1}%
+\contentsline {subsection}{\numberline {3.4.2}Visual features from DINOv2 and dimensionality reduction with PCA}{33}{subsection.3.4.2}%
+\contentsline {subsection}{\numberline {3.4.3}Spatial projection and geometric descriptors}{33}{subsection.3.4.3}%
+\contentsline {subsection}{\numberline {3.4.4}Building the local grid map}{35}{subsection.3.4.4}%
+\contentsline {section}{\numberline {3.5}Definition of the reinforcement learning task}{36}{section.3.5}%
+\contentsline {subsection}{\numberline {3.5.1}Observation space}{36}{subsection.3.5.1}%
+\contentsline {subsection}{\numberline {3.5.2}Action space and conversion to commands}{38}{subsection.3.5.2}%
+\contentsline {subsection}{\numberline {3.5.3}Reward function}{39}{subsection.3.5.3}%
+\contentsline {subsection}{\numberline {3.5.4}Episode initialization and termination conditions}{40}{subsection.3.5.4}%
+\contentsline {section}{\numberline {3.6}Network architecture and information fusion}{41}{section.3.6}%
+\contentsline {subsection}{\numberline {3.6.1}Input organization and normalization}{41}{subsection.3.6.1}%
+\contentsline {subsection}{\numberline {3.6.2}Policy network and fusion of input modalities}{41}{subsection.3.6.2}%
+\contentsline {subsection}{\numberline {3.6.3}Critics and privileged information}{42}{subsection.3.6.3}%
+\contentsline {section}{\numberline {3.7}Training procedure}{42}{section.3.7}%
+\contentsline {subsection}{\numberline {3.7.1}Training scenes and configurations}{42}{subsection.3.7.1}%
+\contentsline {subsection}{\numberline {3.7.2}Component calibration and training preparation}{45}{subsection.3.7.2}%
+\contentsline {subsection}{\numberline {3.7.3}Network updates}{45}{subsection.3.7.3}%
+\contentsline {subsection}{\numberline {3.7.4}Mission generation and curriculum}{46}{subsection.3.7.4}%
+\contentsline {subsection}{\numberline {3.7.5}Hyperparameters and checkpoint selection}{48}{subsection.3.7.5}%
+\contentsline {subsection}{\numberline {3.7.6}Training progress}{48}{subsection.3.7.6}%
+\contentsline {paragraph}{Binary scenario.}{49}{section*.9}%
+\contentsline {paragraph}{Extended map.}{49}{section*.10}%
+\contentsline {paragraph}{Training for the tests on the real robot.}{50}{section*.11}%
+\contentsline {subsection}{\numberline {3.7.7}Policy evaluation method}{51}{subsection.3.7.7}%
+\contentsline {paragraph}{Choice between two mirrored routes.}{52}{section*.12}%
+\contentsline {paragraph}{Navigation on the extended map.}{52}{section*.13}%
+\contentsline {paragraph}{Indoor tests on the real robot.}{52}{section*.14}%
+\contentsline {section}{\numberline {3.8}Policy execution and robot integration}{52}{section.3.8}%
+\contentsline {subsection}{\numberline {3.8.1}Inference pipeline and command handling}{53}{subsection.3.8.1}%
+\contentsline {subsection}{\numberline {3.8.2}Integration with the real robot}{54}{subsection.3.8.2}%
+\contentsline {chapter}{\numberline {4}Experiments and results}{57}{chapter.4}%
+\contentsline {section}{\numberline {4.1}Evaluation criteria}{57}{section.4.1}%
+\contentsline {section}{\numberline {4.2}Choosing between two mirrored routes}{58}{section.4.2}%
+\contentsline {subsection}{\numberline {4.2.1}Choice of coordinates}{58}{subsection.4.2.1}%
+\contentsline {subsection}{\numberline {4.2.2}Trajectories and run data}{58}{subsection.4.2.2}%
+\contentsline {subsection}{\numberline {4.2.3}Energy comparison between asphalt and rocks}{60}{subsection.4.2.3}%
+\contentsline {section}{\numberline {4.3}Navigation on the extended map}{62}{section.4.3}%
+\contentsline {subsection}{\numberline {4.3.1}Missions at 12~m}{63}{subsection.4.3.1}%
+\contentsline {subsubsection}{\numberline {4.3.1.1}Trajectory analysis}{65}{subsubsection.4.3.1.1}%
+\contentsline {subsection}{\numberline {4.3.2}Missions at 18~m}{67}{subsection.4.3.2}%
+\contentsline {subsubsection}{\numberline {4.3.2.1}Trajectory analysis}{69}{subsubsection.4.3.2.1}%
+\contentsline {subsection}{\numberline {4.3.3}Statistical comparison of the two methods}{71}{subsection.4.3.3}%
+\contentsline {section}{\numberline {4.4}Indoor experiments with the real robot}{72}{section.4.4}%
+\contentsline {subsection}{\numberline {4.4.1}Scene and procedure}{72}{subsection.4.4.1}%
+\contentsline {subsection}{\numberline {4.4.2}Trajectories and navigation measurements}{74}{subsection.4.4.2}%
+\contentsline {chapter}{\numberline {5}Conclusions and future work}{78}{chapter.5}%
+\contentsline {section}{\numberline {5.1}Summary of the work and contributions}{78}{section.5.1}%
+\contentsline {section}{\numberline {5.2}Limitations of the method and its validation}{79}{section.5.2}%
+\contentsline {section}{\numberline {5.3}Future work}{80}{section.5.3}%
+\contentsline {section}{\numberline {5.4}Final remarks}{81}{section.5.4}%
+\contentsline {chapter}{\numberline {A}Individual mission results on the extended map}{83}{appendix.A}%
+\contentsline {section}{\numberline {A.1}Missions at 12~m}{83}{section.A.1}%
+\contentsline {section}{\numberline {A.2}Missions at 18~m}{87}{section.A.2}%
+\contentsline {chapter}{Bibliography}{96}{appendix*.19}%

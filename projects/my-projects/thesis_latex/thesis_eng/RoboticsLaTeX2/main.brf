@@ -12,7 +12,7 @@
 \backcite {Sevastopoulos2022Survey}{{9}{2.2}{section.2.2}}
 \backcite {Erni2023MEM}{{10}{2.2.1}{subsection.2.2.1}}
 \backcite {Elnoor2024AMCO}{{10}{2.2.2}{subsection.2.2.2}}
-\backcite {Dosovitskiy2021ViT}{{11}{2.2.3}{subsection.2.2.3}}
+\backcite {Dosovitskiy2021ViT}{{10}{2.2.3}{subsection.2.2.3}}
 \backcite {Oquab2023DINOv2}{{11}{2.2.3}{subsection.2.2.3}}
 \backcite {Aegidius2025STEPP}{{11}{2.2.3}{subsection.2.2.3}}
 \backcite {Jolliffe2016PCA}{{11}{2.2.3}{subsection.2.2.3}}
@@ -49,10 +49,10 @@
 \backcite {Mittal2025IsaacLab}{{22}{3.2.3}{subsection.3.2.3}}
 \backcite {NVIDIAIsaacSimPhysicsMaterials510}{{23}{3.2.3}{subsection.3.2.3}}
 \backcite {Oquab2023DINOv2}{{27}{3.2.4}{subsection.3.2.4}}
-\backcite {Oquab2023DINOv2}{{32}{3.4.2}{subsection.3.4.2}}
-\backcite {Pinto2018Asymmetric}{{41}{3.6.3}{subsection.3.6.3}}
-\backcite {Schulman2017PPO}{{45}{3.7.3}{subsection.3.7.3}}
-\backcite {Haarnoja2018SAC}{{45}{3.7.3}{subsection.3.7.3}}
-\backcite {Henderson2018DeepRL}{{51}{3.7.7}{subsection.3.7.7}}
-\backcite {Ai2025EmbodimentScaling}{{78}{5.2}{section.5.2}}
-\backcite {Wijmans2020DDPPO}{{78}{5.2}{section.5.2}}
+\backcite {Oquab2023DINOv2}{{33}{3.4.2}{subsection.3.4.2}}
+\backcite {Pinto2018Asymmetric}{{42}{3.6.3}{subsection.3.6.3}}
+\backcite {Schulman2017PPO}{{46}{3.7.3}{subsection.3.7.3}}
+\backcite {Haarnoja2018SAC}{{46}{3.7.3}{subsection.3.7.3}}
+\backcite {Henderson2018DeepRL}{{52}{3.7.7}{subsection.3.7.7}}
+\backcite {Ai2025EmbodimentScaling}{{80}{5.2}{section.5.2}}
+\backcite {Wijmans2020DDPPO}{{80}{5.2}{section.5.2}}

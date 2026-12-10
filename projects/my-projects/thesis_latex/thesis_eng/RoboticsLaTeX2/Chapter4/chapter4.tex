@@ -1,4 +1,4 @@
-\chapter{Experiments and Results}
+\chapter{Experiments and results}
 \label{chap:experiments}
 
 This chapter presents and analyzes the experiments carried out in simulation and on the real Spot robot, along with their results.
@@ -15,7 +15,7 @@ The second experiment takes place on a larger map. It shows how the robot naviga
 The third experiment aims to show that the approach developed in simulation can be used on a real robot.
 
 
-\section{Evaluation Criteria}
+\section{Evaluation criteria}
 \label{sec:esperimenti-protocollo}
 
 We begin with a brief introduction to some key concepts.
@@ -31,21 +31,21 @@ Chapter~\ref{chap:methodology} describes how the maps were built and how the mod
 We now examine the three experiments in turn.
 
 
-\section{Choosing Between Two Mirrored Routes}
+\section{Choosing between two mirrored routes}
 \label{sec:protocollo-binario}\label{sec:esperimenti-speculari}
 % To revise.
 This experiment was carried out entirely in Isaac Sim using the final PPO model at 100\,000 transitions.
 The evaluation includes five missions in layout A (rocks on the right) and five in layout B (rocks on the left).
 In both layouts, the robot can reach the goal by going around the central ice cell on either side.
 
-\subsection{Choice of Coordinates}
+\subsection{Choice of coordinates}
 
 I used the nominal start $(0,0)$~m and the nominal goal $(4,4)$~m. I added an independent random perturbation to each of the four coordinates, two for the start and two for the goal. Each perturbation was drawn from a uniform distribution between $-0.05$~m and $+0.05$~m. The noise therefore has a mean of zero and a standard deviation of about $0.029$~m per coordinate. The limit of 5~cm applies separately to $x$ and $y$.
 
 The coordinates were sampled once and kept fixed throughout each run, with no additional noise during movement.
 The initial heading remained at $45^\circ$, so the robot faced the nominal goal, as it did during training.
 
-\subsection{Trajectories and Run Data}
+\subsection{Trajectories and run data}
 
 Figure~\ref{fig:traiettorie-caso-1-1} shows the five trajectories recorded on each map.
 The same episode number is used in the plots and tables for each map.
@@ -89,7 +89,7 @@ The paths are therefore only approximately mirrored.
 
 \input{Chapter4/tabelle/binary_statistiche.tex}
 
-\subsection{Energy Comparison Between Asphalt and Rocks}
+\subsection{Energy comparison between asphalt and rocks}
 \label{sec:confronto-binario-asfalto-rocce}
 
 % To revise.
@@ -123,7 +123,7 @@ On average, the savings are about 342~J and 3.7~s per mission.
 
 These results show that, in the cases examined, the asphalt branch is the better choice. It requires less mechanical work, allows Spot to reach the goal faster, and involves fewer falls.
 
-\section{Navigation on the Extended Map}\label{sec:protocollo-big-map}\label{sec:esperimenti-esteso}
+\section{Navigation on the extended map}\label{sec:protocollo-big-map}\label{sec:esperimenti-esteso}
 
 This second experiment was also carried out in Isaac Sim. The SAC policy evaluated was the one saved at 423\,065 transitions.
 The extended scene has 49 cells measuring $6\times3$~m, arranged in seven rows and seven columns.
@@ -218,7 +218,7 @@ In category 2, the energy comparison is unavailable because the method without t
 The clearest benefit of the policy is its success on routes with difficult terrain. The average energy savings in missions completed by both methods are small and occur in almost every case.
 
 
-\subsubsection{Trajectory Analysis}
+\subsubsection{Trajectory analysis}
 
 Figure~\ref{fig:big-map-12m-show-routes} shows eight missions at 12~m, two per category, selected to illustrate different navigation behaviors.
 The episode labels E1--E40 follow the numbering in Tables~\ref{tab:big-map-12m-cat1}--\ref{tab:big-map-12m-cat4} for the policy and Tables~\ref{tab:big-map-12m-baseline-cat1}--\ref{tab:big-map-12m-baseline-cat4} for the method without the policy.
@@ -327,7 +327,7 @@ Across the 11 missions completed by both methods, the policy reduces average mec
 The reductions in mechanical work are small across the categories. Categories 3 and 4 each include only two missions completed by both methods.
 The clearest result is therefore the increase in completed missions. The average reduction in mechanical work across comparable runs is modest.
 
-\subsubsection{Trajectory Analysis}
+\subsubsection{Trajectory analysis}
 
 Figure~\ref{fig:big-map-18m-show-routes} shows eight missions at 18~m, two per category, selected to illustrate different navigation behaviors.
 The episode labels E1--E40 follow the numbering in Tables~\ref{tab:big-map-18m-cat1}--\ref{tab:big-map-18m-cat4} for the policy and Tables~\ref{tab:big-map-18m-baseline-cat1}--\ref{tab:big-map-18m-baseline-cat4} for the method without the policy.
@@ -407,7 +407,7 @@ In both cases, there is no completed straight-line run for comparison.
 
 % Review this entire section.
 
-\subsection{Statistical Comparison of the Two Methods}\label{sec:confronto-appaiato}
+\subsection{Statistical comparison of the two methods}\label{sec:confronto-appaiato}
 
 We now compare the missions run with and without the policy statistically.
 For each pair in which both methods reach the goal, the work with the policy is subtracted from the work of the straight-line baseline.
@@ -454,9 +454,9 @@ when both runs of the same mission are completed.
 % ----------------------------------------------------------------------------------------
 % ----------------------------------------------------------------------------------------
 
-\section{Indoor Experiments with the Real Robot}\label{sec:esperimenti-reale}
+\section{Indoor experiments with the real robot}\label{sec:esperimenti-reale}
 
-\subsection{Scene and Procedure}
+\subsection{Scene and procedure}
 
 The final set of experiments was carried out on the real Spot robot in the laboratory.
 The tests examine whether a policy trained in simulation can guide Spot to a physical goal and how its route changes when a familiar visual cue appears on the floor.
@@ -479,7 +479,7 @@ The photo shows the fixed pitch of $15^\circ$ ($0.2618\text{ rad}$) set for the 
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=.94\linewidth,trim=75 0 75 0,clip]{Figures/Esperimenti/spot_laboratorio.jpg}
+\includegraphics[width=.94\linewidth,trim=75bp 0 470bp 0,clip]{Figures/Esperimenti/spot_laboratorio.jpg}
 \caption{Spot in the laboratory corridor. The green cardstock used in the navigation tests is visible in front of the robot.}
 \label{fig:foto-spot-laboratorio}
 \end{figure}
@@ -517,7 +517,7 @@ Spot is about 1.10~m long and 0.5~m wide, which is relevant when interpreting th
 The distance between the left and right feet can range from 20 to 65~cm while walking, depending on the terrain.
 This means that even with the cardstock on the right or left, Spot would probably step on it with two feet if it went straight toward the goal.
 
-\subsection{Trajectories and Navigation Measurements}
+\subsection{Trajectories and navigation measurements}
 
 The plots in Figure~\ref{fig:indoor-traiettorie} show the robot's trajectories in the five runs for each of the four categories.
 Spot enters the goal region in all twenty tests.

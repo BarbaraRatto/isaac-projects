@@ -1,7 +1,7 @@
-\chapter{Conclusions and Future Work}
+\chapter{Conclusions and future work}
 \label{chap:conclusions}
 
-\section{Summary of the Work and Contributions}
+\section{Summary of the work and contributions}
 \label{sec:conclusioni-sintesi}
 A longer route can require less energy than a direct one if it allows Spot to walk on a more favorable surface. This thesis studied when a navigation policy can learn to make this kind of choice by observing the terrain ahead and measuring joint effort during movement. The aim is to reach the assigned goal while keeping the absolute mechanical work at the joints low. The energy comparison is therefore meaningful when both routes take the robot to its destination.
 
@@ -14,7 +14,7 @@ The extended map with seven terrain types shows a different result. On the test 
 
 In the laboratory, the policy trained on the gray and green scene guided the robot to within the 55~cm arrival threshold in all twenty runs, with the goal set 3~m away. The clear floor provides an important reference for interpreting the trajectories. The average maximum lateral deviation from the start--goal line rises from 22.6~cm on the clear floor to 35.5~cm with the cardstock in the center (Table~\ref{tab:robot-reale-riepilogo}). The tests therefore show that the navigation system works on the physical robot.
 
-\section{Limitations of the Method and Its Validation}
+\section{Limitations of the method and its validation}
 \label{sec:conclusioni-limiti}
 Absolute mechanical work measures the activity of the twelve joints during the mission. It includes the effort needed to move forward, turn, and maintain balance. This measure can be used to compare the mechanical cost of two runs. Estimating how long Spot can operate would also require measuring the electrical energy drawn from the battery. The policy also makes decisions based on the part of the environment that it has observed. If choosing the most energy-efficient detour requires information about a section that is still out of view, the robot can only use the clues it has gathered so far. The experiments therefore allow the route taken to be compared with a baseline without establishing which of all possible routes has the lowest energy cost.
 
@@ -30,7 +30,7 @@ The laboratory did not have GPUs suitable for training runs of this length.
 The necessary computing resources were therefore rented.
 The system developed in this work simulates contacts, generates RGB-D images, and extracts features with DINOv2. The time needed to collect each sample therefore also depends on visual processing. With the resources available, the tests show that the method can already make favorable route choices in simulation and guide Spot in the laboratory. They provide a basis for testing how much the method can improve with more training experience.
 
-\section{Future Work}
+\section{Future work}
 \label{sec:conclusioni-futuro}
 A first step would be to train for longer and measure how performance changes as the number of transitions increases. Checkpoints could be saved at regular intervals and compared on the same set of missions, grouped by distance and terrain type. The periodic evaluations follow the current stage of the curriculum. A common test set would make it possible to track changes in the models under the same conditions. For each checkpoint, the success rate, falls, and mechanical work on completed missions would be measured separately. Repeating training with different random seeds would help show whether the improvement is reproducible and how much training experience it takes for performance to level off.
 
@@ -42,7 +42,7 @@ A second comparison would examine the role of the energy signal. With the scenes
 
 On the real robot, the most informative next step would be to use two traversable surfaces that require different levels of effort. First, the work would be measured on straight sections of equal length at the same commanded speed. Spot could then choose between crossing the more costly section and going around it. The tests could be repeated with the sides swapped, the starting direction reversed, and also on the clear floor. For each mission, the outcome, trajectory, time, and work at the joints would be compared with those of the direct route. This test would show under what conditions the work saved by changing surfaces makes up for the work required by the detour on the physical robot.
 
-\section{Final Remarks}
+\section{Final remarks}
 \label{sec:conclusioni-finali}
 
 This thesis shows that a policy can use local perception and joint feedback to guide Spot to a goal while taking mechanical work into account. In the mirrored scenario, the policy chooses the branch that requires less work. On the extended map, the main benefit is that more missions are completed. The indoor tests show that the policy can be transferred to Spot. Longer training runs and tests on more maps and on real surfaces with measurable traversal costs would help establish how far these results extend to a wider range of conditions.

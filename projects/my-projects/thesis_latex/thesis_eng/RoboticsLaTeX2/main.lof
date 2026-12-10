@@ -2,28 +2,28 @@
 \addvspace {10\p@ }
 \addvspace {10\p@ }
 \addvspace {10\p@ }
-\contentsline {figure}{\numberline {3.1}{\ignorespaces Spot and its camera in simulation.}}{22}{figure.3.1}%
+\contentsline {figure}{\numberline {3.1}{\ignorespaces Spot with the ZED X camera in simulation.}}{22}{figure.3.1}%
 \contentsline {figure}{\numberline {3.2}{\ignorespaces Flat surfaces in Isaac Sim. Asphalt is on the left and ice is on the right.}}{24}{figure.3.2}%
-\contentsline {figure}{\numberline {3.3}{\ignorespaces Uneven surfaces in Isaac Sim. Fine gravel is on the left and rocks are on the right.}}{24}{figure.3.3}%
+\contentsline {figure}{\numberline {3.3}{\ignorespaces Uneven surfaces in Isaac Sim. Gravel is on the left and rocks are on the right.}}{24}{figure.3.3}%
 \contentsline {figure}{\numberline {3.4}{\ignorespaces The ramp with its platform is on the left and the rectangular obstacles are on the right. Both surfaces use the asphalt texture.}}{25}{figure.3.4}%
 \contentsline {figure}{\numberline {3.5}{\ignorespaces Close-up of the simulated stairs with a marble finish.}}{26}{figure.3.5}%
 \contentsline {figure}{\numberline {3.6}{\ignorespaces Visual materials in the simulated indoor scene. The gray floor is on the left and the green surface is on the right.}}{26}{figure.3.6}%
-\contentsline {figure}{\numberline {3.7}{\ignorespaces Navigation system architecture}}{27}{figure.3.7}%
-\contentsline {figure}{\numberline {3.8}{\ignorespaces Matching an image patch to a point in space}}{33}{figure.3.8}%
-\contentsline {figure}{\numberline {3.9}{\ignorespaces Mirrored maps used to train the policy for the binary scenario. The top row shows map A with the rocky branch on the right. The bottom row shows map B with the rocky branch on the left. For each map, the diagram is on the left and the Isaac Sim view is on the right.}}{42}{figure.3.9}%
-\contentsline {figure}{\numberline {3.10}{\ignorespaces Training map for the extended scenario. The diagram of the seven terrain types is on the left, and the Isaac Sim view with the surface textures is on the right.}}{43}{figure.3.10}%
-\contentsline {figure}{\numberline {3.11}{\ignorespaces Simulated map used to train the policy tested on the real robot. The diagram of the gray and green cells is on the left, and the Isaac Sim view is on the right.}}{43}{figure.3.11}%
-\contentsline {figure}{\numberline {3.12}{\ignorespaces Average cumulative reward per episode during PPO training on the two mirrored maps, calculated as a 50-episode moving average.}}{48}{figure.3.12}%
-\contentsline {figure}{\numberline {3.13}{\ignorespaces Average cumulative reward per episode during SAC training on the seven-terrain map, calculated as a 50-episode moving average.}}{49}{figure.3.13}%
-\contentsline {figure}{\numberline {3.14}{\ignorespaces Average cumulative reward per episode during SAC training in simulation for the tests on the real robot, calculated as a 50-episode moving average.}}{50}{figure.3.14}%
-\contentsline {figure}{\numberline {3.15}{\ignorespaces Spot setup for the laboratory tests, with the ZED~2 attached to the body and the robot tilted forward.}}{53}{figure.3.15}%
+\contentsline {figure}{\numberline {3.7}{\ignorespaces Navigation system architecture}}{28}{figure.3.7}%
+\contentsline {figure}{\numberline {3.8}{\ignorespaces Matching an image patch to a point in space}}{34}{figure.3.8}%
+\contentsline {figure}{\numberline {3.9}{\ignorespaces Mirrored maps used to train the policy for the binary scenario. The top row shows map A with the rocky branch on the right. The bottom row shows map B with the rocky branch on the left. For each map, the diagram is on the left and the Isaac Sim view is on the right.}}{43}{figure.3.9}%
+\contentsline {figure}{\numberline {3.10}{\ignorespaces Training map for the extended scenario. The diagram of the seven terrain types is on the left, and the Isaac Sim view with the surface textures is on the right.}}{44}{figure.3.10}%
+\contentsline {figure}{\numberline {3.11}{\ignorespaces Simulated map used to train the policy tested on the real robot. The diagram of the gray and green cells is on the left, and the Isaac Sim view is on the right.}}{44}{figure.3.11}%
+\contentsline {figure}{\numberline {3.12}{\ignorespaces Average cumulative reward per episode during PPO training on the two mirrored maps, calculated as a 50-episode moving average.}}{49}{figure.3.12}%
+\contentsline {figure}{\numberline {3.13}{\ignorespaces Average cumulative reward per episode during SAC training on the seven-terrain map, calculated as a 50-episode moving average.}}{50}{figure.3.13}%
+\contentsline {figure}{\numberline {3.14}{\ignorespaces Average cumulative reward per episode during SAC training in simulation for the tests on the real robot, calculated as a 50-episode moving average.}}{51}{figure.3.14}%
+\contentsline {figure}{\numberline {3.15}{\ignorespaces Spot setup for the laboratory tests, with the ZED~2 attached to the body and the robot tilted forward.}}{54}{figure.3.15}%
 \addvspace {10\p@ }
-\contentsline {figure}{\numberline {4.1}{\ignorespaces Trajectories for the experiment in Section~\ref {sec:protocollo-binario}. Map A is on the left and map B is on the right. The indices in the cells show the row and column.}}{58}{figure.4.1}%
-\contentsline {figure}{\numberline {4.2}{\ignorespaces Training map on the left and test map on the right. The indices show the row and column.}}{61}{figure.4.2}%
-\contentsline {figure}{\numberline {4.3}{\ignorespaces Trajectories of 8 selected missions at 12~m, two per category.}}{64}{figure.4.3}%
-\contentsline {figure}{\numberline {4.4}{\ignorespaces Trajectories of 8 selected missions at 18~m, two per category.}}{68}{figure.4.4}%
-\contentsline {figure}{\numberline {4.5}{\ignorespaces Spot in the laboratory corridor. The green cardstock used in the navigation tests is visible in front of the robot.}}{71}{figure.4.5}%
-\contentsline {figure}{\numberline {4.6}{\ignorespaces The four laboratory configurations in reading order. The floor is clear in the first, and the cardstock is on the right, in the center, and on the left in the others. The green rectangle shows where the cardstock is relative to the start and goal.}}{73}{figure.4.6}%
-\contentsline {figure}{\numberline {4.7}{\ignorespaces Spot's trajectories from odometry in the four configurations, in the same order as in Figure~\ref {fig:indoor-scene}. Each line shows one run. The dashed circle marks the goal region.}}{74}{figure.4.7}%
+\contentsline {figure}{\numberline {4.1}{\ignorespaces Trajectories for the experiment in Section~\ref {sec:protocollo-binario}. Map A is on the left and map B is on the right. The indices in the cells show the row and column.}}{59}{figure.4.1}%
+\contentsline {figure}{\numberline {4.2}{\ignorespaces Training map on the left and test map on the right. The indices show the row and column.}}{62}{figure.4.2}%
+\contentsline {figure}{\numberline {4.3}{\ignorespaces Trajectories of 8 selected missions at 12~m, two per category.}}{66}{figure.4.3}%
+\contentsline {figure}{\numberline {4.4}{\ignorespaces Trajectories of 8 selected missions at 18~m, two per category.}}{70}{figure.4.4}%
+\contentsline {figure}{\numberline {4.5}{\ignorespaces Spot in the laboratory corridor. The green cardstock used in the navigation tests is visible in front of the robot.}}{73}{figure.4.5}%
+\contentsline {figure}{\numberline {4.6}{\ignorespaces The four laboratory configurations in reading order. The floor is clear in the first, and the cardstock is on the right, in the center, and on the left in the others. The green rectangle shows where the cardstock is relative to the start and goal.}}{75}{figure.4.6}%
+\contentsline {figure}{\numberline {4.7}{\ignorespaces Spot's trajectories from odometry in the four configurations, in the same order as in Figure~\ref {fig:indoor-scene}. Each line shows one run. The dashed circle marks the goal region.}}{76}{figure.4.7}%
 \addvspace {10\p@ }
 \addvspace {10\p@ }

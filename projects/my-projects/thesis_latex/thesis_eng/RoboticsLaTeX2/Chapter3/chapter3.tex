@@ -7,14 +7,15 @@
 % The model for the real-world tests is train_general_big_map_test12_SAC_Re.
 % In the thesis, describe the method and omit version names and history.
 
-This chapter describes the system developed to teach Spot to navigate while taking the cost of movement into account. It first defines the problem, then presents the robotic platform and explains how the system calculates energy cost and builds observations. It goes on to describe the learning task, the networks, and the training procedure, and explains how the policy is run. Section~\ref{sec:metodo-scenari} describes the training scenarios.
+This chapter describes the system developed to teach Spot to navigate while taking the cost of movement into account. It first defines the problem, then presents the robotic platform and explains how the system calculates energy cost and builds observations.
+It goes on to describe the learning task, the networks, the training procedure, and the training scenarios.
 
-\section{Problem Formulation}
+\section{Problem formulation}
 \label{sec:metodo-problema}
 
-\subsection{Navigation Objective and Energy Cost}
+\subsection{Navigation objective and energy cost}
 
-The robot must reach a target position, called the goal, by choosing its route and speed. The mission takes place on terrain that may include different surfaces and geometries. The shortest route can require more work than a detour. The policy must therefore learn to use the available information to reach the destination at a low cost.
+The robot must reach a target position, called the \textit{goal}, by choosing its route and speed. The mission takes place on terrain that may include different surfaces and geometries. The shortest route can require more work than a detour. The policy must therefore learn to use the available information to reach the destination at a low cost.
 
 Let $\mathbf p_t=(x_t,y_t)$ be the position of Spot's base in the horizontal plane and $\mathbf p_g$ be the goal. The remaining distance is
 \begin{equation}
@@ -23,16 +24,11 @@ Let $\mathbf p_t=(x_t,y_t)$ be the position of Spot's base in the horizontal pla
 \end{equation}
 The robot is considered to have reached the goal when it enters the tolerance region around it and no failure conditions apply. The distance is measured in the horizontal plane even when the terrain changes in elevation.
 
-The cost of movement is the absolute mechanical work at the joints
-\begin{equation*}
-    E_{\mathrm{abs}}=\int_0^T\sum_{j=1}^{n_j}
-    \left|\tau_j(t)\dot q_j(t)\right|\,\mathrm{d}t.
-\end{equation*}
-In simulation, the work is calculated from joint torques and velocities and accumulated over time. This measure describes mechanical activity. The electrical energy drawn from the battery is a separate quantity.
+The cost of movement is the absolute mechanical work at the joints. It is calculated by integrating the total joint power defined in Section~\ref{sec:metodo-energia} over the duration of the mission. This measure describes mechanical activity. The electrical energy drawn from the battery is a separate quantity.
 
 Learning takes into account the cost, whether the robot completes the mission, and the time available. Reducing movement to the point where the robot stays still does not satisfy the task. The reward therefore combines progress, energy cost, time, and the episode outcome, along with a term related to orientation where applicable. Section~\ref{sec:metodo-compito-rl} defines each term. The policy is optimized for this reward, with no guarantee that it will find the route with the lowest energy cost.
 
-\subsection{Available Information and Partial Observability}
+\subsection{Available information and partial observability}
 
 The system receives the goal as a position and expresses it relative to the robot to form the policy's observation. This removes the need to identify the goal in the image. The goal position can be known even when the destination is outside the field of view. The properties of the terrain along the route must be inferred from the available observations.
 
@@ -40,12 +36,12 @@ The RGB-D camera provides color images and depth data. The system extracts visua
 
 The policy also receives information about the body's movement and tilt and about filtered mechanical power, along with the goal, the previous action, and the remaining time. Joint measurements are used both in the energy calculation and by the locomotion controller. The navigation network does not receive all of these measurements directly. No material classes are assigned to the cells as inputs to the actor.
 
-This information describes only part of the state of the environment.
+The policy's observations provide only a partial view of the environment.
 The spatial memory stores information only about areas already observed.
 Decisions are therefore based on local perception and what the policy learned from experience during training.
-When the policy runs during testing, its weights stay fixed. Updating the map or receiving a new power signal changes the inputs without updating the network online.
+When the policy runs during testing, its weights stay fixed.
 
-\subsection{Operating Assumptions and Constraints}
+\subsection{Operating assumptions and constraints}
 
 The system uses a hierarchical architecture. The navigation policy chooses a longitudinal velocity and an angular velocity. A pretrained locomotion controller converts them into joint movements. The commanded lateral velocity is zero, and the forward velocity is limited to nonnegative values. The navigation network does not directly choose torques, foot placements, or gaits. The resulting cost therefore also depends on the underlying controller, which stays fixed during navigation training.
 
@@ -53,28 +49,28 @@ The model assumes that the signals needed to calculate work at the joints are av
 
 Finally, the mission has a maximum duration and also ends if the operational failure conditions are met. A low cost must therefore be interpreted in light of the outcome. An episode that ends before the robot reaches the goal does not count as a completed mission with energy savings.
 
-\section{Platform and System Architecture}
+\section{Platform and system architecture}
 \label{sec:metodo-piattaforma}
 \label{sec:metodo-architettura}
 
 The system connects terrain perception to motion control through two levels. The navigation policy chooses the velocity commands, and the locomotion controller moves the joints to carry them out. This section presents the components and how they are connected. Later sections explain the energy calculation, map construction, and networks in more detail.
 
-\subsection{Spot and the Locomotion Controller}
+\subsection{Spot and the locomotion controller}
 
 The simulated platform is a model of Spot with four legs and twelve actuated joints, three per leg~\citep{BostonDynamicsAboutSpot}. The system reuses the USD model and pretrained locomotion policy from the IsaacRobotics project\footnote{Project repository at \url{https://github.com/mschweig/IsaacRobotics}.}. The USD description contains the robot's joint structure and physical properties. The controller is loaded with its existing weights and stays fixed during navigation training.
 
 The command sent to the controller includes longitudinal, lateral, and angular velocities. In this task, the policy can change the longitudinal and angular velocities, and the lateral command is set to zero. The controller also uses the state of the body, the joint positions and velocities, and its own previous action. It can therefore adjust the movement of the legs while carrying out the command from the higher level.
 
-\subsection{Sensors and Available Signals}
+\subsection{Sensors and available signals}
 
 The system observes the surroundings through a virtual camera fixed to the front of the robot's body. The optical configuration is based on the right camera of the ZED X model. The system captures an RGB image and a depth map, both at a resolution of $640\times360$ pixels. The simulator provides depth along the camera's optical axis without comparing two stereo images. This distinction clarifies which data the pipeline uses.
 
-Relative to the base frame, the camera is mounted $0.42\,\mathrm{m}$ forward and $0.07\,\mathrm{m}$ up and tilted $15^\circ$ toward the ground. Its pose is updated using the body's position and orientation, so the view follows the body as it oscillates. Figure~\ref{fig:metodo-spot-camera} shows the Spot model in Isaac Sim with the ZED X camera mounted on it. The section on perceptual representation describes how pixels are converted into points in space.
+Relative to the base frame, the camera is mounted $0.42\,\mathrm{m}$ forward and $0.07\,\mathrm{m}$ up and tilted $15^\circ$ toward the ground. Its pose is updated using the body's position and orientation, so the view follows the body as it oscillates. Figure~\ref{fig:metodo-spot-camera} shows the Spot model in Isaac Sim with the ZED X camera mounted on it. Section~\ref{sec:metodo-percezione} describes how pixels are converted into points in space.
 
 \begin{figure}[tbp]
     \centering
     \includegraphics[width=.75\linewidth]{Chapter3/Figures/spot-camera-simulazione.png}
-    \caption{Spot and its camera in simulation.}
+    \caption{Spot with the ZED X camera in simulation.}
     \label{fig:metodo-spot-camera}
 \end{figure}
 
@@ -82,7 +78,7 @@ The system reads information about the robot from the simulated state, including
 
 The leg contact sensors also provide data that the critics use during training, along with material properties available in the simulator. Where required by the fall criterion, a sensor on the trunk also detects contact with the ground.
 
-\subsection{Simulation Environment and Terrain Modeling}
+\subsection{Simulation environment and terrain modeling}
 \label{sec:metodo-modellazione-terreni}
 
 The environment is built with Isaac Sim 5.1.0~\citep{NVIDIAIsaacSimDocs510} and Isaac Lab 2.3.0. Isaac Sim manages the scene, uses PhysX to simulate bodies and contacts, and generates images. Isaac Lab provides structures for organizing the robots, sensors, and interaction with the RL agent~\citep{Mittal2025IsaacLab}. The task code directly specifies the simulation sequence, the reward calculation, and the conditions for ending an episode.
@@ -93,12 +89,9 @@ Each instance has its own mission and memory. Collisions between instances are f
 The terrain surfaces used in the experiments are rigid and static.
 For each cell, the collision mesh determines the shape of the ground that supports the robot's feet, while the visual material determines how the surface looks in the images. The coefficients set in the simulation and listed in Table~\ref{tab:metodo-terreni} are for the terrain material. The actual friction at the contact also depends on the foot and on the rule the simulator uses to combine the coefficients of the two materials~\citep{NVIDIAIsaacSimPhysicsMaterials510}.
 
-The following paragraphs describe the terrain used to train and test the policy.
-The images show the geometry and textures of the simulated terrain.
-
 \begin{table}[H]
 \centering
-\caption{Geometry, static and dynamic friction, and appearance of the simulated surfaces. The heights for the ramp, obstacles, and stairs are those in the extended map.}
+\caption{Geometry, static and dynamic friction, and appearance of the simulated surfaces.}
 \label{tab:metodo-terreni}
 \small
 \begin{tabular}{@{}lp{4.7cm}ccl@{}}\toprule
@@ -115,7 +108,8 @@ Green (indoor) & Flat & 1.00 & 0.80 & Matte green \\
 \bottomrule\end{tabular}
 \end{table}
 
-
+The following paragraphs describe the terrain used to train and test the policy.
+The images show the geometry and textures of the simulated terrain.
 
 \paragraph{Asphalt and ice.}
 Both surfaces were generated as flat planes. The asphalt has the grainy appearance of a paved track, and the ice has a light blue texture with pale streaks. The patterns visible in the two images do not create physical bumps. The friction coefficients for ice are particularly low, as shown in Table~\ref{tab:metodo-terreni}. With the locomotion controller used in this work, Spot cannot complete a crossing on this surface.
@@ -142,7 +136,7 @@ Figure~\ref{fig:metodo-terreni-irregolari} shows the gravel and rocks in simulat
     \centering
     \includegraphics[width=.48\linewidth]{Chapter3/Figures/terreno-ghiaia.png}\hfill
     \includegraphics[width=.48\linewidth]{Chapter3/Figures/terreno-rocce.png}
-    \caption{Uneven surfaces in Isaac Sim. Fine gravel is on the left and rocks are on the right.}
+    \caption{Uneven surfaces in Isaac Sim. Gravel is on the left and rocks are on the right.}
     \label{fig:metodo-terreni-irregolari}
 \end{figure}
 
@@ -183,15 +177,15 @@ Figure~\ref{fig:metodo-terreni-indoor} shows both surfaces in simulation.
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=.48\linewidth]{Chapter3/Figures/terreno-grigio.png}\hfill
-    \includegraphics[width=.48\linewidth]{Chapter3/Figures/terreno-verde.png}
+    \includegraphics[width=.48\linewidth,trim=322.93bp 0 322.93bp 400bp,clip]{Chapter3/Figures/terreno-grigio.png}\hfill
+    \includegraphics[width=.48\linewidth,trim=322.93bp 0 322.93bp 400bp,clip]{Chapter3/Figures/terreno-verde.png}
     \caption{Visual materials in the simulated indoor scene. The gray floor is on the left and the green surface is on the right.}
     \label{fig:metodo-terreni-indoor}
 \end{figure}
 
 The two surfaces have the same friction coefficients. To create a physical difference in simulation, a horizontal force is applied to the robot's body when the center of the base is in a green cell. The force acts in the opposite direction to the robot's actual horizontal velocity, and its magnitude is proportional to the robot's horizontal speed, with a coefficient of $90\,\mathrm{N\,s/m}$. For example, at $1\,\mathrm{m/s}$, the force is $90\,\mathrm{N}$ and opposes forward motion. If Spot maintains its speed, its legs have to do more work to overcome this resistance. If it slows down with the same command, it takes longer to cover the same distance. The effect on travel time therefore depends on the actual speed and the route. Work is measured from joint torques and velocities, as described in Section~\ref{sec:metodo-energia}. In the laboratory, the cardstock reproduces the appearance of the simulated green surface.
 
-\subsection{Information Flow and Main Modules}
+\subsection{Information flow and main modules}
 
 Figure~\ref{fig:metodo-architettura} summarizes the navigation loop. DINOv2 processes the RGB image as a pretrained feature extractor~\citep{Oquab2023DINOv2}. PCA reduces the dimensionality of the features. The depth data are used to match the features to positions in space and derive geometric descriptors of the terrain. The system uses the robot's pose to record this information in memory.
 
@@ -203,21 +197,12 @@ During training, the collected transitions are used to update the actor and crit
 
 \begin{figure}[tbp]
     \centering
-    \fbox{\begin{minipage}[c][0.20\textheight][c]{0.88\linewidth}
-        \centering
-        \textbf{Placeholder for the overall architecture}\par\medskip
-        RGB $\rightarrow$ DINOv2 $\rightarrow$ PCA; depth and pose\newline
-        $\rightarrow$ projection and geometry $\rightarrow$ spatial memory.\par\smallskip
-        Map, state, and goal $\rightarrow$ actor $\rightarrow$ velocities\newline
-        $\rightarrow$ locomotion $\rightarrow$ movement and feedback.\par\smallskip
-        Show a separate training branch with the reward and critic\newline
-        and indicate which components are trained and which are fixed.
-    \end{minipage}}
+    \includegraphics[width=\linewidth]{Chapter3/Figures/spot_navigation_vector.pdf}
     \caption[Navigation system architecture]{Connection between perception, memory, decision-making, and locomotion. Energy feedback reaches the policy through the observation and contributes to the reward during training.}
     \label{fig:metodo-architettura}
 \end{figure}
 
-\subsection{Operating Frequencies and Synchronization}
+\subsection{Operating frequencies and synchronization}
 
 The navigation policy chooses a new action every $0.2\,\mathrm{s}$ ($5\,\mathrm{Hz}$).
 The locomotion controller updates the joint targets at $20\,\mathrm{Hz}$, and the simulator updates the physics at $200\,\mathrm{Hz}$. At the end of each interval, the system calculates the reward and checks whether the episode has ended.
@@ -226,12 +211,12 @@ To build the next observation, the system synchronizes the camera pose with the 
 
 These frequencies refer to simulated time. The time it takes to process the images and advance the simulation depends on the computing resources. The $5\,\mathrm{Hz}$ rate sets the interval between decisions in the task and does not measure latency on the real robot.
 
-\section{Energy Cost Calculation}
+\section{Energy cost calculation}
 \label{sec:metodo-energia}
 
 The cost of movement is calculated from joint signals during the mission. The system uses the same measure to provide feedback to the policy, calculate the energy penalty in the reward, and record the total work for the episode. This section explains how the measure is calculated and how these uses differ.
 
-\subsection{Mechanical Power at the Joints}
+\subsection{Mechanical power at the joints}
 
 For each of the twelve joints, mechanical power is the product of torque and angular velocity. In the code, the angular velocity is read from the joint state after it has been updated by the physics step. The torque is obtained by projecting the joint forces from the PhysX solver along the joint's degree of freedom. For the revolute joints used here, this gives the component of torque about the joint's axis of rotation. Here, $\tau_j$ denotes this signal from the simulator. The position targets sent by the controller are separate.
 
@@ -247,7 +232,7 @@ This means that joints doing work and joints absorbing mechanical energy both co
 
 The measure describes the mechanical activity of the joints in the simulated model. It assigns no fixed energy cost to the terrain. The value depends on how the robot actually moves, including posture corrections, turns, and difficulty moving forward.
 
-\subsection{Calculating Mechanical Work by Time Integration}
+\subsection{Calculating mechanical work by time integration}
 
 Each navigation interval lasts $\Delta t=0.2\,\mathrm{s}$ and consists of $M=40$ steps of duration $h=0.005\,\mathrm{s}$. To estimate the work for one step, the power at the start and end of the step is averaged and multiplied by the step duration. This is the trapezoidal rule. Adding these contributions gives the work for interval $k$,
 \begin{equation}
@@ -264,7 +249,7 @@ The total work for an episode is the sum of the contributions from its $N$ inter
 \end{equation}
 The calculation starts after the robot's posture has been set and includes any initial alignment with the goal. The work done during this alignment is also recorded separately. The total is expressed in joules and saved before the reset. It includes the last interval even if the episode ends in failure.
 
-\subsection{Uses of the Energy Signal and Limits of the Measure}
+\subsection{Uses of the energy signal and limits of the measure}
 
 For each navigation interval, the system calculates the average power $\overline P_k=\Delta E_k/\Delta t$. To reduce fluctuations caused by foot contacts, a filter combines this average with the filtered value from the previous interval,
 \begin{equation}
@@ -284,7 +269,7 @@ The energy penalty is calculated directly from the work $\Delta E_k$ for the int
 
 The measure refers to mechanical work at the joints. For example, the motor of a stationary joint can draw current even when the mechanical power is zero. Estimating battery energy use would also require information on actuator efficiency and the energy used by other onboard components.
 
-\subsection{Mechanical Work by Terrain and Speed}
+\subsection{Mechanical work by terrain and speed}
 \label{sec:metodo-costo-terreni}
 
 To compare the cost of movement on different surfaces, Spot moved forward in simulation using only the locomotion controller. The tests covered the seven terrain types in the extended map and the two gray and green surfaces used to train the policy for the indoor tests. The commanded forward speed stayed constant during each test. The tested speeds ranged from 0.5 to 1.6~m/s, with lateral and angular velocity commands set to zero. Ten attempts over a 2~m section were made for each combination of terrain and speed.
@@ -341,20 +326,20 @@ Green (indoor) & $201.4$ & $+31.2$ & 10/10 \\
 \end{tabular}
 \end{table}
 
-At 0.9~m/s, the average cost on rocks is 6.4\% higher than on asphalt. On the green surface, where the force resists movement, it is 31.2\% higher than on asphalt. The averages for the ramp, obstacles, and stairs include only completed attempts. On the stairs, the number of successes ranges from three to five out of ten, depending on the speed. There are three successes at 0.9~m/s and four at 1.3~m/s.
+At 0.9~m/s, the average cost on rocks is 6.4\% higher than on asphalt. On the green surface, where the force resists movement, it is 31.2\% higher than on asphalt. The averages for the ramp, obstacles, and stairs include only completed attempts.
 
 These measurements describe movement over short sections with constant forward velocity commands.
 During a mission, the policy can change the speed, turn the robot, and cross several surfaces in sequence.
 These changes can affect the work per meter even on the same terrain, so the values in the two tables serve only as a guide.
 
-\section{Visual Representation of the Environment}
+\section{Visual representation of the environment}
 \label{sec:metodo-percezione}
 
 The perceptual representation must link the appearance of the terrain to its position relative to the robot. An image provides visual information. To get the spatial information needed for navigation, the system combines RGB and depth data, extracts descriptors, and stores the observations in memory. It uses this memory to build the local window that the policy receives.
 
 The procedure uses two complementary descriptions. Visual features describe the appearance of the observed areas, and geometric descriptors summarize their shape and unevenness. Memory keeps this information available even when an area leaves the camera's field of view. The memory contains no costs assigned to materials. The policy learns how these observations relate to efficient movement.
 
-\subsection{RGB-D Data Acquisition and Preparation}
+\subsection{RGB-D data acquisition and preparation}
 
 At each navigation update, the system captures the RGB image and depth map and records the camera pose, as described in the previous section. Both images are $640\times360$ pixels and show the same view. The RGB image is used to extract features. The depth map is used both to locate the features in space and to reconstruct the terrain geometry.
 
@@ -369,7 +354,7 @@ The system accepts only finite depth values strictly between $0.2\,\mathrm{m}$ a
 Depth is sampled in two ways.
 To project the descriptors into space, the system reads a point near the center of each patch. For terrain geometry, it uses a denser grid with one sample every four pixels in both directions. This grid contains up to $160\times90$ points before filtering. The two sets of samples are kept separate because they are used to calculate different kinds of information.
 
-\subsection{Visual Features from DINOv2 and Dimensionality Reduction with PCA}
+\subsection{Visual features from DINOv2 and dimensionality reduction with PCA}
 
 The feature extractor is DINOv2-small, whose weights stay fixed during navigation training~\citep{Oquab2023DINOv2}. The network describes the image without being trained to recognize terrain names. The system uses only the patch descriptors from the network output.
 
@@ -386,20 +371,12 @@ Figure~\ref{fig:metodo-patch-proiezione} shows how DINOv2 and PCA are used in th
 
 \begin{figure}[tbp]
     \centering
-    \fbox{\begin{minipage}[c][0.19\textheight][c]{0.88\linewidth}
-        \centering
-        \textbf{Placeholder for mapping a patch to an observed point}\par\medskip
-        Show the original RGB image, the image resized to 518$\times$518,\newline
-        and the 37$\times$37 grid of DINOv2 patches.\par\smallskip
-        Highlight a patch, the corresponding pixel in the original depth map,\newline
-        and the point obtained by projection.\par\smallskip
-        Show how the feature is reduced from 384 to 32 components.
-    \end{minipage}}
+    \includegraphics[width=\linewidth]{Chapter3/Figures/dinov2-pca-depth-projection.jpg}
     \caption[Matching an image patch to a point in space]{From a visual descriptor to the observed position. PCA reduces the patch descriptor, which is then matched to the point obtained from the depth value near the center of the patch.}
     \label{fig:metodo-patch-proiezione}
 \end{figure}
 
-\subsection{Spatial Projection and Geometric Descriptors}
+\subsection{Spatial projection and geometric descriptors}
 
 The projection uses a pinhole camera model. Let $(u,v)$ be the coordinates of the sampled pixel and $z$ its depth along the optical axis. Using the focal lengths $f_x,f_y$ and the principal point $(c_x,c_y)$, all in pixels, the calculation is
 \begin{equation}
@@ -450,7 +427,7 @@ The result is expressed in meters.
 
 The geometry estimate is valid only if the cell contains at least ten points and their distribution in the $XY$ plane is spread out enough in both directions. The check requires the smallest eigenvalue of the $XY$ covariance matrix to be at least $10^{-4}\,\mathrm{m}^2$. This prevents the system from estimating a plane from points that are almost in a line. If the check fails, the cell is marked as having no valid geometry.
 
-\subsection{Building the Local Grid Map}
+\subsection{Building the local grid map}
 
 The policy reads a square grid of $9\times9$ cells spaced $0.5\,\mathrm{m}$ apart.
 Along each axis, the cell centers range from $-2$ to $+2\,\mathrm{m}$.
@@ -482,12 +459,12 @@ The spatial memory uses $0.10\,\mathrm{m}$ cells in a frame that stays fixed thr
 
 The age of the data is based on the time since the last update. To scale it to a range from 0 to 1, the system divides the elapsed time by 40~s in the mirrored scenario and by 90~s in the other training scenarios, with a maximum result of 1. In each cell of the grid map, the ages of the visual and geometric data are averaged separately, with the number of samples used as the weight.
 
-\section[Definition of the Reinforcement Learning Task]{Definition of the\\Reinforcement Learning Task}
+\section[Definition of the reinforcement learning task]{Definition of the reinforcement learning task}
 \label{sec:metodo-compito-rl}
 
 The RL task defines what the policy observes, which actions it can choose, and how the consequences are evaluated. Each episode is a mission to a given goal. The policy makes a decision every $0.2\,\mathrm{s}$ until the mission succeeds or a failure condition is met. The inputs and commands have the same structure in all the scenarios considered. Some reward weights and rules for managing episodes depend on the scenario.
 
-\subsection{Observation Space}
+\subsection{Observation space}
 
 The actor's observation contains a compact vector of fifteen values and the map described in Section~\ref{sec:metodo-percezione}. Let $\mathbf s_k$ be the vector and $\mathcal M_k$ be the map. At navigation step $k$, the observation is
 \begin{equation}
@@ -516,17 +493,18 @@ Table~\ref{tab:metodo-osservazioni} summarizes these inputs. The policy receives
     \caption{Components of the actor's observation before input normalization.}
     \label{tab:metodo-osservazioni}
     \small
-    \begin{tabular}{@{}>{\raggedright\arraybackslash}p{.31\linewidth}rc>{\raggedright\arraybackslash}p{.43\linewidth}@{}}
+    \setlength{\tabcolsep}{3pt}
+    \begin{tabular}{@{}>{\raggedright\arraybackslash}p{.29\linewidth}cc>{\raggedright\arraybackslash}p{.42\linewidth}@{}}
         \toprule
         Component & Values & Unit & Frame and source \\
         \midrule
         Goal coordinates & 2 & m & Goal in the horizontal plane, relative to the base in the yaw-aligned frame. \\
         Linear velocity & 3 & m/s & Robot state in the frame attached to the base. \\
         Angular velocity & 3 & rad/s & Robot state in the frame attached to the base. \\
-        Direction of gravity & 3 & Unitless & Unit vector in the direction of gravity in the base frame. \\
-        Previous action & 2 & Unitless & Action applied in the previous step, before conversion to velocity commands. \\
+        Direction of gravity & 3 & Dimensionless & Unit vector in the direction of gravity in the base frame. \\
+        Previous action & 2 & Dimensionless & Action applied in the previous step, before conversion to velocity commands. \\
         Filtered power & 1 & W & Calculated from joint torques and velocities. \\
-        Fraction of time remaining & 1 & Unitless & Calculated from the elapsed intervals and the mission time limit. \\
+        Fraction of time remaining & 1 & Dimensionless & Calculated from the elapsed intervals and the mission time limit. \\
         Local grid map & 3240 & Mixed & 81 cells with 40 values each, obtained from spatial memory in the robot's local frame. \\
         \midrule
         \textbf{Total} & \textbf{3255} & & \\
@@ -534,7 +512,7 @@ Table~\ref{tab:metodo-osservazioni} summarizes these inputs. The policy receives
     \end{tabular}
 \end{table}
 
-\subsection{Action Space and Conversion to Commands}
+\subsection{Action space and conversion to commands}
 
 The action has two continuous components, $\mathbf a_k=(a_{v,k},a_{\omega,k})\in[-1,1]^2$. The first controls forward motion and the second controls turning in the horizontal plane. The values are clipped to the allowed range before conversion. The command sent to the locomotion controller is
 \begin{equation}
@@ -549,7 +527,7 @@ The mapping for the longitudinal command includes an offset. A value of $a_{v,k}
 
 The command stays valid for the navigation interval, and the locomotion controller updates its joint targets at its own rate. The actual velocity can differ from the commanded velocity because of contacts and the controller's response. The policy observes the measured velocity and the cost of the resulting movement, giving it feedback on the consequences of the action it took.
 
-\subsection{Reward Function}
+\subsection{Reward function}
 
 At the end of each interval controlled by the policy, the system calculates a reward $r_k$ based on progress toward the goal, time, mechanical work, orientation, and the mission outcome.
 \begin{equation}
@@ -570,7 +548,7 @@ At the end of each interval controlled by the policy, the system calculates a re
 
 For the same amount of work and time, the higher coefficients in the two SAC scenarios give more weight to progress and the mission outcome. Training also takes into account rewards from later steps. A detour can therefore reduce progress in the short term and still be useful if it avoids a fall or allows the robot to reach the goal with less work.
 
-\subsection{Episode Initialization and Termination Conditions}
+\subsection{Episode initialization and termination conditions}
 
 At the start of each simulated episode, the system sets Spot's initial pose and goal, resets its joint posture, and clears the memory and mission counters. In the mirrored scenario, Spot faces the nominal direction of the goal and the starting point varies by up to 5~cm along each axis. In the extended scenario and the simulated scene for the real-world tests, the start and goal are sampled from a set of points. Before the policy is activated, a module turns Spot in place to face the goal. If alignment takes more than 12~s, the episode ends in failure.
 
@@ -587,12 +565,12 @@ In simulation, the maximum time is converted to a whole number of navigation int
 
 In the third experiment, on the real robot, the same calculation is used with a lower limit of 60~s and an upper limit of 90~s. In the laboratory tests, the goal is 3~m away, so the maximum duration is 60~s (Section~\ref{sec:esperimenti-reale}).
 
-\section[Network Architecture and Information Fusion]{Network Architecture\\and Information Fusion}
+\section[Network architecture and information fusion]{Network architecture and information fusion}
 \label{sec:metodo-reti}
 
 The actor uses the observation to choose Spot's commands. The critics estimate the expected cumulative reward to guide training. The first experiment uses PPO, and the second and third use SAC.
 
-\subsection{Input Organization and Normalization}
+\subsection{Input organization and normalization}
 
 The linear and angular velocities and the filtered power are normalized before they enter the networks. For each value, the system subtracts the mean and divides the result by the standard deviation. Both are estimated from the training data. The results are clipped to the range $[-10,10]$. PPO uses the same method for the goal coordinates. With SAC, the coordinates are divided by $10\,\mathrm{m}$. The projected gravity vector, the previous action, and the fraction of time remaining are already on scales suitable for the network.
 
@@ -600,7 +578,7 @@ For each visual and geometric component of the map, the statistics are calculate
 
 With PPO, the statistics stay fixed while a batch of transitions is collected and used. The collected data are then used to update the statistics. With SAC, the system applies the current normalization statistics when it uses data from the replay buffer. The statistics saved with the policy stay fixed during evaluation and execution.
 
-\subsection{Policy Network and Fusion of Input Modalities}
+\subsection{Policy network and fusion of input modalities}
 
 The actors are networks with fully connected layers. At each decision, they receive a local grid map built from the perceptual memory described in Section~\ref{sec:metodo-percezione}. DINOv2 and PCA prepare the visual descriptors and stay fixed during policy training.
 
@@ -608,7 +586,7 @@ With PPO, the 15 values in the compact vector and the 3240 map values pass toget
 
 During training, the policy explores by trying different combinations of forward motion and turning. During testing, the actor always chooses the same action for a given observation. The two action components are converted into velocity commands using Equation~\eqref{eq:metodo-conversione-azioni}.
 
-\subsection{Critics and Privileged Information}
+\subsection{Critics and privileged information}
 \label{sec:metodo-critic}
 
 During training, the critics receive the actor's observation and 24 additional values available in simulation~\citep{Pinto2018Asymmetric}. For each foot, they receive two friction coefficients, a contact indicator, the magnitude of the contact force, and two components of tangential velocity. The statistics for normalizing the continuous values are estimated using data from feet in contact. After normalization, the values for feet without contact are set to zero, and the binary indicators are kept.
@@ -617,12 +595,12 @@ The PPO critic receives 3279 values and uses the same hidden layers as the actor
 
 SAC uses two independent critics with the same two-branch structure as the actor. The state branch receives 41 values, which include the 15 values in the compact vector, the 24 privileged values, and the two components of the current action. Each critic estimates the total cumulative reward, including the entropy contribution.
 
-\section{Training Procedure}
+\section{Training procedure}
 \label{sec:metodo-addestramento}
 
 Training alternates between running simulated missions and updating the networks. Multiple copies of Spot collect experience in parallel. They share the policy, and each keeps its own state, goal, and perceptual memory. The environments and the visual representation are prepared before this stage. Periodic evaluations during training track progress, advance the curriculum, and help decide which models to save.
 
-\subsection{Training Scenes and Configurations}
+\subsection{Training scenes and configurations}
 \label{sec:metodo-scenari}
 
 In the \textbf{first experiment (mirrored scenario)}, Spot is trained with PPO on two $3\times3$ maps with square cells 2~m on each side.
@@ -631,21 +609,29 @@ At the start of each episode, the robot faces the fixed goal at $(4,4)$~m. The n
 
 \begin{figure}[H]
     \centering
-    \begin{minipage}[c]{.48\linewidth}
+    \begin{minipage}[t]{.48\linewidth}
         \centering
-        \includegraphics[width=\linewidth,height=.26\textheight,keepaspectratio]{Chapter3/Figures/training-binaria-a-schema.pdf}
+        {\small Training map\par}
+        \smallskip
+        \includegraphics[width=.78\linewidth,trim=0 0 0 18bp,clip]{Chapter3/Figures/training-binaria-a-schema.pdf}
     \end{minipage}\hfill
-    \begin{minipage}[c]{.48\linewidth}
+    \begin{minipage}[t]{.48\linewidth}
         \centering
-        \includegraphics[width=\linewidth,height=.26\textheight,keepaspectratio]{Chapter3/Figures/training-binaria-a-isaac.png}
+        {\small Isaac Sim view\par}
+        \smallskip
+        \includegraphics[width=.79\linewidth]{Chapter3/Figures/training-binaria-a-isaac_wobg.png}
     \end{minipage}\par\medskip
-    \begin{minipage}[c]{.48\linewidth}
+    \begin{minipage}[t]{.48\linewidth}
         \centering
-        \includegraphics[width=\linewidth,height=.26\textheight,keepaspectratio]{Chapter3/Figures/training-binaria-b-schema.pdf}
+        {\small Training map\par}
+        \smallskip
+        \includegraphics[width=.78\linewidth,trim=0 0 0 18bp,clip]{Chapter3/Figures/training-binaria-b-schema.pdf}
     \end{minipage}\hfill
-    \begin{minipage}[c]{.48\linewidth}
+    \begin{minipage}[t]{.48\linewidth}
         \centering
-        \includegraphics[width=\linewidth,height=.26\textheight,keepaspectratio]{Chapter3/Figures/training-binaria-b-isaac.png}
+        {\small Isaac Sim view\par}
+        \smallskip
+        \includegraphics[width=.79\linewidth]{Chapter3/Figures/training-binaria-b-isaac_wobg.png}
     \end{minipage}
     \caption{Mirrored maps used to train the policy for the binary scenario. The top row shows map A with the rocky branch on the right. The bottom row shows map B with the rocky branch on the left. For each map, the diagram is on the left and the Isaac Sim view is on the right.}
     \label{fig:metodo-map-training-binario}
@@ -664,13 +650,17 @@ The tests use a different cell layout, as described in Section~\ref{sec:esperime
 
 \begin{figure}[H]
     \centering
-    \begin{minipage}[c]{.48\linewidth}
+    \begin{minipage}[t]{.48\linewidth}
         \centering
-        \includegraphics[width=\linewidth]{Chapter3/Figures/training-estesa-schema.pdf}
+        {\small Training map\par}
+        \smallskip
+        \includegraphics[width=\linewidth,trim=0 0 0 21.5bp,clip]{Chapter3/Figures/training-estesa-schema.pdf}
     \end{minipage}\hfill
-    \begin{minipage}[c]{.48\linewidth}
+    \begin{minipage}[t]{.48\linewidth}
         \centering
-        \includegraphics[width=\linewidth]{Chapter3/Figures/training-estesa-isaac.png}
+        {\small Isaac Sim view\par}
+        \smallskip
+        \includegraphics[width=\linewidth]{Chapter3/Figures/training-estesa-isaac_wobg.png}
     \end{minipage}
     \caption{Training map for the extended scenario. The diagram of the seven terrain types is on the left, and the Isaac Sim view with the surface textures is on the right.}
     \label{fig:metodo-map-training-esteso}
@@ -683,19 +673,23 @@ The indoor tests used the checkpoint saved at 912\,178 transitions. Figure~\ref{
 
 \begin{figure}[H]
     \centering
-    \begin{minipage}[c]{.48\linewidth}
+    \begin{minipage}[t]{.48\linewidth}
         \centering
-        \includegraphics[width=\linewidth]{Chapter3/Figures/training-indoor-schema.pdf}
+        {\small Training map\par}
+        \smallskip
+        \includegraphics[width=\linewidth,trim=0 0 0 12bp,clip]{Chapter3/Figures/training-indoor-schema.pdf}
     \end{minipage}\hfill
-    \begin{minipage}[c]{.48\linewidth}
+    \begin{minipage}[t]{.48\linewidth}
         \centering
-        \includegraphics[width=\linewidth]{Chapter3/Figures/training-indoor-isaac.png}
+        {\small Isaac Sim view\par}
+        \smallskip
+        \includegraphics[width=.98\linewidth]{Chapter3/Figures/training-indoor-isaac_wobg.png}
     \end{minipage}
     \caption{Simulated map used to train the policy tested on the real robot. The diagram of the gray and green cells is on the left, and the Isaac Sim view is on the right.}
     \label{fig:metodo-map-training-indoor}
 \end{figure}
 
-\subsection[Component Calibration and Training Preparation]{Component Calibration\\and Training Preparation}
+\subsection[Component calibration and training preparation]{Component calibration and training preparation}
 
 The locomotion controller and DINOv2 are loaded from pretrained models and stay fixed.
 The PCA transformation is also prepared before navigation training so that the features retain the same meaning when experience is collected and reused.
@@ -712,7 +706,7 @@ The separate views are used to check how much of the variation in the descriptor
 
 The environment prepared for the real-world tests uses the same procedure to collect and split the views, adapted to the two gray and green surfaces. Before training begins, the system checks that the PCA transformation, vision model, and image preparation are compatible. During missions, the system applies the existing PCA transformation without recalculating it from the policy's experience.
 
-\subsection{Network Updates}
+\subsection{Network updates}
 
 Each transition describes one navigation interval for a single robot. Several transitions can therefore be collected at each parallel step. When calculating the cumulative reward, a mission that runs out of time is also treated as finished.
 
@@ -720,7 +714,7 @@ PPO~\citep{Schulman2017PPO} collects up to 128 transitions from each of the 32 e
 
 SAC~\citep{Haarnoja2018SAC} collects at least 4096 transitions with randomly chosen actions before updates begin. After that, the actor chooses the actions. At each parallel step with new valid transitions, experiences are sampled from the replay buffer to update the networks. The buffer only stores transitions from the initial random exploration and those in which the policy controls Spot.
 
-\subsection{Mission Generation and Curriculum}
+\subsection{Mission generation and curriculum}
 
 In the mirrored scenario, the two maps with the asphalt and rocky branches swapped are used at the same time. The 32 environments are divided equally between the two layouts. The nominal start and goal stay as defined on the map, with the small variation already described. Both layouts are presented to the actor from the start, with no increase in difficulty. A fixed preference for the right or left side therefore leads to different surfaces across the two layouts.
 
@@ -749,7 +743,7 @@ Training duration alone does not indicate whether the curriculum has been comple
 The environment prepared for the real-world tests uses four stages, with distances of 1.5--3 m, 3--6 m, 6--10 m, and 10--14 m. The first stage uses points on the gray surface. Later stages also allow points on the green surface. In the first stage, the two points can be in different cells. The 80\% criterion over two evaluations and the 25\% chance of repeating a mission from an earlier stage still apply.
 
 
-\subsection{Hyperparameters and Checkpoint Selection}
+\subsection{Hyperparameters and checkpoint selection}
 
 Table~\ref{tab:metodo-training} summarizes the configurations of the three policies trained in simulation. Increasing the number of parallel environments from 32 to 128 requires more video memory to simulate the copies of Spot and store their data. This is why the two SAC training runs required a GPU with more VRAM.
 
@@ -787,9 +781,9 @@ Table~\ref{tab:metodo-training} summarizes the configurations of the three polic
 \end{table}
 
 Periodic evaluations use deterministic actions and fixed normalization statistics.
-Checkpoint selection gives priority to the furthest curriculum stage, when there is a curriculum, and then to the highest success rate. If the success rates are equal, the selected model is the one with the lowest average mechanical work on completed missions. The final tests are described in Chapter~\ref{chap:experiments}.
+Checkpoint selection gives priority to the furthest curriculum stage, when there is a curriculum, and then to the highest success rate. If the success rates are equal, the selected model is the one with the lowest average mechanical work on completed missions.
 
-\subsection{Training Progress}
+\subsection{Training progress}
 \label{sec:metodo-andamento-addestramento}
 
 The learning curves show how the average cumulative reward per episode changes as the number of transitions increases. The discount factor is used for updates during training. For these curves, the rewards in each episode are added with equal weight. Each point is the average for the last 50 episodes that ended, including those in which the robot did not reach the goal. The window moves forward one episode at a time.
@@ -829,7 +823,7 @@ Figure~\ref{fig:metodo-curve-apprendimento-indoor} shows the average cumulative 
     \label{fig:metodo-curve-apprendimento-indoor}
 \end{figure}
 
-\subsection{Policy Evaluation Method}
+\subsection{Policy evaluation method}
 \label{sec:metodo-valutazione-policy}
 
 The periodic evaluations described in the previous subsections are used to track training and choose the best checkpoint.
@@ -847,14 +841,14 @@ The baseline for evaluating the policy is the straight line to the goal. Both me
 \paragraph{Indoor tests on the real robot.}
 The aim is to check whether a policy trained in simulation can be transferred to Spot. The policy runs on the clear floor and with a piece of green cardstock in three positions, using the same navigation task. The clear floor provides a baseline for interpreting trajectories in the different scene layouts. The tests document whether Spot reaches the goal and how it moves. In the laboratory, the cardstock recreates the visual contrast from simulation, and the comparison examines navigation behavior in the four scenes. Section~\ref{sec:esperimenti-reale} describes the procedure.
 
-\section[Policy Execution and Robot Integration]{Policy Execution\\and Robot Integration}
+\section[Policy execution and robot integration]{Policy execution and robot integration}
 \label{sec:metodo-esecuzione}
 
 Once training is complete, the policy chooses commands with fixed weights. Observation collection, perceptual memory, and motion feedback remain active. The same sequence of operations runs in simulation and in the laboratory, where the pose and joint measurements come from Spot's sensors.
 
-\subsection{Inference Pipeline and Command Handling}
+\subsection{Inference pipeline and command handling}
 
-Execution starts by loading a saved model. The simulation playback procedures rebuild the networks from the checkpoint, restore the normalization statistics, and load the associated PCA transformation. The system also checks compatibility with DINOv2, image preparation, and the scenario assets. This ensures that the observations are expressed in the same coordinates used during training.
+Execution starts by loading a saved model. To run a trained policy in simulation, the system rebuilds the networks from the checkpoint, restores the normalization statistics, and loads the associated PCA transformation. The system also checks compatibility with DINOv2, image preparation, and the scenario assets. This ensures that the observations are expressed in the same coordinates used during training.
 
 The actor can be exported in TorchScript format to run it separately from the training program. The exported model receives the 3255 observation values before normalization and returns the two components of the normalized action. Normalization is built into the model, so applying it a second time outside the model would change the inputs. DINOv2, PCA, and map construction stay in the external perception pipeline, as described in Section~\ref{sec:metodo-reti}.
 
@@ -866,11 +860,12 @@ During tests, the actor chooses the action deterministically from the observatio
 
 The two output components are converted into longitudinal and angular velocities using Equation~\eqref{eq:metodo-conversione-azioni}, with the lateral velocity set to zero. The command is held for the navigation interval and sent to the locomotion controller. In simulation, the controller continues to update the joint targets at its own rate, and the movement produces the measurements used at the next decision.
 
-When initial alignment is required, a dedicated module turns Spot in place to face the goal. Once the robot is facing the goal, the policy takes control. At each decision, the policy also receives the action actually executed at the previous step. At the first decision after alignment, this is the last rotation command issued by the module.
+When initial alignment is required, a dedicated module turns Spot in place to face the goal. Once the robot is facing the goal, the policy takes control. At each decision, the policy also receives the action actually executed at the previous step.
+For its first decision after alignment, the policy receives the alignment module's last rotation command as the previous action.
 
 In simulation, the system records the outcome and measurements at the end of the mission before preparing the next episode.
 
-\subsection{Integration with the Real Robot}
+\subsection{Integration with the real robot}
 
 Figure~\ref{fig:metodo-spot-zed2-reale} shows the Spot setup used in the laboratory tests. The ZED~2 camera is mounted on a bracket attached to the robot's body with screws. During the tests, the ZED~2 is connected by cable to the computer that receives the images.
 
@@ -881,7 +876,7 @@ Figure~\ref{fig:metodo-spot-zed2-reale} shows the Spot setup used in the laborat
     \label{fig:metodo-spot-zed2-reale}
 \end{figure}
 
-In simulation, the camera is tilted $15^\circ$ toward the ground relative to the base. The mount on the real robot keeps the ZED~2 horizontal relative to Spot's body. To obtain a view similar to the simulated one, a fixed forward body \emph{pitch} target of $15^\circ$, or about $0.2618\,\mathrm{rad}$, was set in all laboratory tests. The target was sent through ROS~2 by publishing a message of type \texttt{geometry\_msgs/msg/Pose} on the \texttt{/body\_pose} topic.
+In simulation, the camera is tilted $15^\circ$ downward relative to the robot's base frame. The mount on the real robot keeps the ZED~2 horizontal relative to Spot's body. To obtain a view similar to the simulated one, a fixed forward body \emph{pitch} target of $15^\circ$, or about $0.2618\,\mathrm{rad}$, was set in all laboratory tests. The target was sent through ROS~2 by publishing a message of type \texttt{geometry\_msgs/msg/Pose} on the \texttt{/body\_pose} topic.
 
 The simulated camera is a few centimeters lower than the ZED~2 mounted on Spot. This leaves a small difference in the point from which the terrain is viewed, even with a similar tilt of the optical axis. Using a similar viewing orientation reduces one difference between simulation and the laboratory and lets the camera capture the floor in front of the robot from a similar angle.
 

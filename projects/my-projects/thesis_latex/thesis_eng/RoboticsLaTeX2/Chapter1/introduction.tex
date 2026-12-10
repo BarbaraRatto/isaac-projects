@@ -1,19 +1,19 @@
 \chapter{Introduction}
 \label{chap:introduction}
 
-Quadruped robots can cross unstructured and challenging terrain by overcoming and avoiding obstacles. This allows them to carry equipment or simply explore unsafe or hard-to-reach areas without constant human control.
+Quadruped robots can cross unstructured and challenging terrain by overcoming and avoiding obstacles: this allows them to carry equipment or simply explore unsafe or hard-to-reach areas without constant human control.
 Navigation therefore involves deciding both where the robot should go and how it should move.
 Two routes to the same goal can differ in length, surface characteristics, and the speed at which the robot travels along them.
 Their energy cost depends on how the terrain, the robot, and its controller interact. A traversable area may require considerable mechanical effort, while a detour across different terrain may offer better conditions for movement. For a battery-powered robot, assessing these differences matters for how long it can operate during a mission.
 
 This thesis studies how Spot, a quadruped robot, can reach a given goal while taking into account the mechanical work required to move.
 Through \emph{reinforcement learning} (RL), the policy learns to choose forward and turning commands based on the terrain it observes, the information it stores in memory, and feedback on its movement.
-During training, the reward function encourages progress toward the goal and rewards reaching it. It penalizes mechanical work.
+During training, the reward function encourages progress toward the goal and rewards reaching it, while penalizes mechanical work.
 The policy is thus trained to take into account the consequences of its actions over the course of the mission.
 
 This chapter describes the problem and research question, discusses the motivation, and explains the assumptions of the study. It then presents the methodological contributions and the structure of the thesis. Later chapters describe the perceptual representation, control, and training in detail.
 
-\section{Problem Definition and Research Question}
+\section{Problem definition and research question}
 \label{sec:intro-problema}
 
 The robot in this study is a quadruped that is given a target position, referred to here as the \emph{goal}. The robot must reach it by moving through an environment made up of surfaces with different geometric and physical properties. The navigation strategy must choose forward and turning commands that take into account the energy cost of movement and the need to complete the task under the specified operating conditions.
@@ -26,7 +26,8 @@ The policy uses two complementary types of information to make decisions. \emph{
 
 In the proposed system, DINOv2 processes the images. It is a vision model pretrained through self-supervised learning~\citep{Oquab2023DINOv2}. The extracted features are numerical descriptors of the visual information. The system combines them with geometric information in a local spatial representation. The policy receives this representation along with the goal position relative to the robot and the robot's state. The learning process must therefore determine how the available information can guide decisions that help reduce energy cost without requiring the policy to classify materials explicitly.
 
-Spot knows the position of the goal even when the destination is outside the camera's field of view. Its knowledge of the terrain between itself and the goal is limited to the areas it has already observed. As the robot moves forward, the policy updates the commands based on new observations, and the route develops step by step. A choice that makes sense with the information available at the time may lead to a route that requires more work than a route that could be identified using the full map. The experimental comparison therefore measures the benefit over the baseline strategies in the missions considered.
+Spot knows the position of the goal even when the destination is outside the camera's field of view.
+Its knowledge of the terrain between itself and the goal is instead limited to the areas it has already observed. As the robot moves forward, the policy updates the commands based on new observations, and the route develops step by step. A choice that makes sense with the information available at the time may lead to a route that requires more work than a route that could be identified using the full map. The experimental comparison therefore measures the benefit over the baseline strategies in the missions considered.
 
 The following research question guides this work.
 
@@ -39,7 +40,8 @@ This question requires evaluating mission completion and the cost of movement to
 \section{Motivation}
 \label{sec:intro-motivazioni}
 
-One motivation for this thesis is to understand how much the choice of route and speed can reduce the mechanical work needed to reach the goal. The energy efficiency of quadruped robots can be studied by changing their gaits and joint control. For example, minimizing mechanical energy has been used as a principle for learning locomotion behaviors~\citep{Fu2022Gaits}. This thesis focuses on the decisions that remain once the locomotion controller has been chosen, namely where to go and how fast to move. Even with the same controller, different routes expose the robot to different sequences of interactions with the terrain.
+One motivation for this thesis is to understand how much the choice of route and speed can reduce the mechanical work needed to reach the goal.
+The energy efficiency of quadruped robots can be studied by changing their gaits and joint control. For example, minimizing mechanical energy has been used as a principle for learning locomotion behaviors~\citep{Fu2022Gaits}. However, this thesis focuses on the decisions that remain once the locomotion controller has been chosen, namely where to go and how fast to move. Even with the same controller, different routes expose the robot to different sequences of interactions with the terrain.
 
 A second motivation concerns the meaning of \emph{traversability}. Knowing whether the robot can cross an area is essential for navigation, and successful crossings can still differ in important ways. Traversable routes can differ in effort, duration, difficulty of control, and risk of falling. Energy cost provides a criterion based on how the robotic system behaves and helps choose between alternatives that both allow the robot to reach the goal.
 
@@ -51,16 +53,17 @@ A detour can temporarily take Spot farther from the goal and still be worthwhile
 
 Previous studies have directly linked energy, perception, and decision-making. \citet{Gan2022Energy} use examples of routes that they rank partly by the energy used per meter. This ranking helps the system learn which types of terrain require more energy to cross by combining sensor observations with measurements collected during movement. \citet{Zhang2026Traversability} use color images and depth measurements collected on the real robot to learn how to navigate. To assess the difficulty of a crossing, they use an estimate from the locomotion controller of how well the robot will be able to move under the observed conditions. These studies motivate the analysis of the relationship between what the robot observes and the cost of its interaction with the environment. This thesis studies that relationship using a navigation policy trained in simulation, with a mechanical cost calculated during movement and a local visual representation that gives the policy no terrain categories.
 
-\section{Assumptions and Constraints}
+\section{Assumptions and constraints}
 \label{sec:intro-vincoli}
 
 The first constraint concerns the level of control. The locomotion controller stays fixed during navigation training, and the policy uses the velocity commands that the controller supports. The learned decisions therefore depend on the abilities and response of this controller. A route that is energy-efficient for the system studied here could have a different cost with another locomotion strategy, another robot, or different operating conditions. The results must be interpreted in the context of the platform and controller used in this study.
 
-The second constraint concerns the information available to the policy. The policy knows the relative position of the goal. It receives neither a precomputed global route nor a complete energy cost map. The system builds its representation of the environment from camera data and observations stored during the mission. The policy has less information to assess areas the robot has never observed than areas it has already seen. The aim is therefore to improve decisions using local information. The method cannot guarantee that it will find the route with the lowest energy cost among all possible routes.
+The second constraint concerns the information available to the policy. The policy knows the relative position of the goal. It receives neither a precomputed global route nor a complete energy cost map. The system builds its representation of the environment from camera data and observations stored during the mission. The aim is therefore to improve decisions using local information. The method cannot guarantee that it will find the route with the lowest energy cost among all possible routes.
 
 The observation memory and policy learning play different roles. The memory stores visual and geometric information collected during the episode so that the robot can still use information about areas that are temporarily outside its field of view. The policy learns to associate this information with actions through parameter updates during training. When the robot runs a frozen policy, new observations and a recent measurement of power consumption change the network input without updating its weights online. The spatial memory used in this work contains no explicit table of energy consumption by material.
 
-Energy cost requires a precise operational definition. In simulation, the system uses joint torques and velocities to calculate the sum of the absolute values of joint power and integrates this sum over time. The resulting quantity is the \emph{absolute mechanical work at the joints}. Unless otherwise specified, references to the energy cost of the method use this measure. It also includes negative mechanical work by taking its absolute value. The energy drawn from the battery is a different quantity. Estimating it would require further characterization of actuator efficiency, electrical losses, and the power used by onboard components.
+Energy cost requires a precise operational definition.
+The system uses joint torques and velocities to calculate the sum of the absolute values of joint power and integrates this sum over time. The resulting quantity is the \emph{absolute mechanical work at the joints}. Unless otherwise specified, references to the energy cost of the method use this measure. It also includes negative mechanical work by taking its absolute value. The energy drawn from the battery is a different quantity. Estimating it would require further characterization of actuator efficiency, electrical losses, and the power used by onboard components.
 
 Training takes place in simulated environments with terrain types that have different geometric and physical properties. This variety of surfaces exposes the policy to different interactions.
 The simulation is a representation of real conditions.
@@ -71,10 +74,10 @@ The surface types may be known during environment setup, calibration, or analysi
 
 Finally, the cost of movement is considered together with navigation success and mission duration. The system must ensure that saving energy does not leave the robot idle or prevent it from reaching the goal. The evaluation must therefore specify the conditions for comparison and include failed episodes. Running new missions on a known map, testing behavior on new terrain layouts, and transferring the policy to the real platform are different checks that must be considered separately when interpreting the results.
 
-\section{Thesis Contributions}
+\section{Thesis contributions}
 \label{sec:intro-contributi}
 
-This work develops a system to study how visual perception and energy feedback can be used together for Spot's navigation. The methodological contributions are as follows.
+This work develops a system to study how visual perception and energy feedback can be used together for Spot's navigation. The methodological contributions are as follows:
 
 \begin{enumerate}
     \item \textbf{Navigation architecture with an energy objective.}
@@ -100,7 +103,7 @@ These contributions cover the design and integration of the system and the tools
 % the evidence actually reported in Chapter 4. Include any real-world
 % validation only after conducting and analyzing the experiments.
 
-\section{Thesis Organization}
+\section{Thesis organization}
 \label{sec:intro-organizzazione}
 
 The thesis is organized into five chapters. After this introduction, Chapter~\ref{chap:state-of-the-art} presents the state of the art in navigation for legged robots, terrain representations, and learning terrain traversal properties from experience. It discusses approaches to energy efficiency and introduces the reinforcement learning concepts needed to understand this work. Comparing the most closely related studies places the choices made in this thesis in the context of the literature.
@@ -109,6 +112,8 @@ Chapter~\ref{chap:methodology} describes the method developed in this work. It s
 
 Chapter~\ref{chap:experiments} presents three navigation experiments. In the first, Spot can reach the goal by taking either an asphalt branch or a rocky branch. The tests use two maps in which the branches swap positions to check whether Spot chooses based on the surface type. The experiment also compares the mechanical work required to travel along the two branches.
 
-The second experiment takes place on a map with seven terrain types. In the 12 and 18~m missions, the policy is compared with a straight-line navigation strategy in terms of reaching the goal and mechanical work. Trajectories from selected episodes show where Spot takes a detour and under what conditions it falls. The third experiment takes place in the laboratory with the real robot and compares the trajectories Spot follows in different scene configurations.
+The second experiment takes place on a map with seven terrain types. In the 12 and 18~m missions, the policy is compared with a straight-line navigation strategy in terms of reaching the goal and mechanical work. Trajectories from selected episodes show where Spot takes a detour and under what conditions it falls.
+
+The third experiment takes place in the laboratory with the real robot and compares the trajectories Spot follows in different scene configurations.
 
 Finally, Chapter~\ref{chap:conclusions} returns to the research question and summarizes the contributions in light of the experimental evidence. It discusses the limitations of the method and its validation and identifies directions for future work based on the results.

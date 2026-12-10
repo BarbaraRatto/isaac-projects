@@ -9,7 +9,10 @@
 
 \begin{abstracts}
 
-The abstract should be a concise report of what the thesis is about. Do not use citations here, and avoid the use of abbreviations.
-It should not exceed one page of length.
+This thesis studies how Spot, a quadruped robot, can reach a goal across different surfaces while reducing the mechanical work at its joints. A navigation policy trained through reinforcement learning sets the forward and turning speeds, while a fixed locomotion controller handles leg movement. The policy uses a local map that combines terrain geometry from depth images with visual features extracted by DINOv2 and compressed using principal component analysis. It also uses the robot's state, the goal position relative to the robot, and recent joint power. The training reward encourages the robot to reach the goal and penalizes mechanical work.
+
+In tests on two mirrored layouts, Spot chose asphalt over rocks in all ten runs. In the eight missions completed on both surfaces, the asphalt route required about 26\% less mechanical work. On a test map with seven terrain types, the policy completed 36 of 40 missions at 12~m and 37 of 40 at 18~m. A strategy that went straight toward the goal completed 21 and 12 missions, respectively. For missions completed by both methods, the policy reduced mechanical work by about 2\% on average at both distances.
+
+In the laboratory, a policy trained in simulation guided the real robot into the goal region in all 20 runs. The comparison of mechanical work was carried out in simulation.
 
 \end{abstracts}
