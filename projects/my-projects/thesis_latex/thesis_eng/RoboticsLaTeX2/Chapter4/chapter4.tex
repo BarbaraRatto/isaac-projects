@@ -43,7 +43,7 @@ In both layouts, the robot can reach the goal by going around the central ice ce
 I used the nominal start $(0,0)$~m and the nominal goal $(4,4)$~m. I added an independent random perturbation to each of the four coordinates, two for the start and two for the goal. Each perturbation was drawn from a uniform distribution between $-0.05$~m and $+0.05$~m. The noise therefore has a mean of zero and a standard deviation of about $0.029$~m per coordinate. The limit of 5~cm applies separately to $x$ and $y$.
 
 The coordinates were sampled once and kept fixed throughout each run, with no additional noise during movement.
-The initial heading remained at $45^\circ$, so the robot faced the nominal goal, as it did during training.
+As in training, the robot started each run facing the goal.
 
 \subsection{Trajectories and run data}
 
@@ -75,8 +75,6 @@ The distance traveled is the length of the path the robot actually followed.
 Energy is the absolute mechanical work at the joints, measured until the end of the episode.
 Time is the simulated duration of an episode.
 The average speed is the distance traveled divided by the total time of the episode.
-A run succeeds if Spot comes within $0.55$~m of the goal without falling or leaving the map. The timeout is $40$~s.
-
 
 \input{Chapter4/tabelle/tabels_exp1_1.tex}
 
@@ -84,8 +82,6 @@ In all ten runs, Spot chose the asphalt branch and reached the goal without fall
 Table~\ref{tab:binary-statistiche} summarizes the results of the two experiments, one for each map.
 The averages are calculated using only successful runs.
 On map A, the average distance traveled was $6.25$~m and the average time was $7.06$~s. On map B, the corresponding values were $6.01$~m and $6.08$~s.
-The paths are therefore only approximately mirrored.
-
 
 \input{Chapter4/tabelle/binary_statistiche.tex}
 
@@ -121,12 +117,12 @@ Across the eight missions completed in both conditions, mechanical work decrease
 In individual episodes that succeeded in both conditions, this amounts to about 270--470~J less mechanical work and a time saving of 2.9 to 4.6~s.
 On average, the savings are about 342~J and 3.7~s per mission.
 
-These results show that, in the cases examined, the asphalt branch is the better choice. It requires less mechanical work, allows Spot to reach the goal faster, and involves fewer falls.
+These results show that, in the cases examined, the asphalt branch is the better choice: it requires less mechanical work, allows Spot to reach the goal faster, and involves fewer falls.
 
 \section{Navigation on the extended map}\label{sec:protocollo-big-map}\label{sec:esperimenti-esteso}
 
 This second experiment was also carried out in Isaac Sim. The SAC policy evaluated was the one saved at 423\,065 transitions.
-The extended scene has 49 cells measuring $6\times3$~m, arranged in seven rows and seven columns.
+The extended scene has 49 cells measuring $6\times3$~m, arranged in 7 rows and 7 columns.
 Each of the seven terrain types occupies seven cells.
 
 For the SAC evaluation, the terrain layout was changed from the training layout while keeping the dimensions and proportions of the surfaces the same (Figure~\ref{fig:big-map-training-test}).
@@ -165,7 +161,7 @@ The start and goal must be in cells with terrain other than ice or stairs becaus
 Ice and stairs can still lie along the route.
 
 The numerical comparison includes all 40 pairs of runs at each distance.
-From each group (12~m and 18~m), 8 example trajectories were selected, two per category, to discuss successful detours and failures.
+Then, from each group (12~m and 18~m), 8 example trajectories were selected, two per category, to show and discuss successful detours and failures.
 
 % Add a reference to the document on evaluating RL.
 Each mission was then compared with a run in which the robot followed the straight line from the start to the goal.
@@ -215,7 +211,7 @@ In category 1, the method without the policy completes all missions, and the pol
 Across the 19 missions completed by both methods, the policy reduces average mechanical work by 2.2\%, while traveling 2.3\% farther and taking 1.2\% longer.
 In category 2, the energy comparison is unavailable because the method without the policy fails in every mission.
 
-The clearest benefit of the policy is its success on routes with difficult terrain. The average energy savings in missions completed by both methods are small and occur in almost every case.
+The clearest benefit of the policy is its success on routes with difficult terrain. The average energy savings in missions completed by both methods are small but occur in almost every case.
 
 
 \subsubsection{Trajectory analysis}
@@ -241,7 +237,7 @@ Although it could go straight, it turns toward the lower edge of the three cells
 It travels 12.79~m compared with 12.08~m without the policy, and the work at the joints drops from 2534.2 to 2409.0~J.
 In this mission, the extra 71~cm of travel comes with a saving of 125.2~J (4.9\%).
 The policy probably behaves this way to avoid the middle of the ramp cell.
-Climbing that part of the ramp would lengthen the route and probably use more energy.
+Climbing that part of the ramp would make the route longer and probably require more energy.
 
 In E2, Spot moves almost diagonally from the obstacles to the ramp, crossing the gravel. With the policy, it travels slightly farther (12.31 compared with 12.25~m), and the work at the joints increases from 2465.5 to 2472.6~J. The difference is only 7.1~J, about 0.3\%, so the two runs require very similar amounts of work.
 
@@ -265,7 +261,7 @@ In E22, Spot successfully goes around the stairs by crossing the gravel and ente
 It falls on those obstacles 0.82~m from the goal, outside the 0.55~m threshold.
 The other method also ends in a fall, which occurs on the stairs.
 
-Even with the policy, the run fails in a way that the policy can hardly avoid.
+Even with the policy, E22 fails in a way that the policy can hardly avoid.
 Spot falls on the obstacles where the goal is located, so it cannot go around them.
 Spot sometimes falls on obstacles, although this is rare.
 The ground is uneven, and one of the robot's feet may land incorrectly on an obstacle.
@@ -345,7 +341,7 @@ Circles mark the start positions, stars mark the goals, and crosses mark the fin
 We now examine these runs using the mechanical work, time, and distance values in the appendix tables.
 
 
-\textbf{Regular terrain (E2 and E6).}
+\textbf{Regular terrain (E2 and E6)}
 
 In E2, the straight line crosses a ramp, obstacles, and gravel, with no ice or stairs.
 Starting on the obstacles, Spot turns near the stairs in cell $(4,4)$, follows their side for a short distance, and then goes around the highest point of the ramp.
@@ -359,7 +355,7 @@ Spot travels 19.62~m with the policy compared with 19.40~m in the straight-line 
 The work drops from 4031.5 to 3896.6~J, a saving of 134.9~J (3.3\%).
 
 
-\textbf{Ice (E12 and E19).}
+\textbf{Ice (E12 and E19)}
 
 In E12, Spot starts on rocks. Before heading down toward the goal, it moves to the left of the ice cell $(3,6)$ to avoid it.
 It crosses the ramp, obstacles, and a second rocky section.
@@ -371,7 +367,7 @@ Spot attempted to go around the icy cell. The attempt failed because it misjudge
 Both methods fail in this episode.
 
 
-\textbf{Stairs (E23 and E28).}
+\textbf{Stairs (E23 and E28)}
 
 In E23, the straight line passes very close to a corner of the stairs.
 Spot moves to the left of the stairs, continues between obstacles and the ramp, and passes along the edge of the ice on the final approach.
@@ -385,7 +381,7 @@ The trajectory crosses part of the edges of both difficult surfaces, and Spot su
 With the policy, Spot completes the mission after traveling 19.03~m and doing 3635.2~J of work. The other run ends in a fall.
 
 
-\textbf{Choice between different surfaces (E32 and E40).}
+\textbf{Choice between different surfaces (E32 and E40)}
 
 In E32, Spot initially stays in the upper part of the map.
 It moves from the ramp onto rocks and goes past the ice cell in the direction of the goal. It then heads down toward the asphalt across gravel and the ramp.
@@ -439,8 +435,7 @@ work on average than the straight-line baseline. The average saving was
 At both distances, the 95\% confidence intervals for the average saving
 are entirely above zero, and the $p$-values are below 0.05.
 The test therefore provides evidence of a statistically significant
-average saving at both distances. The observed saving is small in
-practical terms, at about 2\% in both cases.
+average saving at both distances. The observed saving is about 2\% in both cases.
 
 This estimate applies to the missions in which both methods reached the
 goal, namely 19 out of 40 at 12~m and 11 out of 40 at 18~m. In the ice
@@ -484,7 +479,7 @@ The photo shows the fixed pitch of $15^\circ$ ($0.2618\text{ rad}$) set for the 
 \label{fig:foto-spot-laboratorio}
 \end{figure}
 
-In all indoor tests, both components of the velocity command, longitudinal and angular, were divided by five before being sent to Spot. The velocities were reduced for safety and to adapt the movement to the space available in the corridor, which was much smaller than the simulated scenes. The same factor was applied in all four configurations.
+In all indoor tests, both components of the velocity command, longitudinal and angular, were divided by 5 before being sent to Spot. The velocities were reduced for safety and to adapt the movement to the space available in the corridor, which was much smaller than the simulated scenes. The same factor was applied in all four configurations.
 
 At the start of each run, the goal is set 3~m in front of Spot.
 The goal position is fixed in the odometry frame at the start.
