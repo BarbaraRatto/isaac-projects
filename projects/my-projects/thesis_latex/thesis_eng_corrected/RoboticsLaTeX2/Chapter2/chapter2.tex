@@ -1,0 +1,203 @@
+\chapter{State of the art and foundations}
+\label{chap:state-of-the-art}
+
+To reach a goal, a legged robot must choose where to go and how to move. The shape of the terrain helps the robot identify obstacles and changes in elevation. Measurements taken during movement provide information about traction, stability, and the effort required. This chapter reviews how previous studies use this information for navigation and introduces the concepts of energy and reinforcement learning used in the rest of the thesis.
+
+\section{Autonomous navigation for legged robots}
+\label{sec:sota-navigazione}
+
+A passage that is free of obstacles can still be difficult to cross. On uneven ground, foot placement and the controller's ability to maintain balance matter. The choice of route therefore also depends on how the robot can move along it. Navigation systems can divide the problem into levels of control or learn several aspects of movement together.
+
+\subsection{Hierarchical architectures for navigation and locomotion}
+
+In a hierarchical architecture, the navigation level decides where to go and turns that decision into velocity commands. The locomotion controller uses the commands and the robot's state to regulate joint movements. In some systems, the navigation level also includes a planner that calculates a route on a map. This separation makes it possible to reuse an existing leg controller and focus on navigation decisions.
+
+Knowing what the controller can do can improve these decisions. \citet{Frey2022PolicyGuided} collect the outcomes of a locomotion policy in simulation and learn to predict from the terrain geometry whether the robot can reach a given pose. How easy an area is to cross therefore depends on the controller used. The probability of reaching the pose provides a useful criterion for choosing a route. Assessing its energy cost also requires knowing how much effort the movement takes.
+
+Some systems also use a map with multiple resolutions to separate route planning from motion control. \citet{Belter2016Adaptive} first look for a general direction on a coarser map and then evaluate nearby movements in greater detail. An estimate of traversability helps the system choose between available routes. This example shows that even with a hierarchical structure, navigation must account for locomotion to avoid choosing routes that are difficult for the robot to follow.
+
+A hierarchy leaves open the choice of how to produce local commands. A planner can calculate a sequence of commands, or a policy can be trained to choose an action each time it receives updated observations. The system in this thesis uses the second approach so that it can change direction and speed as new areas of the terrain become visible.
+
+\subsection{Integrated and end-to-end approaches}
+
+In integrated approaches, the network has more control over how the robot moves. \citet{Rudin2022Advanced} train a policy to reach a position within a given time by learning the local route and the locomotion behavior together. \citet{Miki2022Perceptive} study how to combine external perception and the robot's state to maintain robust locomotion on complex terrain.
+
+The distinction between these tasks matters when measuring energy. Changing the foot placements or the gait can change the work done by the joints even along the same route. In this thesis, the locomotion controller stays fixed. The navigation policy chooses the robot's direction and forward speed, and the route emerges from the sequence of commands that the controller executes.
+
+\section{Traversability and terrain representation}
+\label{sec:sota-rappresentazioni}
+
+Traversability describes whether a robot can cross an area and how difficult the crossing is.
+It can be expressed as a class, a probability of success, or a cost, depending on how it will be used~\citep{Sevastopoulos2022Survey}.
+A traversability score therefore depends on both the terrain and the robot's capabilities. Estimating it first requires deciding which terrain characteristics to represent.
+
+\subsection{Geometric representations and elevation maps}
+
+An elevation map assigns an estimated terrain height to each cell in a grid. This map can reveal uneven areas, slopes, and changes in elevation. It is called a 2.5D representation because it describes a surface using one height per cell. Map quality also depends on the estimated pose of the robot, which is needed to place measurements taken at different times in the same grid.
+
+Geometry helps determine where to place the feet, while images can distinguish surfaces with similar shapes. Two flat areas may differ in traction or in how easily they deform. The MEM system combines images and point clouds in a multimodal elevation map that adds visual information to the geometric information~\citep{Erni2023MEM}.
+
+Using the map also requires knowing which areas have been observed. An area with no measurements may be outside the field of view or hidden by an obstacle. A map that records which data are valid lets the navigation system tell these situations apart from a flat surface that it has actually observed. As the robot moves forward, its view changes and measurements become available for areas that were previously hidden.
+
+\subsection[Semantic representations and terrain classification]{Semantic representations and terrain classification}
+
+A semantic map assigns a category to each area, such as vegetation or pavement. The category name makes it possible to express rules that are easy to understand, such as preferring a trail to dense vegetation. To use this information to calculate a route, the system must link it to a cost. The cost can vary even within the same category because it depends on surface conditions, speed, and the robot's response.
+
+One example is AMCO, which combines a semantic description of the terrain with information about the robot's recent experience and proprioceptive measurements~\citep{Elnoor2024AMCO}. If the robot's response during a crossing differs from what the category suggests, experience provides additional information. The category remains useful for describing the area, and the measurement taken during movement helps assess how difficult it is for the platform to cross.
+
+\subsection{Learned visual features and representations without explicit classes}
+
+Visual features are vectors that describe characteristics of an image or part of it. A Vision Transformer divides the image into small regions called \emph{patches} and processes them by taking into account the relationships between them~\citep{Dosovitskiy2021ViT}. Patch descriptors can be matched to areas of the terrain, for example by using depth measurements. DINOv2 produces descriptors that can be reused for different tasks~\citep{Oquab2023DINOv2}. In this thesis, the weights of this model stay fixed while the navigation network is trained.
+
+STEPP uses DINOv2 to learn which areas resemble those crossed during human walking demonstrations. The estimate comes from the error a network makes when reconstructing the visual descriptors~\citep{Aegidius2025STEPP}. This example shows how features can be used without assigning a material name to each area. In the system used in this thesis, the policy receives the descriptors along with the terrain geometry and the robot's state. The policy learns how the descriptors relate to the task during training.
+
+Features can have many components. Principal component analysis, or PCA, compresses them by projecting them onto the directions of greatest variance~\citep{Jolliffe2016PCA}. The number of components kept determines the size of the descriptor in the map. Its usefulness for navigation then needs to be assessed by observing how the robot behaves.
+
+Geometry, semantics, and features therefore answer different questions. Geometry describes shape, semantics identifies categories, and features provide descriptors for another model. A learned descriptor can also retain clues about the surface type. In this thesis, the policy can use these clues without receiving a label such as “asphalt” or “rocks” at each step. The categories are still available to those who build the scenes and interpret the tests.
+
+\section{Learning terrain traversal properties from experience}
+\label{sec:sota-esperienza}
+
+\subsection{Exteroceptive and proprioceptive information}
+
+Exteroceptive sensors describe the environment through images, depth, or other measurements taken at a distance. Proprioception describes the robot's state and movement through signals such as joint positions and velocities and inertial measurements. Vision helps detect a change before the robot reaches it. Measurements from the robot's body show what happens during contact, for example whether the robot slips or has difficulty moving forward.
+
+ProNav uses joint feedback and battery current to estimate terrain difficulty~\citep{Elnoor2024ProNav}. The system combines this estimate with external perception and uses it to help choose the gait and velocities. The tests on Spot make this work closely related to the thesis in its choice of platform and use of proprioception. The navigation system has different decisions available to it, and the energy measure is different. The system in this thesis sends two velocity commands and considers the mechanical work at the joints.
+
+VP-Nav shows how feedback can affect decisions even after a route has been planned~\citep{Fu2022Coupling}. The system compares the robot's behavior with what it expects and can reduce its speed if it detects difficulty during a crossing. Even a passage that appears clear on the map may prove less stable when the robot makes contact with it. For Spot, the power signal describes another aspect of the same problem. It indicates how much effort the robot exerts during movement and, together with the state of the robot's base, helps determine the next command.
+
+\subsection{Self-supervised learning from robot--terrain interaction}
+
+Interaction with the terrain can generate training data. \citet{Wellhausen2019Where} project the foot placement positions into the images and use force and torque measurements to create traversability labels. The system then learns a link between appearance and physical response. This spatial match matters because a contact measurement is useful to the vision system only if it is linked to the area the robot actually crossed.
+
+Wild Visual Navigation (WVN) uses pretrained features. It learns traversability during operation from short demonstrations in the field~\citep{Mattamala2025Wild}. The model assigns a score to each observed area for use in navigation. This type of approach gives the planner an explicit estimate. In the reinforcement learning approach used in this thesis, the reward includes mechanical work and the network learns directly which commands to choose.
+
+The link between vision and interaction can also be used to predict a physical quantity. \citet{Faigl2019Unsupervised} link the appearance and shape of the terrain to the costs measured as a hexapod moves. This lets the planner use a cost estimate even in areas the robot has observed but has yet to cross. In this type of system, cost prediction and route selection can be studied separately. In the system used here, the results of learning can be seen in the commands and the trajectories they produce.
+
+STERLING uses sequences of experience collected without manually assigned labels to learn descriptors from images and robot signals~\citep{Karnan2023STERLING}. The method aims for a consistent representation when the same surface is seen from different viewpoints or described by different sensors. The descriptors can then be used to express traversal preferences. A preference such as staying on a trail can therefore be learned from experience even when the navigation objective is defined in terms other than mechanical work.
+
+\subsection{Observation memory and adaptation during navigation}
+
+A terrain map makes it possible to combine measurements taken at different times. \citet{Fankhauser2018Mapping} update a robot-centered elevation map by combining new distance measurements with previous ones. The method accounts for uncertainty in the robot's pose, which affects where measurements should be placed in the map.
+
+In this thesis, the memory stores the visual and geometric descriptors of areas observed during a mission. When Spot's pose changes, the policy can also use information collected earlier. The policy learns during training to associate these observations with useful commands. During execution, the system updates the map while the policy weights stay fixed.
+
+The controller can also adapt using a short history of measurements. In RMA, a module uses recent actions and states to estimate the conditions in which the robot is moving~\citep{Kumar2021RMA}. The estimate changes during movement and is passed to the locomotion policy. A spatial memory serves a different purpose. It allows the robot to retrieve information about an area even after that area leaves the camera's field of view.
+
+\section{Energy efficiency in legged robots}
+\label{sec:sota-energia}
+
+\subsection{Energy quantities and efficiency measures}
+
+The energy drawn from the battery is calculated by integrating the product of voltage and current over time. It includes the energy used by the actuators and other onboard components, including electrical losses. The effort of moving can instead be studied by measuring work at the joints. The power at a joint is the product of its torque $\tau_j$ and angular velocity $\dot q_j$. The absolute mechanical work at the joints is
+\begin{equation}
+    E_{\mathrm{abs}}=\int_0^T\sum_{j=1}^{n_j}
+    \left|\tau_j(t)\dot q_j(t)\right|\,\mathrm{d}t,
+    \label{eq:sota-energia-meccanica}
+\end{equation}
+where $T$ is the duration of the movement and $n_j$ is the number of joints. The absolute value accounts for both the work a joint does and the work it absorbs. This is the measure used in the thesis. Estimating battery consumption from this measure would also require information about actuator efficiency and the other electrical loads.
+
+\citet{Gan2022Energy} use a discrete form of the same measure to assess the trajectories of the Mini Cheetah quadruped. For each joint, the work is estimated as the absolute value of the product of the torque and the angular displacement between two samples. The total work is then divided by the distance traveled to compare trajectories of different lengths.
+
+When comparing movements over different distances, work per meter can also be reported. Another measure is the \emph{cost of transport} (CoT). Its dimensionless form is $E/(mgd)$, where $E$ is the energy being considered, $m$ is the robot's mass, $g$ is the acceleration due to gravity, and $d$ is the distance traveled. A low cost per meter can still result in higher total work. For example, a 15~m route at 15~J/m requires 225~J, while a 10~m route at 20~J/m requires 200~J. When comparing two routes to the same goal, it is therefore useful to consider the total work, distance, time, and mission outcome together.
+
+The work is normalized using the actual distance traveled. In missions to the same goal, the distance traveled can increase if the robot takes a detour, even if the initial distance from the start to the goal is the same. An episode cut short by a fall can also show low total work because the robot traveled only part of the route. To compare the cost of completing a mission, this thesis considers the missions that both methods complete.
+
+\subsection{Energy optimization in locomotion}
+
+The work required to move depends on the gait, speed, and interaction between the feet and the terrain. \citet{Fu2022Gaits} show that minimizing mechanical energy can lead a locomotion policy to choose different gaits as speed changes. At the navigation level, the policy can influence the sequence of surfaces crossed, the turns, and the commanded speed. Even with a fixed controller, these commands change the movement and therefore the effort required at the joints.
+
+The simplest example is crossing the same surface at two different speeds. Slowing down may give the robot more time to stabilize its foot placements and also increases the time it takes to cross the section. The effect on total work depends on the controller's response and on joint torques and velocities during movement. For this reason, the forward motion tests at a constant commanded speed in Chapter~\ref{chap:methodology} characterize the surfaces under controlled conditions. The actual speed may vary with the terrain and the controller's response. The cost of a complete mission also includes turns and transitions between terrain types.
+
+\subsection{Navigation and planning with energy costs}
+
+The cost of a route depends on both its length and the surfaces it crosses. A detour can be worthwhile if it avoids an area that requires a lot of work or could cause a fall. The benefit also depends on how the robot moves through each section, including its speed and any changes it makes to its direction.
+
+\citet{Gan2022Energy} model traversability by combining external observations and proprioception. Their method learns a cost function from demonstrated trajectories ranked partly by energy per unit of distance. The use of an energy measure makes their work particularly relevant to this thesis. In their method, the learned cost assesses the terrain. In this thesis, the reward includes work at the joints and is used to learn navigation directly.
+
+\citet{Zhang2026Traversability} use real RGB-D data and interactions with the environment to learn a navigation policy. The value estimated by the locomotion controller indicates how well the robot can move in a given situation and provides a measure of traversability. This measure can include factors such as stability and command tracking. Mechanical work at the joints is a separate measure expressed in joules.
+
+These studies show two ways to use a cost. One is to estimate it for an area and provide it to a planner. The other is to use it during training to reward actions that lead to favorable outcomes. In the second case, once training is complete, the network generates commands based on what it observes. The experiments therefore test whether the movements it produces reduce work and how often they allow the robot to reach the goal.
+
+Another distinction concerns the measure used to evaluate navigation. Success weighted by path length, or SPL, combines reaching the goal with route efficiency in terms of distance~\citep{Anderson2018Evaluation}. It is useful for comparing routes under similar conditions. On different terrain, two routes of the same length can require very different amounts of work. For this reason, Chapter~\ref{chap:experiments} separately reports the number of times the robot reaches the goal, the mechanical work, the distance traveled, and the time. This makes it possible to see, for example, whether a detour mainly helped the robot reach the goal or also reduced the work required.
+
+\section{Reinforcement learning for navigation}
+\label{sec:sota-rl}
+
+In reinforcement learning, an agent learns from the consequences of its actions. At each step, it receives an observation, chooses an action, and receives a signal called a \emph{reward}~\citep{Silver2015RL}. For Spot, the action is a command that specifies forward motion and rotation. The reward reflects what happens after the command, such as progress toward the goal, the work done, and whether the mission ends.
+
+\subsection{Decision problem formulation and partial observability}
+
+To reach the goal, Spot chooses a sequence of forward and turning commands. The consequences of a choice may become clear several steps later. For example, moving temporarily away from the goal may allow the robot to go around a difficult section and continue toward the destination.
+
+When making each decision, Spot knows the direction of the goal and has information about its own movement and the terrain it has observed. This information describes only part of the state of the environment~\citep{Kaelbling1998POMDP}. Memory lets the robot reuse data about areas it has already observed, even after they leave the field of view. The robot discovers the characteristics of areas it has never observed as it moves forward.
+
+The reward encourages progress toward the goal and rewards reaching it. It penalizes mechanical work and mission failure. Training takes into account the rewards over the whole episode and gives less weight to rewards further in the future. The navigation policy is represented by a neural network called the \emph{actor}, which learns to choose commands from the available observations.
+
+\subsection{Actor--critic learning and the principles of PPO and SAC}
+
+In \emph{actor-critic} algorithms, the actor produces actions and the critic estimates the expected cumulative reward. This estimate helps identify which decisions led to better outcomes and guides updates to the policy. PPO and SAC learn from transitions collected during interaction. In this thesis, PPO was used to train the policy for the first experiment (Section~\ref{sec:esperimenti-speculari}), while SAC was used to train the policies for the second and third experiments (Sections~\ref{sec:esperimenti-esteso} and~\ref{sec:esperimenti-reale}).
+
+PPO collects data with the current policy, uses the data for a few updates, and then collects new experience~\citep{Schulman2017PPO}. \emph{Clipping} limits the incentive to change the probability of previously observed actions too much in a single update. To estimate how much better or worse an action was than expected, \emph{Generalized Advantage Estimation} combines the critic's prediction errors over several steps~\citep{Schulman2016GAE}.
+
+SAC stores transitions in a \emph{replay buffer} and reuses them even after the policy has changed~\citep{Haarnoja2018Applications}. During learning, an entropy term encourages the policy to explore different actions. Its weight is separate from the weight of the energy penalty in the reward. SAC uses two critics and takes the smaller of their estimates to limit the tendency to overestimate action values.
+
+The two algorithms therefore use experience differently. With PPO, the sample represents the recent behavior of the policy. With SAC, the buffer also contains transitions collected with earlier versions of the policy that can be reused to update the networks. This reuse serves a different purpose from the robot's perceptual memory. The replay buffer is used during training, while the observation memory is part of the system that processes inputs during a mission.
+
+\subsection{Simulation training and the use of privileged information}
+
+Simulation makes it possible to repeat many missions and control the characteristics of the surfaces. Running multiple environments in parallel makes it easier to collect transitions. A \emph{curriculum} can introduce simple tasks at first and increase their difficulty during learning~\citep{Rudin2022Massively}. This thesis applies this principle to missions with varying start and goal positions.
+
+With asymmetric training, the critic can use additional measurements available in the simulator, such as contact properties. The actor learns to make decisions using the inputs it will also receive during execution~\citep{Pinto2018Asymmetric}. This makes it easier to use the model outside the training environment.
+
+Periodic evaluations show how the policy behaves as training progresses. When a curriculum is used, moving to a new stage can change the missions used for evaluation. A change in the success rate must therefore be interpreted in light of the difficulty of the assigned tasks. The final evaluation measures how a selected model behaves on test missions with fixed network weights. This distinction helps interpret both the training curves and the experimental results presented in later chapters.
+
+\section{Critical comparison and context for this thesis}
+\label{sec:sota-confronto}
+
+Table~\ref{tab:sota-confronto} compares the studies most closely related to this thesis in terms of how they combine perception and feedback, what the navigation objective is, and which decisions the robot makes. Energy cost can help estimate traversability~\citep{Gan2022Energy}. Images and interactions with the environment can be used to learn navigation commands~\citep{Zhang2026Traversability}. ProNav~\citep{Elnoor2024ProNav} and WVN~\citep{Mattamala2025Wild} provide examples of how to integrate measurements from the robot and visual features, respectively.
+
+These studies use different robots, terrain, and tasks in their tests. In this thesis, the runs included in each quantitative comparison use the same conditions. The table places the design choices in the context of the literature and shows how each method was tested.
+
+\begin{table}[H]
+    \centering
+    \caption{Qualitative comparison of the studies most closely related to this thesis.}
+    \label{tab:sota-confronto}
+    \small
+    \setlength{\tabcolsep}{3pt}
+    \renewcommand{\arraystretch}{1.2}
+    \begin{tabular}{@{}>{\raggedright\arraybackslash}p{.19\linewidth}>{\raggedright\arraybackslash}p{.23\linewidth}>{\raggedright\arraybackslash}p{.29\linewidth}>{\raggedright\arraybackslash}p{.22\linewidth}@{}}
+        \toprule
+        Study & Information used & Objective and decisions & Platform and testing \\
+        \midrule
+        \citet{Gan2022Energy} &
+        External perception and proprioceptive signals &
+        Learning a traversability cost from trajectories ranked partly by energy per meter &
+        Mini-Cheetah, real-world data and simulation \\
+        \addlinespace
+        \citet{Zhang2026Traversability} &
+        RGB-D images and the value from the locomotion controller &
+        Navigation policy guided by a traversability cost linked to the controller &
+        Unitree Go1, simulation and outdoor tests \\
+        \addlinespace
+        ProNav\newline \citep{Elnoor2024ProNav} &
+        External perception, joint signals, and battery current &
+        Traversability estimates for choosing velocity and gait commands &
+        Spot, outdoor tests \\
+        \addlinespace
+        WVN\newline \citep{Mattamala2025Wild} &
+        Pretrained visual features and feedback from demonstrations &
+        Traversability estimate updated in the field and used by the navigation module &
+        ANYmal C and D, tests on the robots \\
+        \addlinespace
+        Proposed work &
+        DINOv2 features, depth, robot state, and filtered mechanical power &
+        Velocity commands toward the goal with a reward that penalizes mechanical work at the joints &
+        Spot, energy comparison in simulation and indoor transfer tests \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+In this thesis, the network uses visual descriptors, terrain geometry, and the robot's state, along with a local memory. It learns to choose direction and speed for a fixed locomotion controller. The energy cost is based on the mechanical work measured during movement.
+
+The evaluation compares the robot's behavior on the assigned missions. The robot observes its surroundings locally, so the usefulness of a choice must be assessed based on the information available during the mission. Chapter~\ref{chap:methodology} describes the system, and Chapter~\ref{chap:experiments} examines mission completion and route costs in the scenarios considered.

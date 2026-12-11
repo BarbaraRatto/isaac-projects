@@ -1,0 +1,568 @@
+\chapter{Experiments and results}
+\label{chap:experiments}
+
+This chapter presents and analyzes the experiments carried out in simulation and on the real Spot robot, along with their results.
+The experiments aim to show how the policy described so far behaves.
+
+% Maybe this was already discussed above?
+Taking the shortest route from the start to the goal can reduce the chance of success or increase energy use. The route may cross terrain that requires more effort to traverse or causes the robot to fall.
+The experiments in this chapter illustrate this point.
+% To revise.
+
+There are three experiments. The first two take place in simulation, and the third uses the real robot.
+The first experiment takes place on a very simple map with three terrain types. It examines how the trained policy chooses a route to reach a goal at the center of two mirrored routes.
+The second experiment takes place on a larger map. It shows how the robot navigates that map with different pairs of start and goal positions.
+The third experiment aims to show that the approach developed in simulation can be used on a real robot.
+
+
+\section{Evaluation criteria}
+\label{sec:esperimenti-protocollo}
+
+We begin with a brief introduction to some key concepts.
+A \emph{mission} is defined by the scene, the robot's initial position, and the goal.
+A \emph{run} is a single trial of a mission. The goal is considered reached when the distance in the horizontal plane between Spot's base and the assigned point is 55~cm or less. The robot's route can therefore end before the center of the goal.
+
+The evaluation considers whether the robot reaches the goal within the time limit and, in the simulation tests, the absolute mechanical work at the joints.
+A simulated run can end when the robot reaches the goal, falls, leaves the allowed area, or exceeds the time limit (timeout).
+
+On the extended map, each mission is run in two ways. In the first, the learned policy guides Spot. In the second, Spot moves directly toward the goal without using the learned policy. For each navigation method, the success rate is calculated across all runs. The averages for distance, mechanical work, time, and speed are calculated using only successful runs. The mechanical work comparison includes only pairs of runs from the same mission in which Spot reaches the goal with both methods.
+Chapter~\ref{chap:methodology} describes how the maps were built and how the models were trained.
+
+We now examine the three experiments in turn.
+
+
+\section{Choosing between two mirrored routes}
+\label{sec:protocollo-binario}\label{sec:esperimenti-speculari}
+% To revise.
+This experiment was carried out entirely in Isaac Sim using the final PPO model at 100\,000 transitions.
+The evaluation includes five missions in layout A (rocks on the right) and five in layout B (rocks on the left).
+In both layouts, the robot can reach the goal by going around the central ice cell on either side.
+
+\subsection{Choice of coordinates}
+
+I used the nominal start $(0,0)$~m and the nominal goal $(4,4)$~m. I added an independent random perturbation to each of the four coordinates, two for the start and two for the goal. Each perturbation was drawn from a uniform distribution between $-0.05$~m and $+0.05$~m. The noise therefore has a mean of zero and a standard deviation of about $0.029$~m per coordinate. The limit of 5~cm applies separately to $x$ and $y$.
+
+The coordinates were sampled once and kept fixed throughout each run, with no additional noise during movement.
+As in training, the robot started each run facing the goal.
+
+\subsection{Trajectories and run data}
+
+Figure~\ref{fig:traiettorie-caso-1-1} shows the five trajectories recorded on each map.
+The same episode number is used in the plots and tables for each map.
+Each episode has a different color in the figure.
+Dots show the start positions, stars show the goals, and crosses show the final positions.
+The dashed circle marks the goal radius of $0.55$~m. The mission ends when Spot enters this area without falling or leaving the map.
+The time limit is 40~s.
+
+\begin{figure}[H]
+\centering
+\begin{minipage}[t]{0.49\textwidth}
+\centering
+\includegraphics[width=\linewidth]{Figures/Esperimenti/map_a_routes.pdf}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\textwidth}
+\centering
+\includegraphics[width=\linewidth]{Figures/Esperimenti/map_b_routes.pdf}
+\end{minipage}
+\caption{Trajectories for the experiment in Section~\ref{sec:protocollo-binario}. Map A is on the left and map B is on the right. The indices in the cells show the row and column.}
+\label{fig:traiettorie-caso-1-1}
+\end{figure}
+
+Tables~\ref{tab:exp1-1-map-a} and~\ref{tab:exp1-1-map-b} report the actual distance traveled, absolute mechanical work at the joints, time, average speed, and outcome.
+
+
+The distance traveled is the length of the path the robot actually followed.
+Energy is the absolute mechanical work at the joints, measured until the end of the episode.
+Time is the simulated duration of an episode.
+The average speed is the distance traveled divided by the total time of the episode.
+
+\input{Chapter4/tabelle/tabels_exp1_1.tex}
+
+In all ten runs, Spot chose the asphalt branch and reached the goal without falling or running out of time.
+Table~\ref{tab:binary-statistiche} summarizes the results of the two experiments, one for each map.
+The averages are calculated using only successful runs.
+On map A, the average distance traveled was $6.25$~m and the average time was $7.06$~s. On map B, the corresponding values were $6.01$~m and $6.08$~s.
+
+\input{Chapter4/tabelle/binary_statistiche.tex}
+
+\subsection{Energy comparison between asphalt and rocks}
+\label{sec:confronto-binario-asfalto-rocce}
+
+% To revise.
+
+The first part of the experiment shows which branch Spot chooses on the two mirrored maps. The policy leads Spot to choose asphalt in both layouts. To measure how much energy this choice saves, ten more tests were run with Spot guided along the rocky branch. The comparison measures how much mechanical work is saved by taking the asphalt branch in missions completed on both terrain types.
+
+The robot was guided using the trajectories recorded on asphalt as a reference. The forward velocity commands from the original runs were replayed at each 0.2~s step.
+To change the terrain under the robot's feet without mirroring the route, I swapped the maps. Missions A1--A5 were repeated on map B, and missions B1--B5 on map A.
+This puts the rocky branch in the same position as the asphalt branch in the reference tests, and the start and goal positions stay the same.
+
+% To revise. Clarify how this controller and the path tracking work.
+During these tests, the locomotion controller remains active, and a tracking controller adjusts the heading to follow the recorded route.
+The recorded trajectory serves only as a reference, so the actual path and speed on rocks can vary. If a run lasts longer than the original recording, the last available forward velocity command is held. The same initial heading, goal radius of 0.55~m, and time limit of 40~s are used.
+
+Tables~\ref{tab:exp1-1-rocks-a} and~\ref{tab:exp1-1-rocks-b} report the results of the tests on the rocky branch.
+As in the other tables, distance, energy, time, and average speed are shown with a dash for failed runs.
+
+\input{Chapter4/tabelle/binary_rocks_risultati.tex}
+
+Table~\ref{tab:exp1-1-confronto-rocks} summarizes the comparison.
+The success rate is calculated across all missions. The change is reported in percentage points by subtracting the success rate on rocks from the rate on asphalt.
+The reductions in mechanical work and time are calculated only for missions completed in both conditions. The averages are compared using the values on rocks as the reference.
+
+\input{Chapter4/tabelle/binary_rocks_confronto.tex}
+
+Spot completes all ten missions on asphalt and eight on rocks, with one fall in mission A4 and one in mission B1.
+Choosing asphalt therefore increases the success rate by 20 percentage points in these tests.
+Across the eight missions completed in both conditions, mechanical work decreases by 25.57\% and time by 36.17\%.
+In individual episodes that succeeded in both conditions, this amounts to about 270--470~J less mechanical work and a time saving of 2.9 to 4.6~s.
+On average, the savings are about 342~J and 3.7~s per mission.
+
+These results show that, in the cases examined, the asphalt branch is the better choice: it requires less mechanical work, allows Spot to reach the goal faster, and involves fewer falls.
+
+\section{Navigation on the extended map}\label{sec:protocollo-big-map}\label{sec:esperimenti-esteso}
+
+This second experiment was also carried out in Isaac Sim. The SAC policy evaluated was the one saved at 423\,065 transitions.
+The extended scene has 49 cells measuring $6\times3$~m, arranged in 7 rows and 7 columns.
+Each of the seven terrain types occupies seven cells.
+
+For the SAC evaluation, the terrain layout was changed from the training layout while keeping the dimensions and proportions of the surfaces the same (Figure~\ref{fig:big-map-training-test}).
+The same test map was then used for all runs.
+To decide how to move, the policy must therefore observe and interpret the terrain in this new layout.
+The map is unfamiliar to the policy, which shows that its choices do not depend on prior knowledge of that map.
+The policy makes these choices by applying what it learned and adapting it to what the camera sees on the new map.
+This shows that the policy can adapt to new situations without simply memorizing the training map.
+% Consider revising the text above.
+
+
+\begin{figure}[H]
+\centering
+\begin{minipage}[t]{0.495\textwidth}
+\centering
+\includegraphics[width=\linewidth]{Figures/Esperimenti/big_map_training_layout.pdf}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.495\textwidth}
+\centering
+\includegraphics[width=\linewidth]{Figures/Esperimenti/big_map_test_layout.pdf}
+\end{minipage}
+\caption{Training map on the left and test map on the right. The indices show the row and column.}
+\label{fig:big-map-training-test}
+\end{figure}
+
+The comparison covers 40 missions with the start and goal 12~m apart and another 40 at 18~m.
+At each distance, there are 10 missions in each category. The categories are defined by the terrain types along the straight line from the start to the goal.
+\begin{itemize}
+\item Category 1 covers regular terrain, with no ice or stairs along the start--goal segment.
+\item Category 2 has ice along the start--goal segment.
+\item Category 3 has stairs along the start--goal segment.
+\item Category 4 has multiple surfaces and successive opportunities to choose a route.
+\end{itemize}
+The protocol randomly selects start--goal pairs within each category, subject to distance and terrain constraints.
+The start and goal must be in cells with terrain other than ice or stairs because the robot has difficulty walking on these surfaces, as described in Section~\ref{sec:metodo-modellazione-terreni}.
+Ice and stairs can still lie along the route.
+
+The numerical comparison includes all 40 pairs of runs at each distance.
+Then, from each group (12~m and 18~m), 8 example trajectories were selected, two per category, to show and discuss successful detours and failures.
+
+% Add a reference to the document on evaluating RL.
+Each mission was then compared with a run in which the robot followed the straight line from the start to the goal.
+The 40 missions at each distance were repeated without the learned navigation policy. The locomotion controller, map, start and goal positions, initial headings, and termination criteria stayed the same, for a total of 160 runs.
+
+After the initial turn toward the goal, the robot follows the start--goal segment. It corrects its heading to compensate for deviations without choosing a route based on the terrain.
+For each mission, two averages were calculated from the commands recorded in the corresponding episode with the policy, weighting each command by its duration.
+For forward motion along the start--goal segment, the robot uses the average commanded linear velocity from the navigation phase alone.
+For the initial turn, it uses the magnitude of the average commanded angular velocity from the alignment phase, with the forward velocity set to zero.
+The robot turns in the direction determined by the heading error and stops turning when the error is within the specified tolerance, before it starts navigating.
+The aim is to obtain similar actual speeds for the two methods, although the speeds can still differ on individual terrain types.
+
+% ---------------------------------------------------------------
+% ---------------------------------------------------------------
+
+\subsection{Missions at 12~m}\label{sec:risultati-big-map-12m}
+
+The coordinates, outcomes, and measurements for individual runs are given in Appendix~\ref{app:missioni}, in Tables~\ref{tab:big-map-12m-cat1}--\ref{tab:big-map-12m-cat4} for the runs with the policy and Tables~\ref{tab:big-map-12m-baseline-cat1}--\ref{tab:big-map-12m-baseline-cat4} for the runs along the start--goal segment.
+The statistics for each category are presented first for the 40 missions run with the policy and then for the runs without the policy.
+The two methods are then compared using individual pairs of runs from the same mission.
+
+The averages include only successful runs.
+Mechanical work and time include the initial turn.
+The time limit for the 12~m missions is 63~s.
+
+Table~\ref{tab:big-map-12m-statistiche} reports the measurements for the policy.
+Speed is calculated for each mission by dividing distance by time. The resulting speeds are then averaged over successful runs.
+
+\input{Chapter4/tabelle/big_map_12m_statistiche.tex}
+
+Table~\ref{tab:big-map-12m-confronto-statistiche} summarizes the runs that followed the straight line.
+
+\input{Chapter4/tabelle/big_map_12m_confronto_statistiche.tex}
+
+The final table (\ref{tab:big-map-12m-confronto-variazioni}) compares the success rate over the ten missions in each category and the changes in mechanical work, distance traveled, and time for missions completed by both methods.
+A dash indicates that no missions were completed by both methods.
+A positive saving indicates that the policy requires less mechanical work.
+For distance traveled and time, a positive value indicates an increase compared with the runs without the policy.
+
+\input{Chapter4/tabelle/big_map_12m_confronto_variazioni.tex}
+
+The method without the policy completes 21 out of 40 missions (52.5\%), compared with 36 out of 40 with the policy (90\%).
+The failures without the policy include 16 falls and 3 timeouts.
+In categories 2 and 3, the policy reaches the goal in nine out of ten missions, and the other method succeeds in zero and two missions, respectively.
+In category 1, the method without the policy completes all missions, and the policy completes eight.
+
+Across the 19 missions completed by both methods, the policy reduces average mechanical work by 2.2\%, while traveling 2.3\% farther and taking 1.2\% longer.
+In category 2, the energy comparison is unavailable because the method without the policy fails in every mission.
+
+The clearest benefit of the policy is its success on routes with difficult terrain. The average energy savings in missions completed by both methods are small but occur in almost every case.
+
+
+\subsubsection{Trajectory analysis}
+
+Figure~\ref{fig:big-map-12m-show-routes} shows eight missions at 12~m, two per category, selected to illustrate different navigation behaviors.
+The episode labels E1--E40 follow the numbering in Tables~\ref{tab:big-map-12m-cat1}--\ref{tab:big-map-12m-cat4} for the policy and Tables~\ref{tab:big-map-12m-baseline-cat1}--\ref{tab:big-map-12m-baseline-cat4} for the method without the policy.
+Cells are identified by (row, column).
+Circles mark the start positions, stars mark the goals, and crosses mark the final positions of failed runs.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{Figures/Esperimenti/big_map_12m_show_routes_8_episodes.pdf}
+\caption{Trajectories of 8 selected missions at 12~m, two per category.}
+\label{fig:big-map-12m-show-routes}
+\end{figure}
+
+We now briefly examine these runs using the mechanical work, time, and distance values in the appendix tables.
+
+\textbf{Regular terrain (E1 and E2)}
+
+In E1, Spot starts on asphalt, crosses the ramp, and reaches the goal on rocks.
+Although it could go straight, it turns toward the lower edge of the three cells.
+It travels 12.79~m compared with 12.08~m without the policy, and the work at the joints drops from 2534.2 to 2409.0~J.
+In this mission, the extra 71~cm of travel comes with a saving of 125.2~J (4.9\%).
+The policy probably behaves this way to avoid the middle of the ramp cell.
+Climbing that part of the ramp would make the route longer and probably require more energy.
+
+In E2, Spot moves almost diagonally from the obstacles to the ramp, crossing the gravel. With the policy, it travels slightly farther (12.31 compared with 12.25~m), and the work at the joints increases from 2465.5 to 2472.6~J. The difference is only 7.1~J, about 0.3\%, so the two runs require very similar amounts of work.
+
+\textbf{Ice (E11 and E13)}
+
+In E11, ice separates the starting ramp from the goal on rocks.
+Spot avoids it by crossing gravel and the ramp, then heading up toward the goal.
+It completes the mission after traveling 12.75~m and doing 2526.4~J of work.
+
+In E13, Spot goes around the ice by following the asphalt in the lower row.
+The final turn takes it along the edge of the stairs cell. It avoids this cell before reaching the ramp.
+The mission takes 12.43~m of travel and 2524.4~J of work.
+
+In both episodes, the robot falls during the straight-line run.
+The observed benefit is therefore that it reaches the goal.
+Calculating an energy saving would also require the cost of a completed straight-line run.
+
+\textbf{Stairs (E22 and E23)}
+
+In E22, Spot successfully goes around the stairs by crossing the gravel and enters the goal cell, which is covered with obstacles.
+It falls on those obstacles 0.82~m from the goal, outside the 0.55~m threshold.
+The other method also ends in a fall, which occurs on the stairs.
+
+Even with the policy, E22 fails in a way that the policy can hardly avoid.
+Spot falls on the obstacles where the goal is located, so it cannot go around them.
+Spot sometimes falls on obstacles, although this is rare.
+The ground is uneven, and one of the robot's feet may land incorrectly on an obstacle.
+The policy cannot control this because it has no low-level control over the individual joints.
+It can only decide whether to go around the obstacles at the cost of using more energy or to take the very small risk of crossing them to save energy.
+In E22, the goal is on the obstacles, so that choice does not arise.
+This still shows that the policy made a good choice by avoiding the stairs.
+
+In E23, Spot crosses the rocks and obstacles to the right of the stairs cell, then goes up the ramp where the goal is located.
+The detour lets it complete the mission after traveling 12.56~m in 12.8~s and doing 2587.0~J of work. The robot falls in the corresponding run without the policy.
+
+\textbf{Choice between different surfaces (E31 and E32)}
+
+In E31, Spot leaves the rocks, passes along the edge of the stairs, and continues over gravel and obstacles to the goal on asphalt.
+The other method also completes the mission.
+The work with the policy is 2608.2~J compared with 2593.1~J in the straight-line run.
+The policy requires only 15.1~J more, about 0.6\%, so the observed costs are very similar.
+
+In E32, the straight line crosses the area with obstacles.
+Spot moves toward the gravel, replacing part of the route over the obstacles.
+It travels 12.05~m compared with 11.71~m, and it requires 2176.6~J compared with 2274.3~J.
+In this run, the detour saves 97.7~J (4.3\%).
+
+
+% --------------------------------------------------------------------
+% --------------------------------------------------------------------
+\subsection{Missions at 18~m}\label{sec:risultati-big-map-18m}
+
+The coordinates, outcomes, and measurements for individual runs are given in Appendix~\ref{app:missioni}, in Tables~\ref{tab:big-map-18m-cat1}--\ref{tab:big-map-18m-cat4} for the runs with the policy and Tables~\ref{tab:big-map-18m-baseline-cat1}--\ref{tab:big-map-18m-baseline-cat4} for the runs along the start--goal segment.
+The statistics for each category are presented first for the 40 missions run with the policy and then for the runs without the policy.
+The two methods are then compared using individual pairs of runs from the same mission.
+
+The averages include only successful runs.
+Mechanical work and time include the initial turn.
+The time limit for the 18~m missions is 87~s.
+
+Table~\ref{tab:big-map-18m-statistiche} reports the measurements for the policy.
+Speed is calculated for each mission by dividing distance by time. The resulting speeds are then averaged over successful runs.
+
+\input{Chapter4/tabelle/big_map_18m_statistiche.tex}
+
+Table~\ref{tab:big-map-18m-confronto-statistiche} summarizes the runs that followed the straight line.
+
+\input{Chapter4/tabelle/big_map_18m_confronto_statistiche.tex}
+
+The final table (\ref{tab:big-map-18m-confronto-variazioni}) compares the success rate over the ten missions in each category and the changes in mechanical work, distance traveled, and time for missions completed by both methods.
+A dash indicates that no missions were completed by both methods.
+A positive saving indicates that the policy requires less mechanical work.
+For distance traveled and time, a positive value indicates an increase compared with the runs without the policy.
+
+\input{Chapter4/tabelle/big_map_18m_confronto_variazioni.tex}
+
+The method without the policy completes 12 out of 40 missions (30\%), compared with 37 out of 40 with the policy (92.5\%).
+The failures without the policy include 22 falls, 5 timeouts, and one run that leaves the map.
+With the policy, the success rate increases by 10 percentage points in category 1 and by 80 points in the other three categories.
+At this distance too, the method without the policy completes no missions in category 2.
+
+Across the 11 missions completed by both methods, the policy reduces average mechanical work by 2.0\%, while traveling 3.3\% farther and taking 4.7\% longer.
+The reductions in mechanical work are small across the categories. Categories 3 and 4 each include only two missions completed by both methods.
+The clearest result is therefore the increase in completed missions. The average reduction in mechanical work across comparable runs is modest.
+
+\subsubsection{Trajectory analysis}
+
+Figure~\ref{fig:big-map-18m-show-routes} shows eight missions at 18~m, two per category, selected to illustrate different navigation behaviors.
+The episode labels E1--E40 follow the numbering in Tables~\ref{tab:big-map-18m-cat1}--\ref{tab:big-map-18m-cat4} for the policy and Tables~\ref{tab:big-map-18m-baseline-cat1}--\ref{tab:big-map-18m-baseline-cat4} for the method without the policy.
+Cells are identified by (row, column).
+Circles mark the start positions, stars mark the goals, and crosses mark the final positions of failed runs.
+
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{Figures/Esperimenti/big_map_18m_show_routes.pdf}
+\caption{Trajectories of 8 selected missions at 18~m, two per category.}
+\label{fig:big-map-18m-show-routes}
+\end{figure}
+
+We now examine these runs using the mechanical work, time, and distance values in the appendix tables.
+
+
+\textbf{Regular terrain (E2 and E6)}
+
+In E2, the straight line crosses a ramp, obstacles, and gravel, with no ice or stairs.
+Starting on the obstacles, Spot turns near the stairs in cell $(4,4)$, follows their side for a short distance, and then goes around the highest point of the ramp.
+It continues along the edge of this cell and reaches the goal.
+With the policy, Spot travels 18.87~m and does 3584.4~J of work. It falls in the straight-line run.
+An energy comparison between the two runs is therefore unavailable.
+
+In E6, both methods reach the goal on rocks.
+With the policy, Spot leaves the gravel and takes a route farther south on the map. It crosses the ramp and asphalt and goes around the middle of the ramp cell.
+Spot travels 19.62~m with the policy compared with 19.40~m in the straight-line run and takes one second longer.
+The work drops from 4031.5 to 3896.6~J, a saving of 134.9~J (3.3\%).
+
+
+\textbf{Ice (E12 and E19)}
+
+In E12, Spot starts on rocks. Before heading down toward the goal, it moves to the left of the ice cell $(3,6)$ to avoid it.
+It crosses the ramp, obstacles, and a second rocky section.
+It reaches the goal after 19.07~m and 3959.3~J of work. The run without the policy ends in a fall.
+
+In E19, Spot also changes direction to avoid the ice.
+It goes around the upper side of cell $(5,3)$ by crossing the ramp and rocks. During the detour, it returns to the edge of the ice and falls 5.26~m from the goal.
+Spot attempted to go around the icy cell. The attempt failed because it misjudged the ice by a few centimeters.
+Both methods fail in this episode.
+
+
+\textbf{Stairs (E23 and E28)}
+
+In E23, the straight line passes very close to a corner of the stairs.
+Spot moves to the left of the stairs, continues between obstacles and the ramp, and passes along the edge of the ice on the final approach.
+Both methods reach the goal.
+With the policy, the distance increases from 17.67 to 18.48~m and the time from 14.0 to 14.4~s.
+The work decreases from 3651.8 to 3526.7~J, a saving of 125.1~J (3.4\%).
+
+In E28, the straight line crosses the stairs cell between two rocky areas.
+With the policy, Spot follows the lower edge of the steps, crosses the obstacles, and heads back up toward the goal on rocks along the edge of the ice.
+The trajectory crosses part of the edges of both difficult surfaces, and Spot successfully goes around them.
+With the policy, Spot completes the mission after traveling 19.03~m and doing 3635.2~J of work. The other run ends in a fall.
+
+
+\textbf{Choice between different surfaces (E32 and E40)}
+
+In E32, Spot initially stays in the upper part of the map.
+It moves from the ramp onto rocks and goes past the ice cell in the direction of the goal. It then heads down toward the asphalt across gravel and the ramp.
+It travels 19.68~m and does 4224.2~J of work.
+In the corresponding run without the policy, Spot falls.
+
+In E40, the straight line crosses both the stairs and the ice.
+With the policy, Spot first moves onto the rocks along the lower row to go around the stairs. It then heads back up across the gravel to avoid the ice.
+It passes close to the edges of the stairs and the ice and reaches the goal on rocks after 18.50~m, with 3621.3~J of work.
+The corresponding run without the policy also ends in a fall.
+In both cases, there is no completed straight-line run for comparison.
+
+
+
+
+
+% ----------------------------------------------------------------------------------------
+% ----------------------------------------------------------------------------------------
+
+% Review this entire section.
+
+\subsection{Statistical comparison of the two methods}\label{sec:confronto-appaiato}
+
+We now compare the missions run with and without the policy statistically.
+For each pair in which both methods reach the goal, the work with the policy is subtracted from the work of the straight-line baseline.
+A positive difference therefore indicates a saving with the policy.
+A two-sided paired $t$-test is applied separately at 12 and 18~m, with a null hypothesis of a mean difference of zero.
+The 95\% confidence interval (CI) is calculated from the individual differences.
+At each distance, the test assumes that the missions are independent and that the differences have an approximately normal distribution.
+The 12 and 18~m runs took place on the same test map.
+The same policy was used for all runs with learned navigation.
+
+
+\begin{table}[H]
+\centering
+\caption{Mechanical work saved by the policy on missions completed by both methods. The 95\% confidence intervals and two-sided $p$-values are reported for each distance.}
+\label{tab:big-map-test-energia}
+\small
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{@{}cccccc@{}}\toprule
+Distance & Pairs & Mean [J] & 95\% CI [J] & $t$ (df) & $p$ \\\midrule
+12~m & 19 & 55.1 & [36.5\,;\,73.8] & 6.21 (18) & $7.41\cdot10^{-6}$ \\
+18~m & 11 & 78.2 & [45.4\,;\,111.0] & 5.31 (10) & $3.41\cdot10^{-4}$ \\
+\bottomrule\end{tabular}
+\end{adjustbox}
+\end{table}
+
+In missions completed by both methods, the policy required less mechanical
+work on average than the straight-line baseline. The average saving was
+55.1~J (2.2\%) at 12~m and 78.2~J (2.0\%) at 18~m.
+At both distances, the 95\% confidence intervals for the average saving
+are entirely above zero, and the $p$-values are below 0.05.
+The test therefore provides evidence of a statistically significant
+average saving at both distances. The observed saving is about 2\% in both cases.
+
+This estimate applies to the missions in which both methods reached the
+goal, namely 19 out of 40 at 12~m and 11 out of 40 at 18~m. In the ice
+category, the straight-line baseline failed every run at both distances.
+In those cases, the observed benefit of the policy is that the robot
+can reach the goal. The saving in mechanical work can only be estimated
+when both runs of the same mission are completed.
+
+
+
+% ----------------------------------------------------------------------------------------
+% ----------------------------------------------------------------------------------------
+
+\section{Indoor experiments with the real robot}\label{sec:esperimenti-reale}
+
+\subsection{Scene and procedure}
+
+The final set of experiments was carried out on the real Spot robot in the laboratory.
+The tests examine whether a policy trained in simulation can guide Spot to a physical goal and how its route changes when a familiar visual cue appears on the floor.
+The policy was trained entirely in simulation with specific lighting, colors, and textures. These conditions are difficult to reproduce closely in the laboratory, especially with the limited equipment available.
+For this reason, these experiments are only a first step in showing that the approach can be implemented on the real robot.
+
+The gray and green surfaces in simulation had a matte finish. To reproduce them as closely as possible, the lights in the test area were turned off to avoid backlighting that could interfere with the robot.
+
+The model used in the tests was trained with SAC on gray and green surfaces.       % Check that this is explained.
+In the simulated scene, green marks an area where a force opposes forward motion.
+In the laboratory, the gray floor and green cardstock reproduce the visual contrast.
+The analysis therefore focuses on trajectories, speeds, and distances traveled.
+The cardstock is flat and the simulated resistance is not applied to the real robot, so there is no energy comparison.
+
+Figure~\ref{fig:foto-spot-laboratorio} shows the experimental setup.
+The lights are on in the photo to show the scene. They were turned off for the experiment.
+The photo shows the fixed pitch of $15^\circ$ ($0.2618\text{ rad}$) set for the robot during every mission.
+
+
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.94\linewidth,trim=75bp 0 470bp 0,clip]{Figures/Esperimenti/spot_laboratorio.jpg}
+\caption{Spot in the laboratory corridor. The green cardstock used in the navigation tests is visible in front of the robot.}
+\label{fig:foto-spot-laboratorio}
+\end{figure}
+
+In all indoor tests, both components of the velocity command, longitudinal and angular, were divided by 5 before being sent to Spot. The velocities were reduced for safety and to adapt the movement to the space available in the corridor, which was much smaller than the simulated scenes. The same factor was applied in all four configurations.
+
+At the start of each run, the goal is set 3~m in front of Spot.
+The goal position is fixed in the odometry frame at the start.
+In the plots, the origin is the start, the vertical axis points toward the goal, and the horizontal axis is positive to the robot's right at the start.
+
+Four configurations of the same mission are compared.
+In the first, the floor is clear.
+In the other three, the cardstock is to the right of, centered on, or to the left of the start--goal line, at the same longitudinal distance.
+The cardstock measures $0.70\times1.00$~m, and its nearest edge is about 1.55~m from the start.
+The placement of both Spot and the cardstock could be off by up to 5~cm in these experiments.
+
+In the laboratory, the ZED~2 provides images and depth data, just as the ZED~X does in simulation.
+The path of the base is reconstructed from odometry up to the point where it reaches the 55~cm threshold.
+Five tests were run for each of the four configurations. The trajectories and the averages in the table come from the same tests.
+The timeout for these experiments is $60$~s.
+Figure~\ref{fig:indoor-scene} shows the four layouts.
+
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=.496\linewidth,height=.445\textheight,keepaspectratio]{Figures/Esperimenti/exp_schema_nocart.pdf}\hfill%
+\includegraphics[width=.496\linewidth,height=.445\textheight,keepaspectratio]{Figures/Esperimenti/exp_schema_dx.pdf}\par\smallskip
+\includegraphics[width=.496\linewidth,height=.445\textheight,keepaspectratio]{Figures/Esperimenti/exp_schema_centro.pdf}\hfill%
+\includegraphics[width=.496\linewidth,height=.445\textheight,keepaspectratio]{Figures/Esperimenti/exp_schema_sx.pdf}
+\caption{The four laboratory configurations in reading order. The floor is clear in the first, and the cardstock is on the right, in the center, and on the left in the others. The green rectangle shows where the cardstock is relative to the start and goal.}
+\label{fig:indoor-scene}
+\end{figure}
+
+Spot is about 1.10~m long and 0.5~m wide, which is relevant when interpreting these images.
+The distance between the left and right feet can range from 20 to 65~cm while walking, depending on the terrain.
+This means that even with the cardstock on the right or left, Spot would probably step on it with two feet if it went straight toward the goal.
+
+\subsection{Trajectories and navigation measurements}
+
+The plots in Figure~\ref{fig:indoor-traiettorie} show the robot's trajectories in the five runs for each of the four categories.
+Spot enters the goal region in all twenty tests.
+At the end of each run, it is between 0.51 and 0.55~m from the center of the goal.
+This explains why the trajectories end on the edge of the circle and why the distance traveled can be shorter than the initial 3~m.
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=.496\linewidth,height=.445\textheight,keepaspectratio]{Figures/Esperimenti/exp_traiettorie_nocart.pdf}\hfill%
+\includegraphics[width=.496\linewidth,height=.445\textheight,keepaspectratio]{Figures/Esperimenti/exp_traiettorie_dx.pdf}\par\smallskip
+\includegraphics[width=.496\linewidth,height=.445\textheight,keepaspectratio]{Figures/Esperimenti/exp_traiettorie_centro.pdf}\hfill%
+\includegraphics[width=.496\linewidth,height=.445\textheight,keepaspectratio]{Figures/Esperimenti/exp_traiettorie_sx.pdf}
+\caption{Spot's trajectories from odometry in the four configurations, in the same order as in Figure~\ref{fig:indoor-scene}. Each line shows one run. The dashed circle marks the goal region.}
+\label{fig:indoor-traiettorie}
+\end{figure}
+
+Table~\ref{tab:robot-reale-riepilogo} reports the averages of the five runs in each category.
+For each test, the average speed is the distance traveled divided by the time taken. The reported average speeds and times therefore describe how Spot actually moved with the scaled commands. Comparing the trajectories in the four configurations remains useful for checking whether the policy trained in simulation can guide the robot to the goal and for observing how the route changes with the cardstock position.
+The maximum rotation is the largest absolute difference between the heading of the base during navigation and the initial direction to the goal.
+At each point along the trajectory reconstructed from odometry, the perpendicular distance from the center of the base to the start--goal line is measured. This line is the vertical axis in the plots. The largest distance reached during the mission is used, taking the absolute value of deviations to either the left or the right. The values from the five runs are then averaged for each configuration. The last column reports this measure as the average maximum lateral deviation.
+
+\begin{table}[H]
+\centering
+\caption{Average results of the tests on the real robot, with 5 runs per category.}
+\label{tab:robot-reale-riepilogo}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Category & \shortstack{Average\\time [s]} & \shortstack{Average\\speed [m/s]} & \shortstack{Average distance\\traveled [m]} & \shortstack{Average maximum\\rotation [$^\circ$]} & \shortstack{Average maximum\\lateral deviation [cm]} \\
+\midrule
+No cardstock            & $14.62$ & $0.194$ & $2.79$ & $12.9$ & $22.6$ \\
+Cardstock on the right  & $18.88$ & $0.171$ & $3.08$ & $16.3$ & $28.9$ \\
+Cardstock in the center & $16.10$ & $0.181$ & $2.87$ & $18.4$ & $35.5$ \\
+Cardstock on the left   & $16.60$ & $0.179$ & $2.87$ & $18.0$ & $29.2$ \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+On the clear floor, Spot follows the shortest route on average (2.79~m) and takes the least time (14.62~s).
+The largest difference from this baseline occurs with the cardstock on the right.
+The average distance increases by 29~cm and the time by 4.26~s, while the average speed drops from 0.194 to 0.171~m/s.
+With the cardstock in the center or on the left, the average distances are similar (2.87~m), although the trajectories and times differ.
+
+On the clear floor, the average maximum lateral deviation is 22.6~cm. The largest deviation occurs with the cardstock in the center (35.5~cm), and the two side positions give similar values (28.9~cm on the right and 29.2~cm on the left). The center configuration is therefore the one in which Spot moves farthest from the straight line to the goal during the mission, on average.
+
+The trajectories are also needed to see whether Spot goes around the cardstock. The maximum deviation can occur before, beside, or after the cardstock, and the absolute value does not show which side the robot moved toward. In some tests, the robot still crosses the green area. Since the cardstock reproduces the visual contrast from simulation, the trajectories alone cannot show whether the energy cost of the route explains this behavior.
+
+These results show that the policy trained in simulation can be implemented on the real robot.
+In these tests, the policy always guides the robot to the goal, and the measured values vary with the position of the cardstock.
+A statistical analysis would require many more tests than could be carried out.

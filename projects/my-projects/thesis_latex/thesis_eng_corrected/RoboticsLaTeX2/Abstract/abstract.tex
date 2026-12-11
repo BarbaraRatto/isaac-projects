@@ -1,0 +1,20 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%2345678901234567890123456789012345678901234567890123456789012345678901234567890
+%        1         2         3         4         5         6         7         8
+% THESIS ABSTRACT
+
+% Use the following style if the abstract is long:
+%\begin{abstractslong}
+%\end{abstractslong}
+
+\begin{abstracts}
+
+This thesis studies whether and how Spot, a quadruped robot, can reach a goal across different surfaces while reducing the mechanical work at its joints. Depending on the surfaces along the route, a detour may take Spot farther from the goal at first and still require less work overall. A navigation policy trained through reinforcement learning sets the forward and turning speeds, while a fixed locomotion controller handles leg movement.
+
+The policy uses a local map that combines terrain geometry from depth images with visual features extracted by DINOv2 and compressed using principal component analysis. Along with the map, the policy receives the robot's state, the relative position of the goal, and a recent measure of joint power. The reward encourages progress toward the goal, gives a bonus for reaching it, and penalizes mechanical work and mission failure. This encourages Spot to avoid terrain with a high risk of falls. The policy learns from experience without explicit terrain labels or predefined costs for each surface.
+
+Three experiments evaluate the approach. The first uses two mirrored layouts of a small simulated map with asphalt, ice, and rocks. It examines which route Spot chooses when asphalt and rocks swap sides and compares the work required on the two routes. The second uses a larger simulated map with seven terrain types and missions at different distances. It compares the learned policy with straight-line navigation in terms of mission completion and mechanical work. The third takes place in a laboratory with two surfaces that have different visual textures. It tests whether the policy trained in simulation can be deployed on the real robot.
+
+The thesis presents plots of selected trajectories from all three experiments and tables with summary statistics for the simulation experiments. These help examine how Spot's behavior changes in response to what it sees through its camera.
+
+\end{abstracts}

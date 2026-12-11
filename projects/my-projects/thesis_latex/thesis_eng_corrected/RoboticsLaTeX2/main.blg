@@ -1,0 +1,55 @@
+This is BibTeX, Version 0.99d (TeX Live 2022/dev/Debian)
+Capacity: max_strings=200000, hash_size=200000, hash_prime=170003
+The top-level auxiliary file: main.aux
+A level-1 auxiliary file: Originality/originality.aux
+A level-1 auxiliary file: Abstract/abstract.aux
+A level-1 auxiliary file: Chapter1/introduction.aux
+A level-1 auxiliary file: Chapter2/chapter2.aux
+A level-1 auxiliary file: Chapter3/chapter3.aux
+A level-1 auxiliary file: Chapter4/chapter4.aux
+A level-1 auxiliary file: Chapter5/conclusions.aux
+A level-1 auxiliary file: Appendix1/appendix1.aux
+The style file: Classes/RoboticsBiblio.bst
+Database file #1: references.bib
+Reallocated wiz_functions (elt_size=4) to 6000 items from 3000.
+You've used 38 entries,
+            3018 wiz_defined-function locations,
+            878 strings with 16083 characters,
+and the built_in function-call counts, 35016 in all, are:
+= -- 2634
+> -- 2813
+< -- 11
++ -- 969
+- -- 924
+* -- 3125
+:= -- 5290
+add.period$ -- 103
+call.type$ -- 38
+change.case$ -- 518
+chr.to.int$ -- 35
+cite$ -- 38
+duplicate$ -- 2065
+empty$ -- 1833
+format.name$ -- 1037
+if$ -- 6876
+int.to.chr$ -- 4
+int.to.str$ -- 1
+missing$ -- 506
+newline$ -- 118
+num.names$ -- 158
+pop$ -- 1287
+preamble$ -- 1
+purify$ -- 457
+quote$ -- 0
+skip$ -- 906
+stack$ -- 0
+substring$ -- 1062
+swap$ -- 1303
+text.length$ -- 3
+text.prefix$ -- 0
+top$ -- 0
+type$ -- 342
+warning$ -- 0
+while$ -- 156
+width$ -- 0
+write$ -- 403
