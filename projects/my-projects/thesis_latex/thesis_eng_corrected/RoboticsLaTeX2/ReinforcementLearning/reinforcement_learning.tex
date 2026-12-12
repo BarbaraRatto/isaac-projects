@@ -1,0 +1,385 @@
+\chapter{Reinforcement learning for navigation}
+\label{chap:reinforcement-learning}
+
+The RL task defines what the policy observes, which actions it can choose, and how the consequences are evaluated. Each episode is a mission to a given goal and ends when the mission succeeds or a failure condition is met. The inputs and commands have the same structure in all the scenarios considered. Some reward weights and rules for managing episodes depend on the scenario.
+
+\section{Observation space}
+
+The actor's observation contains a compact vector of fifteen values and the map described in Section~\ref{sec:metodo-percezione}. Let $\mathbf s_k$ be the vector and $\mathcal M_k$ be the map. At navigation step $k$, the observation is
+\begin{equation}
+    \mathbf o_k=
+       [\,\mathbf s_k;\operatorname{vec}(\mathcal M_k)\,]
+       \in\mathbb R^{3255},
+    \qquad \mathbf s_k\in\mathbb R^{15}.
+    \label{eq:metodo-osservazione-actor}
+\end{equation}
+The operator $\operatorname{vec}$ concatenates the 81 cells in the order already defined. The map contributes $81\times40=3240$ values. The quantities below describe the observation before normalization.
+
+The first two values of $\mathbf s_k$ are the coordinates of the goal relative to the robot in the horizontal plane, in the frame aligned with the robot's yaw. They indicate both the direction and the distance of the goal. The next values are the three components of the body's linear velocity and the three components of its angular velocity in the frame attached to the base. Another three values give the unit vector in the direction of gravity in the same frame and therefore provide information about the robot's tilt.
+The vector also contains the two components of the action applied in the previous step and the filtered power available at the time of the observation. The previous action helps put the current movement in context. The power describes the recent mechanical response. The inputs also include the fraction of time remaining,
+
+\begin{equation}
+    \xi_k=\operatorname{clip}
+          \left(1-\frac{n_k}{N_{\mathrm{lim}}},0,1\right),
+    \label{eq:metodo-tempo-residuo}
+\end{equation}
+where $n_k$ is the number of elapsed intervals and $N_{\mathrm{lim}}$ is the maximum number allowed for the mission. If Spot needs to turn in place to face the goal before the policy takes control, the time spent turning counts toward the mission time limit. The time remaining thus distinguishes situations with the same relative goal and different deadlines.
+
+Table~\ref{tab:metodo-osservazioni} summarizes these inputs. The policy receives no global positions, terrain classes, or trajectory to follow. The critics also have access to privileged contact information, which is described in Section~\ref{sec:metodo-reti}. This information is available only to the critics.
+
+\begin{table}[H]
+    \centering
+    \addtolength{\belowcaptionskip}{4pt}
+    \caption{Components of the actor's observation before input normalization.}
+    \label{tab:metodo-osservazioni}
+    \small
+    \setlength{\tabcolsep}{3pt}
+    \begin{tabular}{@{}>{\raggedright\arraybackslash}p{.29\linewidth}cc>{\raggedright\arraybackslash}p{.42\linewidth}@{}}
+        \toprule
+        Component & Values & Unit & Frame and source \\
+        \midrule
+        Goal coordinates & 2 & m & Goal in the horizontal plane, relative to the base in the yaw-aligned frame. \\
+        Linear velocity & 3 & m/s & Robot state in the frame attached to the base. \\
+        Angular velocity & 3 & rad/s & Robot state in the frame attached to the base. \\
+        Direction of gravity & 3 & Dimensionless & Unit vector in the direction of gravity in the base frame. \\
+        Previous action & 2 & Dimensionless & Action applied in the previous step, before conversion to velocity commands. \\
+        Filtered power & 1 & W & Calculated from joint torques and velocities. \\
+        Fraction of time remaining & 1 & Dimensionless & Calculated from the elapsed intervals and the mission time limit. \\
+        Local grid map & 3240 & Mixed & 81 cells with 40 values each, obtained from spatial memory in the robot's local frame. \\
+        \midrule
+        \textbf{Total} & \textbf{3255} & & \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+The linear and angular velocities and the filtered power are normalized before they enter the networks. For each value, the system subtracts the mean and divides the result by the standard deviation. Both are estimated from the training data. The results are clipped to the range $[-10,10]$. The projected gravity vector, the previous action, and the fraction of time remaining are already on scales suitable for the network. The treatment of the goal coordinates depends on the algorithm, as described in Section~\ref{sec:metodo-aggiornamento-reti}.
+
+For each visual and geometric component of the map, the statistics are calculated using valid measurements from all cells. After normalization, the measurement and age fields for missing data are set to zero. The validity masks tell the network which values are available. The statistics saved with the policy stay fixed during evaluation and execution.
+
+\section{Action space and conversion to commands}
+
+The action has two continuous components, $\mathbf a_k=(a_{v,k},a_{\omega,k})\in[-1,1]^2$. The first controls forward motion and the second controls turning in the horizontal plane.
+
+The policy commands forward motion and turning so that Spot can observe the terrain in its direction of travel with the forward-facing RGB-D camera. Sideways or backward motion could take Spot into areas outside the camera's current field of view, where the local map may contain only earlier observations or no observations at all. The policy can command turns in either direction, including turns in place, so that Spot can bring the terrain it intends to traverse into the camera's field of view before moving forward.
+
+After clipping the two action components to $[-1,1]$, the system maps them to the velocity commands sent to the locomotion controller:
+\begin{equation}
+    v_{x,k}^{\mathrm{cmd}}=\frac{a_{v,k}+1}{2}\,v_{\max},
+    \qquad v_{y,k}^{\mathrm{cmd}}=0,
+    \qquad \omega_{z,k}^{\mathrm{cmd}}=a_{\omega,k}\,\omega_{\max},
+    \label{eq:metodo-conversione-azioni}
+\end{equation}
+with $v_{\max}=1.6\,\mathrm{m/s}$ and $\omega_{\max}=1.5\,\mathrm{rad/s}$. The longitudinal command therefore ranges from zero to $1.6\,\mathrm{m/s}$, and the angular command can have either sign. The policy can stop forward motion and turn in place.
+
+The mapping for the longitudinal command includes an offset. A value of $a_{v,k}=-1$ commands zero forward velocity, and $a_{v,k}=0$ commands $0.8\,\mathrm{m/s}$. The action $(0,0)$ therefore commands forward motion. The same mapping is used during training and execution.
+
+The command stays valid for the navigation interval, and the locomotion controller updates its joint targets at its own rate. The actual velocity can differ from the commanded velocity because of contacts and the controller's response. The policy observes the measured velocity and the cost of the resulting movement, giving it feedback on the consequences of the action it took.
+
+\section{Reward function}
+\label{sec:metodo-funzione-reward}
+
+At the end of each interval controlled by the policy, the system calculates a reward $r_k$ based on progress toward the goal, time, mechanical work, orientation, and the mission outcome.
+\begin{equation}
+    r_k=w_p(d_k-d_{k+1})-c_t
+        -w_E\frac{\Delta E_k}{E_{\mathrm{ref}}}
+        +r_k^{\psi}+R_s I_k^s-R_f I_k^f.
+    \label{eq:metodo-ricompensa-completa}
+\end{equation}
+\begin{itemize}
+    \item \textbf{Progress.} The horizontal distance to the goal before the action ($d_k$) is compared with the distance after it ($d_{k+1}$). The difference $d_k-d_{k+1}$ is positive if Spot moves closer to the goal and negative if it moves away. The weight $w_p$ determines how strongly progress contributes to the reward. Table~\ref{tab:metodo-training} lists its value for each training configuration.
+    Progress provides a signal before the mission is complete without specifying a route to imitate. A useful detour can initially reduce this contribution. The policy must balance it with energy use and future consequences. Maximizing the reward therefore involves more than minimizing the distance at each step.
+    \item \textbf{Time.} The system subtracts $c_t=0.02$ points at each interval, which is equivalent to $0.1$ points per second of simulated time.
+    \item \textbf{Mechanical work.} The penalty is proportional to the work $\Delta E_k$ done during the interval. The work is divided by $E_{\mathrm{ref}}=100\,\mathrm{J}$, and the weight $w_E=1$ is used in all scenarios, as in Equation~\eqref{eq:metodo-penalita-energetica}.
+    \item \textbf{Orientation.} The term $r_k^{\psi}$ is the orientation penalty. In the two SAC scenarios, let $\theta_k$ be the angle between Spot's heading and the direction to the goal, measured after the action. The penalty is given by
+    \[
+        r_k^{\psi}=
+        \begin{cases}
+            0, & 0^\circ \leq \theta_k \leq 110^\circ, \\[2pt]
+            -0.4\,\dfrac{\theta_k-110^\circ}{70^\circ}, & 110^\circ < \theta_k \leq 180^\circ.
+        \end{cases}
+    \]
+    This term is zero in the mirrored scenario and during initial alignment.
+    \item \textbf{Success.} The bonus $R_s$ is added in the interval in which the mission succeeds. In that interval, $I_k^s=1$, and in every other interval it is zero.
+    \item \textbf{Failure.} The penalty $R_f$ is subtracted when the episode ends because the robot falls, goes out of bounds, or runs out of time before reaching the goal. In that interval, $I_k^f=1$, and in every other interval it is zero.
+\end{itemize}
+
+For the same amount of work and time, the higher coefficients in the two SAC scenarios give more weight to progress and the mission outcome. Training also takes into account rewards from later steps. A detour can therefore reduce progress in the short term and still be useful if it avoids a fall or allows the robot to reach the goal with less work.
+
+\section{Episode initialization and termination conditions}
+
+At the start of each simulated episode, the system sets Spot's initial pose and goal, resets its joint posture, and clears the memory and mission counters.
+
+The episode succeeds when Spot is at a horizontal distance of $0.55\,\mathrm{m}$ or less from the goal and meets the safety conditions. A fall, leaving the boundaries, or running out of time results in failure. Before the reset, the system records the outcome, the time, and the work accumulated through the last interval.
+
+In simulation, the maximum time is converted to a whole number of navigation intervals by rounding up. The alignment time counts toward the mission time limit. The work done during this phase contributes to the total.
+
+\section[Network architecture and information fusion]{Network architecture and information fusion}
+\label{sec:metodo-reti}
+
+The actor uses the observation to choose Spot's commands. The critics estimate the expected cumulative reward to guide training.
+
+Both the PPO and SAC actors use fully connected hidden layers with ELU activation. Sections~\ref{sec:metodo-training-speculare} and~\ref{sec:metodo-training-esteso} describe how each architecture combines the compact vector and the local grid map.
+
+During training, the policy explores by trying different combinations of forward motion and turning. During testing, the actor selects actions deterministically based on the current observation. This does not guarantee identical trajectories across missions with the same start and goal, since the observations may differ during execution. The two action components are converted into velocity commands using Equation~\eqref{eq:metodo-conversione-azioni}.
+
+During training, the critics receive the actor's observation and 24 additional values available in simulation~\citep{Pinto2018Asymmetric}. For each foot, they receive two friction coefficients, a contact indicator, the magnitude of the contact force, and two components of tangential velocity. The statistics for normalizing the continuous values are estimated using data from feet in contact. After normalization, the values for feet without contact are set to zero, and the binary indicators are kept.
+
+\section{Training configurations and procedures}
+\label{sec:metodo-addestramento}
+
+The first experiment uses PPO on two mirrored maps. The other two experiments use SAC, one on an extended map with seven terrain types and the other on a simulated grid with two surfaces to prepare for transfer to the real robot.
+
+Starting with long missions on different surfaces can make it hard for the robot to succeed at first. In both SAC experiments, the curriculum therefore begins with a simpler task of moving toward a nearby goal on an even surface. It then increases the variety of positions and the distance. The aim is to provide useful experience before asking the robot to make decisions over longer distances. The curriculum does not change the reward to suggest which route to take.
+
+Training advances to the next stage only after two consecutive evaluations with at least an 80\% success rate in the current stage. An evaluation below the threshold resets the count of consecutive qualifying evaluations and keeps training at the current stage. Starting from the second stage, each new mission has a 25\% chance of being sampled from an earlier stage, with all earlier stages equally likely. The other 75\% of missions come from the current stage. Repeating simpler missions keeps familiar experiences in the training data as the difficulty increases.
+Training duration alone does not indicate whether the curriculum has been completed.
+
+In both SAC experiments, the initial heading is sampled over a full turn. The robot then turns to face the goal. The episode ends in failure if this initial alignment takes more than 12~s. Once alignment is complete, the policy takes control and receives the last action applied by the alignment module as its previous action. The curriculum controls the difficulty and distribution of missions, and the alignment prepares the robot to start navigating. The time limit still depends on the initial distance through Equation~\eqref{eq:metodo-scadenza-missione}.
+
+An episode corresponds to a complete mission, from initialization to termination. Each episode consists of a sequence of transitions, one for each navigation step. The number of transitions per episode therefore depends on the duration of the mission.
+
+The learning curves show how the average cumulative reward per episode changes as the number of transitions increases. The discount factor is used for updates during training. For these curves, the rewards in each episode are added with equal weight. Each point is the average for the last 50 episodes that ended, including those in which the robot did not reach the goal. The window moves forward one episode at a time.
+
+\subsection[Component calibration and training preparation]{Component calibration and training preparation}
+\label{sec:metodo-calibrazione}
+
+The locomotion controller and DINOv2 are loaded from pretrained models and stay fixed.
+The PCA transformation is also prepared before navigation training so that the features retain the same meaning when experience is collected and reused.
+The input normalization statistics are updated as described in Section~\ref{sec:metodo-aggiornamento-reti}.
+Calibrating PCA and estimating these statistics are therefore separate operations.
+
+The mirrored scenario uses a PCA transformation previously calibrated on 30000 descriptors, with 10000 samples for each of the 3 surfaces (asphalt, ice, and rocks). The saved transformation is loaded at startup and stays fixed. Its calibration set is separate from the transitions collected by PPO, and there is no assumption that the other scenarios use the same set.
+
+For the extended map, static RGB-D views are collected from positions allowed during training. The collection plan uses 96 views per material for calibration and 24 for a check on separate views. The two groups use non-overlapping sets of base positions and exclude the points reserved for mission evaluation. The slippery surface is observed from nearby positions on the other terrain types without changing the rules for the robot's starting position.
+
+The patches are assigned to surfaces using depth and the known scene layout. Patches too close to the cell edges are discarded because their descriptors could include more than one material. The collected samples are used to build a balanced set with 10000 descriptors for each of the seven materials, and the 32 principal components are then calculated. Balancing the set reduces the effect of how often each surface appears in the images.
+
+The separate views are used to check how much of the variation in the descriptors is preserved by the projection. This check assesses the visual representation on the same map. Material identities help organize and balance the samples. PCA is calculated from the descriptors without a classification objective, and the material codes are kept out of the actor's inputs.
+
+The environment prepared for the real-world tests uses the same procedure to collect and split the views, adapted to the two gray and green surfaces. Before training begins, the system checks that the PCA transformation, vision model, and image preparation are compatible. During missions, the system applies the existing PCA transformation without recalculating it from the policy's experience.
+
+\subsection{Network updates}
+\label{sec:metodo-aggiornamento-reti}
+
+Multiple copies of Spot collect experience in parallel. They share the policy, and each keeps its own state, goal, and perceptual memory.
+
+Each transition describes one navigation interval for a single robot. Several transitions can therefore be collected at each parallel step. When calculating the cumulative reward, a mission that runs out of time is also treated as finished.
+
+PPO~\citep{Schulman2017PPO} collects up to 128 transitions from each of the 32 environments, for a maximum of 4096 per collection. The navigation and energy advantages are combined to update the actor as described in Section~\ref{sec:metodo-training-speculare}. If the distribution of actions changes too much, updates on that batch of data stop. Table~\ref{tab:metodo-training} gives the threshold used for this check, which is based on KL divergence.
+PPO normalizes the goal coordinates using the same method as for the velocities and filtered power. The normalization statistics stay fixed while a batch of transitions is collected and used. The collected data are then used to update the statistics.
+
+SAC~\citep{Haarnoja2018SAC} collects at least 4096 transitions with randomly chosen actions before updates begin. After that, the actor chooses the actions. At each parallel step with new valid transitions, experiences are sampled from the replay buffer to update the networks. The buffer only stores transitions from the initial random exploration and those in which the policy controls Spot.
+SAC scales the goal coordinates by dividing them by $10\,\mathrm{m}$. The system applies the current normalization statistics when it uses data from the replay buffer.
+
+\subsection{Training in the mirrored scenario}
+\label{sec:metodo-training-speculare}
+
+In the first experiment, Spot is trained with PPO on two $3\times3$ maps with square cells 2~m on each side.
+Asphalt and rocks swap sides between the two maps, and the ice stays in the center.
+Both layouts are used simultaneously throughout training, with 16 of the 32 parallel environments assigned to each layout.
+Always taking the same side would therefore lead Spot onto asphalt in one layout and rocks in the other.
+
+At the start of each episode, the robot faces the fixed goal at $(4,4)$~m. The nominal starting position is $(0,0)$~m, with up to 5~cm added to each coordinate. Mission difficulty stays constant throughout training. The final tests use the same two maps as training, shown in Figure~\ref{fig:metodo-map-training-binario}.
+A fall is detected if the base is less than 25~cm above the ground, if the tilt exceeds $60^\circ$, or if no valid terrain height is available within the boundaries.
+
+The PPO actor processes the compact vector and the local grid map together from the first layer. Its four hidden layers have 512, 256, 128, and 64 neurons, respectively.
+
+The PPO critic receives 3279 values and uses the same hidden layers as the actor. It has two outputs, one for the cumulative navigation reward and one for the cumulative energy cost. To update the actor, the energy advantage is multiplied by $w_E$ and subtracted from the navigation advantage. The result is normalized over the batch of data used for the update.
+
+\begin{figure}[H]
+    \centering
+    \begin{minipage}[t]{.48\linewidth}
+        \centering
+        {\small\hspace*{8.8pt}Training map\par}
+        \smallskip
+        \includegraphics[width=.78\linewidth,trim=0 0 0 18bp,clip]{Chapter3/Figures/training-binaria-a-schema.pdf}
+    \end{minipage}\hfill
+    \begin{minipage}[t]{.48\linewidth}
+        \centering
+        {\small\hspace*{2.4pt}Isaac Sim view\par}
+        \smallskip
+        \vspace{5.62pt}
+        \includegraphics[trim=0 10bp 0 26bp,clip,height=.6125\linewidth]{Chapter3/Figures/training-binaria-a-isaac_wobg.png}
+    \end{minipage}\par\medskip
+    \begin{minipage}[t]{.48\linewidth}
+        \centering
+        {\small\hspace*{8.8pt}Training map\par}
+        \smallskip
+        \includegraphics[width=.78\linewidth,trim=0 0 0 18bp,clip]{Chapter3/Figures/training-binaria-b-schema.pdf}
+    \end{minipage}\hfill
+    \begin{minipage}[t]{.48\linewidth}
+        \centering
+        {\small\hspace*{2.4pt}Isaac Sim view\par}
+        \smallskip
+        \vspace{2.3pt}
+        \includegraphics[trim=0 12bp 0 35bp,clip,height=.641\linewidth]{Chapter3/Figures/training-binaria-b-isaac_wobg.png}
+    \end{minipage}
+    \caption{Mirrored maps used to train the policy for the binary scenario. The top row shows map A with the rocky branch on the right. The bottom row shows map B with the rocky branch on the left. For each map, the diagram is on the left and the Isaac Sim view is on the right.}
+    \label{fig:metodo-map-training-binario}
+\end{figure}
+
+Figure~\ref{fig:metodo-curve-apprendimento} summarizes the 2610 episodes recorded during PPO training on the two mirrored maps. From the first window to the last, the average cumulative reward rises from $-304.2$ to $143.0$. Falls and exits from the map are the most common outcomes early in training. The steepest increase occurs between about 25\,000 and 45\,000 transitions, when the robot reaches the goal more often. The curve then fluctuates around positive values. For example, during the drop around 64\,000 transitions, 6 of the 50 episodes in the window end with a fall or an exit from the map. These outcomes lower the average because the episode receives a penalty. The final checkpoint at 100\,000 transitions is used in the experiment described in Section~\ref{sec:esperimenti-speculari}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{Chapter3/Figures/andamento-ppo-binario.pdf}
+    \caption{Average cumulative reward per episode during PPO training on the two mirrored maps, calculated as a 50-episode moving average.}
+    \label{fig:metodo-curve-apprendimento}
+\end{figure}
+
+\subsection{Training in the extended scenario}
+\label{sec:metodo-training-esteso}
+
+The second experiment uses SAC on a fixed $42\times21$~m map. All parallel environments use the same layout throughout training. Each of the seven materials occupies seven cells, and the start and goal change between episodes.
+Figure~\ref{fig:metodo-map-training-esteso} shows the training map.
+The tests use a different cell layout, as described in Section~\ref{sec:big-map-setup}.
+
+\begin{figure}[H]
+    \centering
+    \begin{minipage}[t]{.48\linewidth}
+        \centering
+        {\small\hspace*{14.5pt}Training map\par}
+        \smallskip
+        \includegraphics[width=\linewidth,trim=0 0 0 21.5bp,clip]{Chapter3/Figures/training-estesa-schema.pdf}
+    \end{minipage}\hfill
+    \begin{minipage}[t]{.48\linewidth}
+        \centering
+        {\small Isaac Sim view\par}
+        \smallskip
+        \vspace{2.4pt}
+        \includegraphics[width=\linewidth]{Chapter3/Figures/training-estesa-isaac_wobg.png}
+    \end{minipage}
+    \caption{Training map for the extended scenario. The diagram of the seven terrain types is on the left, and the Isaac Sim view with the surface textures is on the right.}
+    \label{fig:metodo-map-training-esteso}
+\end{figure}
+
+\begin{samepage}
+The start and goal are sampled from a set of candidate points prepared using the map geometry. Each point is inside its cell with a margin of $0.65\,\mathrm{m}$. The area supporting the robot is checked over a square with a half-side length of $0.55\,\mathrm{m}$. The heights must be valid and their range must be no greater than $0.16\,\mathrm{m}$. These checks reduce the chance of starting on edges or where the terrain height changes sharply.
+\par
+\end{samepage}
+
+For each cell, the candidate points are split into a training set and an evaluation set, with about one fifth of the points reserved for evaluation. Sampling starts by choosing one of the materials allowed for the start and then a point on that material. The goal is chosen from the eligible points at the required distance. The distance is the Euclidean distance in the horizontal plane. It does not depend on the length of a planned route. The mission sampler does not check whether a traversable path connects the start and goal.
+
+The extended map curriculum has five stages.
+\begin{enumerate}
+    \setlength{\itemsep}{0pt}
+    \item \textbf{Missions of 1.5--3 m within the same asphalt cell.} The start and goal are close together on the same surface to introduce the task of reaching the goal.
+    \item \textbf{Missions of 3--6 m on an initial set of terrain types.} Different cells are allowed, with stairs and obstacles excluded from the start and goal points.
+    \item \textbf{Missions of 3--6 m with a wider variety of points.} The distance range stays the same, and the set of terrain types allowed for the start and goal is expanded.
+    \item \textbf{Missions of 6--12 m.} The expanded set stays the same and the distance increases.
+    \item \textbf{Missions of 12--20 m.} The longest distance range is introduced with the same general rules for choosing points.
+\end{enumerate}
+
+At every stage, ice and stairs are excluded from both the start and goal points. These exclusions still apply when the set of terrain types is expanded. They apply only to the endpoints of the mission. A surface excluded as a start or goal can still be along the route.
+
+The policy is evaluated periodically using points set aside for evaluation.
+Training includes increasingly difficult missions, with a total of 1\,500\,000 transitions.
+The 18~m test missions exceed the range of distances reached by the selected policy during training.
+
+A fall is detected if the tilt stays at or above $90^\circ$ for at least one second or if the contact force between the trunk and the ground exceeds 1~N for the same length of time. The same criteria apply to the simulated scenario used to train the policy for the laboratory tests.
+
+The SAC actor processes the two inputs in separate branches. The compact vector passes through two layers with 64 and 32 neurons, and the local grid map passes through four layers with 1024, 512, 256, and 128 neurons. The actor concatenates the branch outputs and passes the result through two more layers with 128 and 64 neurons.
+
+\begin{samepage}
+SAC uses two independent critics with the same two-branch structure as the actor. The state branch receives 41 values, which include the 15 values in the compact vector, the 24 privileged values, and the two components of the current action. Each critic estimates the total cumulative reward, including the entropy contribution.
+\par
+\end{samepage}
+
+Figure~\ref{fig:metodo-curve-apprendimento-mappa-estesa} shows the average cumulative reward in a SAC training run on the seven-terrain map over 1\,500\,000 transitions. The curve summarizes 63\,963 episodes.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{Chapter3/Figures/andamento-sac-mappa-estesa.pdf}
+    \caption{Average cumulative reward per episode during SAC training on the seven-terrain map, calculated as a 50-episode moving average.}
+    \label{fig:metodo-curve-apprendimento-mappa-estesa}
+\end{figure}
+
+The average reward reaches a minimum at around 27\,500 transitions, in a window with 39 falls and eight exits from the map. The curve then rises to a maximum of about $1007$ at around 423\,000 transitions. In that window, Spot reaches the goal in 49 out of 50 episodes, all from the first stage of the curriculum. The next drop coincides with the move to the second stage after the evaluation at 472\,511 transitions. At around 486\,000 transitions, all 50 episodes in the window belong to the new stage, and 29 end in a fall. The average reward in the last window is $411.7$.
+
+The missions used in periodic evaluations also change at each stage, because they are selected from the current stage of the curriculum. The success rate goes from 93.0\% in the last evaluation of the first stage to 55.5\% in the first evaluation of the second stage. These percentages refer to different sets of missions. To determine whether the policy performed worse on first-stage missions, the two checkpoints would need to be compared on the same missions.
+
+The checkpoint at 423\,065 transitions was selected for the final tests because it was saved near the peak of the 50-episode moving average of cumulative reward shown in Figure~\ref{fig:metodo-curve-apprendimento-mappa-estesa}.
+
+\subsection{Training for transfer to the real robot}
+\label{sec:metodo-training-reale}
+
+For the third experiment, a SAC policy is trained in simulation on a flat $5\times5$ grid of $3\times3$~m cells, with 17 gray cells and eight green cells.
+The actor and both critics used during training have the same two-branch architectures as their counterparts in the extended scenario (Section~\ref{sec:metodo-training-esteso}).
+PCA is calibrated on the two surfaces.
+
+The curriculum for transfer to the real robot has four stages, with distances of 1.5--3 m, 3--6 m, 6--10 m, and 10--14 m. In the first stage, the start and goal lie on the gray surface and can be in different cells. Later stages also allow points on the green surface. Training comprises a total of 1\,500\,000 transitions.
+Figure~\ref{fig:metodo-map-training-indoor} shows the simulated map used for training.
+
+\begin{figure}[H]
+    \centering
+    \begin{minipage}[t]{.48\linewidth}
+        \centering
+        {\small\hspace*{18.3pt}Training map\par}
+        \smallskip
+        \includegraphics[width=\linewidth,trim=0 0 0 12bp,clip]{Chapter3/Figures/training-indoor-schema.pdf}
+    \end{minipage}\hfill
+    \begin{minipage}[t]{.48\linewidth}
+        \centering
+        {\small Isaac Sim view\par}
+        \smallskip
+        \vspace{5.15pt}
+        \includegraphics[width=.98\linewidth]{Chapter3/Figures/training-indoor-isaac_wobg.png}
+    \end{minipage}
+    \caption{Simulated map used to train the policy tested on the real robot. The diagram of the gray and green cells is on the left, and the Isaac Sim view is on the right.}
+    \label{fig:metodo-map-training-indoor}
+\end{figure}
+
+Figure~\ref{fig:metodo-curve-apprendimento-indoor} shows the average cumulative reward during SAC training in simulation on the gray and green surfaces. The curve is based on 25\,190 episodes recorded over 1\,500\,000 transitions. The average cumulative reward rises from $316.3$ in the first window to $1182.1$ in the last. The curve rises mainly in the first 320\,000 transitions, with some drops as longer missions are introduced gradually. Temporary drops also occur at the end of the curriculum. At around 1\,462\,000 transitions, for example, 24 of the 50 episodes in the window end with the robot leaving the map. The average can vary even in windows where all missions succeed because the reward also depends on progress, time, and mechanical work.
+
+The checkpoint at 912\,178 transitions was selected for the tests on the real robot based on periodic evaluations in simulation. It completed all 128 missions in the final curriculum stage and had the lowest average mechanical work among the checkpoints with a 100\% success rate at that stage. The final checkpoint at 1\,500\,000 transitions completed 124 of the same 128 missions. On the missions each checkpoint completed, the average mechanical work at the joints was 2227.9~J for the selected checkpoint and 2390.2~J for the final one.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{Chapter3/Figures/indoor-reward-training.pdf}
+    \caption{Average cumulative reward per episode during SAC training in simulation for the tests on the real robot, calculated as a 50-episode moving average.}
+    \label{fig:metodo-curve-apprendimento-indoor}
+\end{figure}
+
+\subsection{Hyperparameters and checkpoint selection}
+
+Table~\ref{tab:metodo-training} summarizes the configurations of the three policies trained in simulation. Increasing the number of parallel environments from 32 to 128 requires more video memory to simulate the copies of Spot and store their data. This is why the two SAC training runs required a GPU with more VRAM.
+
+\begin{table}[H]
+    \centering
+    \small
+    \caption{Training configurations and checkpoints used in the tests.}
+    \label{tab:metodo-training}
+    \setlength{\tabcolsep}{4pt}
+    \begin{tabular}{@{}>{\raggedright\arraybackslash}p{.41\linewidth}ccc@{}}
+        \toprule
+        Setting & Mirrored branches & Extended map & Laboratory \\
+        \midrule
+        Algorithm & PPO & SAC & SAC \\
+        Parallel environments & 32 & 128 & 128 \\
+        GPU & RTX 5060 & RTX 5090 & RTX 5090 \\
+        Video memory (VRAM) & 8~GB & 32~GB & 32~GB \\
+        Transitions collected & $100\,000$ & $1\,500\,000$ & $1\,500\,000$ \\
+        Checkpoint used (transitions) & $100\,000$ & $423\,065$ & $912\,178$ \\
+        \midrule
+        Optimizer & Adam & Adam & Adam \\
+        Learning rate & $3\times10^{-4}$ & $3\times10^{-4}$ & $3\times10^{-4}$ \\
+        Discount factor $\gamma$ & $0.999$ & $0.999$ & $0.999$ \\
+        Progress weight $w_p$ & 3 & 30 & 30 \\
+        Success bonus $R_s$ & 150 & 1000 & 1000 \\
+        Failure penalty $R_f$ & 300 & 1000 & 1000 \\
+        Transitions per batch & 256 & 256 & 256 \\
+        \midrule
+        PPO epochs (maximum) & 10 & \textemdash & \textemdash \\
+        GAE parameter $\lambda$ & $0.95$ & \textemdash & \textemdash \\
+        PPO clipping & $0.2$ & \textemdash & \textemdash \\
+        KL threshold & $0.02$ & \textemdash & \textemdash \\
+        Replay buffer capacity (transitions) & \textemdash & $100\,000$ & $100\,000$ \\
+        Target network update $\tau$ & \textemdash & $0.005$ & $0.005$ \\
+        SAC updates per parallel step with valid transitions & \textemdash & 16 & 16 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+Periodic evaluations track training progress using deterministic actions and fixed normalization statistics.
+
+Checkpoint selection varied across the three experiments. The mirrored scenario used the final PPO checkpoint. For the extended map, the SAC checkpoint was selected based on its proximity to the peak of the training reward curve. For transfer to the real robot, SAC checkpoints were ranked by success rate in the final curriculum stage. Ties were resolved by selecting the checkpoint with the lowest average mechanical work on completed missions.

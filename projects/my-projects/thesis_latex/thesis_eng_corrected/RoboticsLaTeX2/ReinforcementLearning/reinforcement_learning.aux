@@ -1,0 +1,88 @@
+\relax 
+\providecommand\hyper@newdestlabel[2]{}
+\FN@pp@footnotehinttrue 
+\FN@pp@footnotehinttrue 
+\@writefile{toc}{\contentsline {chapter}{\numberline {4}Reinforcement learning for navigation}{35}{chapter.4}\protected@file@percent }
+\@writefile{lof}{\addvspace {10\p@ }}
+\@writefile{lot}{\addvspace {10\p@ }}
+\newlabel{chap:reinforcement-learning}{{4}{35}{Reinforcement learning for navigation}{chapter.4}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {4.1}Observation space}{35}{section.4.1}\protected@file@percent }
+\newlabel{eq:metodo-osservazione-actor}{{4.1}{35}{Observation space}{equation.4.1.1}{}}
+\newlabel{eq:metodo-tempo-residuo}{{4.2}{36}{Observation space}{equation.4.1.2}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {4.1}{\ignorespaces Components of the actor's observation before input normalization.}}{36}{table.4.1}\protected@file@percent }
+\newlabel{tab:metodo-osservazioni}{{4.1}{36}{Components of the actor's observation before input normalization}{table.4.1}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {4.2}Action space and conversion to commands}{37}{section.4.2}\protected@file@percent }
+\newlabel{eq:metodo-conversione-azioni}{{4.3}{37}{Action space and conversion to commands}{equation.4.2.3}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {4.3}Reward function}{38}{section.4.3}\protected@file@percent }
+\newlabel{sec:metodo-funzione-reward}{{4.3}{38}{Reward function}{section.4.3}{}}
+\newlabel{eq:metodo-ricompensa-completa}{{4.4}{38}{Reward function}{equation.4.3.4}{}}
+\citation{Pinto2018Asymmetric}
+\@writefile{toc}{\contentsline {section}{\numberline {4.4}Episode initialization and termination conditions}{39}{section.4.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {4.5}Network architecture and information fusion}{39}{section.4.5}\protected@file@percent }
+\newlabel{sec:metodo-reti}{{4.5}{39}{Network architecture and information fusion}{section.4.5}{}}
+\@writefile{brf}{\backcite{Pinto2018Asymmetric}{{39}{4.5}{section.4.5}}}
+\@writefile{toc}{\contentsline {section}{\numberline {4.6}Training configurations and procedures}{40}{section.4.6}\protected@file@percent }
+\newlabel{sec:metodo-addestramento}{{4.6}{40}{Training configurations and procedures}{section.4.6}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.6.1}Component calibration and training preparation}{41}{subsection.4.6.1}\protected@file@percent }
+\newlabel{sec:metodo-calibrazione}{{4.6.1}{41}{Component calibration and training preparation}{subsection.4.6.1}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.6.2}Network updates}{41}{subsection.4.6.2}\protected@file@percent }
+\newlabel{sec:metodo-aggiornamento-reti}{{4.6.2}{41}{Network updates}{subsection.4.6.2}{}}
+\citation{Schulman2017PPO}
+\citation{Haarnoja2018SAC}
+\@writefile{brf}{\backcite{Schulman2017PPO}{{42}{4.6.2}{subsection.4.6.2}}}
+\@writefile{brf}{\backcite{Haarnoja2018SAC}{{42}{4.6.2}{subsection.4.6.2}}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.6.3}Training in the mirrored scenario}{42}{subsection.4.6.3}\protected@file@percent }
+\newlabel{sec:metodo-training-speculare}{{4.6.3}{42}{Training in the mirrored scenario}{subsection.4.6.3}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {4.1}{\ignorespaces Mirrored maps used to train the policy for the binary scenario. The top row shows map A with the rocky branch on the right. The bottom row shows map B with the rocky branch on the left. For each map, the diagram is on the left and the Isaac Sim view is on the right.}}{43}{figure.4.1}\protected@file@percent }
+\newlabel{fig:metodo-map-training-binario}{{4.1}{43}{Mirrored maps used to train the policy for the binary scenario. The top row shows map A with the rocky branch on the right. The bottom row shows map B with the rocky branch on the left. For each map, the diagram is on the left and the Isaac Sim view is on the right}{figure.4.1}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {4.2}{\ignorespaces Average cumulative reward per episode during PPO training on the two mirrored maps, calculated as a 50-episode moving average.}}{44}{figure.4.2}\protected@file@percent }
+\newlabel{fig:metodo-curve-apprendimento}{{4.2}{44}{Average cumulative reward per episode during PPO training on the two mirrored maps, calculated as a 50-episode moving average}{figure.4.2}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.6.4}Training in the extended scenario}{44}{subsection.4.6.4}\protected@file@percent }
+\newlabel{sec:metodo-training-esteso}{{4.6.4}{44}{Training in the extended scenario}{subsection.4.6.4}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {4.3}{\ignorespaces Training map for the extended scenario. The diagram of the seven terrain types is on the left, and the Isaac Sim view with the surface textures is on the right.}}{44}{figure.4.3}\protected@file@percent }
+\newlabel{fig:metodo-map-training-esteso}{{4.3}{44}{Training map for the extended scenario. The diagram of the seven terrain types is on the left, and the Isaac Sim view with the surface textures is on the right}{figure.4.3}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {4.4}{\ignorespaces Average cumulative reward per episode during SAC training on the seven-terrain map, calculated as a 50-episode moving average.}}{46}{figure.4.4}\protected@file@percent }
+\newlabel{fig:metodo-curve-apprendimento-mappa-estesa}{{4.4}{46}{Average cumulative reward per episode during SAC training on the seven-terrain map, calculated as a 50-episode moving average}{figure.4.4}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.6.5}Training for transfer to the real robot}{47}{subsection.4.6.5}\protected@file@percent }
+\newlabel{sec:metodo-training-reale}{{4.6.5}{47}{Training for transfer to the real robot}{subsection.4.6.5}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {4.5}{\ignorespaces Simulated map used to train the policy tested on the real robot. The diagram of the gray and green cells is on the left, and the Isaac Sim view is on the right.}}{47}{figure.4.5}\protected@file@percent }
+\newlabel{fig:metodo-map-training-indoor}{{4.5}{47}{Simulated map used to train the policy tested on the real robot. The diagram of the gray and green cells is on the left, and the Isaac Sim view is on the right}{figure.4.5}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {4.6}{\ignorespaces Average cumulative reward per episode during SAC training in simulation for the tests on the real robot, calculated as a 50-episode moving average.}}{48}{figure.4.6}\protected@file@percent }
+\newlabel{fig:metodo-curve-apprendimento-indoor}{{4.6}{48}{Average cumulative reward per episode during SAC training in simulation for the tests on the real robot, calculated as a 50-episode moving average}{figure.4.6}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.6.6}Hyperparameters and checkpoint selection}{48}{subsection.4.6.6}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {4.2}{\ignorespaces Training configurations and checkpoints used in the tests.}}{49}{table.4.2}\protected@file@percent }
+\newlabel{tab:metodo-training}{{4.2}{49}{Training configurations and checkpoints used in the tests}{table.4.2}{}}
+\FN@pp@footnotehinttrue 
+\@setckpt{ReinforcementLearning/reinforcement_learning}{
+\setcounter{page}{50}
+\setcounter{equation}{4}
+\setcounter{enumi}{5}
+\setcounter{enumii}{0}
+\setcounter{enumiii}{0}
+\setcounter{enumiv}{0}
+\setcounter{footnote}{0}
+\setcounter{mpfootnote}{0}
+\setcounter{float@type}{2}
+\setcounter{part}{0}
+\setcounter{chapter}{4}
+\setcounter{section}{6}
+\setcounter{subsection}{6}
+\setcounter{subsubsection}{0}
+\setcounter{paragraph}{0}
+\setcounter{subparagraph}{0}
+\setcounter{figure}{6}
+\setcounter{table}{2}
+\setcounter{parentequation}{0}
+\setcounter{NAT@ctr}{0}
+\setcounter{pp@next@reset}{2}
+\setcounter{@fnserial}{1}
+\setcounter{Item}{10}
+\setcounter{Hfootnote}{1}
+\setcounter{bookmark@seq@number}{35}
+\setcounter{algorithm}{0}
+\setcounter{ALC@unique}{0}
+\setcounter{ALC@line}{0}
+\setcounter{ALC@rem}{0}
+\setcounter{ALC@depth}{0}
+\setcounter{section@level}{2}
+}

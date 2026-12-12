@@ -6,6 +6,7 @@ A level-1 auxiliary file: Abstract/abstract.aux
 A level-1 auxiliary file: Chapter1/introduction.aux
 A level-1 auxiliary file: Chapter2/chapter2.aux
 A level-1 auxiliary file: Chapter3/chapter3.aux
+A level-1 auxiliary file: ReinforcementLearning/reinforcement_learning.aux
 A level-1 auxiliary file: Chapter4/chapter4.aux
 A level-1 auxiliary file: Chapter5/conclusions.aux
 A level-1 auxiliary file: Appendix1/appendix1.aux
@@ -14,7 +15,7 @@ Database file #1: references.bib
 Reallocated wiz_functions (elt_size=4) to 6000 items from 3000.
 You've used 38 entries,
             3018 wiz_defined-function locations,
-            878 strings with 16083 characters,
+            879 strings with 16131 characters,
 and the built_in function-call counts, 35016 in all, are:
 = -- 2634
 > -- 2813
