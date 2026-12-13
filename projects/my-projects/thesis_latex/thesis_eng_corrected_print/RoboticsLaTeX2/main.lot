@@ -1,0 +1,46 @@
+\babel@toc {english}{}\relax 
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {2.1}{\ignorespaces Qualitative comparison of the studies most closely related to this thesis.}}{17}{table.2.1}%
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {3.1}{\ignorespaces Geometry, static and dynamic friction, and appearance of the simulated surfaces.}}{23}{table.3.1}%
+\contentsline {table}{\numberline {3.2}{\ignorespaces Average mechanical work per meter (J/m) in simulated forward motion tests over 2~m. The number of completed tests out of ten attempts is shown in parentheses.}}{29}{table.3.2}%
+\contentsline {table}{\numberline {3.3}{\ignorespaces Change in average mechanical work per meter relative to asphalt at the commanded speed of 0.9~m/s.}}{29}{table.3.3}%
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {4.1}{\ignorespaces Components of the actor's observation before input normalization.}}{36}{table.4.1}%
+\contentsline {table}{\numberline {4.2}{\ignorespaces Training configurations and checkpoints used in the tests.}}{49}{table.4.2}%
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {5.1}{\ignorespaces Policy runs on map~A (missions 1--5, rocks on the right).}}{53}{table.5.1}%
+\contentsline {table}{\numberline {5.2}{\ignorespaces Policy runs on map~B (missions 6--10, rocks on the left).}}{53}{table.5.2}%
+\contentsline {table}{\numberline {5.3}{\ignorespaces Summary of missions on the two binary maps using the policy.}}{53}{table.5.3}%
+\contentsline {table}{\numberline {5.4}{\ignorespaces Guided runs on the rocky branch of map~B (missions 1--5).}}{54}{table.5.4}%
+\contentsline {table}{\numberline {5.5}{\ignorespaces Guided runs on the rocky branch of map~A (missions 6--10).}}{54}{table.5.5}%
+\contentsline {table}{\numberline {5.6}{\ignorespaces Comparison between asphalt and rocks for the same missions.}}{54}{table.5.6}%
+\contentsline {table}{\numberline {5.7}{\ignorespaces Summary of the 40 missions at 12~m with the learned policy.}}{57}{table.5.7}%
+\contentsline {table}{\numberline {5.8}{\ignorespaces Summary of the 40 missions at 12~m with the straight-line baseline.}}{57}{table.5.8}%
+\contentsline {table}{\numberline {5.9}{\ignorespaces Learned policy versus straight-line baseline at 12~m.}}{58}{table.5.9}%
+\contentsline {table}{\numberline {5.10}{\ignorespaces Paired comparison of mechanical work at 12~m. Savings are measured relative to the straight-line baseline.}}{61}{table.5.10}%
+\contentsline {table}{\numberline {5.11}{\ignorespaces Summary of the 40 missions at 18~m with the learned policy.}}{61}{table.5.11}%
+\contentsline {table}{\numberline {5.12}{\ignorespaces Summary of the 40 missions at 18~m with the straight-line baseline.}}{62}{table.5.12}%
+\contentsline {table}{\numberline {5.13}{\ignorespaces Learned policy versus straight-line baseline at 18~m.}}{62}{table.5.13}%
+\contentsline {table}{\numberline {5.14}{\ignorespaces Paired comparison of mechanical work at 18~m. Savings are measured relative to the straight-line baseline.}}{65}{table.5.14}%
+\contentsline {table}{\numberline {5.15}{\ignorespaces Data and commands exchanged through ROS~2 in the laboratory.}}{67}{table.5.15}%
+\contentsline {table}{\numberline {5.16}{\ignorespaces Average results on the real robot, with 5 runs per configuration.}}{70}{table.5.16}%
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {A.1}{\ignorespaces Learned policy results for 12~m missions in category 1.}}{76}{table.A.1}%
+\contentsline {table}{\numberline {A.2}{\ignorespaces Learned policy results for 12~m missions in category 2.}}{77}{table.A.2}%
+\contentsline {table}{\numberline {A.3}{\ignorespaces Learned policy results for 12~m missions in category 3.}}{77}{table.A.3}%
+\contentsline {table}{\numberline {A.4}{\ignorespaces Learned policy results for 12~m missions in category 4.}}{78}{table.A.4}%
+\contentsline {table}{\numberline {A.5}{\ignorespaces Straight-line baseline results for 12~m missions in category 1.}}{78}{table.A.5}%
+\contentsline {table}{\numberline {A.6}{\ignorespaces Straight-line baseline results for 12~m missions in category 2.}}{79}{table.A.6}%
+\contentsline {table}{\numberline {A.7}{\ignorespaces Straight-line baseline results for 12~m missions in category 3.}}{79}{table.A.7}%
+\contentsline {table}{\numberline {A.8}{\ignorespaces Straight-line baseline results for 12~m missions in category 4.}}{80}{table.A.8}%
+\contentsline {table}{\numberline {A.9}{\ignorespaces Learned policy results for 18~m missions in category 1.}}{80}{table.A.9}%
+\contentsline {table}{\numberline {A.10}{\ignorespaces Learned policy results for 18~m missions in category 2.}}{81}{table.A.10}%
+\contentsline {table}{\numberline {A.11}{\ignorespaces Learned policy results for 18~m missions in category 3.}}{81}{table.A.11}%
+\contentsline {table}{\numberline {A.12}{\ignorespaces Learned policy results for 18~m missions in category 4.}}{82}{table.A.12}%
+\contentsline {table}{\numberline {A.13}{\ignorespaces Straight-line baseline results for 18~m missions in category 1.}}{82}{table.A.13}%
+\contentsline {table}{\numberline {A.14}{\ignorespaces Straight-line baseline results for 18~m missions in category 2.}}{83}{table.A.14}%
+\contentsline {table}{\numberline {A.15}{\ignorespaces Straight-line baseline results for 18~m missions in category 3.}}{83}{table.A.15}%
+\contentsline {table}{\numberline {A.16}{\ignorespaces Straight-line baseline results for 18~m missions in category 4.}}{84}{table.A.16}%

@@ -3,7 +3,7 @@ INPUT /etc/texmf/web2c/texmf.cnf
 INPUT /usr/share/texmf/web2c/texmf.cnf
 INPUT /usr/share/texlive/texmf-dist/web2c/texmf.cnf
 INPUT /var/lib/texmf/web2c/pdftex/pdflatex.fmt
-INPUT main.tex
+INPUT /home/students/work/barbara/isaac-projects/projects/my-projects/thesis_latex/thesis_eng_corrected/RoboticsLaTeX2/main.tex
 OUTPUT main.log
 INPUT /usr/share/texlive/texmf-dist/tex/latex/float/float.sty
 INPUT /usr/share/texlive/texmf-dist/tex/latex/float/float.sty
@@ -931,6 +931,9 @@ INPUT main.aux
 INPUT ./Originality/originality.aux
 INPUT Originality/originality.aux
 INPUT Originality/originality.aux
+INPUT ./Acknowledgement/acknowledgement.aux
+INPUT Acknowledgement/acknowledgement.aux
+INPUT Acknowledgement/acknowledgement.aux
 INPUT ./Abstract/abstract.aux
 INPUT Abstract/abstract.aux
 INPUT Abstract/abstract.aux
@@ -1106,6 +1109,16 @@ INPUT Originality/originality.tex
 INPUT ./Originality/originality.tex
 INPUT Originality/originality.tex
 INPUT /usr/share/texmf/fonts/tfm/public/lm/ec-lmbx12.tfm
+INPUT ./Acknowledgement/acknowledgement.tex
+INPUT ./Acknowledgement/acknowledgement.tex
+INPUT ./Acknowledgement/acknowledgement.tex
+OUTPUT Acknowledgement/acknowledgement.aux
+INPUT ./Acknowledgement/acknowledgement.tex
+INPUT ./Acknowledgement/acknowledgement.tex
+INPUT ./Acknowledgement/acknowledgement.tex
+INPUT Acknowledgement/acknowledgement.tex
+INPUT ./Acknowledgement/acknowledgement.tex
+INPUT Acknowledgement/acknowledgement.tex
 INPUT ./Abstract/abstract.tex
 INPUT ./Abstract/abstract.tex
 INPUT ./Abstract/abstract.tex
@@ -1585,6 +1598,9 @@ INPUT main.aux
 INPUT ./Originality/originality.aux
 INPUT Originality/originality.aux
 INPUT Originality/originality.aux
+INPUT ./Acknowledgement/acknowledgement.aux
+INPUT Acknowledgement/acknowledgement.aux
+INPUT Acknowledgement/acknowledgement.aux
 INPUT ./Abstract/abstract.aux
 INPUT Abstract/abstract.aux
 INPUT Abstract/abstract.aux

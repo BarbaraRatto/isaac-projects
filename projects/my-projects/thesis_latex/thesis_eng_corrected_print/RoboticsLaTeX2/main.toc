@@ -1,0 +1,66 @@
+\babel@toc {english}{}\relax 
+\contentsline {chapter}{\numberline {1}Introduction}{1}{chapter.1}%
+\contentsline {section}{\numberline {1.1}Problem definition and research question}{1}{section.1.1}%
+\contentsline {section}{\numberline {1.2}Motivation}{3}{section.1.2}%
+\contentsline {section}{\numberline {1.3}Assumptions and constraints}{4}{section.1.3}%
+\contentsline {section}{\numberline {1.4}Thesis contributions}{5}{section.1.4}%
+\contentsline {section}{\numberline {1.5}Thesis organization}{6}{section.1.5}%
+\contentsline {chapter}{\numberline {2}State of the art and foundations}{8}{chapter.2}%
+\contentsline {section}{\numberline {2.1}Autonomous navigation for legged robots}{8}{section.2.1}%
+\contentsline {section}{\numberline {2.2}Traversability and terrain representation}{9}{section.2.2}%
+\contentsline {section}{\numberline {2.3}Learning terrain traversal properties from experience}{11}{section.2.3}%
+\contentsline {section}{\numberline {2.4}Energy efficiency in legged robots}{13}{section.2.4}%
+\contentsline {section}{\numberline {2.5}Reinforcement learning for navigation}{15}{section.2.5}%
+\contentsline {section}{\numberline {2.6}Critical comparison and context for this thesis}{16}{section.2.6}%
+\contentsline {chapter}{\numberline {3}Methodology}{18}{chapter.3}%
+\contentsline {section}{\numberline {3.1}Problem formulation}{18}{section.3.1}%
+\contentsline {section}{\numberline {3.2}Platform and system architecture}{20}{section.3.2}%
+\contentsline {subsection}{\numberline {3.2.1}Software modules}{20}{subsection.3.2.1}%
+\contentsline {subsection}{\numberline {3.2.2}Simulated platform and sensors}{21}{subsection.3.2.2}%
+\contentsline {subsection}{\numberline {3.2.3}Simulation environment and terrain modeling}{22}{subsection.3.2.3}%
+\contentsline {paragraph}{Asphalt and ice.}{24}{section*.4}%
+\contentsline {paragraph}{Gravel and rocks.}{24}{section*.5}%
+\contentsline {paragraph}{Ramp and obstacles.}{25}{section*.6}%
+\contentsline {paragraph}{Stairs.}{25}{section*.7}%
+\contentsline {paragraph}{Gray and green surfaces for indoor tests.}{26}{section*.8}%
+\contentsline {section}{\numberline {3.3}Energy cost calculation}{27}{section.3.3}%
+\contentsline {subsection}{\numberline {3.3.1}Mechanical work by terrain and speed}{28}{subsection.3.3.1}%
+\contentsline {section}{\numberline {3.4}Visual representation of the environment}{30}{section.3.4}%
+\contentsline {chapter}{\numberline {4}Reinforcement learning for navigation}{35}{chapter.4}%
+\contentsline {section}{\numberline {4.1}Observation space}{35}{section.4.1}%
+\contentsline {section}{\numberline {4.2}Action space and conversion to commands}{37}{section.4.2}%
+\contentsline {section}{\numberline {4.3}Reward function}{38}{section.4.3}%
+\contentsline {section}{\numberline {4.4}Episode initialization and termination conditions}{39}{section.4.4}%
+\contentsline {section}{\numberline {4.5}Network architecture and information fusion}{39}{section.4.5}%
+\contentsline {section}{\numberline {4.6}Training configurations and procedures}{40}{section.4.6}%
+\contentsline {subsection}{\numberline {4.6.1}Component calibration and training preparation}{41}{subsection.4.6.1}%
+\contentsline {subsection}{\numberline {4.6.2}Network updates}{41}{subsection.4.6.2}%
+\contentsline {subsection}{\numberline {4.6.3}Training in the mirrored scenario}{42}{subsection.4.6.3}%
+\contentsline {subsection}{\numberline {4.6.4}Training in the extended scenario}{44}{subsection.4.6.4}%
+\contentsline {subsection}{\numberline {4.6.5}Training for transfer to the real robot}{47}{subsection.4.6.5}%
+\contentsline {subsection}{\numberline {4.6.6}Hyperparameters and checkpoint selection}{48}{subsection.4.6.6}%
+\contentsline {chapter}{\numberline {5}Experiments and results}{50}{chapter.5}%
+\contentsline {section}{\numberline {5.1}Evaluation methodology}{50}{section.5.1}%
+\contentsline {section}{\numberline {5.2}Mirrored scenario}{51}{section.5.2}%
+\contentsline {subsection}{\numberline {5.2.1}Experimental setup}{51}{subsection.5.2.1}%
+\contentsline {subsection}{\numberline {5.2.2}Results and discussion}{52}{subsection.5.2.2}%
+\contentsline {section}{\numberline {5.3}Navigation on the extended map}{55}{section.5.3}%
+\contentsline {subsection}{\numberline {5.3.1}Experimental setup}{55}{subsection.5.3.1}%
+\contentsline {subsection}{\numberline {5.3.2}Results and discussion -- 12~m}{57}{subsection.5.3.2}%
+\contentsline {subsubsection}{\numberline {5.3.2.1}Trajectory analysis}{58}{subsubsection.5.3.2.1}%
+\contentsline {subsubsection}{\numberline {5.3.2.2}Statistical comparison}{61}{subsubsection.5.3.2.2}%
+\contentsline {subsection}{\numberline {5.3.3}Results and discussion -- 18~m}{61}{subsection.5.3.3}%
+\contentsline {subsubsection}{\numberline {5.3.3.1}Trajectory analysis}{63}{subsubsection.5.3.3.1}%
+\contentsline {subsubsection}{\numberline {5.3.3.2}Statistical comparison}{65}{subsubsection.5.3.3.2}%
+\contentsline {section}{\numberline {5.4}Implementation on Spot}{65}{section.5.4}%
+\contentsline {subsection}{\numberline {5.4.1}Experimental setup}{65}{subsection.5.4.1}%
+\contentsline {subsection}{\numberline {5.4.2}Results and discussion}{68}{subsection.5.4.2}%
+\contentsline {chapter}{\numberline {6}Conclusions and future work}{71}{chapter.6}%
+\contentsline {section}{\numberline {6.1}Summary of the work and contributions}{71}{section.6.1}%
+\contentsline {section}{\numberline {6.2}Limitations}{72}{section.6.2}%
+\contentsline {section}{\numberline {6.3}Future work}{73}{section.6.3}%
+\contentsline {section}{\numberline {6.4}Final remarks}{74}{section.6.4}%
+\contentsline {chapter}{\numberline {A}Individual mission results on the extended map}{76}{appendix.A}%
+\contentsline {section}{\numberline {A.1}Missions at 12~m}{76}{section.A.1}%
+\contentsline {section}{\numberline {A.2}Missions at 18~m}{80}{section.A.2}%
+\contentsline {chapter}{Bibliography}{85}{appendix*.13}%
