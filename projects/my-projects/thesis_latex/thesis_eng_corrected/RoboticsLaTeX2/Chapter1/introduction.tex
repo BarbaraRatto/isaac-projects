@@ -8,7 +8,7 @@ Their energy cost depends on how the terrain, the robot, and its controller inte
 
 This thesis studies how Spot, a quadruped robot, can reach a given goal while taking into account the mechanical work required to move.
 Through \emph{reinforcement learning} (RL), the policy learns to choose forward and turning commands based on the terrain it observes, the information it stores in memory, and feedback on its movement.
-During training, the reward function encourages progress toward the goal and rewards reaching it, while penalizes mechanical work.
+During training, the reward function encourages progress toward the goal and rewards reaching it, while penalizing mechanical work.
 The policy is thus trained to take into account the consequences of its actions over the course of the mission.
 
 This chapter describes the problem and research question, discusses the motivation, and explains the assumptions of the study. It then presents the methodological contributions and the structure of the thesis. Later chapters describe the perceptual representation, control, and training in detail.
@@ -80,7 +80,7 @@ This work develops a navigation strategy for Spot that combines visual perceptio
     The system combines visual features extracted by DINOv2 with geometric descriptors in a local grid map. The representation stores information collected during the episode and indicates where it is available. This gives the policy access to the observed surroundings without requiring explicit terrain categories as inputs.
 
     \item \textbf{Integration of mechanical feedback into learning.}
-    The estimated mechanical energy consumption at the joints defines the cost of movement and provides a proprioceptive signal to the policy. The reinforcement learning procedure links this feedback to reaching the goal, making it possible to study the trade-off between energy, progress, and mission completion.
+    Mechanical work at the joints defines the energy penalty in the reward, while filtered joint power provides the policy with proprioceptive feedback on recent movement. The reinforcement learning procedure links this feedback to reaching the goal, making it possible to study the trade-off between energy, progress, and mission completion.
 
     \item \textbf{Simulation environment and tools for analyzing decisions.}
     This work sets up scenarios with alternative routes, including mirrored layouts and a larger environment, along with tools to record trajectories, outcomes, and energy. This setup makes it possible to examine the policy's choices, compare them with the observed cost, and check whether a route preference actually saves energy.

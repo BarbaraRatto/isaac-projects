@@ -73,7 +73,7 @@ with $v_{\max}=1.6\,\mathrm{m/s}$ and $\omega_{\max}=1.5\,\mathrm{rad/s}$. The l
 
 The mapping for the longitudinal command includes an offset. A value of $a_{v,k}=-1$ commands zero forward velocity, and $a_{v,k}=0$ commands $0.8\,\mathrm{m/s}$. The action $(0,0)$ therefore commands forward motion. The same mapping is used during training and execution.
 
-The command stays valid for the navigation interval, and the locomotion controller updates its joint targets at its own rate. The actual velocity can differ from the commanded velocity because of contacts and the controller's response. The policy observes the measured velocity and the cost of the resulting movement, giving it feedback on the consequences of the action it took.
+The command stays valid for the navigation interval, and the locomotion controller updates its joint targets at its own rate. The actual velocity can differ from the commanded velocity because of contacts and the controller's response. The policy receives the measured velocity and filtered joint power as feedback on the resulting movement. During training, the mechanical work performed over the same interval also contributes to the reward.
 
 \section{Reward function}
 \label{sec:metodo-funzione-reward}
@@ -187,6 +187,7 @@ The PPO actor processes the compact vector and the local grid map together from 
 The PPO critic receives 3279 values and uses the same hidden layers as the actor. It has two outputs, one for the cumulative navigation reward and one for the cumulative energy cost. To update the actor, the energy advantage is multiplied by $w_E$ and subtracted from the navigation advantage. The result is normalized over the batch of data used for the update.
 
 \begin{figure}[H]
+    \capstart
     \centering
     \begin{minipage}[t]{.48\linewidth}
         \centering
@@ -221,6 +222,7 @@ The PPO critic receives 3279 values and uses the same hidden layers as the actor
 Figure~\ref{fig:metodo-curve-apprendimento} summarizes the 2610 episodes recorded during PPO training on the two mirrored maps. From the first window to the last, the average cumulative reward rises from $-304.2$ to $143.0$. Falls and exits from the map are the most common outcomes early in training. The steepest increase occurs between about 25\,000 and 45\,000 transitions, when the robot reaches the goal more often. The curve then fluctuates around positive values. For example, during the drop around 64\,000 transitions, 6 of the 50 episodes in the window end with a fall or an exit from the map. These outcomes lower the average because the episode receives a penalty. The final checkpoint at 100\,000 transitions is used in the experiment described in Section~\ref{sec:esperimenti-speculari}.
 
 \begin{figure}[H]
+    \capstart
     \centering
     \includegraphics[width=\linewidth]{Chapter3/Figures/andamento-ppo-binario.pdf}
     \caption{Average cumulative reward per episode during PPO training on the two mirrored maps, calculated as a 50-episode moving average.}
@@ -235,6 +237,7 @@ Figure~\ref{fig:metodo-map-training-esteso} shows the training map.
 The tests use a different cell layout, as described in Section~\ref{sec:big-map-setup}.
 
 \begin{figure}[H]
+    \capstart
     \centering
     \begin{minipage}[t]{.48\linewidth}
         \centering
@@ -288,6 +291,7 @@ SAC uses two independent critics with the same two-branch structure as the actor
 Figure~\ref{fig:metodo-curve-apprendimento-mappa-estesa} shows the average cumulative reward in a SAC training run on the seven-terrain map over 1\,500\,000 transitions. The curve summarizes 63\,963 episodes.
 
 \begin{figure}[H]
+    \capstart
     \centering
     \includegraphics[width=\linewidth]{Chapter3/Figures/andamento-sac-mappa-estesa.pdf}
     \caption{Average cumulative reward per episode during SAC training on the seven-terrain map, calculated as a 50-episode moving average.}
@@ -311,6 +315,7 @@ The curriculum for transfer to the real robot has four stages, with distances of
 Figure~\ref{fig:metodo-map-training-indoor} shows the simulated map used for training.
 
 \begin{figure}[H]
+    \capstart
     \centering
     \begin{minipage}[t]{.48\linewidth}
         \centering
@@ -334,6 +339,7 @@ Figure~\ref{fig:metodo-curve-apprendimento-indoor} shows the average cumulative 
 The checkpoint at 912\,178 transitions was selected for the tests on the real robot based on periodic evaluations in simulation. It completed all 128 missions in the final curriculum stage and had the lowest average mechanical work among the checkpoints with a 100\% success rate at that stage. The final checkpoint at 1\,500\,000 transitions completed 124 of the same 128 missions. On the missions each checkpoint completed, the average mechanical work at the joints was 2227.9~J for the selected checkpoint and 2390.2~J for the final one.
 
 \begin{figure}[H]
+    \capstart
     \centering
     \includegraphics[width=\linewidth]{Chapter3/Figures/indoor-reward-training.pdf}
     \caption{Average cumulative reward per episode during SAC training in simulation for the tests on the real robot, calculated as a 50-episode moving average.}

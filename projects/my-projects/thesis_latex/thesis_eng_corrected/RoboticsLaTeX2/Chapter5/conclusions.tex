@@ -27,7 +27,7 @@ A further limitation is the amount of experience collected in simulation.
 The number of transitions collected in this work (reported in Table~\ref{tab:metodo-training}) is relatively small.
 Previous studies include examples of training on a much larger scale. In their study on locomotion, \citet{Ai2025EmbodimentScaling} report training settings that correspond to about 1.7 billion simulated transitions for each specialized quadruped policy. This is the product of 17\,500 PPO iterations and the 98\,304 transitions collected per iteration. For visual navigation to a goal, \citet{Wijmans2020DDPPO} report 2.5 billion steps of experience, collected using 64 GPUs in less than three days. These examples give a sense of the scale of the resources that can be used for large-scale reinforcement learning experiments. The number of transitions useful for Spot's navigation remains to be determined, since the task, decision frequency, policy inputs, and cost of simulating each interaction differ.
 
-The laboratory did not have GPUs suitable for training runs of this length.
+The GPUs available in the laboratory were insufficient for the training configurations used in this thesis.
 The necessary computing resources were therefore rented.
 The system developed in this work simulates contacts, generates RGB-D images, and extracts features with DINOv2. The time needed to collect each sample therefore also depends on visual processing. With the resources available, the tests show that the method can already make favorable route choices in simulation and guide Spot in the laboratory. They provide a basis for testing how much the method can improve with more training experience.
 

@@ -55,6 +55,7 @@ The system connects terrain perception to motion control through two levels. The
 Figure~\ref{fig:metodo-architettura} shows how observations from the RGB-D camera and the robot feed into the navigation policy. In the block labeled \textit{Perception + Spatial Memory}, a pretrained DINOv2 model extracts visual features from the RGB image~\citep{Oquab2023DINOv2}. PCA reduces the dimensionality of the features. The depth data are used to match the features to positions in space and derive geometric descriptors of the terrain. The system uses the robot's pose to record this information in memory.
 
 \begin{figure}[H]
+    \capstart
     \centering
     \includegraphics[width=\linewidth]{Chapter3/Figures/spot_navigation_architecture.jpeg}
     \caption[Navigation system architecture]{Connection between perception, memory, decision-making, and locomotion. Energy feedback reaches the policy through the observation and contributes to the reward during training.}
@@ -85,6 +86,7 @@ Terrain observations for the navigation policy come from a virtual camera mounte
 Relative to the base frame, the camera is mounted $0.42\,\mathrm{m}$ forward and $0.07\,\mathrm{m}$ up and tilted $15^\circ$ toward the ground. Its pose is updated using the body's position and orientation, so the view follows the body as it oscillates. Figure~\ref{fig:metodo-spot-camera} shows the Spot model in Isaac Sim with the ZED X camera mounted on it. Section~\ref{sec:metodo-percezione} describes how pixels are converted into points in space.
 
 \begin{figure}[H]
+    \capstart
     \centering
     \includegraphics[width=.75\linewidth]{Chapter3/Figures/spot-camera-simulazione.png}
     \caption{Spot with the ZED X camera in simulation.}
@@ -136,6 +138,7 @@ The feet slip when they make contact, causing the robot to lose stability and fa
 Figure~\ref{fig:metodo-terreni-piani} shows the two surfaces.
 
 \begin{figure}[H]
+    \capstart
     \centering
     \includegraphics[width=.48\linewidth]{Chapter3/Figures/terreno-asfalto.png}\hfill
     \includegraphics[width=.48\linewidth]{Chapter3/Figures/terreno-ghiaccio.png}
@@ -152,6 +155,7 @@ Figure~\ref{fig:metodo-terreni-irregolari} shows the gravel and rocks in simulat
 
 
 \begin{figure}[H]
+    \capstart
     \centering
     \includegraphics[width=.48\linewidth]{Chapter3/Figures/terreno-ghiaia.png}\hfill
     \includegraphics[width=.48\linewidth]{Chapter3/Figures/terreno-rocce.png}
@@ -167,6 +171,7 @@ For the obstacles, the generator starts with a flat plane and raises rectangular
 Figure~\ref{fig:metodo-terreni-rilievi} shows the ramp and obstacles.
 
 \begin{figure}[H]
+    \capstart
     \centering
     \includegraphics[width=.48\linewidth]{Chapter3/Figures/terreno-rampa.png}\hfill
     \includegraphics[width=.48\linewidth]{Chapter3/Figures/terreno-ostacoli.png}
@@ -183,6 +188,7 @@ In the extended map, there is a flat strip 25~cm wide between the edge of the ce
 Figure~\ref{fig:metodo-terreni-scale} shows the stairs in simulation.
 
 \begin{figure}[H]
+    \capstart
     \centering
     \includegraphics[width=.60\linewidth]{Chapter3/Figures/terreno-scale.png}
     \caption{Close-up of the simulated stairs with a marble finish.}
@@ -195,6 +201,7 @@ Color and optical roughness are therefore parameters of the visual material and 
 Figure~\ref{fig:metodo-terreni-indoor} shows both surfaces in simulation.
 
 \begin{figure}[H]
+    \capstart
     \centering
     \includegraphics[width=.48\linewidth,trim=322.93bp 0 322.93bp 400bp,clip]{Chapter3/Figures/terreno-grigio.png}\hfill
     \includegraphics[width=.48\linewidth,trim=322.93bp 0 322.93bp 400bp,clip]{Chapter3/Figures/terreno-verde.png}
@@ -324,7 +331,7 @@ These changes can affect the work per meter even on the same terrain, so the val
 \section{Visual representation of the environment}
 \label{sec:metodo-percezione}
 
-The perceptual representation must link the appearance of the terrain to its position relative to the robot. An image provides visual information. To get the spatial information needed for navigation, the system combines RGB and depth data, extracts descriptors, and stores the observations in memory. It uses this memory to build the local window that the policy receives.
+To make navigation decisions, the policy must relate the effort measured during movement to the characteristics of the terrain observed ahead. The perceptual representation must link the appearance of the terrain to its position relative to the robot. An image provides visual information. To get the spatial information needed for navigation, the system combines RGB and depth data, extracts descriptors, and stores the observations in memory. It uses this memory to build the local window that the policy receives.
 
 The procedure uses two complementary descriptions. Visual features describe the appearance of the observed areas, and geometric descriptors summarize their shape and unevenness. Memory keeps this information available even when an area leaves the camera's field of view. The memory contains no costs assigned to materials. The policy learns how these observations relate to efficient movement.
 

@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.22 (TeX Live 2022/dev/Debian) (preloaded format=pdflatex 2026.11.2)  13 DEC 2026 00:31
+This is pdfTeX, Version 3.141592653-2.6-1.40.22 (TeX Live 2022/dev/Debian) (preloaded format=pdflatex 2026.11.2)  13 DEC 2026 01:11
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -588,6 +588,7 @@ LaTeX Info: Redefining \nameref on input line 80.
 \openout4 = `main.out'.
 
 Package backref Info: ** backref set up for natbib ** on input line 80.
+Package hyperref Info: Option `pageanchor' set `false' on input line 90.
 Package epstopdf Info: Source file: <Figures//logo_unige.eps>
 (epstopdf)                    date: 2023-05-25 11:20:04
 (epstopdf)                    size: 29329 bytes
@@ -596,7 +597,7 @@ Package epstopdf Info: Source file: <Figures//logo_unige.eps>
 (epstopdf)                    size: 12471 bytes
 (epstopdf)             Command: <repstopdf --outfile=Figures//logo_unige-eps-co
 nverted-to.pdf Figures//logo_unige.eps>
-(epstopdf)             \includegraphics on input line 89.
+(epstopdf)             \includegraphics on input line 91.
 Package epstopdf Info: Output file is already uptodate.
 
 
@@ -606,40 +607,40 @@ pdfTeX warning: pdflatex (file ./Figures//logo_unige-eps-converted-to.pdf): PDF
 File: Figures//logo_unige-eps-converted-to.pdf Graphic file (type pdf)
 <use Figures//logo_unige-eps-converted-to.pdf>
 Package pdftex.def Info: Figures//logo_unige-eps-converted-to.pdf  used on inpu
-t line 89.
+t line 91.
 (pdftex.def)             Requested size: 142.26378pt x 121.41493pt.
-LaTeX Font Info:    Trying to load font information for OT1+lmr on input line 8
-9.
+LaTeX Font Info:    Trying to load font information for OT1+lmr on input line 9
+1.
 (/usr/share/texmf/tex/latex/lm/ot1lmr.fd
 File: ot1lmr.fd 2009/10/30 v1.6 Font defs for Latin Modern
 )
-LaTeX Font Info:    Trying to load font information for OML+lmm on input line 8
-9.
+LaTeX Font Info:    Trying to load font information for OML+lmm on input line 9
+1.
 (/usr/share/texmf/tex/latex/lm/omllmm.fd
 File: omllmm.fd 2009/10/30 v1.6 Font defs for Latin Modern
 )
 LaTeX Font Info:    Trying to load font information for OMS+lmsy on input line 
-89.
+91.
 (/usr/share/texmf/tex/latex/lm/omslmsy.fd
 File: omslmsy.fd 2009/10/30 v1.6 Font defs for Latin Modern
 )
 LaTeX Font Info:    Trying to load font information for OMX+lmex on input line 
-89.
+91.
 (/usr/share/texmf/tex/latex/lm/omxlmex.fd
 File: omxlmex.fd 2009/10/30 v1.6 Font defs for Latin Modern
 )
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <14.4> on input line 89.
+(Font)              <14.4> on input line 91.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <10> on input line 89.
+(Font)              <10> on input line 91.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <7> on input line 89.
-LaTeX Font Info:    Trying to load font information for U+msa on input line 89.
+(Font)              <7> on input line 91.
+LaTeX Font Info:    Trying to load font information for U+msa on input line 91.
 
 (/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsa.fd
 File: umsa.fd 2013/01/14 v3.01 AMS symbols A
 )
-LaTeX Font Info:    Trying to load font information for U+msb on input line 89.
+LaTeX Font Info:    Trying to load font information for U+msb on input line 91.
 
 (/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsb.fd
 File: umsb.fd 2013/01/14 v3.01 AMS symbols B
@@ -657,6 +658,7 @@ Underfull \hbox (badness 10000) has occurred while \output is active
  []
 
 [2]
+Package hyperref Info: Option `pageanchor' set `true' on input line 101.
 \openout2 = `Originality/originality.aux'.
 
 (./Originality/originality.tex
@@ -713,21 +715,11 @@ LaTeX Font Info:    External font `lmex10' loaded for size
 
 (./Chapter1/introduction.tex
 Chapter 1.
-pdfTeX warning (ext4): destination with the same identifier (name{page.1}) has 
-been already used, duplicate ignored
-<to be read again> 
-                   \relax 
-l.20 
-      [1
+[1
 
 
 
-]pdfTeX warning (ext4): destination with the same identifier (name{page.2}) has
- been already used, duplicate ignored
-<to be read again> 
-                   \relax 
-l.37 
-      [2] [3] [4] [5] [6]) [7]
+] [2] [3] [4] [5] [6]) [7]
 \openout2 = `Chapter2/chapter2.aux'.
 
 (./Chapter2/chapter2.tex
@@ -761,111 +753,111 @@ Chapter 3.
 
 
 ] [19]
-<Chapter3/Figures/spot_navigation_architecture.jpeg, id=730, 647.5392pt x 364.2
+<Chapter3/Figures/spot_navigation_architecture.jpeg, id=731, 647.5392pt x 364.2
 408pt>
 File: Chapter3/Figures/spot_navigation_architecture.jpeg Graphic file (type jpg
 )
 <use Chapter3/Figures/spot_navigation_architecture.jpeg>
 Package pdftex.def Info: Chapter3/Figures/spot_navigation_architecture.jpeg  us
-ed on input line 59.
+ed on input line 60.
 (pdftex.def)             Requested size: 412.56496pt x 232.06844pt.
 [20 <./Chapter3/Figures/spot_navigation_architecture.jpeg>]
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <5> on input line 79.
-LaTeX Font Info:    Trying to load font information for T1+lmtt on input line 7
-9.
+(Font)              <5> on input line 80.
+LaTeX Font Info:    Trying to load font information for T1+lmtt on input line 8
+0.
 (/usr/share/texmf/tex/latex/lm/t1lmtt.fd
 File: t1lmtt.fd 2009/10/30 v1.6 Font defs for Latin Modern
 ) [21]
-<Chapter3/Figures/spot-camera-simulazione.png, id=752, 757.83125pt x 511.9125pt
+<Chapter3/Figures/spot-camera-simulazione.png, id=753, 757.83125pt x 511.9125pt
 >
 File: Chapter3/Figures/spot-camera-simulazione.png Graphic file (type png)
 <use Chapter3/Figures/spot-camera-simulazione.png>
 Package pdftex.def Info: Chapter3/Figures/spot-camera-simulazione.png  used on 
-input line 89.
+input line 91.
 (pdftex.def)             Requested size: 309.4237pt x 209.01845pt.
 [22 <./Chapter3/Figures/spot-camera-simulazione.png>]
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <10.95> on input line 116.
+(Font)              <10.95> on input line 118.
 
-Underfull \hbox (badness 3179) in paragraph at lines 124--124
+Underfull \hbox (badness 3179) in paragraph at lines 126--126
 \T1/lmr/m/n/10.95 Plat-form at a height of
  []
 
 [23]
-<Chapter3/Figures/terreno-asfalto.png, id=778, 1193.45876pt x 722.7pt>
+<Chapter3/Figures/terreno-asfalto.png, id=779, 1193.45876pt x 722.7pt>
 File: Chapter3/Figures/terreno-asfalto.png Graphic file (type png)
 <use Chapter3/Figures/terreno-asfalto.png>
 Package pdftex.def Info: Chapter3/Figures/terreno-asfalto.png  used on input li
-ne 140.
+ne 143.
 (pdftex.def)             Requested size: 198.0294pt x 119.91302pt.
-<Chapter3/Figures/terreno-ghiaccio.png, id=779, 1193.45876pt x 722.7pt>
+<Chapter3/Figures/terreno-ghiaccio.png, id=780, 1193.45876pt x 722.7pt>
 File: Chapter3/Figures/terreno-ghiaccio.png Graphic file (type png)
 <use Chapter3/Figures/terreno-ghiaccio.png>
 Package pdftex.def Info: Chapter3/Figures/terreno-ghiaccio.png  used on input l
-ine 141.
+ine 144.
 (pdftex.def)             Requested size: 198.0294pt x 119.91302pt.
-<Chapter3/Figures/terreno-ghiaia.png, id=781, 1227.58624pt x 711.65875pt>
+<Chapter3/Figures/terreno-ghiaia.png, id=782, 1227.58624pt x 711.65875pt>
 File: Chapter3/Figures/terreno-ghiaia.png Graphic file (type png)
 <use Chapter3/Figures/terreno-ghiaia.png>
 Package pdftex.def Info: Chapter3/Figures/terreno-ghiaia.png  used on input lin
-e 156.
+e 160.
 (pdftex.def)             Requested size: 198.0294pt x 114.80159pt.
-<Chapter3/Figures/terreno-rocce.png, id=782, 1227.58624pt x 711.65875pt>
+<Chapter3/Figures/terreno-rocce.png, id=783, 1227.58624pt x 711.65875pt>
 File: Chapter3/Figures/terreno-rocce.png Graphic file (type png)
 <use Chapter3/Figures/terreno-rocce.png>
 Package pdftex.def Info: Chapter3/Figures/terreno-rocce.png  used on input line
- 157.
+ 161.
 (pdftex.def)             Requested size: 198.0294pt x 114.80159pt.
 [24 <./Chapter3/Figures/terreno-asfalto.png> <./Chapter3/Figures/terreno-ghiacc
 io.png> <./Chapter3/Figures/terreno-ghiaia.png> <./Chapter3/Figures/terreno-roc
 ce.png>]
-<Chapter3/Figures/terreno-rampa.png, id=794, 1227.58624pt x 711.65875pt>
+<Chapter3/Figures/terreno-rampa.png, id=795, 1227.58624pt x 711.65875pt>
 File: Chapter3/Figures/terreno-rampa.png Graphic file (type png)
 <use Chapter3/Figures/terreno-rampa.png>
 Package pdftex.def Info: Chapter3/Figures/terreno-rampa.png  used on input line
- 171.
+ 176.
 (pdftex.def)             Requested size: 198.0294pt x 114.80159pt.
-<Chapter3/Figures/terreno-ostacoli.png, id=795, 1227.58624pt x 711.65875pt>
+<Chapter3/Figures/terreno-ostacoli.png, id=796, 1227.58624pt x 711.65875pt>
 File: Chapter3/Figures/terreno-ostacoli.png Graphic file (type png)
 <use Chapter3/Figures/terreno-ostacoli.png>
 Package pdftex.def Info: Chapter3/Figures/terreno-ostacoli.png  used on input l
-ine 172.
+ine 177.
 (pdftex.def)             Requested size: 198.0294pt x 114.80159pt.
-<Chapter3/Figures/terreno-scale.png, id=799, 1227.58624pt x 711.65875pt>
+<Chapter3/Figures/terreno-scale.png, id=800, 1227.58624pt x 711.65875pt>
 File: Chapter3/Figures/terreno-scale.png Graphic file (type png)
 <use Chapter3/Figures/terreno-scale.png>
 Package pdftex.def Info: Chapter3/Figures/terreno-scale.png  used on input line
- 187.
+ 193.
 (pdftex.def)             Requested size: 247.54149pt x 143.502pt.
 [25 <./Chapter3/Figures/terreno-rampa.png> <./Chapter3/Figures/terreno-ostacoli
 .png>]
-<Chapter3/Figures/terreno-grigio.png, id=809, 1194.4625pt x 739.76375pt>
+<Chapter3/Figures/terreno-grigio.png, id=810, 1194.4625pt x 739.76375pt>
 File: Chapter3/Figures/terreno-grigio.png Graphic file (type png)
 <use Chapter3/Figures/terreno-grigio.png>
 Package pdftex.def Info: Chapter3/Figures/terreno-grigio.png  used on input lin
-e 199.
+e 206.
 (pdftex.def)             Requested size: 198.0294pt x 122.64197pt.
-<Chapter3/Figures/terreno-verde.png, id=811, 1194.4625pt x 739.76375pt>
+<Chapter3/Figures/terreno-verde.png, id=812, 1194.4625pt x 739.76375pt>
 File: Chapter3/Figures/terreno-verde.png Graphic file (type png)
 <use Chapter3/Figures/terreno-verde.png>
 Package pdftex.def Info: Chapter3/Figures/terreno-verde.png  used on input line
- 200.
+ 207.
 (pdftex.def)             Requested size: 198.0294pt x 122.64197pt.
 [26 <./Chapter3/Figures/terreno-grigio.png> <./Chapter3/Figures/terreno-verde.p
 ng> <./Chapter3/Figures/terreno-scale.png>] [27] [28] [29]
-Overfull \hbox (4.5904pt too wide) in paragraph at lines 344--345
+Overfull \hbox (4.5904pt too wide) in paragraph at lines 351--352
 []\T1/lmr/m/n/12 The sys-tem ex-tracts vi-sual fea-tures from the re-sized RGB 
 im-age us-ing DINOv2-
  []
 
 [30]
-<Chapter3/Figures/dinov2-pca-depth-projection.jpg, id=853, 690.4194pt x 323.769
+<Chapter3/Figures/dinov2-pca-depth-projection.jpg, id=854, 690.4194pt x 323.769
 6pt>
 File: Chapter3/Figures/dinov2-pca-depth-projection.jpg Graphic file (type jpg)
 <use Chapter3/Figures/dinov2-pca-depth-projection.jpg>
 Package pdftex.def Info: Chapter3/Figures/dinov2-pca-depth-projection.jpg  used
- on input line 360.
+ on input line 367.
 (pdftex.def)             Requested size: 412.56496pt x 203.56094pt.
 [31 <./Chapter3/Figures/dinov2-pca-depth-projection.jpg>] [32] [33]) [34]
 \openout2 = `ReinforcementLearning/reinforcement_learning.aux'.
@@ -886,91 +878,91 @@ LaTeX Font Info:    Trying to load font information for TS1+lmr on input line 8
 (/usr/share/texmf/tex/latex/lm/ts1lmr.fd
 File: ts1lmr.fd 2009/10/30 v1.6 Font defs for Latin Modern
 ) [38] [39] [40] [41]
-<Chapter3/Figures/training-binaria-a-schema.pdf, id=937, 296.307pt x 296.307pt>
+<Chapter3/Figures/training-binaria-a-schema.pdf, id=938, 296.307pt x 296.307pt>
 
 File: Chapter3/Figures/training-binaria-a-schema.pdf Graphic file (type pdf)
 <use Chapter3/Figures/training-binaria-a-schema.pdf>
 Package pdftex.def Info: Chapter3/Figures/training-binaria-a-schema.pdf  used o
-n input line 195.
+n input line 196.
 (pdftex.def)             Requested size: 154.46269pt x 145.04625pt.
-<Chapter3/Figures/training-binaria-a-isaac_wobg.png, id=939, 916.42375pt x 692.
+<Chapter3/Figures/training-binaria-a-isaac_wobg.png, id=940, 916.42375pt x 692.
 5875pt>
 File: Chapter3/Figures/training-binaria-a-isaac_wobg.png Graphic file (type png
 )
 <use Chapter3/Figures/training-binaria-a-isaac_wobg.png>
 Package pdftex.def Info: Chapter3/Figures/training-binaria-a-isaac_wobg.png  us
-ed on input line 202.
+ed on input line 203.
 (pdftex.def)             Requested size: 169.32599pt x 121.29361pt.
-<Chapter3/Figures/training-binaria-b-schema.pdf, id=941, 296.307pt x 296.307pt>
+<Chapter3/Figures/training-binaria-b-schema.pdf, id=942, 296.307pt x 296.307pt>
 
 File: Chapter3/Figures/training-binaria-b-schema.pdf Graphic file (type pdf)
 <use Chapter3/Figures/training-binaria-b-schema.pdf>
 Package pdftex.def Info: Chapter3/Figures/training-binaria-b-schema.pdf  used o
-n input line 208.
+n input line 209.
 (pdftex.def)             Requested size: 154.46269pt x 145.04625pt.
-<Chapter3/Figures/training-binaria-b-isaac_wobg.png, id=943, 914.41624pt x 735.
+<Chapter3/Figures/training-binaria-b-isaac_wobg.png, id=944, 914.41624pt x 735.
 74875pt>
 File: Chapter3/Figures/training-binaria-b-isaac_wobg.png Graphic file (type png
 )
 <use Chapter3/Figures/training-binaria-b-isaac_wobg.png>
 Package pdftex.def Info: Chapter3/Figures/training-binaria-b-isaac_wobg.png  us
-ed on input line 215.
+ed on input line 216.
 (pdftex.def)             Requested size: 168.56438pt x 126.93813pt.
 [42]
-<Chapter3/Figures/andamento-ppo-binario.pdf, id=952, 513.11702pt x 274.626pt>
+<Chapter3/Figures/andamento-ppo-binario.pdf, id=953, 513.11702pt x 274.626pt>
 File: Chapter3/Figures/andamento-ppo-binario.pdf Graphic file (type pdf)
 <use Chapter3/Figures/andamento-ppo-binario.pdf>
 Package pdftex.def Info: Chapter3/Figures/andamento-ppo-binario.pdf  used on in
-put line 225.
+put line 227.
 (pdftex.def)             Requested size: 412.56496pt x 220.81575pt.
 [43 <./Chapter3/Figures/training-binaria-a-schema.pdf> <./Chapter3/Figures/trai
 ning-binaria-a-isaac_wobg.png> <./Chapter3/Figures/training-binaria-b-schema.pd
 f> <./Chapter3/Figures/training-binaria-b-isaac_wobg.png>]
-<Chapter3/Figures/training-estesa-schema.pdf, id=983, 448.07399pt x 263.78549pt
+<Chapter3/Figures/training-estesa-schema.pdf, id=984, 448.07399pt x 263.78549pt
 >
 File: Chapter3/Figures/training-estesa-schema.pdf Graphic file (type pdf)
 <use Chapter3/Figures/training-estesa-schema.pdf>
 Package pdftex.def Info: Chapter3/Figures/training-estesa-schema.pdf  used on i
-nput line 243.
+nput line 246.
 (pdftex.def)             Requested size: 198.0294pt x 107.04352pt.
-<Chapter3/Figures/training-estesa-isaac_wobg.png, id=985, 1281.78876pt x 579.16
+<Chapter3/Figures/training-estesa-isaac_wobg.png, id=986, 1281.78876pt x 579.16
 376pt>
 File: Chapter3/Figures/training-estesa-isaac_wobg.png Graphic file (type png)
 <use Chapter3/Figures/training-estesa-isaac_wobg.png>
 Package pdftex.def Info: Chapter3/Figures/training-estesa-isaac_wobg.png  used 
-on input line 250.
+on input line 253.
 (pdftex.def)             Requested size: 198.0294pt x 89.47781pt.
 [44 <./Chapter3/Figures/training-estesa-schema.pdf> <./Chapter3/Figures/andamen
 to-ppo-binario.pdf> <./Chapter3/Figures/training-estesa-isaac_wobg.png>] [45]
-<Chapter3/Figures/andamento-sac-mappa-estesa.pdf, id=1050, 513.11702pt x 274.62
+<Chapter3/Figures/andamento-sac-mappa-estesa.pdf, id=1051, 513.11702pt x 274.62
 6pt>
 File: Chapter3/Figures/andamento-sac-mappa-estesa.pdf Graphic file (type pdf)
 <use Chapter3/Figures/andamento-sac-mappa-estesa.pdf>
 Package pdftex.def Info: Chapter3/Figures/andamento-sac-mappa-estesa.pdf  used 
-on input line 292.
+on input line 296.
 (pdftex.def)             Requested size: 412.56496pt x 220.81575pt.
 [46 <./Chapter3/Figures/andamento-sac-mappa-estesa.pdf>]
-<Chapter3/Figures/training-indoor-schema.pdf, id=1095, 296.307pt x 296.307pt>
+<Chapter3/Figures/training-indoor-schema.pdf, id=1096, 296.307pt x 296.307pt>
 File: Chapter3/Figures/training-indoor-schema.pdf Graphic file (type pdf)
 <use Chapter3/Figures/training-indoor-schema.pdf>
 Package pdftex.def Info: Chapter3/Figures/training-indoor-schema.pdf  used on i
-nput line 319.
+nput line 324.
 (pdftex.def)             Requested size: 198.0294pt x 189.98177pt.
-<Chapter3/Figures/training-indoor-isaac_wobg.png, id=1097, 758.835pt x 647.4187
+<Chapter3/Figures/training-indoor-isaac_wobg.png, id=1098, 758.835pt x 647.4187
 5pt>
 File: Chapter3/Figures/training-indoor-isaac_wobg.png Graphic file (type png)
 <use Chapter3/Figures/training-indoor-isaac_wobg.png>
 Package pdftex.def Info: Chapter3/Figures/training-indoor-isaac_wobg.png  used 
-on input line 326.
+on input line 331.
 (pdftex.def)             Requested size: 194.06796pt x 165.56871pt.
 [47 <./Chapter3/Figures/training-indoor-schema.pdf> <./Chapter3/Figures/trainin
 g-indoor-isaac_wobg.png>]
-<Chapter3/Figures/indoor-reward-training.pdf, id=1114, 513.11702pt x 274.626pt>
+<Chapter3/Figures/indoor-reward-training.pdf, id=1115, 513.11702pt x 274.626pt>
 
 File: Chapter3/Figures/indoor-reward-training.pdf Graphic file (type pdf)
 <use Chapter3/Figures/indoor-reward-training.pdf>
 Package pdftex.def Info: Chapter3/Figures/indoor-reward-training.pdf  used on i
-nput line 338.
+nput line 344.
 (pdftex.def)             Requested size: 412.56496pt x 220.81575pt.
 [48 <./Chapter3/Figures/indoor-reward-training.pdf>]) [49]
 \openout2 = `Chapter4/chapter4.aux'.
@@ -983,7 +975,7 @@ Chapter 5.
 
 
 ] [51]
-<Figures/Esperimenti/map_a_routes_labels.pdf, id=1174, 650.43pt x 722.7pt>
+<Figures/Esperimenti/map_a_routes_labels.pdf, id=1176, 650.43pt x 722.7pt>
 File: Figures/Esperimenti/map_a_routes_labels.pdf Graphic file (type pdf)
 <use Figures/Esperimenti/map_a_routes_labels.pdf>
 Package pdftex.def Info: Figures/Esperimenti/map_a_routes_labels.pdf  used on i
@@ -994,7 +986,7 @@ File: Figures/Esperimenti/map_a_routes_labels.pdf Graphic file (type pdf)
 Package pdftex.def Info: Figures/Esperimenti/map_a_routes_labels.pdf  used on i
 nput line 92.
 (pdftex.def)             Requested size: 202.15909pt x 9.35913pt.
-<Figures/Esperimenti/map_b_routes_labels.pdf, id=1177, 650.43pt x 722.7pt>
+<Figures/Esperimenti/map_b_routes_labels.pdf, id=1179, 650.43pt x 722.7pt>
 File: Figures/Esperimenti/map_b_routes_labels.pdf Graphic file (type pdf)
 <use Figures/Esperimenti/map_b_routes_labels.pdf>
 Package pdftex.def Info: Figures/Esperimenti/map_b_routes_labels.pdf  used on i
@@ -1029,86 +1021,86 @@ LaTeX Font Warning: Font shape `OMS/cmsy/b/n' in size <9.5> not available
 b_routes_labels.pdf>]) (./Chapter4/tabelle/binary_statistiche.tex) (./Chapter4/
 tabelle/binary_rocks_risultati.tex [53]) (./Chapter4/tabelle/binary_rocks_confr
 onto.tex) [54]
-<Figures/Esperimenti/big_map_training_layout.pdf, id=1244, 722.7pt x 419.166pt>
+<Figures/Esperimenti/big_map_training_layout.pdf, id=1246, 722.7pt x 419.166pt>
 
 File: Figures/Esperimenti/big_map_training_layout.pdf Graphic file (type pdf)
 <use Figures/Esperimenti/big_map_training_layout.pdf>
 Package pdftex.def Info: Figures/Esperimenti/big_map_training_layout.pdf  used 
-on input line 155.
+on input line 156.
 (pdftex.def)             Requested size: 204.21764pt x 109.9375pt.
-<Figures/Esperimenti/big_map_test_layout.pdf, id=1246, 722.7pt x 419.166pt>
+<Figures/Esperimenti/big_map_test_layout.pdf, id=1248, 722.7pt x 419.166pt>
 File: Figures/Esperimenti/big_map_test_layout.pdf Graphic file (type pdf)
 <use Figures/Esperimenti/big_map_test_layout.pdf>
 Package pdftex.def Info: Figures/Esperimenti/big_map_test_layout.pdf  used on i
-nput line 161.
+nput line 162.
 (pdftex.def)             Requested size: 204.21764pt x 109.9375pt.
 [55 <./Figures/Esperimenti/big_map_training_layout.pdf> <./Figures/Esperimenti/
 big_map_test_layout.pdf>] [56] (./Chapter4/tabelle/big_map_12m_statistiche.tex)
 (./Chapter4/tabelle/big_map_12m_confronto_statistiche.tex) (./Chapter4/tabelle/
 big_map_12m_confronto_variazioni.tex) [57]
-<Figures/Esperimenti/big_map_12m_show_routes_8_episodes_labels.pdf, id=1293, 10
+<Figures/Esperimenti/big_map_12m_show_routes_8_episodes_labels.pdf, id=1295, 10
 84.05pt x 758.835pt>
 File: Figures/Esperimenti/big_map_12m_show_routes_8_episodes_labels.pdf Graphic
  file (type pdf)
 <use Figures/Esperimenti/big_map_12m_show_routes_8_episodes_labels.pdf>
 Package pdftex.def Info: Figures/Esperimenti/big_map_12m_show_routes_8_episodes
-_labels.pdf  used on input line 246.
+_labels.pdf  used on input line 248.
 (pdftex.def)             Requested size: 412.56496pt x 259.75705pt.
 [58] [59 <./Figures/Esperimenti/big_map_12m_show_routes_8_episodes_labels.pdf>]
 [60] (./Chapter4/tabelle/big_map_18m_statistiche.tex) (./Chapter4/tabelle/big_m
 ap_18m_confronto_statistiche.tex) [61] (./Chapter4/tabelle/big_map_18m_confront
 o_variazioni.tex) [62]
-<Figures/Esperimenti/big_map_18m_show_routes_labels.pdf, id=1347, 1084.05pt x 7
+<Figures/Esperimenti/big_map_18m_show_routes_labels.pdf, id=1349, 1084.05pt x 7
 58.835pt>
 File: Figures/Esperimenti/big_map_18m_show_routes_labels.pdf Graphic file (type
  pdf)
 <use Figures/Esperimenti/big_map_18m_show_routes_labels.pdf>
 Package pdftex.def Info: Figures/Esperimenti/big_map_18m_show_routes_labels.pdf
-  used on input line 373.
+  used on input line 376.
 (pdftex.def)             Requested size: 412.56496pt x 259.75705pt.
 [63 <./Figures/Esperimenti/big_map_18m_show_routes_labels.pdf>] [64] [65]
-<Chapter3/Figures/spot-zed2-supporto.jpg, id=1384, 2329.70375pt x 1691.31876pt>
+<Chapter3/Figures/spot-zed2-supporto.jpg, id=1386, 2329.70375pt x 1691.31876pt>
 
 File: Chapter3/Figures/spot-zed2-supporto.jpg Graphic file (type jpg)
 <use Chapter3/Figures/spot-zed2-supporto.jpg>
 Package pdftex.def Info: Chapter3/Figures/spot-zed2-supporto.jpg  used on input
- line 482.
+ line 486.
 (pdftex.def)             Requested size: 281.7564pt x 204.54955pt.
 [66 <./Chapter3/Figures/spot-zed2-supporto.jpg>]
-<Figures/Esperimenti/spot_laboratorio.jpg, id=1393, 1927.2pt x 1084.05pt>
+<Figures/Esperimenti/spot_laboratorio.jpg, id=1395, 1927.2pt x 1084.05pt>
 File: Figures/Esperimenti/spot_laboratorio.jpg Graphic file (type jpg)
 <use Figures/Esperimenti/spot_laboratorio.jpg>
 Package pdftex.def Info: Figures/Esperimenti/spot_laboratorio.jpg  used on inpu
-t line 523.
+t line 528.
 (pdftex.def)             Requested size: 292.92387pt x 204.50867pt.
 [67]
-<Figures/Esperimenti/exp_traiettorie_nocart.pdf, id=1402, 390.25798pt x 527.570
+<Figures/Esperimenti/exp_traiettorie_nocart.pdf, id=1404, 390.25798pt x 527.570
 97pt>
 File: Figures/Esperimenti/exp_traiettorie_nocart.pdf Graphic file (type pdf)
 <use Figures/Esperimenti/exp_traiettorie_nocart.pdf>
 Package pdftex.def Info: Figures/Esperimenti/exp_traiettorie_nocart.pdf  used o
-n input line 554.
+n input line 560.
 (pdftex.def)             Requested size: 195.18805pt x 263.86534pt.
-<Figures/Esperimenti/exp_traiettorie_dx.pdf, id=1403, 390.25798pt x 527.57097pt
+<Figures/Esperimenti/exp_traiettorie_dx.pdf, id=1405, 390.25798pt x 527.57097pt
 >
 File: Figures/Esperimenti/exp_traiettorie_dx.pdf Graphic file (type pdf)
 <use Figures/Esperimenti/exp_traiettorie_dx.pdf>
 Package pdftex.def Info: Figures/Esperimenti/exp_traiettorie_dx.pdf  used on in
-put line 555.
+put line 561.
 (pdftex.def)             Requested size: 195.18805pt x 263.86534pt.
-<Figures/Esperimenti/exp_traiettorie_centro.pdf, id=1404, 390.25798pt x 527.570
+<Figures/Esperimenti/exp_traiettorie_centro.pdf, id=1406, 390.25798pt x 527.570
 97pt>
 File: Figures/Esperimenti/exp_traiettorie_centro.pdf Graphic file (type pdf)
 <use Figures/Esperimenti/exp_traiettorie_centro.pdf>
 Package pdftex.def Info: Figures/Esperimenti/exp_traiettorie_centro.pdf  used o
-n input line 556.
+n input line 562.
 (pdftex.def)             Requested size: 195.18805pt x 263.86534pt.
-<Figures/Esperimenti/exp_traiettorie_sx.pdf, id=1405, 390.25798pt x 527.57097pt
+<Figures/Esperimenti/exp_traiettorie_sx.pdf, id=1407, 390.25798pt x 527.57097pt
 >
 File: Figures/Esperimenti/exp_traiettorie_sx.pdf Graphic file (type pdf)
 <use Figures/Esperimenti/exp_traiettorie_sx.pdf>
 Package pdftex.def Info: Figures/Esperimenti/exp_traiettorie_sx.pdf  used on in
-put line 557.
+put line 563.
 (pdftex.def)             Requested size: 195.18805pt x 263.86534pt.
 [68 <./Figures/Esperimenti/spot_laboratorio.jpg>] [69 <./Figures/Esperimenti/ex
 p_traiettorie_nocart.pdf> <./Figures/Esperimenti/exp_traiettorie_dx.pdf> <./Fig
@@ -1158,16 +1150,16 @@ LaTeX Font Warning: Size substitutions with differences
 Package rerunfilecheck Info: File `main.out' has not changed.
 (rerunfilecheck)             Checksum: FCE7DD4B28BF6883B0F26BC3BC61526E;13580.
 Package rerunfilecheck Info: File `main.brf' has not changed.
-(rerunfilecheck)             Checksum: 8E8A50B79D4E4BE943DB9F146B09F5A7;3153.
+(rerunfilecheck)             Checksum: 18E15196DEF21AF6436EE66D4E84449D;3153.
  ) 
 Here is how much of TeX's memory you used:
- 19604 strings out of 480163
- 381309 string characters out of 5894093
- 688386 words of memory out of 5000000
- 36719 multiletter control sequences out of 15000+600000
+ 19610 strings out of 480163
+ 381523 string characters out of 5894093
+ 689379 words of memory out of 5000000
+ 36725 multiletter control sequences out of 15000+600000
  640368 words of font info for 184 fonts, out of 8000000 for 9000
  62 hyphenation exceptions out of 8191
- 125i,14n,120p,1076b,947s stack positions out of 5000i,500n,10000p,200000b,80000s
+ 125i,14n,120p,1076b,945s stack positions out of 5000i,500n,10000p,200000b,80000s
 pdfTeX warning (dest): name{S5066348@studenti.unige.it} has been referenced b
 ut does not exist, replaced by a fixed one
 
@@ -1208,10 +1200,10 @@ sy9.pfb></usr/share/texmf/fonts/type1/public/lm/lmtt10.pfb></usr/share/texmf/fo
 nts/type1/public/lm/lmtt12.pfb></usr/share/texlive/texmf-dist/fonts/type1/publi
 c/amsfonts/symbols/msam10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public
 /amsfonts/symbols/msbm10.pfb>
-Output written on main.pdf (99 pages, 19414802 bytes).
+Output written on main.pdf (99 pages, 19415181 bytes).
 PDF statistics:
- 1954 PDF objects out of 2073 (max. 8388607)
- 1435 compressed objects within 15 object streams
+ 1956 PDF objects out of 2073 (max. 8388607)
+ 1437 compressed objects within 15 object streams
  301 named destinations out of 1000 (max. 500000)
  769 words of extra memory for PDF output out of 10000 (max. 10000000)
 
